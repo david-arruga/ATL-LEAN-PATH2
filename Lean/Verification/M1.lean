@@ -79,3 +79,68 @@ import Path2
 
 #check Path2.infinitelyOften_iff_of_bounded_past
 #print axioms Path2.infinitelyOften_iff_of_bounded_past
+
+
+-- Program-level bridge to PATH1's actual occurrence compiler.
+
+#check Path2.ProgramRank.occurs_iff_mem_atoms
+#print axioms Path2.ProgramRank.occurs_iff_mem_atoms
+
+#check Path2.ProgramRank.programFlag_spec
+#print axioms Path2.ProgramRank.programFlag_spec
+
+#check Path2.ProgramRank.support_atom_occurs
+#print axioms Path2.ProgramRank.support_atom_occurs
+
+#check Path2.ProgramRank.support_atom_occurs_programACG
+#print axioms Path2.ProgramRank.support_atom_occurs_programACG
+
+#check Path2.ProgramRank.support_atom_label_descent
+#print axioms Path2.ProgramRank.support_atom_label_descent
+
+#check Path2.ProgramRank.program_ranked_step_of_support
+#print axioms Path2.ProgramRank.program_ranked_step_of_support
+
+#check Path2.ProgramRank.program_silent_strict
+#print axioms Path2.ProgramRank.program_silent_strict
+
+#check Path2.ProgramRank.compiled_program_rank_bound
+#print axioms Path2.ProgramRank.compiled_program_rank_bound
+
+-- Origin-tagged arena structural/recolouring layer.
+
+#check Path2.OriginArena.edge_source_valid
+#print axioms Path2.OriginArena.edge_source_valid
+
+#check Path2.OriginArena.edge_target_valid
+#print axioms Path2.OriginArena.edge_target_valid
+
+#check Path2.OriginArena.valid_has_successor
+#print axioms Path2.OriginArena.valid_has_successor
+
+#check Path2.OriginArena.edge_ranked
+#print axioms Path2.OriginArena.edge_ranked
+
+#check Path2.OriginArena.original_lifted
+#print axioms Path2.OriginArena.original_lifted
+
+#check Path2.OriginArena.edge_into_support
+#print axioms Path2.OriginArena.edge_into_support
+
+#check Path2.OriginArena.edge_into_atom
+#print axioms Path2.OriginArena.edge_into_atom
+
+#check Path2.OriginArena.edge_into_boxChoice
+#print axioms Path2.OriginArena.edge_into_boxChoice
+
+#check Path2.OriginArena.edge_into_diaChoice
+#print axioms Path2.OriginArena.edge_into_diaChoice
+
+#check Path2.OriginArena.marked_has_bounded_past
+#print axioms Path2.OriginArena.marked_has_bounded_past
+
+#check Path2.OriginArena.playwise_recolouring_origin
+#print axioms Path2.OriginArena.playwise_recolouring_origin
+
+#check Path2.OriginArena.compiled_playwise_recolouring
+#print axioms Path2.OriginArena.compiled_playwise_recolouring
