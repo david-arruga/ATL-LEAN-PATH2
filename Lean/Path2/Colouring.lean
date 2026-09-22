@@ -83,7 +83,8 @@ theorem priority_nondecreasing {Q : Type} (rank : Q → Nat) (flag : Q → Bool)
             have hbr := rejectionBit_le_one (flag r)
             simp only [priority]
             omega
-          · simp only [priority, hrank, hflag]
+          · simpa only [priority, hrank, hflag] using
+              (Nat.le_refl (2 * (cap - rank q) + rejectionBit (flag q)))
 
 /-- Replacing the maximum rank by ANY dominating cap shifts every priority
 by the same even number. This is a representation change, not an equality
