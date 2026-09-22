@@ -105,8 +105,24 @@ theorem support_atom_label_descent {P Agt : Type}
   have hd := delta_descent (programLabel decodeCoal p q)
     (fun x => letter x = true)
     (mapAtom (programLabel decodeCoal p) (Atom.decode decodeCoal a)) hm
-  cases a <;>
-    simpa [execTarget, execStrategic, Atom.decode, mapAtom, atomTarget] using hd
+  cases a with
+  | silent target =>
+      simp only [Atom.decode, mapAtom, atomTarget] at hd
+      rcases hd with hlt | ⟨_, _, hstrat⟩
+      · exact Or.inl hlt
+      · have hfalse : False := by
+          simpa [strategic] using hstrat
+        exact False.elim hfalse
+  | box target A =>
+      simp only [Atom.decode, mapAtom, atomTarget] at hd
+      rcases hd with hlt | ⟨heq, htemp, _⟩
+      · exact Or.inl hlt
+      · exact Or.inr ⟨heq, htemp, True.intro⟩
+  | diamond target A =>
+      simp only [Atom.decode, mapAtom, atomTarget] at hd
+      rcases hd with hlt | ⟨heq, htemp, _⟩
+      · exact Or.inl hlt
+      · exact Or.inr ⟨heq, htemp, True.intro⟩
 
 theorem program_ranked_step_of_support {P Agt : Type}
     [Fintype Agt] [DecidableEq Agt]
