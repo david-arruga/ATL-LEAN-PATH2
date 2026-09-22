@@ -1,0 +1,19 @@
+{
+  "project": "ATL to ACG Thesis Project / PATH2",
+  "package_version": "0.0.2",
+  "document_revision": "v0.02",
+  "repository_stage": "private-bootstrap-M1-L0",
+  "date": "2026-09-22",
+  "repository": "david-arruga/ATL-LEAN-PATH2",
+  "development_branch": "development/m1-verification",
+  "path2_main_baseline": "d1410a13cf0c526f17ba6ae473b1139273747010",
+  "path1_commit": "38522f90a0b2c1115db61d56809e2e57ec133aeb",
+  "lean_status_at_bootstrap": "CANDIDATE_UNCOMPILED",
+  "selected_theorem_declarations": 26,
+  "lean_proof_files_changed_from_v002": false,
+  "concrete_arena_instantiated": false,
+  "m1_complete": false,
+  "whole_execution_cost_certificate": false,
+  "manuscript_revised_by_bootstrap": false,
+  "evidence_note": "Use exact CI source commits and RESULT.json reports for subsequent check outcomes. Committing sources does not verify them."
+}
