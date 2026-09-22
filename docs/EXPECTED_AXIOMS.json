@@ -44,5 +44,9 @@
   "Path2.OriginArena.edge_into_diaChoice",
   "Path2.OriginArena.marked_has_bounded_past",
   "Path2.OriginArena.playwise_recolouring_origin",
-  "Path2.OriginArena.compiled_playwise_recolouring"
+  "Path2.OriginArena.compiled_playwise_recolouring",
+  "Path2.OriginArena.Projection.owner_erase",
+  "Path2.OriginArena.Projection.originalMark_erase_buchi",
+  "Path2.OriginArena.Projection.edge_erase",
+  "Path2.OriginArena.Projection.successor_lift"
 ]
