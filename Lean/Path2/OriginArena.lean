@@ -351,7 +351,7 @@ def erase : Vertex C p → ACGFiniteArena.Vertex C p
   | .bot => .bot
 
 theorem owner_erase (v : Vertex C p) :
-    ownerAcc p v = ACGFiniteArena.ownerAcc C p (erase C p v) := by
+    ownerAcc C p v = ACGFiniteArena.ownerAcc C p (erase C p v) := by
   cases v with
   | state q s => rfl
   | support q s H => rfl
@@ -377,7 +377,7 @@ theorem originalMark_erase_buchi (v : Vertex C p) :
   | top => simp [originalMark, erase, ACGFiniteArena.buchiBit]
   | bot => simp [originalMark, erase, ACGFiniteArena.buchiBit]
 
-theorem edge_erase [Fintype Agt] [DecidableEq Agt] [DecidableEq S]
+theorem edge_erase [Fintype Agt] [DecidableEq Agt] [Fintype S] [DecidableEq S]
     (letter : S → P → Bool) {v w : Vertex C p}
     (h : Edge C p letter v w) :
     erase C p w ∈ ACGFiniteArena.successors C p letter (erase C p v) := by
@@ -415,7 +415,7 @@ theorem edge_erase [Fintype Agt] [DecidableEq Agt] [DecidableEq S]
 
 /-- Local converse: from a valid origin-tagged vertex, every successor of the
 existing shared PATH1 arena has an origin-preserving lift. -/
-theorem successor_lift [Fintype Agt] [DecidableEq Agt] [DecidableEq S]
+theorem successor_lift [Fintype Agt] [DecidableEq Agt] [Fintype S] [DecidableEq S]
     (letter : S → P → Bool) (v : Vertex C p) (hv : Valid C p letter v)
     {z : ACGFiniteArena.Vertex C p}
     (hz : z ∈ ACGFiniteArena.successors C p letter (erase C p v)) :
