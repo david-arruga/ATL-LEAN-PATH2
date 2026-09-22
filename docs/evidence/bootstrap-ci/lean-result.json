@@ -1,0 +1,7 @@
+{
+  "status": "LEAN_VERIFICATION_NOT_REACHED",
+  "lean_checked": false,
+  "m1_complete": false,
+  "whole_execution_cost_certificate": false,
+  "note": "Inspect workflow steps and ci-diagnostics/access/RESULT.json for the actual preceding failure."
+}

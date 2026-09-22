@@ -1,0 +1,22 @@
+{
+  "time_utc": "20260922T121035Z",
+  "status": "STATIC_ONLY_NOT_LEAN_CHECKED",
+  "lean_checked": false,
+  "m1_complete": false,
+  "whole_execution_cost_certificate": false,
+  "path1_commit": "38522f90a0b2c1115db61d56809e2e57ec133aeb",
+  "commands": [],
+  "static_checks": {
+    "lean_source_count": 6,
+    "selected_reports": 26,
+    "source_hashes": {
+      "Lean/Path2/Colouring.lean": "806a8ff9fb0f085344416e8b7faed8cf43d037567582cfa9ef3a4d61b4a6c21f",
+      "Lean/Path2/CompilerColouring.lean": "51c3feace6d20d85296afd74e311dc454bfed9b3584d890f629c16042408232e",
+      "Lean/Path2/CompilerRank.lean": "a077a9baab5b1ff512bfee8a1bc177d85619bba3dd44a9d71f63395eb92bdab7",
+      "Lean/Path2/Sequences.lean": "f75f94eb283731e0bc67202a49bf32aae80da2ba0199b5819954117c85e5a498",
+      "Lean/Path2.lean": "fc1fca4779bd289c971c608e05cde60b9f1c51f31bfa0708d97164d478f75498",
+      "Lean/Verification/M1.lean": "0a326160527eaedb6ed5c351c90157896b19cf06b0634a6a6b1bbb111252f159"
+    },
+    "scope": "Lexical checks, report-list coverage and declared pins only; NOT Lean checking."
+  }
+}
