@@ -146,16 +146,16 @@ def ownerAcc : Vertex C p → Bool
 
 theorem edge_source_valid [Fintype Agt] [DecidableEq Agt] [DecidableEq S]
     (letter : S → P → Bool) {v w : Vertex C p}
-    (h : Edge C p letter v w) : Valid p letter v := by
+    (h : Edge C p letter v w) : Valid C p letter v := by
   cases h <;> simp_all [Valid]
 
 theorem edge_target_valid [Fintype Agt] [DecidableEq Agt] [DecidableEq S]
     (letter : S → P → Bool) {v w : Vertex C p}
-    (h : Edge C p letter v w) : Valid p letter w := by
+    (h : Edge C p letter v w) : Valid C p letter w := by
   cases h <;> simp_all [Valid]
 
 theorem valid_has_successor [Fintype Agt] [DecidableEq Agt] [DecidableEq S]
-    (letter : S → P → Bool) (v : Vertex C p) (hv : Valid p letter v) :
+    (letter : S → P → Bool) (v : Vertex C p) (hv : Valid C p letter v) :
     ∃ w, Edge C p letter v w := by
   cases v with
   | state q s => exact ⟨.bot, .state_bot q s⟩
@@ -182,7 +182,7 @@ theorem valid_has_successor [Fintype Agt] [DecidableEq Agt] [DecidableEq S]
 theorem edge_ranked [Fintype Agt] [DecidableEq Agt] [DecidableEq S]
     (letter : S → P → Bool) {v w : Vertex C p}
     (h : Edge C p letter v w) :
-    RankedStep (programRank p) (programFlag p) (tag p v) (tag p w) := by
+    RankedStep (programRank p) (programFlag p) (tag C p v) (tag C p w) := by
   cases h with
   | state_support q s H hH =>
       exact Or.inr ⟨rfl, rfl⟩
@@ -207,8 +207,8 @@ theorem edge_ranked [Fintype Agt] [DecidableEq Agt] [DecidableEq S]
   | top_loop => trivial
   | bot_loop => trivial
 
-theorem original_lifted (v : Vertex C p) (h : originalMark p v) :
-    liftedMark (programFlag p) (tag p v) := by
+theorem original_lifted (v : Vertex C p) (h : originalMark C p v) :
+    liftedMark (programFlag p) (tag C p v) := by
   cases v <;> simp_all [originalMark, tag, liftedMark]
 
 theorem edge_into_support [Fintype Agt] [DecidableEq Agt] [DecidableEq S]
@@ -253,8 +253,8 @@ theorem marked_has_bounded_past [Fintype Agt] [DecidableEq Agt] [DecidableEq S]
     (letter : S → P → Bool) (play : Nat → Vertex C p)
     (legal : ∀ n, Edge C p letter (play n) (play (n + 1)))
     (m : Nat) (hm : 3 ≤ m)
-    (hmark : liftedMark (programFlag p) (tag p (play m))) :
-    ∃ k, k ≤ m ∧ m ≤ k + 3 ∧ originalMark p (play k) := by
+    (hmark : liftedMark (programFlag p) (tag C p (play m))) :
+    ∃ k, k ≤ m ∧ m ≤ k + 3 ∧ originalMark C p (play k) := by
   have hm1 : (m - 1) + 1 = m := by omega
   have hm2 : (m - 2) + 1 = m - 1 := by omega
   have hm3 : (m - 3) + 1 = m - 2 := by omega
@@ -316,13 +316,13 @@ theorem playwise_recolouring_origin
     (hbound : ∀ q : ProgramState p, programRank p q ≤ cap)
     (play : Nat → Vertex C p)
     (legal : ∀ n, Edge C p letter (play n) (play (n + 1))) :
-    InfinitelyOften (fun n => originalMark p (play n)) ↔
+    InfinitelyOften (fun n => originalMark C p (play n)) ↔
       EventuallyEven
-        (fun n => priority (programRank p) (programFlag p) cap (tag p (play n))) := by
+        (fun n => priority (programRank p) (programFlag p) cap (tag C p (play n))) := by
   exact playwise_recolouring
     (programRank p) (programFlag p) cap hbound
-    (tag p) (Edge C p letter) (fun _ _ h => edge_ranked C p letter h)
-    (originalMark p) (fun v h => original_lifted p v h)
+    (tag C p) (Edge C p letter) (fun _ _ h => edge_ranked C p letter h)
+    (originalMark C p) (fun v h => original_lifted C p v h)
     play legal 3 (marked_has_bounded_past C p letter play legal)
 
 theorem compiled_playwise_recolouring
@@ -330,10 +330,10 @@ theorem compiled_playwise_recolouring
     (f : Input P (CoalitionCode Agt)) (letter : S → P → Bool)
     (play : Nat → Vertex C (compileInput f))
     (legal : ∀ n, Edge C (compileInput f) letter (play n) (play (n + 1))) :
-    InfinitelyOften (fun n => originalMark (compileInput f) (play n)) ↔
+    InfinitelyOften (fun n => originalMark C (compileInput f) (play n)) ↔
       EventuallyEven (fun n =>
         priority (programRank (compileInput f)) (programFlag (compileInput f))
-          (inputNodeCount f + 1) (tag (compileInput f) (play n))) := by
+          (inputNodeCount f + 1) (tag C (compileInput f) (play n))) := by
   exact playwise_recolouring_origin C (compileInput f) letter
     (inputNodeCount f + 1) (compiled_program_rank_bound f) play legal
 
