@@ -67,6 +67,7 @@ theorem eventuallyEven_iff_infinitelyOften_even (K : Nat) (c : Nat → Nat)
   constructor
   · rintro ⟨p, start, hp, htail⟩ n
     refine ⟨n + start, by omega, ?_⟩
+    change c (n + start) % 2 = 0
     rw [htail (n + start) (by omega)]
     exact hp
   · intro hio
