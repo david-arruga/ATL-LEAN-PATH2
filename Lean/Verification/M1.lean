@@ -144,3 +144,5 @@ import Path2
 
 #check Path2.OriginArena.compiled_playwise_recolouring
 #print axioms Path2.OriginArena.compiled_playwise_recolouring
+
+-- Selected report count: 46 (M1-L0 + ProgramRank + OriginArena structural layer).
