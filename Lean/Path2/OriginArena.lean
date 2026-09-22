@@ -1,5 +1,6 @@
 import Path2.ProgramRank
 import ACGFiniteMoves
+import ACGFiniteArena
 import Lean.Elab.Tactic.Omega
 
 /-!
@@ -336,6 +337,149 @@ theorem compiled_playwise_recolouring
           (inputNodeCount f + 1) (tag C (compileInput f) (play n))) := by
   exact playwise_recolouring_origin C (compileInput f) letter
     (inputNodeCount f + 1) (compiled_program_rank_bound f) play legal
+
+
+namespace Projection
+
+def erase : Vertex C p → ACGFiniteArena.Vertex C p
+  | .state q s => .state (q, s)
+  | .support _ s H => .support (s, H)
+  | .atom _ s _ a => .atom (s, a)
+  | .boxChoice _ s _ target A mu => .boxChoice ⟨s, target, ⟨A, mu⟩⟩
+  | .diaChoice _ s _ target A nu => .diaChoice ⟨s, target, ⟨A, nu⟩⟩
+  | .top => .top
+  | .bot => .bot
+
+theorem owner_erase (v : Vertex C p) :
+    ownerAcc p v = ACGFiniteArena.ownerAcc C p (erase C p v) := by
+  cases v with
+  | state q s => rfl
+  | support q s H => rfl
+  | atom q s H a => cases a <;> rfl
+  | boxChoice q s H target A mu => rfl
+  | diaChoice q s H target A nu => rfl
+  | top => rfl
+  | bot => rfl
+
+theorem originalMark_erase_buchi (v : Vertex C p) :
+    originalMark C p v ↔
+      ACGFiniteArena.buchiBit C p (erase C p v) = true := by
+  cases v with
+  | state q s =>
+      simpa [originalMark, erase, ACGFiniteArena.buchiBit, programACG]
+        using ProgramRank.programFlag_spec p q
+  | support q s H => simp [originalMark, erase, ACGFiniteArena.buchiBit]
+  | atom q s H a => simp [originalMark, erase, ACGFiniteArena.buchiBit]
+  | boxChoice q s H target A mu =>
+      simp [originalMark, erase, ACGFiniteArena.buchiBit]
+  | diaChoice q s H target A nu =>
+      simp [originalMark, erase, ACGFiniteArena.buchiBit]
+  | top => simp [originalMark, erase, ACGFiniteArena.buchiBit]
+  | bot => simp [originalMark, erase, ACGFiniteArena.buchiBit]
+
+theorem edge_erase [Fintype Agt] [DecidableEq Agt] [DecidableEq S]
+    (letter : S → P → Bool) {v w : Vertex C p}
+    (h : Edge C p letter v w) :
+    erase C p w ∈ ACGFiniteArena.successors C p letter (erase C p v) := by
+  cases h with
+  | state_support q s H hH =>
+      simp [erase, ACGFiniteArena.successors, hH]
+  | state_bot q s =>
+      simp [erase, ACGFiniteArena.successors]
+  | support_atom q s H a hH ha =>
+      simp [erase, ACGFiniteArena.successors, ha]
+  | support_top q s H hH =>
+      simp [erase, ACGFiniteArena.successors]
+  | atom_silent q s H target hH ha =>
+      simp [erase, ACGFiniteArena.successors]
+  | atom_box_choice q s H target A hH ha mu =>
+      simp [erase, ACGFiniteArena.successors]
+  | atom_box_bot q s H target A hH ha =>
+      simp [erase, ACGFiniteArena.successors]
+  | atom_dia_choice q s H target A hH ha nu =>
+      simp [erase, ACGFiniteArena.successors]
+  | atom_dia_top q s H target A hH ha =>
+      simp [erase, ACGFiniteArena.successors]
+  | box_response q s H target A hH ha mu t ht =>
+      simp [erase, ACGFiniteArena.successors, ht]
+  | box_top q s H target A hH ha mu =>
+      simp [erase, ACGFiniteArena.successors]
+  | dia_response q s H target A hH ha nu t ht =>
+      simp [erase, ACGFiniteArena.successors, ht]
+  | dia_bot q s H target A hH ha nu =>
+      simp [erase, ACGFiniteArena.successors]
+  | top_loop =>
+      simp [erase, ACGFiniteArena.successors]
+  | bot_loop =>
+      simp [erase, ACGFiniteArena.successors]
+
+/-- Local converse: from a valid origin-tagged vertex, every successor of the
+existing shared PATH1 arena has an origin-preserving lift. -/
+theorem successor_lift [Fintype Agt] [DecidableEq Agt] [DecidableEq S]
+    (letter : S → P → Bool) (v : Vertex C p) (hv : Valid C p letter v)
+    {z : ACGFiniteArena.Vertex C p}
+    (hz : z ∈ ACGFiniteArena.successors C p letter (erase C p v)) :
+    ∃ w, Edge C p letter v w ∧ erase C p w = z := by
+  cases v with
+  | state q s =>
+      simp only [erase, ACGFiniteArena.successors, Finset.mem_union,
+        Finset.mem_image, Finset.mem_singleton] at hz
+      rcases hz with ⟨H, hH, rfl⟩ | rfl
+      · exact ⟨.support q s H, .state_support q s H hH, rfl⟩
+      · exact ⟨.bot, .state_bot q s, rfl⟩
+  | support q s H =>
+      have hH : H ∈ programSupports flipCoal p q (letter s) := by
+        simpa [Valid] using hv
+      simp only [erase, ACGFiniteArena.successors, Finset.mem_union,
+        Finset.mem_image, Finset.mem_singleton] at hz
+      rcases hz with ⟨a, ha, rfl⟩ | rfl
+      · exact ⟨.atom q s H a, .support_atom q s H a hH ha, rfl⟩
+      · exact ⟨.top, .support_top q s H hH, rfl⟩
+  | atom q s H a =>
+      rcases hv with ⟨hH, ha⟩
+      cases a with
+      | silent target =>
+          simp only [erase, ACGFiniteArena.successors, Finset.mem_singleton] at hz
+          subst z
+          exact ⟨.state target s, .atom_silent q s H target hH ha, rfl⟩
+      | box target A =>
+          simp only [erase, ACGFiniteArena.successors, Finset.mem_union,
+            Finset.mem_image, Finset.mem_singleton] at hz
+          rcases hz with ⟨mu, _, rfl⟩ | rfl
+          · exact ⟨.boxChoice q s H target A mu,
+              .atom_box_choice q s H target A hH ha mu, rfl⟩
+          · exact ⟨.bot, .atom_box_bot q s H target A hH ha, rfl⟩
+      | diamond target A =>
+          simp only [erase, ACGFiniteArena.successors, Finset.mem_union,
+            Finset.mem_image, Finset.mem_singleton] at hz
+          rcases hz with ⟨nu, _, rfl⟩ | rfl
+          · exact ⟨.diaChoice q s H target A nu,
+              .atom_dia_choice q s H target A hH ha nu, rfl⟩
+          · exact ⟨.top, .atom_dia_top q s H target A hH ha, rfl⟩
+  | boxChoice q s H target A mu =>
+      rcases hv with ⟨hH, ha⟩
+      simp only [erase, ACGFiniteArena.successors, Finset.mem_union,
+        Finset.mem_image, Finset.mem_singleton] at hz
+      rcases hz with ⟨t, ht, rfl⟩ | rfl
+      · exact ⟨.state target t, .box_response q s H target A hH ha mu t ht, rfl⟩
+      · exact ⟨.top, .box_top q s H target A hH ha mu, rfl⟩
+  | diaChoice q s H target A nu =>
+      rcases hv with ⟨hH, ha⟩
+      simp only [erase, ACGFiniteArena.successors, Finset.mem_union,
+        Finset.mem_image, Finset.mem_singleton] at hz
+      rcases hz with ⟨t, ht, rfl⟩ | rfl
+      · exact ⟨.state target t, .dia_response q s H target A hH ha nu t ht, rfl⟩
+      · exact ⟨.bot, .dia_bot q s H target A hH ha nu, rfl⟩
+  | top =>
+      simp only [erase, ACGFiniteArena.successors, Finset.mem_singleton] at hz
+      subst z
+      exact ⟨.top, .top_loop, rfl⟩
+  | bot =>
+      simp only [erase, ACGFiniteArena.successors, Finset.mem_singleton] at hz
+      subst z
+      exact ⟨.bot, .bot_loop, rfl⟩
+
+end Projection
 
 end OriginArena
 end Path2
