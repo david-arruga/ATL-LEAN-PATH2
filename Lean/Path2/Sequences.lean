@@ -1,4 +1,4 @@
-import Mathlib.Tactic
+import Mathlib.Tactic.Omega
 
 /-!
 PATH2 v0.02: candidate proof sources, NOT compiled in the delivery environment.
