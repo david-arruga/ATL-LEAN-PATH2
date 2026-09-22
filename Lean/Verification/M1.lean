@@ -145,4 +145,18 @@ import Path2
 #check Path2.OriginArena.compiled_playwise_recolouring
 #print axioms Path2.OriginArena.compiled_playwise_recolouring
 
--- Selected report count: 46 (M1-L0 + ProgramRank + OriginArena structural layer).
+-- Projection from origin-tagged arena to PATH1's verified finite arena.
+
+#check Path2.OriginArena.Projection.owner_erase
+#print axioms Path2.OriginArena.Projection.owner_erase
+
+#check Path2.OriginArena.Projection.originalMark_erase_buchi
+#print axioms Path2.OriginArena.Projection.originalMark_erase_buchi
+
+#check Path2.OriginArena.Projection.edge_erase
+#print axioms Path2.OriginArena.Projection.edge_erase
+
+#check Path2.OriginArena.Projection.successor_lift
+#print axioms Path2.OriginArena.Projection.successor_lift
+
+-- Selected report count: 50 (M1-L0 + ProgramRank + OriginArena + Projection).
