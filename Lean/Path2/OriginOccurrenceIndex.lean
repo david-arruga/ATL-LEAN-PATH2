@@ -14,11 +14,13 @@ namespace Path2.OriginOccurrenceIndex
 
 open ATLExecutable ACGFiniteEnumeration ACGFiniteMoveVolume OriginArena
 
+/-- Five units cover the list step, identifier increment, payload pair,
+output cons and continuation overhead in the abstract record model. -/
 def numberFromTimed {X : Type} : Nat → List X → List (Nat × X) × Nat
   | _, [] => ([], 1)
   | base, x :: xs =>
       let r := numberFromTimed (base + 1) xs
-      ((base, x) :: r.1, r.2 + 4)
+      ((base, x) :: r.1, r.2 + 5)
 
 theorem numberFromTimed_erase {X : Type} (base : Nat) (xs : List X) :
     (numberFromTimed base xs).1.map Prod.snd = xs := by
@@ -31,7 +33,7 @@ theorem numberFromTimed_length {X : Type} (base : Nat) (xs : List X) :
   simpa only [List.length_map] using congrArg List.length (numberFromTimed_erase base xs)
 
 theorem numberFromTimed_cost {X : Type} (base : Nat) (xs : List X) :
-    (numberFromTimed base xs).2 = 1 + 4 * xs.length := by
+    (numberFromTimed base xs).2 = 1 + 5 * xs.length := by
   induction xs generalizing base with
   | nil => rfl
   | cons x xs ih => simp only [numberFromTimed, ih, List.length_cons]; omega
@@ -95,8 +97,8 @@ theorem numberedVerticesTimed_at (c : PreparedOrigin.Prices) (E : Listing C)
 theorem numberedVerticesTimed_bound (c : PreparedOrigin.Prices) (E : Listing C)
     (letter : S → P → Bool) :
     (numberedVerticesTimed C p c E letter).2 ≤
-      22 + (c.arrays.reserveCell + c.arrays.push + 19) * p.store.next +
-        (5 + (PreparedOrigin.stateBlockBudget c + 303) * (programStateList p).length) *
+      24 + (c.arrays.reserveCell + c.arrays.push + 19) * p.store.next +
+        (5 + (PreparedOrigin.stateBlockBudget c + 326) * (programStateList p).length) *
           moveVolume C E := by
   have hc := PreparedOrigin.verticesTimed_bound C p c E letter
   have hl := OriginSize.vertices_length_le C p E letter
@@ -106,8 +108,8 @@ theorem numberedVerticesTimed_bound (c : PreparedOrigin.Prices) (E : Listing C)
 theorem compiled_numberedVerticesTimed_bound (c : PreparedOrigin.Prices)
     (f : Input P (CoalitionCode Agt)) (E : Listing C) (letter : S → P → Bool) :
     (numberedVerticesTimed C (compileInput f) c E letter).2 ≤
-      22 + (c.arrays.reserveCell + c.arrays.push + 19) * (2 * inputNodeCount f) +
-        (5 + (PreparedOrigin.stateBlockBudget c + 303) * (4 * inputNodeCount f)) *
+      24 + (c.arrays.reserveCell + c.arrays.push + 19) * (2 * inputNodeCount f) +
+        (5 + (PreparedOrigin.stateBlockBudget c + 326) * (4 * inputNodeCount f)) *
           moveVolume C E := by
   have h := numberedVerticesTimed_bound C (compileInput f) c E letter
   rw [ACGFiniteEnumerationSize.programStateList_length] at h
@@ -115,7 +117,7 @@ theorem compiled_numberedVerticesTimed_bound (c : PreparedOrigin.Prices)
   have hr : (compileInput f).store.next ≤ 2 * inputNodeCount f := by omega
   have hmr := Nat.mul_le_mul_left (c.arrays.reserveCell + c.arrays.push + 19) hr
   have hmq := Nat.mul_le_mul_right (moveVolume C E)
-    (Nat.add_le_add_left (Nat.mul_le_mul_left (PreparedOrigin.stateBlockBudget c + 303) hq) 5)
+    (Nat.add_le_add_left (Nat.mul_le_mul_left (PreparedOrigin.stateBlockBudget c + 326) hq) 5)
   omega
 
 theorem one_le_moveVolume (E : Listing C) : 1 ≤ moveVolume C E := by
@@ -131,8 +133,8 @@ prices. No index-search, successor-row or solver cost is hidden in this bound. -
 theorem compiled_numberedVerticesTimed_linear (c : PreparedOrigin.Prices)
     (f : Input P (CoalitionCode Agt)) (E : Listing C) (letter : S → P → Bool) :
     (numberedVerticesTimed C (compileInput f) c E letter).2 ≤
-      22 + (2 * (c.arrays.reserveCell + c.arrays.push + 19) + 5 +
-        4 * (PreparedOrigin.stateBlockBudget c + 303)) * inputNodeCount f * moveVolume C E := by
+      24 + (2 * (c.arrays.reserveCell + c.arrays.push + 19) + 5 +
+        4 * (PreparedOrigin.stateBlockBudget c + 326)) * inputNodeCount f * moveVolume C E := by
   have h := compiled_numberedVerticesTimed_bound C c f E letter
   have hN := inputNodeCount_pos f
   have hT := one_le_moveVolume C E
