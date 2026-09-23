@@ -125,6 +125,8 @@ theorem shared_win_implies_indexed_win (E : Listing C) (letter : S → P → Boo
     exact (indexed_edge_iff C p E letter _ _).mp (hrho.2.1 n)
   · intro n ha
     have hi := (indexed_owner_iff C p E letter (rho n)).mpr ha
+    change vertexAt C p E letter (rho (n + 1)) =
+      sigma (vertexAt C p E letter (rho n))
     rw [hrho.2.2 n hi]
     exact restrictStrategy_spec C p E letter sigma hsigma.1 (rho n) hi
 
