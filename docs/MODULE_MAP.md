@@ -1,9 +1,9 @@
 # Module map
 
 Physical source root: `Lean/`. Logical library target: `Path2`.
-The aggregate `Lean/Path2.lean` imports all fourteen proof modules below.
+The aggregate `Lean/Path2.lean` imports all sixteen proof modules below.
 `Lean/Verification/M1.lean` imports `Path2` and issues signatures and the
-164 selected axiom queries; it is an inspection entry, not a proof module.
+204 selected axiom queries; it is an inspection entry, not a proof module.
 
 | Module | Direct proof imports | Role |
 | --- | --- | --- |
@@ -21,6 +21,8 @@ The aggregate `Lean/Path2.lean` imports all fourteen proof modules below.
 | `Path2.OriginSize` | `Path2.OriginEnumeration`, PATH1 `ACGFiniteEnumerationSize`, `ACGFiniteMoveVolume` | Local block accounting and linear vertex/edge output-volume bounds |
 | `Path2.IndexedProgram` | PATH1 `ATLExecutable`, `Init.Data.Array.Lemmas`, Omega | Counted node-array preparation and exact lookup/node/schema/acceptance correspondence |
 | `Path2.IndexedSupports` | `Path2.IndexedProgram`, PATH1 `ACGFiniteProgramSupportCost` | Real support preparation from array reads and prepare-once batch counters with explicit primitive prices |
+| `Path2.PreparedOrigin` | `Path2.IndexedSupports`, `Path2.OriginSize`, PATH1 `ACGFiniteAtomPreparationCost` | Actual prepared vertex enumeration, weighted counter bounds and exact vertex/successor correspondence |
+| `Path2.OriginOccurrenceIndex` | `Path2.PreparedOrigin` | Counted consecutive occurrence addresses, erasure/position laws and composed linear construction counter |
 
 PATH1 is imported at the fixed commit in `VERSION.json`; no local stub or
 second source copy is supplied. Source modules import the actual upstream
@@ -39,7 +41,9 @@ solver characterization is used as a logical bridge, not as a PATH2 runtime.
 bounds for the actual origin graph. Their lengths include repeated entries;
 neither a fast indexer nor construction/solver running time is certified.
 
-`IndexedProgram` and `IndexedSupports` provide a reusable prepared-table path.
-They do not yet replace the reference `OriginEnumeration` constructor or assign
-indices to its graph vertices. Their operation counters keep primitive prices
-explicit; a Lean array-allocator or machine-runtime bound is not supplied.
+`IndexedProgram` and `IndexedSupports` provide the prepared-table path now
+consumed by `PreparedOrigin`. Its output equals `OriginEnumeration.vertices`;
+the reference definition remains unchanged. `OriginOccurrenceIndex` numbers
+output positions; it does not implement a canonical raw-vertex index map or
+indexed edge destinations. Primitive prices stay explicit, and no backend
+machine-runtime or allocator bound is supplied.

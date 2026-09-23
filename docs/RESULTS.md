@@ -1,10 +1,10 @@
 # PATH2 selected Lean layer — checked status
 
-Checked source: `ddb4621f5c9d74035a6506c1adeddef64612609c`.
-[CI run 35880660191](https://github.com/david-arruga/ATL-LEAN-PATH2/actions/runs/35880660191) succeeded with Lean 4.33.1 and PATH1 fixed at
+Checked source: `61abd58b293735acd670beeee3818291a34a2955`.
+[CI run 35884257336](https://github.com/david-arruga/ATL-LEAN-PATH2/actions/runs/35884257336) succeeded with Lean 4.33.1 and PATH1 fixed at
 `38522f90a0b2c1115db61d56809e2e57ec133aeb`.
 Both `lake build Path2` and `lake env lean Lean/Verification/M1.lean` exited 0.
-The verifier accepted exactly **164 selected declarations**, all within
+The verifier accepted exactly **204 selected declarations**, all within
 `propext`, `Classical.choice`, and `Quot.sound`. This is a selected audit, not
 an inventory of every theorem in the dependency closure.
 
@@ -23,6 +23,8 @@ an inventory of every theorem in the dependency closure.
 | Origin output size | Vertex-list length at most `92*N*T+2`; edge-list length at most `220*N*T+2` |
 | Prepared program | Array indexed by existing allocation identifiers; exact original node/schema/acceptance values |
 | Support-query counter | Prepare once, then actual ordered support computation; bound linear in program size plus query count under explicit prices |
+| Prepared vertex construction | Complete actual origin vertex list; exact order/multiplicity equality and weighted counter |
+| Occurrence numbering | Consecutive position addresses with erasure, lookup, bounds and injectivity laws; composed `O(N*T)` counter |
 
 The existing `Path2.WeakAcceptance.atl_weak_initial_iff_models` and its
 coded-input/ACG-acceptance versions are unchanged. Their finite-CGS contract
@@ -78,7 +80,7 @@ not imported from the reduced manuscript arena.
 
 ## Prepared program and support-query execution
 
-All **22 new theorem declarations** are selected: 14 in `IndexedProgram` and
+All **22 indexed-program/support theorem declarations** remain selected: 14 in `IndexedProgram` and
 8 in `IndexedSupports`. The former constructs an array from the actual
 `Program.store.rows`, reserving the cached capacity and pushing each row once
 in allocation order. `packRowsTimed_lookup` proves exact equality with
@@ -132,30 +134,100 @@ Principal new statements:
 - `Path2.IndexedSupports.prepareAndQueryTimed_value`
 - `Path2.IndexedSupports.compiled_prepareAndQueryTimed_bound`
 
+## Prepared origin construction and occurrence addresses
+
+All **40 new theorem declarations** are selected: 26 in `PreparedOrigin` and
+14 in `OriginOccurrenceIndex`.
+
+`PreparedOrigin.verticesTimed` prepares the node array and signed program-state
+list once. It then traverses the listed CGS states and program states, actually
+computing local supports, the schema atom list, support-membership filters,
+the appropriate coalition/complement move lists and all concatenations. Its
+value is exactly `OriginEnumeration.vertices`, including order, multiplicity
+and both sinks. It uses no completed-support oracle or global deduplication.
+No separate preconstructed query list is an input to this constructor.
+
+`successorPrepared` uses the prepared table in the state/support rows and
+retains the existing move/response code in the other cases. Its lists equal
+`OriginEnumeration.successorList`; membership is equivalent to the existing
+edge relation on valid vertices. This is a semantic correspondence theorem,
+not a bound on the cost of producing or indexing every edge row.
+
+For prices `c`, define the checked per-block budgets from the implementation:
+
+```
+D = 7 + c.moves + c.support.flip
+A = c.arrays.read + 58 + c.support.flip + 5*c.support.resolve
+H = 100 + 5*c.member + 5*D
+B = IndexedSupports.supportBudget c.arrays c.support + A + 2*H + 78
+```
+
+With `R = p.store.next`, `Q = (programStateList p).length` and
+`T = moveVolume C E`, the counted vertex constructor satisfies
+
+```
+cost <= 12 + (c.arrays.reserveCell+c.arrays.push+19)*R
+           + (5+(B+211)*Q)*T.
+```
+
+The proof sums local work weighted by each state's joint-move count; it does
+not multiply the complete vertex count by a global maximum degree.
+
+`numberFromTimed base xs` visits each emitted entry once and assigns
+`base+i` to position `i`. Its exact counter is `1+5*xs.length`, charging the
+list step, identifier increment, pair, cons and continuation. The position
+law, erasure, bounds, address injectivity and disjoint interval properties are
+proved. Combining it with the actual constructor gives, for coded input:
+
+```
+cost(numberedVerticesTimed) <= 24 + K(c)*N*T
+K(c) = 2*(c.arrays.reserveCell+c.arrays.push+19)+5+4*(B+326).
+```
+
+Here `N = inputNodeCount f`. The proof uses the existing compiler size bound,
+positive input size, and a proved `T >= 1` from the CGS initial state and move
+nonemptiness. With every listed primitive price assigned one, substitution
+gives `B=568`, `K=3623`, hence `24+3623*N*T`. These constants are conservative
+counter bounds, not benchmarks or bounds on physical Lean execution time.
+
+These are occurrence identifiers. Different positions may contain the same
+semantic vertex, so no canonical inverse from a raw origin vertex to its ID
+is asserted. List `getElem` in the position theorem is a specification, not an
+executable constant-time decoder or a search used by the construction.
+
+Principal new statements include:
+
+- `Path2.PreparedOrigin.verticesTimed_value`
+- `Path2.PreparedOrigin.compiled_verticesTimed_bound`
+- `Path2.PreparedOrigin.mem_verticesTimed_iff_valid`
+- `Path2.PreparedOrigin.mem_successorPrepared_iff_edge`
+- `Path2.OriginOccurrenceIndex.numberFromTimed_at`
+- `Path2.OriginOccurrenceIndex.address_injective`
+- `Path2.OriginOccurrenceIndex.address_disjoint`
+- `Path2.OriginOccurrenceIndex.numberedVerticesTimed_erase`
+- `Path2.OriginOccurrenceIndex.compiled_numberedVerticesTimed_linear`
+
 ## Remaining obligations
 
-Concrete origin finiteness and output-volume accounting are now closed. A
-linear number of produced entries does not prove linear execution time.
-The prepared-array path now supplies exact program/schema access and a
-support-query counter. Integrating that path into the graph builder, preparing
-the queries/CGS data, justifying concrete primitive prices, move/transition
-access, graph index assignment and duplicate handling remain open. In
-particular, global linear searches per edge or quadratic deduplication would
-not follow from this result.
+The complete origin vertex list and its occurrence numbering now have a
+same-execution linear counter under explicit primitive prices. The input
+Program, CGS Listing and label callbacks remain supplied inputs. Compilation,
+preparing the CGS/labels/move-access representation and justifying primitive
+prices must be included when composing the whole-execution bound.
 
-The next bounded implementation block should consume one prepared program
-table while generating the per-state graph blocks, assign direct vertex
-indices and prove edge correspondence while counting actual operations. Then
-formalize efficient weak solving and compose correctness and costs into the same-execution
-`O(L + NT)` certificate under the agreed explicit, fixed-agent contract.
+Next construct indexed successor rows with direct destinations. Choose and
+justify local canonical representatives, or retain duplicate occurrences with
+a proved game/strategy correspondence. Resolve state, support, atom and move
+addresses without whole-vertex-list scans, and account for transition queries,
+row generation and any deduplication. Then complete efficient weak solving
+and compose one actual `O(L+NT)` execution.
 
-`whole_execution_cost_certificate=false` remains intentional. The full written
-`m1_complete` flag is also left unchanged: this checkpoint proves the stated
-finite weak-reduction ingredients for the implemented graph, but has not
-reconciled every clause/numerical constant of the manuscript's reduced
-presentation. That reconciliation is separate from the remaining algorithmic
-cost obligations. No Python model-checker experiment or runtime benchmark was
-performed. The manuscript remains v0.02.
+`efficient_origin_construction_cost_checked=false` still refers to the FULL
+graph, including indexed edge construction. The new vertex-only counter and
+occurrence-address flags are true. `whole_execution_cost_certificate=false`
+and the full written M1 flag remain unchanged. The manuscript stays v0.02;
+its reduced-presentation reconciliation remains separate from these results.
+No runtime benchmark or Python model-checker experiment was performed.
 
-See the [checkpoint](CHECKPOINT_2026_09_23_INDEXED_PROGRAM.md) and
-[retained selected audit](evidence/indexed-program-ci/audit.json).
+See the [checkpoint](CHECKPOINT_2026_09_23_PREPARED_ORIGIN.md) and
+[retained audit](evidence/prepared-origin-ci/audit.json).

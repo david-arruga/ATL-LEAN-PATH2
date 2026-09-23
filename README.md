@@ -30,9 +30,16 @@ and computes the original ordered supports with a counter bounded linearly in
 program size plus query count, under explicit abstract primitive prices.
 This removes the inherited per-query scan of all program rows.
 
-The selected layer is Lean-checked on commit `ddb4621f5c9d74035a6506c1adeddef64612609c`.
-[CI run 35880660191](https://github.com/david-arruga/ATL-LEAN-PATH2/actions/runs/35880660191) built `Path2` with Lean 4.33.1 and inspected
-**164 selected declarations**. Every selected report stayed within
+That prepared path is now integrated into the actual complete origin vertex
+list. Construction and consecutive occurrence numbering have a checked
+`O(N*T)` counter for fixed explicit primitive prices, with exact reference-list
+equality. Occurrence identifiers distinguish list positions, including repeated
+semantic vertices. Indexed edge destinations and edge-construction/solver
+costs are still open.
+
+The selected layer is Lean-checked on commit `61abd58b293735acd670beeee3818291a34a2955`.
+[CI run 35884257336](https://github.com/david-arruga/ATL-LEAN-PATH2/actions/runs/35884257336) built `Path2` with Lean 4.33.1 and inspected
+**204 selected declarations**. Every selected report stayed within
 `propext`, `Classical.choice`, and `Quot.sound`.
 
 The chain combines compiler rank/descent, the concrete origin arena, global
@@ -53,7 +60,7 @@ written M1 flag remains unset pending explicit reconciliation with the reduced
 manuscript presentation; its numerical constants are not claimed here.
 
 See the [statement inventory](docs/RESULTS.md),
-[current checkpoint](docs/CHECKPOINT_2026_09_23_INDEXED_PROGRAM.md),
+[current checkpoint](docs/CHECKPOINT_2026_09_23_PREPARED_ORIGIN.md),
 [module map](docs/MODULE_MAP.md), and
 [original repository/CI setup](docs/REPOSITORY_SETUP.md).
 Earlier dated checkpoints describe historical states.
@@ -88,10 +95,10 @@ checking and model-checker experiments.
 
 ## Layout
 
-`Lean/Path2/` contains fourteen proof modules; `Lean/Verification/M1.lean` is the
+`Lean/Path2/` contains sixteen proof modules; `Lean/Verification/M1.lean` is the
 inspection entry; `scripts/` contains the evidence helper; `docs/` records
 statements and retained evidence; `provenance/` records fixed source identities.
 The workflow is `.github/workflows/m1-verification.yml`.
 
-Package checkpoint: 0.0.9. The academic LaTeX/PDF remains manuscript v0.02;
+Package checkpoint: 0.0.10. The academic LaTeX/PDF remains manuscript v0.02;
 this Lean checkpoint is not a manuscript revision.
