@@ -101,18 +101,6 @@ theorem lift_shared_edge (letter : S → P → Bool)
     Projection.successor_lift C p letter v.val v.property hz
   exact ⟨⟨w, OriginArena.edge_target_valid C p letter he⟩, he, hw⟩
 
-noncomputable def liftSharedStrategy (letter : S → P → Bool)
-    (sigma : MemorylessStrategy (SharedVertex C p)) :
-    MemorylessStrategy (OVertex C p letter) :=
-  fun v =>
-    if ha : (originArena C p letter).V_acc v then
-      let hz : (sharedArena C p letter).E
-          (eraseValid C p letter v) (sigma (eraseValid C p letter v)) := by
-        apply sigma.property
-      Classical.choose (lift_shared_edge C p letter v hz)
-    else
-      defaultGameMove (originArena C p letter) v
-
 /-- Version with an explicit legality hypothesis; this avoids encoding
 strategy validity as data in the definition above. -/
 noncomputable def liftSharedStrategyOf
