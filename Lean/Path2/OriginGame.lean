@@ -108,8 +108,9 @@ noncomputable def liftSharedStrategyOf
     (sigma : MemorylessStrategy (SharedVertex C p))
     (hsigma : validMemorylessStrategy
       (sharedArena C p letter) (sharedArena C p letter).V_acc sigma) :
-    MemorylessStrategy (OVertex C p letter) :=
-  fun v =>
+    MemorylessStrategy (OVertex C p letter) := by
+  classical
+  exact fun v =>
     if ha : (originArena C p letter).V_acc v then
       let hz : (sharedArena C p letter).E
           (eraseValid C p letter v) (sigma (eraseValid C p letter v)) :=
@@ -209,7 +210,9 @@ theorem shared_finitely_branching (letter : S → P → Bool) :
 noncomputable def projectChoose
     (letter : S → P → Bool)
     (sigma : MemorylessStrategy (OVertex C p letter))
-    (x : OVertex C p letter) (v : SharedVertex C p) : SharedVertex C p :=
+    (x : OVertex C p letter) (v : SharedVertex C p) : SharedVertex C p := by
+  classical
+  exact
   if hrel : eraseValid C p letter x = v then
     if ha : (originArena C p letter).V_acc x then
       eraseValid C p letter (sigma x)
@@ -221,7 +224,9 @@ noncomputable def projectChoose
 noncomputable def projectStep
     (letter : S → P → Bool)
     (sigma : MemorylessStrategy (OVertex C p letter))
-    (x : OVertex C p letter) (v w : SharedVertex C p) : OVertex C p letter :=
+    (x : OVertex C p letter) (v w : SharedVertex C p) : OVertex C p letter := by
+  classical
+  exact
   if hrel : eraseValid C p letter x = v then
     if ha : (originArena C p letter).V_acc x then
       sigma x
