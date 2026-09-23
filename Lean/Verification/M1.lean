@@ -159,4 +159,69 @@ import Path2
 #check Path2.OriginArena.Projection.successor_lift
 #print axioms Path2.OriginArena.Projection.successor_lift
 
--- Selected report count: 50 (M1-L0 + ProgramRank + OriginArena + Projection).
+-- Global game/strategy transport between origin-tagged and PATH1 shared arena.
+
+#check Path2.OriginGame.eraseValid_owner
+#print axioms Path2.OriginGame.eraseValid_owner
+
+#check Path2.OriginGame.eraseValid_rej
+#print axioms Path2.OriginGame.eraseValid_rej
+
+#check Path2.OriginGame.eraseValid_edge
+#print axioms Path2.OriginGame.eraseValid_edge
+
+#check Path2.OriginGame.eraseValid_buchi
+#print axioms Path2.OriginGame.eraseValid_buchi
+
+#check Path2.OriginGame.lift_shared_edge
+#print axioms Path2.OriginGame.lift_shared_edge
+
+#check Path2.OriginGame.liftSharedStrategyOf_spec
+#print axioms Path2.OriginGame.liftSharedStrategyOf_spec
+
+#check Path2.OriginGame.liftSharedStrategyOf_valid
+#print axioms Path2.OriginGame.liftSharedStrategyOf_valid
+
+#check Path2.OriginGame.erase_play_valid
+#print axioms Path2.OriginGame.erase_play_valid
+
+#check Path2.OriginGame.erase_play_buchi_iff
+#print axioms Path2.OriginGame.erase_play_buchi_iff
+
+#check Path2.OriginGame.shared_win_implies_origin_win
+#print axioms Path2.OriginGame.shared_win_implies_origin_win
+
+#check Path2.OriginGame.shared_finitely_branching
+#print axioms Path2.OriginGame.shared_finitely_branching
+
+#check Path2.OriginGame.projectChoose_eq
+#print axioms Path2.OriginGame.projectChoose_eq
+
+#check Path2.OriginGame.projectChoose_legal
+#print axioms Path2.OriginGame.projectChoose_legal
+
+#check Path2.OriginGame.projectStep_acc
+#print axioms Path2.OriginGame.projectStep_acc
+
+#check Path2.OriginGame.projectStep_rej_spec
+#print axioms Path2.OriginGame.projectStep_rej_spec
+
+#check Path2.OriginGame.projectHistoryStrategy_valid
+#print axioms Path2.OriginGame.projectHistoryStrategy_valid
+
+#check Path2.OriginGame.projected_memory_relation
+#print axioms Path2.OriginGame.projected_memory_relation
+
+#check Path2.OriginGame.projected_trace_consistent
+#print axioms Path2.OriginGame.projected_trace_consistent
+
+#check Path2.OriginGame.origin_win_implies_shared_history
+#print axioms Path2.OriginGame.origin_win_implies_shared_history
+
+#check Path2.OriginGame.origin_win_implies_shared_win
+#print axioms Path2.OriginGame.origin_win_implies_shared_win
+
+#check Path2.OriginGame.origin_shared_win_iff
+#print axioms Path2.OriginGame.origin_shared_win_iff
+
+-- Selected report count: 71 (M1-L0 + ProgramRank + OriginArena + Projection + OriginGame).
