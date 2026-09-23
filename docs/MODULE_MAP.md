@@ -1,9 +1,9 @@
 # Module map
 
 Physical source root: `Lean/`. Logical library target: `Path2`.
-The aggregate `Lean/Path2.lean` imports all twelve proof modules below.
+The aggregate `Lean/Path2.lean` imports all fourteen proof modules below.
 `Lean/Verification/M1.lean` imports `Path2` and issues signatures and the
-142 selected axiom queries; it is an inspection entry, not a proof module.
+164 selected axiom queries; it is an inspection entry, not a proof module.
 
 | Module | Direct proof imports | Role |
 | --- | --- | --- |
@@ -19,6 +19,8 @@ The aggregate `Lean/Path2.lean` imports all twelve proof modules below.
 | `Path2.WeakAcceptance` | `Path2.SharedIndexedGame`, `Path2.OriginWeakGame` | Initial origin vertex and composition to ACG acceptance, coded input meaning and ATL satisfaction |
 | `Path2.OriginEnumeration` | `Path2.OriginGame`, PATH1 `ACGFiniteUsedAtoms` | Support-local vertex and successor lists, exact coverage, finite valid subtype and edge correspondence |
 | `Path2.OriginSize` | `Path2.OriginEnumeration`, PATH1 `ACGFiniteEnumerationSize`, `ACGFiniteMoveVolume` | Local block accounting and linear vertex/edge output-volume bounds |
+| `Path2.IndexedProgram` | PATH1 `ATLExecutable`, `Init.Data.Array.Lemmas`, Omega | Counted node-array preparation and exact lookup/node/schema/acceptance correspondence |
+| `Path2.IndexedSupports` | `Path2.IndexedProgram`, PATH1 `ACGFiniteProgramSupportCost` | Real support preparation from array reads and prepare-once batch counters with explicit primitive prices |
 
 PATH1 is imported at the fixed commit in `VERSION.json`; no local stub or
 second source copy is supplied. Source modules import the actual upstream
@@ -36,3 +38,8 @@ solver characterization is used as a logical bridge, not as a PATH2 runtime.
 `OriginEnumeration` and `OriginSize` add exact enumeration and output-size
 bounds for the actual origin graph. Their lengths include repeated entries;
 neither a fast indexer nor construction/solver running time is certified.
+
+`IndexedProgram` and `IndexedSupports` provide a reusable prepared-table path.
+They do not yet replace the reference `OriginEnumeration` constructor or assign
+indices to its graph vertices. Their operation counters keep primitive prices
+explicit; a Lean array-allocator or machine-runtime bound is not supplied.

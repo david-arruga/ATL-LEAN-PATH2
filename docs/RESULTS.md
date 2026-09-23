@@ -1,10 +1,10 @@
 # PATH2 selected Lean layer — checked status
 
-Checked source: `7fef10d2480b8e1564b0d056b0e52c98c26c90a5`.
-[CI run 35876788602](https://github.com/david-arruga/ATL-LEAN-PATH2/actions/runs/35876788602) succeeded with Lean 4.33.1 and PATH1 fixed at
+Checked source: `ddb4621f5c9d74035a6506c1adeddef64612609c`.
+[CI run 35880660191](https://github.com/david-arruga/ATL-LEAN-PATH2/actions/runs/35880660191) succeeded with Lean 4.33.1 and PATH1 fixed at
 `38522f90a0b2c1115db61d56809e2e57ec133aeb`.
 Both `lake build Path2` and `lake env lean Lean/Verification/M1.lean` exited 0.
-The verifier accepted exactly **142 selected declarations**, all within
+The verifier accepted exactly **164 selected declarations**, all within
 `propext`, `Classical.choice`, and `Quot.sound`. This is a selected audit, not
 an inventory of every theorem in the dependency closure.
 
@@ -21,6 +21,8 @@ an inventory of every theorem in the dependency closure.
 | Initial ATL | Origin weak victory iff the original ATL formula holds at the initial CGS state |
 | Origin enumeration | Listed vertices iff valid; listed successors iff legal edges; finite valid subtype |
 | Origin output size | Vertex-list length at most `92*N*T+2`; edge-list length at most `220*N*T+2` |
+| Prepared program | Array indexed by existing allocation identifiers; exact original node/schema/acceptance values |
+| Support-query counter | Prepare once, then actual ordered support computation; bound linear in program size plus query count under explicit prices |
 
 The existing `Path2.WeakAcceptance.atl_weak_initial_iff_models` and its
 coded-input/ACG-acceptance versions are unchanged. Their finite-CGS contract
@@ -30,9 +32,9 @@ use the inherited logical encoding. The ACG Program remains an intermediate
 object, and PATH1 solver correctness is used propositionally as a semantic
 bridge, without invoking that solver in a PATH2 execution.
 
-## New enumeration and bounds
+## Origin enumeration and bounds
 
-All **37 new theorem declarations** are selected: 15 in `OriginEnumeration`
+All **37 enumeration/size theorem declarations** remain selected: 15 in `OriginEnumeration`
 and 22 in `OriginSize`. Principal statements are:
 
 - `Path2.OriginEnumeration.mem_vertices_iff_valid`
@@ -74,19 +76,77 @@ include silent-atom vertices, empty supports, surrender edges and both sinks
 of the actual implemented presentation. They are deliberately loose and are
 not imported from the reduced manuscript arena.
 
+## Prepared program and support-query execution
+
+All **22 new theorem declarations** are selected: 14 in `IndexedProgram` and
+8 in `IndexedSupports`. The former constructs an array from the actual
+`Program.store.rows`, reserving the cached capacity and pushing each row once
+in allocation order. `packRowsTimed_lookup` proves exact equality with
+`ATLExecutable.lookupRow` for every natural index, including out-of-range
+indices. Valid `Fin` reads have no default or fallback. Signed nodes, emitted
+schemas and accepting bits match the original Program.
+
+`supportTimed` uses one prepared-array read and then runs inherited emission,
+transition evaluation, candidate generation and pruning. Its list is exactly
+`programSupportList`, including order and multiplicity. `prepareAndQueryTimed`
+constructs the table once and shares it across all supplied query rows. Its
+value and counter belong to that same computation; it does not call the
+reference support implementation or scan source rows at each query.
+
+Write `R = p.store.next`, `M = qs.length`, `a` for the array prices and `c` for
+the existing support primitive prices. The checked local budget is
+
+```
+K(a,c) = 103 + a.read + c.flip + 5*c.letter + 5*c.resolve
+         + 2*c.union + 8*c.subset.
+```
+
+| Execution component | Checked counter bound |
+| --- | --- |
+| Prepare the node table | exactly `2 + (a.reserveCell+a.push+3)*R` |
+| One support query on a prepared table | at most `K(a,c)` |
+| Prepare once and answer `M` queries | at most `4 + (a.reserveCell+a.push+3)*R + (K(a,c)+3)*M` |
+| Same batch for compiled input | replace `R` by `2*N`, with `N = inputNodeCount f` |
+
+For illustration, assigning unit prices to every listed primitive gives
+`K=125` and the compiled-batch bound `4+10*N+128*M`, by substitution in the
+general theorem. The prices are explicit abstract charges, not measured
+durations or proved machine/allocator costs. Fixed-size record/Boolean/Nat
+work follows PATH1's unit-operation model. Compiling the supplied Program and
+preparing the query list and CGS callbacks/data are outside the batch; the
+compiled-input theorem specializes the budget without charging compilation.
+Those costs must be added before claiming a complete model-checker bound.
+
+The inherited per-query budget contained `4*R`; the checked indexed version
+does not. This is the specific repeated traversal removed in this block.
+
+Principal new statements:
+
+- `Path2.IndexedProgram.packRowsTimed_lookup`
+- `Path2.IndexedProgram.prepareTimed_cost`
+- `Path2.IndexedProgram.prepareTimed_compiled_bound`
+- `Path2.IndexedProgram.schema_eq`
+- `Path2.IndexedProgram.accepting_eq`
+- `Path2.IndexedSupports.supportTimed_value`
+- `Path2.IndexedSupports.supportTimed_bound`
+- `Path2.IndexedSupports.prepareAndQueryTimed_value`
+- `Path2.IndexedSupports.compiled_prepareAndQueryTimed_bound`
+
 ## Remaining obligations
 
 Concrete origin finiteness and output-volume accounting are now closed. A
 linear number of produced entries does not prove linear execution time.
-Program/schema access, labels, move/transition access, construction of codes,
-index assignment and any duplicate handling still need an explicit cost model
-and a proved efficient implementation. In particular, global linear searches
-per edge or quadratic deduplication would not follow from this result.
+The prepared-array path now supplies exact program/schema access and a
+support-query counter. Integrating that path into the graph builder, preparing
+the queries/CGS data, justifying concrete primitive prices, move/transition
+access, graph index assignment and duplicate handling remain open. In
+particular, global linear searches per edge or quadratic deduplication would
+not follow from this result.
 
-The next bounded implementation block should refine the support-local graph
-into a directly indexed representation, proving its correspondence with this
-arena and accounting for the actual operations. Then formalize efficient weak
-solving and compose correctness and costs into the same-execution
+The next bounded implementation block should consume one prepared program
+table while generating the per-state graph blocks, assign direct vertex
+indices and prove edge correspondence while counting actual operations. Then
+formalize efficient weak solving and compose correctness and costs into the same-execution
 `O(L + NT)` certificate under the agreed explicit, fixed-agent contract.
 
 `whole_execution_cost_certificate=false` remains intentional. The full written
@@ -97,5 +157,5 @@ presentation. That reconciliation is separate from the remaining algorithmic
 cost obligations. No Python model-checker experiment or runtime benchmark was
 performed. The manuscript remains v0.02.
 
-See the [checkpoint](CHECKPOINT_2026_09_23_M1_ORIGIN_SIZE.md) and
-[retained selected audit](evidence/m1-origin-size-ci/audit.json).
+See the [checkpoint](CHECKPOINT_2026_09_23_INDEXED_PROGRAM.md) and
+[retained selected audit](evidence/indexed-program-ci/audit.json).
