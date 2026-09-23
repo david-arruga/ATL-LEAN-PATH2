@@ -54,7 +54,7 @@ theorem atl_weak_initial_iff_models
     (f : ATLForm P Agt) (E : Listing C) (letter : S → P → Bool)
     (hletter : ∀ s a, letter s a = true ↔ C.labeling s a) :
     WinningRegionAcc
-      (weakGame C (encodedProgram f) letter (inputSize f + 1))
+      (weakGame C (encodedProgram f) letter (ATLCompilation.inputSize f + 1))
       (initialOrigin C (encodedProgram f) letter) ↔ models C C.s0 f := by
   have h := (compiled_weak_initial_iff_accepts C (encodeInput encodeCoal f)
     E letter hletter).trans (atl_encoded_accepts_iff f C)
