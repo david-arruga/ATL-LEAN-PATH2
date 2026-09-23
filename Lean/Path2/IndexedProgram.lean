@@ -53,8 +53,9 @@ theorem packRowsTimed_cost (c : ArrayPrices) (capacity : Nat)
       1 + c.reserveCell * capacity + (c.push + 3) * rows.length := by
   induction rows with
   | nil => simp [packRowsTimed]
-  | cons n rows ih => simp only [packRowsTimed, ih, List.length_cons, Nat.mul_add,
-      Nat.mul_one]; omega
+  | cons n rows ih =>
+      simp only [packRowsTimed, ih, List.length_cons, Nat.mul_add, Nat.mul_one]
+      omega
 
 /-- Every recursive suffix fitting in the reserved capacity also produces an
 array whose logical size fits. This is not an allocator-capacity theorem. -/
@@ -145,6 +146,6 @@ theorem schemaTimed_value {p : Program P CC} (c : ArrayPrices) (kFlip : Nat)
 theorem schemaTimed_cost {p : Program P CC} (c : ArrayPrices) (kFlip : Nat)
     (flip : CC → CC) (t : Table p) (q : ProgramState p) :
     (schemaTimed c kFlip flip t q).2 = c.read + 17 + kFlip := by
-  simp only [schemaTimed, nodeTimed_cost]; omega
+  simp only [schemaTimed, nodeTimed_cost]
 
 end Path2.IndexedProgram
