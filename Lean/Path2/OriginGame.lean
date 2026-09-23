@@ -246,7 +246,10 @@ theorem projectChoose_eq
     (ha : (originArena C p letter).V_acc x) :
     projectChoose C p letter sigma x v =
       eraseValid C p letter (sigma x) := by
-  simp [projectChoose, hrel, ha]
+  have hv : (sharedArena C p letter).V_acc v := by
+    have he := (eraseValid_owner C p letter x).mp ha
+    simpa only [hrel] using he
+  simp [projectChoose, hrel, hv]
 
 theorem projectChoose_legal
     (letter : S → P → Bool)
@@ -273,7 +276,10 @@ theorem projectStep_acc
     (hrel : eraseValid C p letter x = v)
     (ha : (originArena C p letter).V_acc x) :
     projectStep C p letter sigma x v w = sigma x := by
-  simp [projectStep, hrel, ha]
+  have hv : (sharedArena C p letter).V_acc v := by
+    have he := (eraseValid_owner C p letter x).mp ha
+    simpa only [hrel] using he
+  simp [projectStep, hrel, hv]
 
 theorem projectStep_rej_spec
     (letter : S → P → Bool)
@@ -289,11 +295,13 @@ theorem projectStep_rej_spec
     simpa only [hrel] using hr
   have hna : ¬ (originArena C p letter).V_acc x :=
     fun ha => arena_owners_disjoint (originArena C p letter) x ⟨ha, hor⟩
+  have hnva : ¬ (sharedArena C p letter).V_acc v :=
+    fun ha => arena_owners_disjoint (sharedArena C p letter) v ⟨ha, hr⟩
   have helift : (sharedArena C p letter).E
       (eraseValid C p letter x) w := by
     simpa only [hrel] using he
   have hs := Classical.choose_spec (lift_shared_edge C p letter x helift)
-  simpa [projectStep, hrel, hna, he] using hs
+  simpa [projectStep, hrel, hna, hnva, he] using hs
 
 noncomputable def projectHistoryStrategy
     (letter : S → P → Bool)
