@@ -4,10 +4,11 @@ import Path2.OriginArena
 Global game layer for the PATH2 origin-tagged arena.
 
 The local projection theorems in OriginArena are turned here into actual total
-Büchi arenas.  We first prove the easy direction: a positional Accept win in
-PATH1's shared finite-vertex arena lifts to a positional Accept win in the
-origin-tagged arena.  The reverse direction uses explicit history memory and is
-proved in the next block.
+Büchi arenas. A positional Accept win in PATH1's shared finite-vertex arena
+lifts to a positional Accept win in the origin-tagged arena. The reverse
+direction uses explicit history memory and PATH1's historical-to-positional
+theorem. Both directions are proved here; the weak objective is a separate
+layer in OriginWeakGame.
 -/
 
 namespace Path2

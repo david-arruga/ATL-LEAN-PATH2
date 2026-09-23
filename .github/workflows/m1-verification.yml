@@ -1,4 +1,4 @@
-name: PATH2 M1-L0 verification
+name: PATH2 M1 verification
 
 on:
   push:
@@ -70,7 +70,7 @@ jobs:
           lint: 'false'
           use-mathlib-cache: 'true'
           use-github-cache: 'false'
-      - name: Compile selected layer and inspect all 26 axiom reports
+      - name: Compile selected layer and inspect the exact selected axiom reports
         run: python3 -B scripts/verify.py --out ci-diagnostics/lean
       - name: Preserve exact source revision and state
         if: always()

@@ -148,6 +148,9 @@ def main() -> int:
         report["commands"].append({"argv": cmd, "exit_code": p.returncode,
                                    "log": f"{name}.log"})  # type: ignore[union-attr]
         save()
+        print(f"{' '.join(cmd)}: exit code {p.returncode}", flush=True)
+        if name in {"build", "axioms"} or p.returncode:
+            print(p.stdout, end="" if p.stdout.endswith("\n") else "\n", flush=True)
         if p.returncode:
             raise RuntimeError(f"Command failed ({p.returncode}): {' '.join(cmd)}")
         return p
@@ -181,6 +184,7 @@ def main() -> int:
         inspected = run(["lake", "env", "lean", "Lean/Verification/M1.lean"], "axioms").stdout
         expected = json.loads((ROOT / "docs/EXPECTED_AXIOMS.json").read_text())
         report["axiom_reports"] = parse_axioms(inspected, expected)
+        print(f"Selected axiom reports accepted: {len(report['axiom_reports'])}", flush=True)
         report["status"] = "LEAN_CHECKED_SELECTED_LAYER"
         report["lean_checked"] = True
         # M1 completion is deliberately not inferred from this smaller source layer.

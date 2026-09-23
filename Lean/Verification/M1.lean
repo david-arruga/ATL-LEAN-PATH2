@@ -1,6 +1,6 @@
 import Path2
 
--- Run only after building Path2. This entry has NOT run in v0.02.
+-- Run after building Path2. Exact selected declarations are tracked below.
 
 #check Path2.rejectionBit_le_one
 #print axioms Path2.rejectionBit_le_one
@@ -225,3 +225,50 @@ import Path2
 #print axioms Path2.OriginGame.origin_shared_win_iff
 
 -- Selected report count: 71 (M1-L0 + ProgramRank + OriginArena + Projection + OriginGame).
+
+-- Same-arena Buchi/weak strategy and winning-region equivalence.
+
+#check Path2.OriginWeakGame.origin_priority_bound
+#print axioms Path2.OriginWeakGame.origin_priority_bound
+
+#check Path2.OriginWeakGame.origin_priority_nondecreasing
+#print axioms Path2.OriginWeakGame.origin_priority_nondecreasing
+
+#check Path2.OriginWeakGame.legal_play_priority_stabilizes
+#print axioms Path2.OriginWeakGame.legal_play_priority_stabilizes
+
+#check Path2.OriginWeakGame.origin_objective_iff_weak
+#print axioms Path2.OriginWeakGame.origin_objective_iff_weak
+
+#check Path2.OriginWeakGame.winningStrategyAcc_iff
+#print axioms Path2.OriginWeakGame.winningStrategyAcc_iff
+
+#check Path2.OriginWeakGame.winningStrategyRej_iff
+#print axioms Path2.OriginWeakGame.winningStrategyRej_iff
+
+#check Path2.OriginWeakGame.historyWinningStrategyAcc_iff
+#print axioms Path2.OriginWeakGame.historyWinningStrategyAcc_iff
+
+#check Path2.OriginWeakGame.historyWinningStrategyRej_iff
+#print axioms Path2.OriginWeakGame.historyWinningStrategyRej_iff
+
+#check Path2.OriginWeakGame.origin_buchi_win_iff_weak_win
+#print axioms Path2.OriginWeakGame.origin_buchi_win_iff_weak_win
+
+#check Path2.OriginWeakGame.origin_buchi_rej_iff_weak_rej
+#print axioms Path2.OriginWeakGame.origin_buchi_rej_iff_weak_rej
+
+#check Path2.OriginWeakGame.compiled_origin_buchi_win_iff_weak_win
+#print axioms Path2.OriginWeakGame.compiled_origin_buchi_win_iff_weak_win
+
+#check Path2.OriginWeakGame.compiled_origin_buchi_rej_iff_weak_rej
+#print axioms Path2.OriginWeakGame.compiled_origin_buchi_rej_iff_weak_rej
+
+#check Path2.OriginWeakGame.compiled_priority_bound
+#print axioms Path2.OriginWeakGame.compiled_priority_bound
+
+#check Path2.OriginWeakGame.compiled_priority_nondecreasing
+#print axioms Path2.OriginWeakGame.compiled_priority_nondecreasing
+
+#check Path2.OriginWeakGame.compiled_shared_buchi_win_iff_weak_win
+#print axioms Path2.OriginWeakGame.compiled_shared_buchi_win_iff_weak_win

@@ -69,5 +69,20 @@
   "Path2.OriginGame.projected_trace_consistent",
   "Path2.OriginGame.origin_win_implies_shared_history",
   "Path2.OriginGame.origin_win_implies_shared_win",
-  "Path2.OriginGame.origin_shared_win_iff"
+  "Path2.OriginGame.origin_shared_win_iff",
+  "Path2.OriginWeakGame.origin_priority_bound",
+  "Path2.OriginWeakGame.origin_priority_nondecreasing",
+  "Path2.OriginWeakGame.legal_play_priority_stabilizes",
+  "Path2.OriginWeakGame.origin_objective_iff_weak",
+  "Path2.OriginWeakGame.winningStrategyAcc_iff",
+  "Path2.OriginWeakGame.winningStrategyRej_iff",
+  "Path2.OriginWeakGame.historyWinningStrategyAcc_iff",
+  "Path2.OriginWeakGame.historyWinningStrategyRej_iff",
+  "Path2.OriginWeakGame.origin_buchi_win_iff_weak_win",
+  "Path2.OriginWeakGame.origin_buchi_rej_iff_weak_rej",
+  "Path2.OriginWeakGame.compiled_origin_buchi_win_iff_weak_win",
+  "Path2.OriginWeakGame.compiled_origin_buchi_rej_iff_weak_rej",
+  "Path2.OriginWeakGame.compiled_priority_bound",
+  "Path2.OriginWeakGame.compiled_priority_nondecreasing",
+  "Path2.OriginWeakGame.compiled_shared_buchi_win_iff_weak_win"
 ]
