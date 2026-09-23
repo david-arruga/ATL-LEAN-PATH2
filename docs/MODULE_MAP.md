@@ -1,9 +1,9 @@
 # Module map
 
 Physical source root: `Lean/`. Logical library target: `Path2`.
-The aggregate `Lean/Path2.lean` imports all eight proof modules below.
+The aggregate `Lean/Path2.lean` imports all ten proof modules below.
 `Lean/Verification/M1.lean` imports `Path2` and issues signatures and the
-86 selected axiom queries; it is an inspection entry, not a proof module.
+105 selected axiom queries; it is an inspection entry, not a proof module.
 
 | Module | Direct proof imports | Role |
 | --- | --- | --- |
@@ -15,6 +15,8 @@ The aggregate `Lean/Path2.lean` imports all eight proof modules below.
 | `Path2.OriginArena` | `Path2.ProgramRank`, PATH1 `ACGFiniteMoves`, `ACGFiniteArena`, Omega | Concrete vertices/validity/edges, totality, bounded rounds and local erasure/lifting |
 | `Path2.OriginGame` | `Path2.OriginArena` | Origin/shared Büchi games and global Accept winning-region equivalence |
 | `Path2.OriginWeakGame` | `Path2.OriginGame` | Same-arena weak objective, priority stabilization, both-player strategy and region equivalences, compiled shared-game composition |
+| `Path2.SharedIndexedGame` | `Path2.OriginGame`, PATH1 `ACGFiniteInitialIndex` | Closed-list indexing, explicit Accept strategy transport, shared/indexed and semantic acceptance bridges |
+| `Path2.WeakAcceptance` | `Path2.SharedIndexedGame`, `Path2.OriginWeakGame` | Initial origin vertex and composition to ACG acceptance, coded input meaning and ATL satisfaction |
 
 PATH1 is imported at the fixed commit in `VERSION.json`; no local stub or
 second source copy is supplied. Source modules import the actual upstream
@@ -25,7 +27,9 @@ separately in `OriginArena`; `OriginGame.OVertex` restricts it to valid
 vertices. `OriginWeakGame.weakGame` uses that same valid arena and changes
 only the objective.
 
-The endpoint currently proved in `OriginWeakGame` is the raw shared PATH1
-Büchi game. Transport to the indexed/semantic acceptance game and initial
-ATL satisfaction theorem is the next proof block. No weak-game solver or
-concrete output-size/cost bound is supplied by these modules.
+`OriginWeakGame` stops at the raw shared PATH1 Büchi game. `SharedIndexedGame`
+connects that presentation to the indexed/semantic acceptance game, and
+`WeakAcceptance` closes the initial ATL satisfaction composition. The inherited
+solver characterization is used as a logical bridge, not as a PATH2 runtime.
+No efficient weak-game solver or concrete output-size/cost bound is supplied
+by these modules.

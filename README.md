@@ -3,39 +3,42 @@
 **David Arruga · Efficient ATL model checking through automata over concurrent game structures**
 
 Development branch: `development/m1-verification`. This is a private research
-repository. PATH1 and the original PATH2 `main` remain fixed.
+repository. PATH1 and both original `main` branches remain fixed.
 
 PATH2 retains the ATL-to-ACG compilation of PATH1 and develops an
 acceptance-preserving connection to weak games. The ACG remains an operational
 input to the decision procedure. The target is a correct complete execution
 with an explicitly accounted `O(L + NT)` counter under the agreed finite,
-explicit, fixed-agent contract; that target is not yet a checked result.
+explicit, fixed-agent contract; that cost target is not yet a checked result.
 
-## Current evidence boundary
+## Current checked result
 
-The selected M1 layer is **Lean-checked** on commit
-`fe33df0818489a4e96987da9c83885b53458cd07`.
-[GitHub Actions run 35865420213](https://github.com/david-arruga/ATL-LEAN-PATH2/actions/runs/35865420213)
-built `Path2` with Lean 4.33.1 and inspected all **86 selected declarations**.
-Every selected report stayed within `propext`, `Classical.choice`, and
-`Quot.sound`.
+**ATL satisfaction at the CGS initial state is equivalent to Accept winning
+the compiled origin weak game.** The theorem is
+`Path2.WeakAcceptance.atl_weak_initial_iff_models`.
+There are also coded-input and ACG-acceptance versions.
 
-The checked layer includes compiler rank/descent, the concrete valid origin
-arena, local and global transport to PATH1's raw shared Büchi game, and
-same-arena Büchi↔weak equivalence. The new objective preserves the same
-positional and historical winning strategies for both players. For compiled
-input, the checked Accept winning-region equivalence composes all the way
-from the raw shared Büchi game to the origin weak game.
+The selected layer is Lean-checked on commit `01b55ba11f305bb558394a877e0b5451f5cad64d`.
+[CI run 35869946822](https://github.com/david-arruga/ATL-LEAN-PATH2/actions/runs/35869946822) built `Path2` with Lean 4.33.1 and inspected
+**105 selected declarations**. Every selected report stayed within
+`propext`, `Classical.choice`, and `Quot.sound`.
 
-The next step is explicit transport from that raw game to PATH1's
-indexed/semantic acceptance game at the initial vertex, followed by the
-inherited ATL correctness composition. Finiteness/output-size bounds for the
-chosen concrete presentation also remain necessary for full written M1.
-Thus **M1 is not yet complete**. An efficient executable constructor, weak
-solver and whole-execution cost certificate are subsequent blocks.
+The chain combines compiler rank/descent, the concrete origin arena, global
+origin/shared Büchi transport, same-arena Büchi/weak equivalence, explicit
+shared/indexed winning transport, and inherited ACG acceptance/compiler
+correctness. The statement requires the finite-CGS representation contract:
+an explicit complete listing and Boolean labels matching the CGS labeling.
+Abstract ATL coalition encoding is a logical specialization; coded `Input`
+remains the executable-facing front end.
 
-See the [checked statement inventory](docs/RESULTS.md),
-[current checkpoint](docs/CHECKPOINT_2026_09_23_M1_WEAK_OBJECTIVE.md),
+The semantic proof reuses PATH1's verified solver characterization as a
+logical lemma. It does not execute that solver or claim its cost as the PATH2
+target. Finiteness/output-size bounds for the actual origin presentation,
+efficient construction and weak solving, and a same-execution cost certificate
+remain open. **Full written M1 is not yet complete.**
+
+See the [statement inventory](docs/RESULTS.md),
+[current checkpoint](docs/CHECKPOINT_2026_09_23_M1_WEAK_ACCEPTANCE.md),
 [module map](docs/MODULE_MAP.md), and
 [original repository/CI setup](docs/REPOSITORY_SETUP.md).
 Earlier dated checkpoints describe historical states.
@@ -49,8 +52,8 @@ Earlier dated checkpoints describe historical states.
 
 PATH1 is reused as a Git dependency. Its upstream manifest is retained in
 `provenance/PATH1-lake-manifest.json`. CI checks the actual dependency
-revisions and that manifest. Private dependency access is configured through
-the existing `PATH1_READ_TOKEN` repository secret.
+revisions and that manifest. Private dependency access uses the existing
+`PATH1_READ_TOKEN` repository secret.
 
 ## Reproduce the selected layer
 
@@ -63,17 +66,17 @@ lake exe cache get
 python3 -B scripts/verify.py
 ```
 
-The full helper requires a successful `lake build Path2`, exact dependency
-revisions, an unchanged upstream manifest and every report in
-`docs/EXPECTED_AXIOMS.json`. Static checks and the 12 evidence-helper tests
-are distinct from Lean theorem checking and model-checker experiments.
+The full helper requires `lake build Path2`, exact dependency revisions,
+an unchanged upstream manifest and every report in `docs/EXPECTED_AXIOMS.json`.
+Static checks and the 12 evidence-helper tests are distinct from Lean theorem
+checking and model-checker experiments.
 
 ## Layout
 
-`Lean/Path2/` contains eight proof modules; `Lean/Verification/M1.lean` is the
+`Lean/Path2/` contains ten proof modules; `Lean/Verification/M1.lean` is the
 inspection entry; `scripts/` contains the evidence helper; `docs/` records
-statements, retained evidence and limits; `provenance/` records fixed source
-identities. The workflow is `.github/workflows/m1-verification.yml`.
+statements and retained evidence; `provenance/` records fixed source identities.
+The workflow is `.github/workflows/m1-verification.yml`.
 
-Package checkpoint: 0.0.6. The academic LaTeX/PDF remains the separately
-delivered manuscript v0.02. This Lean checkpoint is not a manuscript revision.
+Package checkpoint: 0.0.7. The academic LaTeX/PDF remains manuscript v0.02;
+this Lean checkpoint is not a manuscript revision.

@@ -1,0 +1,527 @@
+{
+  "source_commit": "01b55ba11f305bb558394a877e0b5451f5cad64d",
+  "source_tree": "30f75888429b8e6ffadff82c4da75eba544d629d",
+  "run": 35869946822,
+  "job": 107211100248,
+  "artifact": {
+    "id": 10755226017,
+    "name": "path2-m1-l0-35869946822-1",
+    "size_in_bytes": 79345,
+    "url": "https://api.github.com/repos/david-arruga/ATL-LEAN-PATH2/actions/artifacts/10755226017",
+    "archive_download_url": "https://api.github.com/repos/david-arruga/ATL-LEAN-PATH2/actions/artifacts/10755226017/zip",
+    "expired": false,
+    "created_at": "2026-09-23T13:55:25Z",
+    "expires_at": "2026-10-07T13:55:24Z",
+    "updated_at": "2026-09-23T13:55:25Z",
+    "digest": "sha256:137f8a7c412680dbe073c07f11ced3ff6a3309086f2b3e98c4314853764c3245",
+    "workflow_run": {
+      "id": 35869946822,
+      "repository_id": 1381411800,
+      "head_repository_id": 1381411800,
+      "head_branch": "development/m1-verification",
+      "head_sha": "01b55ba11f305bb558394a877e0b5451f5cad64d"
+    }
+  },
+  "status": "LEAN_CHECKED_SELECTED_LAYER",
+  "selected_declarations": 105,
+  "allowed_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "axiom_reports": {
+    "Path2.rejectionBit_le_one": [],
+    "Path2.priority_bound": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.priority_even_iff_mark": [
+      "propext"
+    ],
+    "Path2.priority_nondecreasing": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.priority_cap_shift": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.playwise_recolouring": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CompilerColouring.acceptingFlag_spec": [
+      "propext"
+    ],
+    "Path2.CompilerColouring.indexedFlag_spec": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CompilerColouring.finite_rankedStep": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CompilerColouring.compiled_priority_bound": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CompilerColouring.compiled_target_priority_nondecreasing": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CompilerColouring.compiled_configuration_even": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CompilerRank.rank_negate": [
+      "propext"
+    ],
+    "Path2.CompilerRank.rank_le_nodeCount": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CompilerRank.delta_descent": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CompilerRank.silent_strict": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CompilerRank.candidate_rank_bound": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CompilerRank.compiled_candidate_rank_bound": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CompilerRank.occurs_map": [],
+    "Path2.CompilerRank.atomTarget_map": [],
+    "Path2.CompilerRank.strategic_map": [],
+    "Path2.CompilerRank.finite_target_descent": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.le_of_successive": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.eventually_constant_of_bounded_monotone": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.eventuallyEven_iff_infinitelyOften_even": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.infinitelyOften_iff_of_bounded_past": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.ProgramRank.occurs_iff_mem_atoms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.ProgramRank.programFlag_spec": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.ProgramRank.support_atom_occurs": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.ProgramRank.support_atom_occurs_programACG": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.ProgramRank.support_atom_label_descent": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.ProgramRank.program_ranked_step_of_support": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.ProgramRank.program_silent_strict": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.ProgramRank.compiled_program_rank_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginArena.edge_source_valid": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginArena.edge_target_valid": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginArena.valid_has_successor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginArena.edge_ranked": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginArena.original_lifted": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginArena.edge_into_support": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginArena.edge_into_atom": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginArena.edge_into_boxChoice": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginArena.edge_into_diaChoice": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginArena.marked_has_bounded_past": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginArena.playwise_recolouring_origin": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginArena.compiled_playwise_recolouring": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginArena.Projection.owner_erase": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginArena.Projection.originalMark_erase_buchi": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginArena.Projection.edge_erase": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginArena.Projection.successor_lift": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginGame.eraseValid_owner": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginGame.eraseValid_rej": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginGame.eraseValid_edge": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginGame.eraseValid_buchi": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginGame.lift_shared_edge": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginGame.liftSharedStrategyOf_spec": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginGame.liftSharedStrategyOf_valid": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginGame.erase_play_valid": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginGame.erase_play_buchi_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginGame.shared_win_implies_origin_win": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginGame.shared_finitely_branching": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginGame.projectChoose_eq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginGame.projectChoose_legal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginGame.projectStep_acc": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginGame.projectStep_rej_spec": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginGame.projectHistoryStrategy_valid": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginGame.projected_memory_relation": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginGame.projected_trace_consistent": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginGame.origin_win_implies_shared_history": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginGame.origin_win_implies_shared_win": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginGame.origin_shared_win_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginWeakGame.origin_priority_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginWeakGame.origin_priority_nondecreasing": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginWeakGame.legal_play_priority_stabilizes": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginWeakGame.origin_objective_iff_weak": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginWeakGame.winningStrategyAcc_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginWeakGame.winningStrategyRej_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginWeakGame.historyWinningStrategyAcc_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginWeakGame.historyWinningStrategyRej_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginWeakGame.origin_buchi_win_iff_weak_win": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginWeakGame.origin_buchi_rej_iff_weak_rej": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginWeakGame.compiled_origin_buchi_win_iff_weak_win": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginWeakGame.compiled_origin_buchi_rej_iff_weak_rej": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginWeakGame.compiled_priority_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginWeakGame.compiled_priority_nondecreasing": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginWeakGame.compiled_shared_buchi_win_iff_weak_win": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.SharedIndexedGame.vertexAt_indexOf": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.SharedIndexedGame.indexOf_vertexAt": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.SharedIndexedGame.indexed_owner_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.SharedIndexedGame.indexed_edge_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.SharedIndexedGame.indexed_buchi_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.SharedIndexedGame.indexed_play_buchi_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.SharedIndexedGame.restrictStrategy_spec": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.SharedIndexedGame.restrictStrategy_valid": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.SharedIndexedGame.shared_win_implies_indexed_win": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.SharedIndexedGame.extendStrategy_valid": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.SharedIndexedGame.shared_play_mem": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.SharedIndexedGame.indexed_win_implies_shared_win": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.SharedIndexedGame.indexed_shared_win_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.SharedIndexedGame.indexed_win_iff_semantic": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.SharedIndexedGame.shared_initial_win_iff_accepts": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.WeakAcceptance.erase_initialOrigin": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.WeakAcceptance.compiled_weak_initial_iff_accepts": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.WeakAcceptance.compiled_weak_initial_iff_models": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.WeakAcceptance.atl_weak_initial_iff_models": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "inspection_source": "Decoded GitHub Actions job log; exact inspection section parsed again by scripts/verify.py. Not a local Lean run."
+}
