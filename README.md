@@ -18,9 +18,15 @@ the compiled origin weak game.** The theorem is
 `Path2.WeakAcceptance.atl_weak_initial_iff_models`.
 There are also coded-input and ACG-acceptance versions.
 
-The selected layer is Lean-checked on commit `01b55ba11f305bb558394a877e0b5451f5cad64d`.
-[CI run 35869946822](https://github.com/david-arruga/ATL-LEAN-PATH2/actions/runs/35869946822) built `Path2` with Lean 4.33.1 and inspected
-**105 selected declarations**. Every selected report stayed within
+The actual origin graph now has an exact finite enumeration. Its generated
+lists satisfy `vertices.length <= 92*N*T + 2` and
+`edges.length <= 220*N*T + 2`, where `N` is coded input node count and `T` is
+the sum of joint-move counts over the explicitly listed CGS states. Repeated
+entries are counted. These are output-size bounds, not running-time bounds.
+
+The selected layer is Lean-checked on commit `7fef10d2480b8e1564b0d056b0e52c98c26c90a5`.
+[CI run 35876788602](https://github.com/david-arruga/ATL-LEAN-PATH2/actions/runs/35876788602) built `Path2` with Lean 4.33.1 and inspected
+**142 selected declarations**. Every selected report stayed within
 `propext`, `Classical.choice`, and `Quot.sound`.
 
 The chain combines compiler rank/descent, the concrete origin arena, global
@@ -33,12 +39,15 @@ remains the executable-facing front end.
 
 The semantic proof reuses PATH1's verified solver characterization as a
 logical lemma. It does not execute that solver or claim its cost as the PATH2
-target. Finiteness/output-size bounds for the actual origin presentation,
-efficient construction and weak solving, and a same-execution cost certificate
-remain open. **Full written M1 is not yet complete.**
+target. Exact coverage, successor correspondence, finiteness and linear
+output bounds are checked for the implemented origin presentation, including
+silent atoms and surrender/totalization edges. Efficient indexed construction,
+weak solving and a same-execution cost certificate remain open. The full
+written M1 flag remains unset pending explicit reconciliation with the reduced
+manuscript presentation; its numerical constants are not claimed here.
 
 See the [statement inventory](docs/RESULTS.md),
-[current checkpoint](docs/CHECKPOINT_2026_09_23_M1_WEAK_ACCEPTANCE.md),
+[current checkpoint](docs/CHECKPOINT_2026_09_23_M1_ORIGIN_SIZE.md),
 [module map](docs/MODULE_MAP.md), and
 [original repository/CI setup](docs/REPOSITORY_SETUP.md).
 Earlier dated checkpoints describe historical states.
@@ -73,10 +82,10 @@ checking and model-checker experiments.
 
 ## Layout
 
-`Lean/Path2/` contains ten proof modules; `Lean/Verification/M1.lean` is the
+`Lean/Path2/` contains twelve proof modules; `Lean/Verification/M1.lean` is the
 inspection entry; `scripts/` contains the evidence helper; `docs/` records
 statements and retained evidence; `provenance/` records fixed source identities.
 The workflow is `.github/workflows/m1-verification.yml`.
 
-Package checkpoint: 0.0.7. The academic LaTeX/PDF remains manuscript v0.02;
+Package checkpoint: 0.0.8. The academic LaTeX/PDF remains manuscript v0.02;
 this Lean checkpoint is not a manuscript revision.

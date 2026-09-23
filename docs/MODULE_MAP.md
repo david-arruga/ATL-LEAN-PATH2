@@ -1,9 +1,9 @@
 # Module map
 
 Physical source root: `Lean/`. Logical library target: `Path2`.
-The aggregate `Lean/Path2.lean` imports all ten proof modules below.
+The aggregate `Lean/Path2.lean` imports all twelve proof modules below.
 `Lean/Verification/M1.lean` imports `Path2` and issues signatures and the
-105 selected axiom queries; it is an inspection entry, not a proof module.
+142 selected axiom queries; it is an inspection entry, not a proof module.
 
 | Module | Direct proof imports | Role |
 | --- | --- | --- |
@@ -17,6 +17,8 @@ The aggregate `Lean/Path2.lean` imports all ten proof modules below.
 | `Path2.OriginWeakGame` | `Path2.OriginGame` | Same-arena weak objective, priority stabilization, both-player strategy and region equivalences, compiled shared-game composition |
 | `Path2.SharedIndexedGame` | `Path2.OriginGame`, PATH1 `ACGFiniteInitialIndex` | Closed-list indexing, explicit Accept strategy transport, shared/indexed and semantic acceptance bridges |
 | `Path2.WeakAcceptance` | `Path2.SharedIndexedGame`, `Path2.OriginWeakGame` | Initial origin vertex and composition to ACG acceptance, coded input meaning and ATL satisfaction |
+| `Path2.OriginEnumeration` | `Path2.OriginGame`, PATH1 `ACGFiniteUsedAtoms` | Support-local vertex and successor lists, exact coverage, finite valid subtype and edge correspondence |
+| `Path2.OriginSize` | `Path2.OriginEnumeration`, PATH1 `ACGFiniteEnumerationSize`, `ACGFiniteMoveVolume` | Local block accounting and linear vertex/edge output-volume bounds |
 
 PATH1 is imported at the fixed commit in `VERSION.json`; no local stub or
 second source copy is supplied. Source modules import the actual upstream
@@ -31,5 +33,6 @@ only the objective.
 connects that presentation to the indexed/semantic acceptance game, and
 `WeakAcceptance` closes the initial ATL satisfaction composition. The inherited
 solver characterization is used as a logical bridge, not as a PATH2 runtime.
-No efficient weak-game solver or concrete output-size/cost bound is supplied
-by these modules.
+`OriginEnumeration` and `OriginSize` add exact enumeration and output-size
+bounds for the actual origin graph. Their lengths include repeated entries;
+neither a fast indexer nor construction/solver running time is certified.
