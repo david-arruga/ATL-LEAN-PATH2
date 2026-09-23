@@ -290,7 +290,7 @@ theorem projectStep_rej_spec
   have hs := Classical.choose_spec (lift_shared_edge C p letter x helift)
   simpa [projectStep, hrel, hna, he] using hs
 
-def projectHistoryStrategy
+noncomputable def projectHistoryStrategy
     (letter : S → P → Bool)
     (sigma : MemorylessStrategy (OVertex C p letter))
     (start : OVertex C p letter) : HistoryStrategy (SharedVertex C p) :=
