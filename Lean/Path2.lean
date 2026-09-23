@@ -10,3 +10,5 @@ import Path2.SharedIndexedGame
 import Path2.WeakAcceptance
 import Path2.OriginEnumeration
 import Path2.OriginSize
+import Path2.IndexedProgram
+import Path2.IndexedSupports

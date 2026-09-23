@@ -390,3 +390,49 @@ import Path2
 #print axioms Path2.OriginSize.compiled_vertices_length_le
 #check Path2.OriginSize.compiled_edges_length_le
 #print axioms Path2.OriginSize.compiled_edges_length_le
+
+-- Prepared indexed program and support-query counter.
+#check Path2.IndexedProgram.packRowsTimed_size
+#print axioms Path2.IndexedProgram.packRowsTimed_size
+#check Path2.IndexedProgram.packRowsTimed_lookup
+#print axioms Path2.IndexedProgram.packRowsTimed_lookup
+#check Path2.IndexedProgram.packRowsTimed_cost
+#print axioms Path2.IndexedProgram.packRowsTimed_cost
+#check Path2.IndexedProgram.packRowsTimed_size_le_capacity
+#print axioms Path2.IndexedProgram.packRowsTimed_size_le_capacity
+#check Path2.IndexedProgram.prepareTimed_cost
+#print axioms Path2.IndexedProgram.prepareTimed_cost
+#check Path2.IndexedProgram.prepareTimed_compiled_bound
+#print axioms Path2.IndexedProgram.prepareTimed_compiled_bound
+#check Path2.IndexedProgram.base_eq
+#print axioms Path2.IndexedProgram.base_eq
+#check Path2.IndexedProgram.node_eq
+#print axioms Path2.IndexedProgram.node_eq
+#check Path2.IndexedProgram.schema_eq
+#print axioms Path2.IndexedProgram.schema_eq
+#check Path2.IndexedProgram.accepting_eq
+#print axioms Path2.IndexedProgram.accepting_eq
+#check Path2.IndexedProgram.nodeTimed_value
+#print axioms Path2.IndexedProgram.nodeTimed_value
+#check Path2.IndexedProgram.nodeTimed_cost
+#print axioms Path2.IndexedProgram.nodeTimed_cost
+#check Path2.IndexedProgram.schemaTimed_value
+#print axioms Path2.IndexedProgram.schemaTimed_value
+#check Path2.IndexedProgram.schemaTimed_cost
+#print axioms Path2.IndexedProgram.schemaTimed_cost
+#check Path2.IndexedSupports.supportTimed_value
+#print axioms Path2.IndexedSupports.supportTimed_value
+#check Path2.IndexedSupports.supportTimed_bound
+#print axioms Path2.IndexedSupports.supportTimed_bound
+#check Path2.IndexedSupports.supportTimed_mem_iff
+#print axioms Path2.IndexedSupports.supportTimed_mem_iff
+#check Path2.IndexedSupports.queryRowsTimed_value
+#print axioms Path2.IndexedSupports.queryRowsTimed_value
+#check Path2.IndexedSupports.queryRowsTimed_bound
+#print axioms Path2.IndexedSupports.queryRowsTimed_bound
+#check Path2.IndexedSupports.prepareAndQueryTimed_value
+#print axioms Path2.IndexedSupports.prepareAndQueryTimed_value
+#check Path2.IndexedSupports.prepareAndQueryTimed_bound
+#print axioms Path2.IndexedSupports.prepareAndQueryTimed_bound
+#check Path2.IndexedSupports.compiled_prepareAndQueryTimed_bound
+#print axioms Path2.IndexedSupports.compiled_prepareAndQueryTimed_bound
