@@ -342,3 +342,51 @@ import Path2
 #print axioms Path2.OriginEnumeration.successors_closed
 #check Path2.OriginEnumeration.mem_edges_iff
 #print axioms Path2.OriginEnumeration.mem_edges_iff
+
+-- Origin row totality and proved concrete output-volume bounds.
+#check Path2.OriginEnumeration.successorList_total
+#print axioms Path2.OriginEnumeration.successorList_total
+#check Path2.OriginSize.listWeight_one
+#print axioms Path2.OriginSize.listWeight_one
+#check Path2.OriginSize.listWeight_append
+#print axioms Path2.OriginSize.listWeight_append
+#check Path2.OriginSize.sum_map_mul
+#print axioms Path2.OriginSize.sum_map_mul
+#check Path2.OriginSize.listWeight_flatMap_le
+#print axioms Path2.OriginSize.listWeight_flatMap_le
+#check Path2.OriginSize.listWeight_flatMap_const_le
+#print axioms Path2.OriginSize.listWeight_flatMap_const_le
+#check Path2.OriginSize.flatMap_length_le
+#print axioms Path2.OriginSize.flatMap_length_le
+#check Path2.OriginSize.supportAtoms_length_le
+#print axioms Path2.OriginSize.supportAtoms_length_le
+#check Path2.OriginSize.moves_length_le_joint
+#print axioms Path2.OriginSize.moves_length_le_joint
+#check Path2.OriginSize.choiceVertices_length_le
+#print axioms Path2.OriginSize.choiceVertices_length_le
+#check Path2.OriginSize.atomBlock_length_le
+#print axioms Path2.OriginSize.atomBlock_length_le
+#check Path2.OriginSize.supportBlock_length_le
+#print axioms Path2.OriginSize.supportBlock_length_le
+#check Path2.OriginSize.stateBlock_length_le
+#print axioms Path2.OriginSize.stateBlock_length_le
+#check Path2.OriginSize.vertices_weight_bound
+#print axioms Path2.OriginSize.vertices_weight_bound
+#check Path2.OriginSize.vertices_length_le
+#print axioms Path2.OriginSize.vertices_length_le
+#check Path2.OriginSize.rowMass_cons
+#print axioms Path2.OriginSize.rowMass_cons
+#check Path2.OriginSize.atomBlock_mass_le
+#print axioms Path2.OriginSize.atomBlock_mass_le
+#check Path2.OriginSize.supportBlock_mass_le
+#print axioms Path2.OriginSize.supportBlock_mass_le
+#check Path2.OriginSize.stateBlock_mass_le
+#print axioms Path2.OriginSize.stateBlock_mass_le
+#check Path2.OriginSize.edges_length_eq_mass
+#print axioms Path2.OriginSize.edges_length_eq_mass
+#check Path2.OriginSize.edges_length_le
+#print axioms Path2.OriginSize.edges_length_le
+#check Path2.OriginSize.compiled_vertices_length_le
+#print axioms Path2.OriginSize.compiled_vertices_length_le
+#check Path2.OriginSize.compiled_edges_length_le
+#print axioms Path2.OriginSize.compiled_edges_length_le

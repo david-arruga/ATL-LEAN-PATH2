@@ -9,3 +9,4 @@ import Path2.OriginWeakGame
 import Path2.SharedIndexedGame
 import Path2.WeakAcceptance
 import Path2.OriginEnumeration
+import Path2.OriginSize

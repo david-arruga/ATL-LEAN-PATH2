@@ -149,7 +149,7 @@ theorem valid_vertices_finite (E : Listing C) (letter : S → P → Bool) :
   apply Finite.of_injective f
   intro x y h
   apply Subtype.ext
-  exact congrArg Subtype.val h
+  exact congrArg (fun z : {v : Vertex C p // v ∈ vs} => z.val) h
 
 /-- Native rows. Repeated successor states arising from different joint moves
 are allowed; membership, rather than multiplicity, defines the arena edge. -/
@@ -274,6 +274,12 @@ theorem successors_closed (E : Listing C) (letter : S → P → Bool)
     (hw : w ∈ successorList C p E letter v) : w ∈ vertices C p E letter :=
   mem_vertices_of_valid C p E letter w (edge_target_valid C p letter
     (successorList_edge C p E letter v (valid_of_mem_vertices C p E letter hv) hw))
+
+theorem successorList_total (E : Listing C) (letter : S → P → Bool)
+    (v : Vertex C p) (hv : Valid C p letter v) :
+    ∃ w, w ∈ successorList C p E letter v := by
+  obtain ⟨w, hw⟩ := valid_has_successor C p letter v hv
+  exact ⟨w, edge_mem_successorList C p E letter hw⟩
 
 def edges (E : Listing C) (letter : S → P → Bool) : List (Vertex C p × Vertex C p) :=
   (vertices C p E letter).flatMap fun v => (successorList C p E letter v).map fun w => (v, w)
