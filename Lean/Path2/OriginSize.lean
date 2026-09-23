@@ -162,7 +162,7 @@ theorem atomBlock_mass_le (E : Listing C) (letter : S → P → Bool)
           (E.moves A s).length + 1 +
             (E.moves A s).length * ((E.moves (flipCoal A) s).length + 1) := by
         simp [rowMass, listWeight, atomBlock, choiceVertices, successorList,
-          List.map_map, Nat.mul_comm]
+          List.map_map, Function.comp_def, Nat.mul_comm]
       have hp := listing_moves_pair_eq_joint C E A s
       have hm := moves_length_le_joint C E A s
       rw [Nat.mul_add, Nat.mul_one] at he
@@ -172,7 +172,7 @@ theorem atomBlock_mass_le (E : Listing C) (letter : S → P → Bool)
           (E.moves (flipCoal A) s).length + 1 +
             (E.moves (flipCoal A) s).length * ((E.moves A s).length + 1) := by
         simp [rowMass, listWeight, atomBlock, choiceVertices, successorList,
-          List.map_map, Nat.mul_comm]
+          List.map_map, Function.comp_def, Nat.mul_comm]
       have hp : (E.moves (flipCoal A) s).length * (E.moves A s).length =
           jointMoveCount C s := by
         simpa only [Nat.mul_comm] using listing_moves_pair_eq_joint C E A s
