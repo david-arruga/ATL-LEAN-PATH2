@@ -374,6 +374,7 @@ theorem projected_trace_consistent
         change projectStep C p letter sigma (eta n) (rho n) (rho (n + 1)) =
           sigma (eta n)
         exact projectStep_acc C p letter sigma _ _ _ (hrel n) ha
+      change (originArena C p letter).E (eta n) (eta (n + 1))
       rw [hnext]
       exact hsigma _ ha
     · have hsr : (sharedArena C p letter).V_rej (rho n) := by
@@ -411,7 +412,8 @@ theorem origin_win_implies_shared_history
   obtain ⟨m, hm, hF⟩ := hb n
   refine ⟨m, hm, ?_⟩
   have hs := (eraseValid_buchi C p letter (eta m)).mp hF
-  simpa only [hrel m] using hs
+  rw [← hrel m]
+  exact hs
 
 theorem origin_win_implies_shared_win
     (letter : S → P → Bool) (v : OVertex C p letter)
