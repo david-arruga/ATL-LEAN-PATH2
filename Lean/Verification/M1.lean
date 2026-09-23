@@ -312,3 +312,33 @@ import Path2
 #print axioms Path2.WeakAcceptance.compiled_weak_initial_iff_models
 #check Path2.WeakAcceptance.atl_weak_initial_iff_models
 #print axioms Path2.WeakAcceptance.atl_weak_initial_iff_models
+
+-- Concrete origin enumeration and exact legal successors.
+#check Path2.OriginEnumeration.mem_supportAtoms
+#print axioms Path2.OriginEnumeration.mem_supportAtoms
+#check Path2.OriginEnumeration.stateBlock_mem_vertices
+#print axioms Path2.OriginEnumeration.stateBlock_mem_vertices
+#check Path2.OriginEnumeration.supportBlock_mem_vertices
+#print axioms Path2.OriginEnumeration.supportBlock_mem_vertices
+#check Path2.OriginEnumeration.atomBlock_mem_vertices
+#print axioms Path2.OriginEnumeration.atomBlock_mem_vertices
+#check Path2.OriginEnumeration.mem_vertices_of_valid
+#print axioms Path2.OriginEnumeration.mem_vertices_of_valid
+#check Path2.OriginEnumeration.choiceVertices_valid
+#print axioms Path2.OriginEnumeration.choiceVertices_valid
+#check Path2.OriginEnumeration.valid_of_mem_vertices
+#print axioms Path2.OriginEnumeration.valid_of_mem_vertices
+#check Path2.OriginEnumeration.mem_vertices_iff_valid
+#print axioms Path2.OriginEnumeration.mem_vertices_iff_valid
+#check Path2.OriginEnumeration.valid_vertices_finite
+#print axioms Path2.OriginEnumeration.valid_vertices_finite
+#check Path2.OriginEnumeration.edge_mem_successorList
+#print axioms Path2.OriginEnumeration.edge_mem_successorList
+#check Path2.OriginEnumeration.successorList_edge
+#print axioms Path2.OriginEnumeration.successorList_edge
+#check Path2.OriginEnumeration.mem_successorList_iff_edge
+#print axioms Path2.OriginEnumeration.mem_successorList_iff_edge
+#check Path2.OriginEnumeration.successors_closed
+#print axioms Path2.OriginEnumeration.successors_closed
+#check Path2.OriginEnumeration.mem_edges_iff
+#print axioms Path2.OriginEnumeration.mem_edges_iff

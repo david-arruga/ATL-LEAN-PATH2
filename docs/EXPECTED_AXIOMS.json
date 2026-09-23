@@ -103,5 +103,19 @@
   "Path2.WeakAcceptance.erase_initialOrigin",
   "Path2.WeakAcceptance.compiled_weak_initial_iff_accepts",
   "Path2.WeakAcceptance.compiled_weak_initial_iff_models",
-  "Path2.WeakAcceptance.atl_weak_initial_iff_models"
+  "Path2.WeakAcceptance.atl_weak_initial_iff_models",
+  "Path2.OriginEnumeration.mem_supportAtoms",
+  "Path2.OriginEnumeration.stateBlock_mem_vertices",
+  "Path2.OriginEnumeration.supportBlock_mem_vertices",
+  "Path2.OriginEnumeration.atomBlock_mem_vertices",
+  "Path2.OriginEnumeration.mem_vertices_of_valid",
+  "Path2.OriginEnumeration.choiceVertices_valid",
+  "Path2.OriginEnumeration.valid_of_mem_vertices",
+  "Path2.OriginEnumeration.mem_vertices_iff_valid",
+  "Path2.OriginEnumeration.valid_vertices_finite",
+  "Path2.OriginEnumeration.edge_mem_successorList",
+  "Path2.OriginEnumeration.successorList_edge",
+  "Path2.OriginEnumeration.mem_successorList_iff_edge",
+  "Path2.OriginEnumeration.successors_closed",
+  "Path2.OriginEnumeration.mem_edges_iff"
 ]
