@@ -6,3 +6,5 @@ import Path2.ProgramRank
 import Path2.OriginArena
 import Path2.OriginGame
 import Path2.OriginWeakGame
+import Path2.SharedIndexedGame
+import Path2.WeakAcceptance

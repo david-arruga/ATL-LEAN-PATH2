@@ -272,3 +272,43 @@ import Path2
 
 #check Path2.OriginWeakGame.compiled_shared_buchi_win_iff_weak_win
 #print axioms Path2.OriginWeakGame.compiled_shared_buchi_win_iff_weak_win
+
+-- Shared/indexed transport and initial ATL/weak acceptance composition.
+#check Path2.SharedIndexedGame.vertexAt_indexOf
+#print axioms Path2.SharedIndexedGame.vertexAt_indexOf
+#check Path2.SharedIndexedGame.indexOf_vertexAt
+#print axioms Path2.SharedIndexedGame.indexOf_vertexAt
+#check Path2.SharedIndexedGame.indexed_owner_iff
+#print axioms Path2.SharedIndexedGame.indexed_owner_iff
+#check Path2.SharedIndexedGame.indexed_edge_iff
+#print axioms Path2.SharedIndexedGame.indexed_edge_iff
+#check Path2.SharedIndexedGame.indexed_buchi_iff
+#print axioms Path2.SharedIndexedGame.indexed_buchi_iff
+#check Path2.SharedIndexedGame.indexed_play_buchi_iff
+#print axioms Path2.SharedIndexedGame.indexed_play_buchi_iff
+#check Path2.SharedIndexedGame.restrictStrategy_spec
+#print axioms Path2.SharedIndexedGame.restrictStrategy_spec
+#check Path2.SharedIndexedGame.restrictStrategy_valid
+#print axioms Path2.SharedIndexedGame.restrictStrategy_valid
+#check Path2.SharedIndexedGame.shared_win_implies_indexed_win
+#print axioms Path2.SharedIndexedGame.shared_win_implies_indexed_win
+#check Path2.SharedIndexedGame.extendStrategy_valid
+#print axioms Path2.SharedIndexedGame.extendStrategy_valid
+#check Path2.SharedIndexedGame.shared_play_mem
+#print axioms Path2.SharedIndexedGame.shared_play_mem
+#check Path2.SharedIndexedGame.indexed_win_implies_shared_win
+#print axioms Path2.SharedIndexedGame.indexed_win_implies_shared_win
+#check Path2.SharedIndexedGame.indexed_shared_win_iff
+#print axioms Path2.SharedIndexedGame.indexed_shared_win_iff
+#check Path2.SharedIndexedGame.indexed_win_iff_semantic
+#print axioms Path2.SharedIndexedGame.indexed_win_iff_semantic
+#check Path2.SharedIndexedGame.shared_initial_win_iff_accepts
+#print axioms Path2.SharedIndexedGame.shared_initial_win_iff_accepts
+#check Path2.WeakAcceptance.erase_initialOrigin
+#print axioms Path2.WeakAcceptance.erase_initialOrigin
+#check Path2.WeakAcceptance.compiled_weak_initial_iff_accepts
+#print axioms Path2.WeakAcceptance.compiled_weak_initial_iff_accepts
+#check Path2.WeakAcceptance.compiled_weak_initial_iff_models
+#print axioms Path2.WeakAcceptance.compiled_weak_initial_iff_models
+#check Path2.WeakAcceptance.atl_weak_initial_iff_models
+#print axioms Path2.WeakAcceptance.atl_weak_initial_iff_models
