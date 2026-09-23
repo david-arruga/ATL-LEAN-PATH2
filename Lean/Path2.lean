@@ -12,3 +12,5 @@ import Path2.OriginEnumeration
 import Path2.OriginSize
 import Path2.IndexedProgram
 import Path2.IndexedSupports
+import Path2.PreparedOrigin
+import Path2.OriginOccurrenceIndex

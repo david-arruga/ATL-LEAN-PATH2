@@ -436,3 +436,85 @@ import Path2
 #print axioms Path2.IndexedSupports.prepareAndQueryTimed_bound
 #check Path2.IndexedSupports.compiled_prepareAndQueryTimed_bound
 #print axioms Path2.IndexedSupports.compiled_prepareAndQueryTimed_bound
+
+-- Prepared origin construction and occurrence numbering.
+#check Path2.PreparedOrigin.absorb_constant
+#print axioms Path2.PreparedOrigin.absorb_constant
+#check Path2.PreparedOrigin.flatMap_weighted_cost
+#print axioms Path2.PreparedOrigin.flatMap_weighted_cost
+#check Path2.PreparedOrigin.flatMap_weighted_length
+#print axioms Path2.PreparedOrigin.flatMap_weighted_length
+#check Path2.PreparedOrigin.schemaAtomsTimed_value
+#print axioms Path2.PreparedOrigin.schemaAtomsTimed_value
+#check Path2.PreparedOrigin.schemaAtomsTimed_emit_bound
+#print axioms Path2.PreparedOrigin.schemaAtomsTimed_emit_bound
+#check Path2.PreparedOrigin.atomsTimed_value
+#print axioms Path2.PreparedOrigin.atomsTimed_value
+#check Path2.PreparedOrigin.atomsTimed_bound
+#print axioms Path2.PreparedOrigin.atomsTimed_bound
+#check Path2.PreparedOrigin.atomsTimed_length
+#print axioms Path2.PreparedOrigin.atomsTimed_length
+#check Path2.PreparedOrigin.choiceTimed_value
+#print axioms Path2.PreparedOrigin.choiceTimed_value
+#check Path2.PreparedOrigin.choiceTimed_bound
+#print axioms Path2.PreparedOrigin.choiceTimed_bound
+#check Path2.PreparedOrigin.atomBlockTimed_value
+#print axioms Path2.PreparedOrigin.atomBlockTimed_value
+#check Path2.PreparedOrigin.atomBlockTimed_bound
+#print axioms Path2.PreparedOrigin.atomBlockTimed_bound
+#check Path2.PreparedOrigin.supportBlockTimed_value
+#print axioms Path2.PreparedOrigin.supportBlockTimed_value
+#check Path2.PreparedOrigin.supportBlockTimed_bound
+#print axioms Path2.PreparedOrigin.supportBlockTimed_bound
+#check Path2.PreparedOrigin.stateBlockTimed_value
+#print axioms Path2.PreparedOrigin.stateBlockTimed_value
+#check Path2.PreparedOrigin.stateBlockTimed_bound
+#print axioms Path2.PreparedOrigin.stateBlockTimed_bound
+#check Path2.PreparedOrigin.stateFamilyTimed_length
+#print axioms Path2.PreparedOrigin.stateFamilyTimed_length
+#check Path2.PreparedOrigin.stateFamilyTimed_bound
+#print axioms Path2.PreparedOrigin.stateFamilyTimed_bound
+#check Path2.PreparedOrigin.familiesTimed_length
+#print axioms Path2.PreparedOrigin.familiesTimed_length
+#check Path2.PreparedOrigin.familiesTimed_bound
+#print axioms Path2.PreparedOrigin.familiesTimed_bound
+#check Path2.PreparedOrigin.verticesTimed_value
+#print axioms Path2.PreparedOrigin.verticesTimed_value
+#check Path2.PreparedOrigin.verticesTimed_bound
+#print axioms Path2.PreparedOrigin.verticesTimed_bound
+#check Path2.PreparedOrigin.compiled_verticesTimed_bound
+#print axioms Path2.PreparedOrigin.compiled_verticesTimed_bound
+#check Path2.PreparedOrigin.mem_verticesTimed_iff_valid
+#print axioms Path2.PreparedOrigin.mem_verticesTimed_iff_valid
+#check Path2.PreparedOrigin.successorPrepared_value
+#print axioms Path2.PreparedOrigin.successorPrepared_value
+#check Path2.PreparedOrigin.mem_successorPrepared_iff_edge
+#print axioms Path2.PreparedOrigin.mem_successorPrepared_iff_edge
+#check Path2.OriginOccurrenceIndex.numberFromTimed_erase
+#print axioms Path2.OriginOccurrenceIndex.numberFromTimed_erase
+#check Path2.OriginOccurrenceIndex.numberFromTimed_length
+#print axioms Path2.OriginOccurrenceIndex.numberFromTimed_length
+#check Path2.OriginOccurrenceIndex.numberFromTimed_cost
+#print axioms Path2.OriginOccurrenceIndex.numberFromTimed_cost
+#check Path2.OriginOccurrenceIndex.numberFromTimed_getElem
+#print axioms Path2.OriginOccurrenceIndex.numberFromTimed_getElem
+#check Path2.OriginOccurrenceIndex.address_bounds
+#print axioms Path2.OriginOccurrenceIndex.address_bounds
+#check Path2.OriginOccurrenceIndex.address_injective
+#print axioms Path2.OriginOccurrenceIndex.address_injective
+#check Path2.OriginOccurrenceIndex.address_disjoint
+#print axioms Path2.OriginOccurrenceIndex.address_disjoint
+#check Path2.OriginOccurrenceIndex.numberFromTimed_at
+#print axioms Path2.OriginOccurrenceIndex.numberFromTimed_at
+#check Path2.OriginOccurrenceIndex.numberedVerticesTimed_erase
+#print axioms Path2.OriginOccurrenceIndex.numberedVerticesTimed_erase
+#check Path2.OriginOccurrenceIndex.numberedVerticesTimed_at
+#print axioms Path2.OriginOccurrenceIndex.numberedVerticesTimed_at
+#check Path2.OriginOccurrenceIndex.numberedVerticesTimed_bound
+#print axioms Path2.OriginOccurrenceIndex.numberedVerticesTimed_bound
+#check Path2.OriginOccurrenceIndex.compiled_numberedVerticesTimed_bound
+#print axioms Path2.OriginOccurrenceIndex.compiled_numberedVerticesTimed_bound
+#check Path2.OriginOccurrenceIndex.one_le_moveVolume
+#print axioms Path2.OriginOccurrenceIndex.one_le_moveVolume
+#check Path2.OriginOccurrenceIndex.compiled_numberedVerticesTimed_linear
+#print axioms Path2.OriginOccurrenceIndex.compiled_numberedVerticesTimed_linear
