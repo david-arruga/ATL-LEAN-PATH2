@@ -518,3 +518,107 @@ import Path2
 #print axioms Path2.OriginOccurrenceIndex.one_le_moveVolume
 #check Path2.OriginOccurrenceIndex.compiled_numberedVerticesTimed_linear
 #print axioms Path2.OriginOccurrenceIndex.compiled_numberedVerticesTimed_linear
+#check Path2.LocalUnique.mem_unique
+#print axioms Path2.LocalUnique.mem_unique
+#check Path2.LocalUnique.unique_nodup
+#print axioms Path2.LocalUnique.unique_nodup
+#check Path2.LocalUnique.unique_length_le
+#print axioms Path2.LocalUnique.unique_length_le
+#check Path2.LocalUnique.uniqueTimed_value
+#print axioms Path2.LocalUnique.uniqueTimed_value
+#check Path2.LocalUnique.uniqueTimed_bound
+#print axioms Path2.LocalUnique.uniqueTimed_bound
+#check Path2.LocalUnique.uniqueTimed_bounded_length
+#print axioms Path2.LocalUnique.uniqueTimed_bounded_length
+#check Path2.LocalUnique.nodup_map_of_injective
+#print axioms Path2.LocalUnique.nodup_map_of_injective
+#check Path2.LocalUnique.nodup_flatMap_of_tag
+#print axioms Path2.LocalUnique.nodup_flatMap_of_tag
+#check Path2.OriginCanonical.supports_length_le
+#print axioms Path2.OriginCanonical.supports_length_le
+#check Path2.OriginCanonical.atoms_length_le
+#print axioms Path2.OriginCanonical.atoms_length_le
+#check Path2.OriginCanonical.mem_supportBlock
+#print axioms Path2.OriginCanonical.mem_supportBlock
+#check Path2.OriginCanonical.mem_stateBlock
+#print axioms Path2.OriginCanonical.mem_stateBlock
+#check Path2.OriginCanonical.mem_vertices
+#print axioms Path2.OriginCanonical.mem_vertices
+#check Path2.OriginCanonical.mem_vertices_iff_valid
+#print axioms Path2.OriginCanonical.mem_vertices_iff_valid
+#check Path2.OriginCanonical.choice_tags
+#print axioms Path2.OriginCanonical.choice_tags
+#check Path2.OriginCanonical.atomBlock_tags
+#print axioms Path2.OriginCanonical.atomBlock_tags
+#check Path2.OriginCanonical.supportBlock_tags
+#print axioms Path2.OriginCanonical.supportBlock_tags
+#check Path2.OriginCanonical.stateBlock_tag
+#print axioms Path2.OriginCanonical.stateBlock_tag
+#check Path2.OriginCanonical.choiceVertices_nodup
+#print axioms Path2.OriginCanonical.choiceVertices_nodup
+#check Path2.OriginCanonical.atomBlock_nodup
+#print axioms Path2.OriginCanonical.atomBlock_nodup
+#check Path2.OriginCanonical.supportBlock_nodup
+#print axioms Path2.OriginCanonical.supportBlock_nodup
+#check Path2.OriginCanonical.stateBlock_nodup
+#print axioms Path2.OriginCanonical.stateBlock_nodup
+#check Path2.OriginCanonical.programStateList_nodup
+#print axioms Path2.OriginCanonical.programStateList_nodup
+#check Path2.OriginCanonical.stateFamily_nodup
+#print axioms Path2.OriginCanonical.stateFamily_nodup
+#check Path2.OriginCanonical.vertices_nodup
+#print axioms Path2.OriginCanonical.vertices_nodup
+#check Path2.OriginCanonical.successors_closed
+#print axioms Path2.OriginCanonical.successors_closed
+#check Path2.OriginCanonical.mem_edges_iff
+#print axioms Path2.OriginCanonical.mem_edges_iff
+#check Path2.CanonicalConstruction.supportBlockTimed_value
+#print axioms Path2.CanonicalConstruction.supportBlockTimed_value
+#check Path2.CanonicalConstruction.supportBlockTimed_length
+#print axioms Path2.CanonicalConstruction.supportBlockTimed_length
+#check Path2.CanonicalConstruction.supportBlockTimed_bound
+#print axioms Path2.CanonicalConstruction.supportBlockTimed_bound
+#check Path2.CanonicalConstruction.stateBlockTimed_value
+#print axioms Path2.CanonicalConstruction.stateBlockTimed_value
+#check Path2.CanonicalConstruction.stateBlockTimed_length
+#print axioms Path2.CanonicalConstruction.stateBlockTimed_length
+#check Path2.CanonicalConstruction.stateBlockTimed_bound
+#print axioms Path2.CanonicalConstruction.stateBlockTimed_bound
+#check Path2.CanonicalConstruction.familyTimed_length
+#print axioms Path2.CanonicalConstruction.familyTimed_length
+#check Path2.CanonicalConstruction.familyTimed_bound
+#print axioms Path2.CanonicalConstruction.familyTimed_bound
+#check Path2.CanonicalConstruction.familiesTimed_length
+#print axioms Path2.CanonicalConstruction.familiesTimed_length
+#check Path2.CanonicalConstruction.familiesTimed_bound
+#print axioms Path2.CanonicalConstruction.familiesTimed_bound
+#check Path2.CanonicalConstruction.verticesTimed_value
+#print axioms Path2.CanonicalConstruction.verticesTimed_value
+#check Path2.CanonicalConstruction.verticesTimed_length
+#print axioms Path2.CanonicalConstruction.verticesTimed_length
+#check Path2.CanonicalConstruction.verticesTimed_bound
+#print axioms Path2.CanonicalConstruction.verticesTimed_bound
+#check Path2.CanonicalConstruction.compiled_verticesTimed_linear
+#print axioms Path2.CanonicalConstruction.compiled_verticesTimed_linear
+#check Path2.CanonicalIndex.decode_injective
+#print axioms Path2.CanonicalIndex.decode_injective
+#check Path2.CanonicalIndex.decode_surjective
+#print axioms Path2.CanonicalIndex.decode_surjective
+#check Path2.CanonicalIndex.decode_bijective
+#print axioms Path2.CanonicalIndex.decode_bijective
+#check Path2.CanonicalIndex.edge_destination_unique
+#print axioms Path2.CanonicalIndex.edge_destination_unique
+#check Path2.CanonicalIndex.numberedVerticesTimed_erase
+#print axioms Path2.CanonicalIndex.numberedVerticesTimed_erase
+#check Path2.CanonicalIndex.numberedVerticesTimed_bound
+#print axioms Path2.CanonicalIndex.numberedVerticesTimed_bound
+#check Path2.CanonicalIndex.compiled_numberedVerticesTimed_linear
+#print axioms Path2.CanonicalIndex.compiled_numberedVerticesTimed_linear
+#check Path2.CanonicalIndex.programSlot_lt
+#print axioms Path2.CanonicalIndex.programSlot_lt
+#check Path2.CanonicalIndex.programSlot_injective
+#print axioms Path2.CanonicalIndex.programSlot_injective
+#check Path2.CanonicalIndex.blockSlot_lt
+#print axioms Path2.CanonicalIndex.blockSlot_lt
+#check Path2.CanonicalIndex.blockSlot_injective
+#print axioms Path2.CanonicalIndex.blockSlot_injective

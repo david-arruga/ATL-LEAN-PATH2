@@ -14,3 +14,7 @@ import Path2.IndexedProgram
 import Path2.IndexedSupports
 import Path2.PreparedOrigin
 import Path2.OriginOccurrenceIndex
+import Path2.LocalUnique
+import Path2.OriginCanonical
+import Path2.CanonicalConstruction
+import Path2.CanonicalIndex
