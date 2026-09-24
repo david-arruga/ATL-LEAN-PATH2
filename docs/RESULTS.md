@@ -1,10 +1,10 @@
 # PATH2 selected Lean layer — checked status
 
-Checked source: `955840bbf6a7a57a0c103c4e0707446ec90fdd1a`.
-[CI run 36003835331](https://github.com/david-arruga/ATL-LEAN-PATH2/actions/runs/36003835331) succeeded with Lean 4.33.1 and PATH1 fixed at
+Checked source: `d615b8cd2ab6722c95abb32e86e604cf7d8740ad`.
+[CI run 36010161230](https://github.com/david-arruga/ATL-LEAN-PATH2/actions/runs/36010161230) succeeded with Lean 4.33.1 and PATH1 fixed at
 `38522f90a0b2c1115db61d56809e2e57ec133aeb`.
 Both `lake build Path2` and `lake env lean Lean/Verification/M1.lean` exited 0.
-The verifier accepted exactly **387 selected declarations**, all within
+The verifier accepted exactly **416 selected declarations**, all within
 `propext`, `Classical.choice`, and `Quot.sound`. This is a selected audit, not
 an inventory of every theorem in the dependency closure.
 
@@ -522,7 +522,7 @@ dense conversion are outside this entry point's counter.
 
 ## Constructed rank and vertex metadata arrays
 
-All **22 new theorem declarations** are selected across `IndexedRank` and
+All **22 rank/metadata theorem declarations** remain selected across `IndexedRank` and
 `OriginMetadata`. The executable code computes the existing semantic ranks;
 it does not change the rank function, priorities, graph or weak objective.
 
@@ -589,19 +589,87 @@ fixed-word model; rank bit sizes for arbitrary shared Programs are not bounded
 by this module. Backend array allocation/copy-on-write and the list-to-array
 primitive price remain explicit representation obligations.
 
+## Computed cap and constructed indexed weak game
+
+All **29 new theorem declarations** are selected: eight in `RankCap`, four in
+`CappedOrigin`, two in `GameTransport`, fourteen in `ConstructedWeakGame`, and
+the new metadata assembly cost theorem. Previous selected statements remain
+selected and checked.
+
+`RankCap.scanTimed` reads the actual rank array in allocation order and takes
+the maximum. Its bound is the cached `Program.store.next`, not a recomputed
+list length. The returned number bounds every signed program-state rank and
+is below any common upper bound on those ranks. For `compileInput f`, the
+computed cap is therefore at most `N+1`. It can be smaller, including zero;
+the existing weak-objective equivalence applies to every sufficient cap.
+
+The exact scan counter is `1+(m.read+8)*R`, where `R=p.store.next`. The semantic
+rank and formula denotations are proof-only; array cells supply runtime values.
+
+`OriginMetadata.assembleTimed` separates metadata packing from preparation of
+its inputs. The old `prepareTimed` still computes those inputs, returns the
+same owner/priority values and satisfies its unchanged cost statements.
+`CappedOrigin.prepareTimed` uses this assembly helper to prepare adjacency
+once, prepare the rank table once, compute its cap, then build metadata using
+that same table. No cap, completed graph or completed rank table is supplied
+to the new entry point. Returned proof fields certify rank coverage, exact
+edge correspondence and totality of stored rows and are erased at runtime.
+
+The exact extra counter over the previous metadata constructor, evaluated
+with the computed cap, is
+
+```
+3 + (m.read+8)*R.
+```
+
+Since `R <= 2*N` and `T >= 1`, the combined constructor still has an `O(N*T)`
+counter under fixed explicit primitive prices. At unit prices its conservative
+bound is **`325+28417*N*T`**. This includes the cap computation and every earlier
+vertex, directory, edge, adjacency, rank and metadata construction stage.
+Program compilation and CGS/input conversion remain outside this entry point.
+Array/list-to-array prices, fixed-word arithmetic and backend representation
+obligations are unchanged. This is not a machine-time measurement.
+
+`ConstructedWeakGame` defines an arena on `Fin vertexCount` using actual
+metadata reads for ownership and actual outgoing-row membership for edges.
+Its weak winning objective uses the stored priorities. Totality comes from the
+constructed rows. A proof-only decoder bijects these indices with the valid
+origin vertices, preserves owners/edges/priorities, and transports the winning
+objective on every play. Priorities are nondecreasing along stored edges using
+the returned cap certificate.
+
+`GameTransport` proves both directions of positional Accept winning-region
+transport along a bijection preserving ownership, edges and the play objective.
+Its inverse and transported strategies occur only in proofs/specifications;
+neither semantic list decoding nor choice supplies runtime successor indices.
+No new determinacy assumption or model-checking-result hypothesis is added.
+Reject/history-strategy transport is not a new claim of this block.
+
+The actual initial index is computed from the retained state directory, with
+counter `directory.key+directory.read+9` (`11` at unit prices). This separate
+constant-priced query is not included in the constructor bound above.
+Its decoder is exactly the semantic initial origin vertex. The new theorem
+`ConstructedWeakGame.initial_win_iff_accepts` identifies indexed initial
+victory with acceptance by the operational ACG Program. The coded-input
+theorem `compiled_initial_win_iff_models` identifies it with ATL satisfaction.
+The explicit theorem `prepared_initial_win_iff_models` applies this to the
+actual `CappedOrigin.prepareTimed` result: the constructor supplies every
+bundle certificate, and no externally prepared graph or cap is a hypothesis.
+The executable array game and its initial winning characterization are now
+connected. The logical bridge still reuses the earlier verified semantic
+chain; it does not execute PATH1's solver as the PATH2 decision algorithm.
+
 ## Remaining obligations
 
-Construct the concrete indexed weak-game interface and transport the semantic
-winning characterization through the actual arrays. Produce a sufficient cap
-with a counted computation, then implement/prove weak solving and its required
-predecessor, queue/counter or component data. The semantic vertex-list decoder
-must stay proof-only. Justify dense conversion and backend prices, then compose
-compiler/input preparation, graph construction and solving into one actual
-`O(L+NT)` execution.
+Implement and prove the weak-game solver over these arrays, including its
+predecessor, queue/counter or component data and total cost. Keep semantic
+decoding/inverses confined to proofs. Justify dense CGS conversion and backend
+primitive prices, and compose compiler/input preparation, constructed game,
+initial lookup and solving into one actual `O(L+NT)` execution.
 
-Rank and owner/priority preparation/access are now checked. Full executable
-weak-game construction, whole-execution cost and full written M1 flags remain
-false. Manuscript v0.02 is unchanged.
+The counted sufficient-cap and concrete indexed Accept-winning connection
+are now checked. Full written M1, its reduced manuscript presentation and the
+whole-execution certificate remain open. Manuscript v0.02 is unchanged.
 
-See the [checkpoint](CHECKPOINT_2026_09_24_METADATA.md) and
-[retained audit](evidence/metadata-ci/audit.json).
+See the [checkpoint](CHECKPOINT_2026_09_24_CAPPED_GAME.md) and
+[retained audit](evidence/capped-game-ci/audit.json).

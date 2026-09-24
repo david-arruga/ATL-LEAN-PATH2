@@ -14,9 +14,10 @@ explicit, fixed-agent contract; that cost target is not yet a checked result.
 ## Current checked result
 
 **ATL satisfaction at the CGS initial state is equivalent to Accept winning
-the compiled origin weak game.** The theorem is
-`Path2.WeakAcceptance.atl_weak_initial_iff_models`.
-There are also coded-input and ACG-acceptance versions.
+the actual constructed indexed weak game.** The theorem
+`Path2.ConstructedWeakGame.prepared_initial_win_iff_models` applies directly
+to the constructor result, including its computed sufficient cap. There are
+also semantic-origin and operational ACG-acceptance versions.
 
 The actual origin graph now has an exact finite enumeration. Its generated
 lists satisfy `vertices.length <= 92*N*T + 2` and
@@ -81,13 +82,22 @@ Each record equals the original owner and weak priority. Priorities remain
 bounded and nondecreasing on stored edges under the established cap condition.
 Direct metadata queries have counter `read+1`; the complete constructor's
 conservative unit-price bound is `322+28399*N*T`. Array and list-to-array
-primitive prices stay explicit. Program and cap are supplied inputs. Counted
-cap preparation, indexed weak-game transport/solving, dense-state conversion
-and backend prices remain open.
+primitive prices stay explicit.
 
-The selected layer is Lean-checked on commit `955840bbf6a7a57a0c103c4e0707446ec90fdd1a`.
-[CI run 36003835331](https://github.com/david-arruga/ATL-LEAN-PATH2/actions/runs/36003835331) built `Path2` with Lean 4.33.1 and inspected
-**387 selected declarations**. Every selected report stayed within
+The new constructor computes its own sufficient cap by scanning the rank
+array once, then reuses that same table for metadata. Its combined counter
+has conservative unit-price bound `325+28417*N*T`. The actual indexed weak
+game now uses the constructed rows and metadata, with a proved semantic
+bijection and both directions of positional Accept winning transport. Its
+directory-computed initial index is winning exactly when the operational ACG
+accepts, hence exactly when a compiled ATL input holds. Semantic decoding and
+inverse choice are confined to proofs. Initial lookup has a separate fixed
+counter `directory.key+directory.read+9`. Program/input preparation, dense
+conversion, backend prices and verified weak solving remain open.
+
+The selected layer is Lean-checked on commit `d615b8cd2ab6722c95abb32e86e604cf7d8740ad`.
+[CI run 36010161230](https://github.com/david-arruga/ATL-LEAN-PATH2/actions/runs/36010161230) built `Path2` with Lean 4.33.1 and inspected
+**416 selected declarations**. Every selected report stayed within
 `propext`, `Classical.choice`, and `Quot.sound`.
 
 The chain combines compiler rank/descent, the concrete origin arena, global
@@ -102,13 +112,13 @@ The semantic proof reuses PATH1's verified solver characterization as a
 logical lemma. It does not execute that solver or claim its cost as the PATH2
 target. Exact coverage, successor correspondence, finiteness and linear
 output bounds are checked for the implemented origin presentation, including
-silent atoms and surrender/totalization edges. Concrete indexed weak-game transport,
-weak solving and the whole-execution cost certificate remain open. The full
+silent atoms and surrender/totalization edges. Weak solving and the
+whole-execution cost certificate remain open. The full
 written M1 flag remains unset pending explicit reconciliation with the reduced
 manuscript presentation; its numerical constants are not claimed here.
 
 See the [statement inventory](docs/RESULTS.md),
-[current checkpoint](docs/CHECKPOINT_2026_09_24_METADATA.md),
+[current checkpoint](docs/CHECKPOINT_2026_09_24_CAPPED_GAME.md),
 [module map](docs/MODULE_MAP.md), and
 [original repository/CI setup](docs/REPOSITORY_SETUP.md).
 Earlier dated checkpoints describe historical states.
@@ -143,10 +153,10 @@ checking and model-checker experiments.
 
 ## Layout
 
-`Lean/Path2/` contains thirty-one proof modules; `Lean/Verification/M1.lean` is the
+`Lean/Path2/` contains thirty-five proof modules; `Lean/Verification/M1.lean` is the
 inspection entry; `scripts/` contains the evidence helper; `docs/` records
 statements and retained evidence; `provenance/` records fixed source identities.
 The workflow is `.github/workflows/m1-verification.yml`.
 
-Package checkpoint: 0.0.16. The academic LaTeX/PDF remains manuscript v0.02;
+Package checkpoint: 0.0.17. The academic LaTeX/PDF remains manuscript v0.02;
 this Lean checkpoint is not a manuscript revision.

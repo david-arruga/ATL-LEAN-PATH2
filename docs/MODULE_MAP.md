@@ -1,9 +1,9 @@
 # Module map
 
 Physical source root: `Lean/`. Logical library target: `Path2`.
-The aggregate `Lean/Path2.lean` imports all thirty-one proof modules below.
+The aggregate `Lean/Path2.lean` imports all thirty-five proof modules below.
 `Lean/Verification/M1.lean` imports `Path2` and issues signatures and the
-387 selected axiom queries; it is an inspection entry, not a proof module.
+416 selected axiom queries; it is an inspection entry, not a proof module.
 
 | Module | Direct proof imports | Role |
 | --- | --- | --- |
@@ -36,9 +36,12 @@ The aggregate `Lean/Path2.lean` imports all thirty-one proof modules below.
 | `Path2.OriginIndexedEdges` | `Path2.OriginEdgeTargets` | Complete numerical edge-list emission, exact edge correspondence, bounded endpoints and composed linear counter |
 | `Path2.IndexedAdjacency` | `Path2.PositionDirectory` | Actual array-of-lists allocation and pair scan; exact membership, bounded destinations and direct-query counters |
 | `Path2.OriginAdjacency` | `Path2.IndexedAdjacency`, `Path2.OriginIndexedEdges` | Composed origin adjacency, cached size, original-edge equivalence, bounded/total rows and linear preparation counter |
-
 | `Path2.IndexedRank` | `Path2.IndexedProgram`, `Path2.ProgramRank` | Actual row-based rank/acceptance array, exact semantic values, linear preparation and direct-query counters |
 | `Path2.OriginMetadata` | `Path2.IndexedRank`, `Path2.OriginAdjacency`, `Path2.OriginWeakGame` | Combined indexed owner/priority preparation, same weak priorities, nondecrease on stored edges and linear counter |
+| `Path2.RankCap` | `Path2.OriginMetadata` | Counted scan of cached ranks, least upper-bound property, sufficient compiled cap |
+| `Path2.CappedOrigin` | `Path2.RankCap` | Single combined construction with computed cap, retained edge/totality certificates and linear counter |
+| `Path2.GameTransport` | `Path2.OriginWeakGame` | Proof-only two-way positional Accept winning transport through owner/edge/objective-preserving bijections |
+| `Path2.ConstructedWeakGame` | `Path2.CappedOrigin`, `Path2.GameTransport`, `Path2.WeakAcceptance` | Actual array weak game, semantic bijection, direct initial index and winning iff ACG acceptance / ATL satisfaction |
 
 PATH1 is imported at the fixed commit in `VERSION.json`; no local stub or
 second source copy is supplied. Source modules import the actual upstream
@@ -124,5 +127,18 @@ cap implies nondecrease along stored rows. The same computation's counter
 includes rank preparation, every metadata record and list-to-array packing.
 Program and cap are inputs, and the packing primitive has an explicit
 per-cell price. No executable formula reconstruction or semantic vertex-list
-decoder is used for metadata. Sufficient-cap computation and concrete indexed
-weak-game/strategy transport remain open before verified weak solving.
+decoder is used for metadata. The subsequent `RankCap`, `CappedOrigin` and `ConstructedWeakGame` modules
+now close sufficient-cap computation and positional Accept transport.
+Verified weak solving remains open.
+
+
+`OriginMetadata.assembleTimed` exposes metadata assembly for reuse, keeping the
+old constructor interface and cost statements. `CappedOrigin` prepares its
+adjacency and rank table once, scans the latter through `RankCap`, and reuses
+it to assemble metadata at the computed cap. Stored certificates are proved
+from these computations and erase. `ConstructedWeakGame` defines the finite
+arena/objective from actual array queries. Its semantic decoder and the
+inverse used by `GameTransport` are proof-only. Runtime initial indexing uses
+the existing state directory, with its own fixed counter. The new winning
+characterization applies directly to the constructor result; no solver is
+implemented or priced by these modules.
