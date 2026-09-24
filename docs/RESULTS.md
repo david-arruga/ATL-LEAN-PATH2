@@ -1,10 +1,10 @@
 # PATH2 selected Lean layer — checked status
 
-Checked source: `7588660a86d80b3f30555c7933bddbeb9fb15ff6`.
-[CI run 35988579147](https://github.com/david-arruga/ATL-LEAN-PATH2/actions/runs/35988579147) succeeded with Lean 4.33.1 and PATH1 fixed at
+Checked source: `e41a8639deb1e0a686710967e4a020c18ab52389`.
+[CI run 35997119598](https://github.com/david-arruga/ATL-LEAN-PATH2/actions/runs/35997119598) succeeded with Lean 4.33.1 and PATH1 fixed at
 `38522f90a0b2c1115db61d56809e2e57ec133aeb`.
 Both `lake build Path2` and `lake env lean Lean/Verification/M1.lean` exited 0.
-The verifier accepted exactly **341 selected declarations**, all within
+The verifier accepted exactly **365 selected declarations**, all within
 `propext`, `Classical.choice`, and `Quot.sound`. This is a selected audit, not
 an inventory of every theorem in the dependency closure.
 
@@ -58,7 +58,7 @@ is listed, and every valid vertex has a successor.
 Let `Q = (programStateList p).length`, `N = inputNodeCount f`,
 `d_s = jointMoveCount C s` and `T = moveVolume C E = sum_s d_s`.
 The proved bounds count repeated entries, and thus also bound distinct graph
-elements. These reference lists can contain duplicates. The canonical enumeration below is separately proved duplicate-free; complete indexed adjacency remains open.
+elements. These reference lists can contain duplicates. The canonical enumeration below is separately proved duplicate-free; the constructed adjacency layer is described below.
 
 | Quantity | Proved upper bound |
 | --- | --- |
@@ -396,7 +396,7 @@ CGS data are not included in this entry point's counter.
 
 ## Complete indexed edge-list construction
 
-All **35 new theorem declarations** are selected across `OriginEdgeMass`,
+All **35 edge-list theorem declarations** remain selected across `OriginEdgeMass`,
 `OriginEdgeTargets` and `OriginIndexedEdges`.
 
 `OriginIndexedEdges.prepareTimed` constructs the canonical vertex list and
@@ -416,8 +416,9 @@ in the correctness statements are proof-only; the emitter executes no search.
 numeric edge list and the original `OriginArena.Edge` relation interpreted
 through the returned vertex list. `prepareTimed_endpoints` proves both
 addresses are in range. The canonical vertex list is unchanged. The edge
-list is not yet grouped into outgoing rows, and no edge-list Nodup claim is
-needed for this extensional correspondence.
+list returned by that entry point is ungrouped; the adjacency layer below
+groups it into outgoing rows. No edge-list Nodup claim is needed for this
+extensional correspondence.
 
 Let `u=key+write+6`, `w=tag+20`, `A=reserveCell+push+19`,
 `Dparent=OriginParentOffsets.blockBudget(c.preparation,c.tag)`, and
@@ -451,14 +452,89 @@ fixed primitive prices remain part of the executable contract. Compiler
 execution, supplied CGS-data preparation, conversion, adjacency assembly and
 solving are outside this entry point's counter.
 
+## Constructed outgoing adjacency arrays
+
+All **24 new theorem declarations** are selected across `IndexedAdjacency`
+and `OriginAdjacency`.
+
+`IndexedAdjacency.prepareTimed` initializes an `Array (List Nat)` with one
+empty row per vertex and scans the input edge pairs once. For each pair it
+reads the source row, prepends the destination and writes the updated row.
+Source-bound proofs erase; no runtime vertex search, membership scan or row
+append runs. Rows use reverse insertion order and can retain repeated targets.
+
+The generic scan proves membership preservation from any starting rows. With
+empty initial rows, row membership is equivalent to membership of the exact
+source/destination pair in the supplied list. Valid input destinations imply
+bounded output destinations. A row query performs one array read and returns
+the stored list; it does not traverse or copy that list in the source model.
+
+`OriginAdjacency.prepareTimed` calls the already verified indexed edge-list
+preparation once. It counts that computation's returned vertices, uses the
+count to initialize the adjacency array, and scans the actual emitted pairs.
+It retains the state-directory bundle, the computed vertex count and the
+outgoing adjacency array. No externally preassembled graph is an input.
+
+The composed proofs establish:
+
+- the same canonical vertex list and exactly one array cell per vertex;
+- row membership iff the original `OriginArena.Edge` relation under the
+  retained vertex-list interpretation;
+- every stored target is below the cached vertex count;
+- every vertex has at least one successor in its actual stored row;
+- the same edge correspondence for the direct row-query result.
+
+Let `V` be the actual vertex-list length and `M` the actual numerical edge-list
+length, `I=a.initCell` and `U=a.read+a.write+8`. The generic constructor's exact
+counter is `3+I*V+U*M`; row-query counter is `a.read+1`. These are explicit
+source-operation charges. Backend allocation, list-reference handling,
+array uniqueness/copy-on-write and machine bit costs remain representation
+obligations.
+
+For composition, the new proof bounds the existing numerical edge-list length
+by `110*Q*T+4`, hence `440*N*T+4`. This conservative estimate follows from at
+most twice the reference successor weight per parent record. It does not
+change the edge emitter or enlarge its output. The earlier `220*N*T+2`
+theorem continues to apply to its original reference enumeration.
+
+Write `u=directory.key+directory.write+6`, `w=tag+20`,
+`A=reserveCell+push+19`, `B=OriginIndexedEdges.edgeBudget(c)` and
+`Dedge=OriginIndexedEdges.blockBudget(c)`. Then
+
+```
+Dadj = Dedge+23*(I+3)+110*U
+cost <= 47+2*u+2*w+2*B+2*I+4*U + A*R + (5+Dadj*Q)*T
+     <= 47+2*u+2*w+2*B+2*I+4*U + (2*A+5+4*Dadj)*N*T.
+```
+
+Here `R=p.store.next`, `Q=(programStateList p).length=2*R`,
+`N=inputNodeCount f`, and `T=moveVolume C E`. The added work above the preceding
+edge-list preparation is exactly `7+(I+3)*V+U*M`: it includes the counted
+vertex-length pass, allocation and every inserted edge.
+
+At unit primitive prices, `I=1`, `U=10`, `Dedge=5194`, `Dadj=6386`;
+the composed bound is **`255+25591*N*T`** and the row-query counter is `2`.
+The larger constant charges the added work while preserving `O(N*T)`.
+It is not a measured runtime or a completed model-checker complexity result.
+The executable contract remains `CGS P Agt (Fin n)` with a supplied complete
+listing and fixed explicit primitive prices. Compiler/input preparation and
+dense conversion are outside this entry point's counter.
+
 ## Remaining obligations
 
-Group the emitted pairs into outgoing adjacency rows with a counted linear
-pass and prove membership correspondence for that actual array representation.
-Then complete indexed weak-game transport and solver correctness/cost, justify
-dense CGS conversion and backend primitive prices, and compose one actual
-`O(L+NT)` execution. Full indexed graph construction, whole-execution cost and
-full written M1 flags remain false. Manuscript v0.02 is unchanged.
+Construct directly accessible vertex-owner/priority metadata and transport
+the origin weak-game objective to this actual indexed representation. Account
+for preparation of cached program-rank/acceptance data used by those fields.
+The existing semantic `programRank` reconstructs `programLabel`; its direct
+use per emitted vertex has no constant-cost certificate here. Then
+implement and prove weak solving, including its queue/counter data and total
+cost. Justify dense CGS conversion and backend primitive prices, and compose
+compiler/input preparation, adjacency construction and solving into one actual
+`O(L+NT)` execution.
 
-See the [checkpoint](CHECKPOINT_2026_09_24_INDEXED_EDGES.md) and
-[retained audit](evidence/indexed-edges-ci/audit.json).
+The adjacency relation is now constructed and checked. Full executable
+weak-game construction, whole-execution cost and full written M1 flags remain
+false. Manuscript v0.02 is unchanged.
+
+See the [checkpoint](CHECKPOINT_2026_09_24_ADJACENCY.md) and
+[retained audit](evidence/adjacency-ci/audit.json).
