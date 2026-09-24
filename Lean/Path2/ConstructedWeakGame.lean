@@ -148,4 +148,16 @@ theorem compiled_initial_win_iff_models (f : Input P (CoalitionCode Agt))
       models C C.s0 (inputMeaning decodeCoal f) :=
   (initial_win_iff_accepts C (compileInput f) b hletter).trans (boolean_input_accepts_iff f C)
 
+/-- Actual constructor result: no supplied cap, rank table, graph or winning
+certificate appears as a hypothesis. Input representation/labeling is explicit. -/
+theorem prepared_initial_win_iff_models (c : OriginEdgeTargets.Prices) (a : IndexedAdjacency.Prices)
+    (m : IndexedProgram.ArrayPrices) (copyCell : Nat) (f : Input P (CoalitionCode Agt))
+    (E : Listing C) (letter : Fin n → P → Bool)
+    (hletter : ∀ s a, letter s a = true ↔ C.labeling s a) :
+    let b := (CappedOrigin.prepareTimed C (compileInput f) c a m copyCell E letter).1
+    WinningRegionAcc (game C (compileInput f) b) (initial C (compileInput f) b) ↔
+      models C C.s0 (inputMeaning decodeCoal f) :=
+  compiled_initial_win_iff_models C f
+    (CappedOrigin.prepareTimed C (compileInput f) c a m copyCell E letter).1 hletter
+
 end Path2.ConstructedWeakGame

@@ -1078,3 +1078,6 @@ import Path2
 
 #check Path2.ConstructedWeakGame.compiled_initial_win_iff_models
 #print axioms Path2.ConstructedWeakGame.compiled_initial_win_iff_models
+
+#check Path2.ConstructedWeakGame.prepared_initial_win_iff_models
+#print axioms Path2.ConstructedWeakGame.prepared_initial_win_iff_models

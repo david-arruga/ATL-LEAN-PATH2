@@ -413,5 +413,6 @@
   "Path2.ConstructedWeakGame.initial_decode",
   "Path2.ConstructedWeakGame.initialTimed_cost",
   "Path2.ConstructedWeakGame.initial_win_iff_accepts",
-  "Path2.ConstructedWeakGame.compiled_initial_win_iff_models"
+  "Path2.ConstructedWeakGame.compiled_initial_win_iff_models",
+  "Path2.ConstructedWeakGame.prepared_initial_win_iff_models"
 ]
