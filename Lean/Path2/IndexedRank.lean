@@ -142,7 +142,7 @@ theorem query_spec {coal : CC → Agt → Prop} {p : Program P CC}
   rw [Array.getElem?_eq_getElem (by rw [t.size_ok]; exact q.1.isLt)] at h
   simp only [Option.getD_some] at h
   simp only [query, h, ofForm, programLabel, storeLabel, stateRef, signedLabel]
-  cases q.2 <;> simp only [Bool.false_eq_true, Bool.true_eq_true, ↓reduceIte, rank_negate]
+  by_cases hb : q.2 = true <;> simp only [hb, ↓reduceIte, rank_negate]
 
 def queryTimed {coal : CC → Agt → Prop} {p : Program P CC}
     (c : IndexedProgram.ArrayPrices) (t : Table coal p) (q : ProgramState p) :
