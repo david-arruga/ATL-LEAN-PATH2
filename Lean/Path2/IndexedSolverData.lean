@@ -155,7 +155,7 @@ theorem scanTimed_bounded {n : Nat} (p q : Prices) (d : Rows n) (hd : Bounded d)
 theorem scanTimed_cost {n : Nat} (p q : Prices) (d : Rows n) (hd : Bounded d)
     (k : Nat) (hk : k ≤ n) :
     (scanTimed p q d hd k hk).2 = 2 + (p.initCell + q.initCell) * n +
-      rowUnit p q * k + arcUnit p * IndexedRowMass.prefix d k := by
+      rowUnit p q * k + arcUnit p * IndexedRowMass.prefixMass d k := by
   induction k with
   | zero => simp [scanTimed, IndexedRowMass.prefix_zero]
   | succ k ih =>

@@ -8,16 +8,16 @@ open IndexedAdjacency
 
 def mass {n : Nat} (d : Rows n) : Nat := ∑ i : Fin n, (read d i).length
 
-def prefix {n : Nat} (d : Rows n) (k : Nat) : Nat :=
+def prefixMass {n : Nat} (d : Rows n) (k : Nat) : Nat :=
   ∑ i : Fin n, if i.val < k then (read d i).length else 0
 
-theorem prefix_zero {n : Nat} (d : Rows n) : prefix d 0 = 0 := by simp [prefix]
+theorem prefix_zero {n : Nat} (d : Rows n) : prefixMass d 0 = 0 := by simp [prefixMass]
 
-theorem prefix_full {n : Nat} (d : Rows n) : prefix d n = mass d := by
-  simp [prefix, mass]
+theorem prefix_full {n : Nat} (d : Rows n) : prefixMass d n = mass d := by
+  simp [prefixMass, mass]
 
 theorem prefix_succ {n : Nat} (d : Rows n) (k : Nat) (hk : k < n) :
-    prefix d (k + 1) = prefix d k + (read d ⟨k, hk⟩).length := by
+    prefixMass d (k + 1) = prefixMass d k + (read d ⟨k, hk⟩).length := by
   have h : ∀ i : Fin n,
       (if i.val < k + 1 then (read d i).length else 0) =
       (if i.val < k then (read d i).length else 0) +
@@ -29,7 +29,7 @@ theorem prefix_succ {n : Nat} (d : Rows n) (k : Nat) (hk : k < n) :
       by_cases hi : i.val < k
       · simp [he, hi, show i.val < k + 1 by omega]
       · simp [he, hi, show ¬ i.val < k + 1 by omega]
-  simp only [prefix, h, Finset.sum_add_distrib]
+  simp only [prefixMass, h, Finset.sum_add_distrib]
   simp
 
 theorem mass_empty (n : Nat) : mass (empty n) = 0 := by simp [mass, read_empty]
@@ -51,7 +51,11 @@ theorem scanTimed_mass {n : Nat} (c : Prices) (d : Rows n)
   induction es generalizing d with
   | nil => simp [scanTimed]
   | cons e es ih =>
-      simp only [scanTimed, ih, mass_push, List.length_cons]
+      let i : Fin n := ⟨e.1, h e (by simp)⟩
+      have ht : Fits n es := fun a ha => h a (by simp [ha])
+      have hc := ih (push d i e.2) ht
+      change mass (scanTimed c (push d i e.2) es ht).1 = _
+      rw [hc, mass_push, List.length_cons]
       omega
 
 theorem prepareTimed_mass (c : Prices) (n : Nat) (es : List (Nat × Nat)) (h : Fits n es) :
