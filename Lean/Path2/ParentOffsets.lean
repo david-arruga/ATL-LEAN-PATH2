@@ -169,14 +169,20 @@ theorem scanTimed_sound {X : Type} (tagPrice : Nat) (tag : X → Kind)
     ∀ e ∈ (scanTimed tagPrice tag c base xs).1,
       vs[e.address]? = some e.value ∧
         ∀ i x, e.parentRef = some (i, x) → i < e.address ∧ vs[i]? = some x := by
+  have hloc : ∀ i (hi : i < xs.length), vs[base + i]? = xs[i]? := by
+    intro i hi
+    rw [List.getElem?_eq_getElem hi]
+    exact hl i hi
+  clear hl
   induction xs generalizing c base with
   | nil => simp [scanTimed]
   | cons x xs ih =>
-      have hx : vs[base]? = some x := by simpa using hl 0 (by simp)
-      have ht : ∀ i (hi : i < xs.length), vs[(base + 1) + i]? = some (xs[i]) := by
+      have hx : vs[base]? = some x := by
+        simpa only [Nat.add_zero, List.getElem?_cons_zero] using hloc 0 (by simp)
+      have ht : ∀ i (hi : i < xs.length), vs[(base + 1) + i]? = xs[i]? := by
         intro i hi
-        simpa only [List.getElem_cons_succ, Nat.add_assoc, Nat.add_comm, Nat.add_left_comm]
-          using hl (i + 1) (by simpa using Nat.succ_lt_succ hi)
+        simpa only [List.getElem?_cons_succ, Nat.add_assoc, Nat.add_comm, Nat.add_left_comm]
+          using hloc (i + 1) (by simpa using Nat.succ_lt_succ hi)
       intro e he
       rcases List.mem_cons.mp he with rfl | he
       · exact ⟨hx, fun i y hy => hc (tag x) i y hy⟩
