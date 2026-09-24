@@ -1,10 +1,10 @@
 # PATH2 selected Lean layer — checked status
 
-Checked source: `142246c24a1e261a149629320c935d0578e77f44`.
-[CI run 35971221952](https://github.com/david-arruga/ATL-LEAN-PATH2/actions/runs/35971221952) succeeded with Lean 4.33.1 and PATH1 fixed at
+Checked source: `4c902d8f2e4f05ccf5ca59367ce46cf52ecb00a4`.
+[CI run 35980611467](https://github.com/david-arruga/ATL-LEAN-PATH2/actions/runs/35980611467) succeeded with Lean 4.33.1 and PATH1 fixed at
 `38522f90a0b2c1115db61d56809e2e57ec133aeb`.
 Both `lake build Path2` and `lake env lean Lean/Verification/M1.lean` exited 0.
-The verifier accepted exactly **256 selected declarations**, all within
+The verifier accepted exactly **279 selected declarations**, all within
 `propext`, `Classical.choice`, and `Quot.sound`. This is a selected audit, not
 an inventory of every theorem in the dependency closure.
 
@@ -209,7 +209,7 @@ Principal new statements include:
 
 ## Canonical origin vertices and unique position meanings
 
-All **52 new theorem declarations** are selected: 8 in `LocalUnique`, 19 in
+All **52 canonical-enumeration/index theorem declarations** remain selected: 8 in `LocalUnique`, 19 in
 `OriginCanonical`, 14 in `CanonicalConstruction` and 11 in `CanonicalIndex`.
 
 The chosen duplicate-handling route is local canonicalization. `uniqueTimed`
@@ -269,26 +269,83 @@ implemented or hidden as an oracle.
 
 `programSlot(q)=2*q.nodeId+sign(q)` and, for an explicitly dense CGS state
 `s : Fin n`, `blockSlot(s,q)=s*(2*R)+programSlot(q)` are bounded and injective.
-These are direct keys for a future directory of state-block starting offsets.
-They are not the offsets of variable-sized blocks. Directory allocation and
-filling, local child offsets and transition-destination routing must still be
-implemented and charged.
+These are direct keys for a directory of state-block starting offsets.
+They are not themselves the offsets of variable-sized blocks. The following
+layer constructs the state-block directory values; local child offsets and
+complete transition-row generation remain separate obligations.
+
+## Constructed state-offset directory and direct state queries
+
+All **23 new theorem declarations** are selected: 9 in `PositionDirectory`
+and 14 in `OriginStateDirectory`.
+
+The new executable entry point takes `C : CGS P Agt (Fin n)`. This is an
+explicit dense-state representation contract, not a new hypothesis imposed on
+the preceding semantic theorems. The supplied complete/no-duplicate Listing
+may enumerate those states in any order. Converting an arbitrary state type
+to this representation, and charging that conversion, remain obligations.
+
+`OriginStateDirectory.prepareTimed` runs the actual counted canonical vertex
+constructor, initializes an array of `n*(2*R)` optional offsets, and scans the
+returned list once. On a state vertex `(q,s)` it writes the current list
+position to cell `blockSlot(s,q)`; other vertex kinds only advance the position.
+Thus directory cells contain actual variable-sized block starts even when
+the Listing order differs from the numerical state order.
+
+The generic scanner proves that a recorded position survives the remaining
+scan when nonempty keys determine their source values and the input is
+duplicate-free. Both premises are proved for the actual canonical vertices.
+`Bundle` retains the vertex list and array together with erased correctness
+proofs. It receives no completed-offset oracle and executes no vertex search.
+
+`stateIndex` computes the arithmetic key and reads one array cell. Its
+`Option.get` is justified by the proved presence of every state vertex; there
+is no fallback index. `stateIndex_decode` and `queryTimed_decode` prove that
+the returned canonical position denotes exactly the requested `.state q s`.
+The list lookup in the decoding statement remains proof-only. The executable
+query does not run that decoder or traverse a list.
+
+Let `u = c.directory.key + c.directory.write + 6`, with explicit primitive
+prices. The scan conservatively charges a write on every item, including
+non-state vertices. For a supplied list `xs` and `m` directory cells:
+
+| Operation | Checked counter or size bound |
+| --- | --- |
+| Scan from any starting directory | exactly `1+u*xs.length` |
+| Initialize and scan | exactly `3+initCell*m+u*xs.length` |
+| State query on a prepared bundle | exactly `key+read+8` |
+| Allocated directory cells | exactly `n*(2*R)`; at most `4*N*T` for compiled input |
+
+Write `B = CanonicalConstruction.stateBudget(c.vertices)` and
+`D = B+211+c.directory.initCell+23*u`. The SAME execution constructing the
+canonical vertices and their state directory has checked bound
+
+```
+cost <= 17+2*u + (reserveCell+push+19)*R + (5+D*Q)*T
+     <= 17+2*u + K(c)*N*T
+K(c) = 2*(reserveCell+push+19)+5+4*D.
+```
+
+Here `R=p.store.next`, `Q=2*R`, `N=inputNodeCount f` and `T=moveVolume C E`.
+The proof establishes `E.states.length=n<=T`; array initialization is therefore
+included in the linear bound. Unit substitution gives `u=8`, `D=1672` and
+`33+6735*N*T`, with query counter `10`. These are source-operation counters,
+not benchmarks, allocator/copy-on-write theorems or bit-complexity bounds.
+Fixed primitive prices remain an explicit representation obligation.
 
 ## Remaining obligations
 
-Local canonicalization has resolved vertex multiplicity, with a checked
-linear counter. Next retain block lengths/child offsets during construction,
-fill the directory indexed by the proved arithmetic keys, and generate actual
-indexed successor rows. Supply or construct the dense CGS-state representation
-with its correspondence and cost; resolve cross-block targets through that
-directory. Charge move combination, transition queries and all row work.
+The executable state-only inverse is now built and checked for dense-state
+CGSs. Next retain or compute local support/atom/choice offsets with a charged
+linear pass, then emit indexed successor rows. State targets of silent and
+move-response edges can use the new directory; local auxiliary targets need
+their corresponding child offsets. Charge move combination, transition
+queries, preparation and all row generation, and prove edge correspondence.
 
-Then establish the concrete indexed weak game and solver correctness/cost,
-justify backend primitive prices, and compose one actual `O(L+NT)` execution.
-`efficient_origin_construction_cost_checked=false` continues to mean the FULL
-indexed graph, including edges. The separate canonical-vertex and arithmetic
-key flags are true. Whole-execution and full written M1 flags remain false;
-the manuscript stays v0.02 pending its separate presentation reconciliation.
+Then complete the indexed weak game and solver correctness/cost, justify dense
+CGS conversion and backend primitive prices, and compose one actual
+`O(L+NT)` execution. Full indexed graph construction, whole-execution cost and
+full written M1 flags remain false. Manuscript v0.02 is unchanged.
 
-See the [checkpoint](CHECKPOINT_2026_09_24_CANONICAL_ORIGIN.md) and
-[retained audit](evidence/canonical-origin-ci/audit.json).
+See the [checkpoint](CHECKPOINT_2026_09_24_STATE_DIRECTORY.md) and
+[retained audit](evidence/state-directory-ci/audit.json).
