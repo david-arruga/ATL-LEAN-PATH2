@@ -928,3 +928,69 @@ import Path2
 #check Path2.OriginAdjacency.compiled_prepareTimed_linear
 #print axioms Path2.OriginAdjacency.compiled_prepareTimed_linear
 
+
+#check Path2.IndexedRank.evalCell_spec
+#print axioms Path2.IndexedRank.evalCell_spec
+
+#check Path2.IndexedRank.packTimed_size
+#print axioms Path2.IndexedRank.packTimed_size
+
+#check Path2.IndexedRank.packTimed_spec
+#print axioms Path2.IndexedRank.packTimed_spec
+
+#check Path2.IndexedRank.packTimed_cost
+#print axioms Path2.IndexedRank.packTimed_cost
+
+#check Path2.IndexedRank.prepareTimed_cost
+#print axioms Path2.IndexedRank.prepareTimed_cost
+
+#check Path2.IndexedRank.prepareTimed_compiled_bound
+#print axioms Path2.IndexedRank.prepareTimed_compiled_bound
+
+#check Path2.IndexedRank.query_spec
+#print axioms Path2.IndexedRank.query_spec
+
+#check Path2.IndexedRank.queryTimed_value
+#print axioms Path2.IndexedRank.queryTimed_value
+
+#check Path2.IndexedRank.queryTimed_cost
+#print axioms Path2.IndexedRank.queryTimed_cost
+
+#check Path2.OriginMetadata.record_spec
+#print axioms Path2.OriginMetadata.record_spec
+
+#check Path2.OriginMetadata.prepareTimed_graph
+#print axioms Path2.OriginMetadata.prepareTimed_graph
+
+#check Path2.OriginMetadata.prepareTimed_metadata_size
+#print axioms Path2.OriginMetadata.prepareTimed_metadata_size
+
+#check Path2.OriginMetadata.read_spec
+#print axioms Path2.OriginMetadata.read_spec
+
+#check Path2.OriginMetadata.queryTimed_value
+#print axioms Path2.OriginMetadata.queryTimed_value
+
+#check Path2.OriginMetadata.queryTimed_cost
+#print axioms Path2.OriginMetadata.queryTimed_cost
+
+#check Path2.OriginMetadata.read_owner
+#print axioms Path2.OriginMetadata.read_owner
+
+#check Path2.OriginMetadata.read_weak_priority
+#print axioms Path2.OriginMetadata.read_weak_priority
+
+#check Path2.OriginMetadata.read_priority_bound
+#print axioms Path2.OriginMetadata.read_priority_bound
+
+#check Path2.OriginMetadata.prepareTimed_nondecreasing
+#print axioms Path2.OriginMetadata.prepareTimed_nondecreasing
+
+#check Path2.OriginMetadata.prepareTimed_cost
+#print axioms Path2.OriginMetadata.prepareTimed_cost
+
+#check Path2.OriginMetadata.compiled_prepareTimed_additional
+#print axioms Path2.OriginMetadata.compiled_prepareTimed_additional
+
+#check Path2.OriginMetadata.compiled_prepareTimed_linear
+#print axioms Path2.OriginMetadata.compiled_prepareTimed_linear

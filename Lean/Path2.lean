@@ -27,3 +27,5 @@ import Path2.OriginEdgeTargets
 import Path2.OriginIndexedEdges
 import Path2.IndexedAdjacency
 import Path2.OriginAdjacency
+import Path2.IndexedRank
+import Path2.OriginMetadata
