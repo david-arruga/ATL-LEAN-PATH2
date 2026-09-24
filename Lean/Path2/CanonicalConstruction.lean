@@ -205,7 +205,7 @@ theorem verticesTimed_length (c : Prices) (E : Listing C) (letter : S → P → 
     (ACGFiniteAtomPreparationCost.programStatesTimed p).1
   rw [ACGFiniteAtomPreparationCost.programStatesTimed_value] at hl
   simp only [verticesTimed, appendTimed_value, List.length_append,
-    List.length_cons, List.length_nil]
+    List.length_cons, List.length_nil, ACGFiniteAtomPreparationCost.programStatesTimed_value]
   omega
 
 theorem verticesTimed_bound (c : Prices) (E : Listing C) (letter : S → P → Bool) :
