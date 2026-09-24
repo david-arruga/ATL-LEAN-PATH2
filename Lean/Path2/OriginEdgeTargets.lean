@@ -166,7 +166,6 @@ theorem responseTimed_cost (c : Prices) {E : Listing C} {letter : Fin n → P �
     (fun m => (OriginStateDirectory.queryTimed C p c.preparation.directory b target (outcome m)).1.val)
     ms sink).2 = _
   rw [mapSinkTimed_cost]
-  simp only [Nat.add_assoc]
 
 theorem responseTimed_decode (c : Prices) {E : Listing C} {letter : Fin n → P → Bool}
     (b : OriginStateDirectory.Bundle C p E letter) {M : Type} (ms : List M)
