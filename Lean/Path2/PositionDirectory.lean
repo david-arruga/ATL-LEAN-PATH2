@@ -39,7 +39,9 @@ theorem read_write {n : Nat} (d : Directory n) (i j : Fin n) (v : Nat) :
   by_cases h : i = j
   · subst j; simp [write, read]
   · have hn : i.val ≠ j.val := fun he => h (Fin.ext he)
-    simp [write, read, h, Array.getElem_set_ne, hn]
+    simp only [write, read, if_neg h]
+    exact Array.getElem_set_ne (by rw [d.size_ok]; exact i.isLt)
+      (by rw [d.size_ok]; exact j.isLt) hn
 
 def writeOption {n : Nat} (d : Directory n) (i : Option (Fin n)) (v : Nat) : Directory n :=
   match i with
