@@ -139,21 +139,33 @@ theorem sound_enter {X : Type} (vs : List X) (base : Nat) (c : Context (Nat × X
     (hc : Sound vs base c) (x : X) (hx : vs[base]? = some x) (k : Kind) :
     Sound vs (base + 1) (enter c k (base, x)) := by
   intro l i y h
-  cases k <;> cases l <;> simp only [enter, parent, empty] at h
-  all_goals first
-    | cases h
-      exact ⟨by omega, hx⟩
-    | obtain ⟨hi, he⟩ := hc .branch i y h
-      exact ⟨by omega, he⟩
-    | obtain ⟨hi, he⟩ := hc .atom i y h
-      exact ⟨by omega, he⟩
-    | obtain ⟨hi, he⟩ := hc .choice i y h
-      exact ⟨by omega, he⟩
+  have old (j : Kind) (hj : parent c j = some (i, y)) :
+      i < base + 1 ∧ vs[i]? = some y := by
+    obtain ⟨hi, he⟩ := hc j i y hj
+    exact ⟨by omega, he⟩
+  cases k with
+  | root =>
+      cases l with
+      | branch => cases h; exact ⟨by omega, hx⟩
+      | root | atom | choice | sink => cases h
+  | branch =>
+      cases l with
+      | branch => exact old .branch h
+      | atom => cases h; exact ⟨by omega, hx⟩
+      | root | choice | sink => cases h
+  | atom =>
+      cases l with
+      | branch => exact old .branch h
+      | atom => exact old .atom h
+      | choice => cases h; exact ⟨by omega, hx⟩
+      | root | sink => cases h
+  | choice => exact old l h
+  | sink => cases l <;> cases h
 
 theorem scanTimed_sound {X : Type} (tagPrice : Nat) (tag : X → Kind)
     (vs : List X) (c : Context (Nat × X)) (base : Nat) (xs : List X)
     (hc : Sound vs base c)
-    (hl : ∀ i (hi : i < xs.length), vs[base + i]? = some xs[i]) :
+    (hl : ∀ i (hi : i < xs.length), vs[base + i]? = some (xs[i])) :
     ∀ e ∈ (scanTimed tagPrice tag c base xs).1,
       vs[e.address]? = some e.value ∧
         ∀ i x, e.parentRef = some (i, x) → i < e.address ∧ vs[i]? = some x := by
@@ -161,7 +173,7 @@ theorem scanTimed_sound {X : Type} (tagPrice : Nat) (tag : X → Kind)
   | nil => simp [scanTimed]
   | cons x xs ih =>
       have hx : vs[base]? = some x := by simpa using hl 0 (by simp)
-      have ht : ∀ i (hi : i < xs.length), vs[(base + 1) + i]? = some xs[i] := by
+      have ht : ∀ i (hi : i < xs.length), vs[(base + 1) + i]? = some (xs[i]) := by
         intro i hi
         simpa only [List.getElem_cons_succ, Nat.add_assoc, Nat.add_comm, Nat.add_left_comm]
           using hl (i + 1) (by simpa using Nat.succ_lt_succ hi)
