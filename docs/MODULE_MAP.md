@@ -1,9 +1,9 @@
 # Module map
 
 Physical source root: `Lean/`. Logical library target: `Path2`.
-The aggregate `Lean/Path2.lean` imports all twenty-four proof modules below.
+The aggregate `Lean/Path2.lean` imports all twenty-seven proof modules below.
 `Lean/Verification/M1.lean` imports `Path2` and issues signatures and the
-306 selected axiom queries; it is an inspection entry, not a proof module.
+341 selected axiom queries; it is an inspection entry, not a proof module.
 
 | Module | Direct proof imports | Role |
 | --- | --- | --- |
@@ -31,6 +31,9 @@ The aggregate `Lean/Path2.lean` imports all twenty-four proof modules below.
 | `Path2.OriginStateDirectory` | `Path2.PositionDirectory` | Constructed state-block offsets, executable direct state queries and composed linear preparation counter for dense CGSs |
 | `Path2.ParentOffsets` | `Path2.OriginStateDirectory` | Counted three-slot preorder annotation; reference/address soundness and parent-value correspondence |
 | `Path2.OriginParentOffsets` | `Path2.ParentOffsets` | Canonical preorder proof, every auxiliary parent link, original-edge correspondence and composed linear preparation counter |
+| `Path2.OriginEdgeMass` | `Path2.OriginParentOffsets` | Proof-only successor-volume bound on canonical vertices using local move-pair accounting |
+| `Path2.OriginEdgeTargets` | `Path2.OriginEdgeMass` | Counted terminal positions, direct state-response destinations, semantic split and per-row counters |
+| `Path2.OriginIndexedEdges` | `Path2.OriginEdgeTargets` | Complete numerical edge-list emission, exact edge correspondence, bounded endpoints and composed linear counter |
 
 PATH1 is imported at the fixed commit in `VERSION.json`; no local stub or
 second source copy is supplied. Source modules import the actual upstream
@@ -63,8 +66,8 @@ compute arithmetic directory keys, with an explicit dense state number for
 the latter. `OriginStateDirectory` now fills those directory values from the
 actual canonical list, independently of Listing order. `OriginParentOffsets`
 now retains the numerical parent and child addresses of all structural
-auxiliary links. Complete indexed edge construction and state-number conversion
-remain open.
+auxiliary links. `OriginIndexedEdges` consumes them and emits all numerical
+edge pairs. Outgoing adjacency grouping and state-number conversion remain open.
 
 The new entry point explicitly uses `CGS P Agt (Fin n)`. `stateIndex` performs
 one array read and an Option.get whose presence proof is erased. It does not
@@ -77,6 +80,17 @@ Its three optional references track the current state, support and atom;
 constructor tags select the parent without payload equality or a search.
 `OriginParentOffsets.prepareTimed` preserves the actual state-directory bundle
 and annotates its returned vertices. Parent records remain in vertex order;
-outgoing adjacency rows, response/silent/surrender edges and sink loops are
-the next implementation layer. The combined entry point inherits `Fin n`
+the complete edge-list layer now adds silent/response/surrender edges and
+sink loops. Grouping by source into outgoing adjacency rows remains open. The combined entry point inherits `Fin n`
 states; its preorder and parent-edge lemmas retain general finite state types.
+
+
+`OriginEdgeMass` uses reference successor lengths only as proof weights.
+`OriginEdgeTargets` executes direct directory queries and actual move-response
+computations; `countTimed` traverses the produced vertex list once to locate
+the final two sinks. `OriginIndexedEdges.prepareTimed` calls the parent
+preparation once and consumes its returned data. Each emitted pair is an
+original arena edge, and every original edge between listed endpoints is
+emitted. The numeric list need not be grouped by source or duplicate-free;
+the semantic statement is exact membership equivalence. No runtime linear
+decoder, full-vertex search or externally prepared offset map is used.

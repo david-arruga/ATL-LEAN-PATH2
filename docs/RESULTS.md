@@ -1,10 +1,10 @@
 # PATH2 selected Lean layer — checked status
 
-Checked source: `0238672c9cccc980c242c8ded3592ea4006983e2`.
-[CI run 35984477663](https://github.com/david-arruga/ATL-LEAN-PATH2/actions/runs/35984477663) succeeded with Lean 4.33.1 and PATH1 fixed at
+Checked source: `7588660a86d80b3f30555c7933bddbeb9fb15ff6`.
+[CI run 35988579147](https://github.com/david-arruga/ATL-LEAN-PATH2/actions/runs/35988579147) succeeded with Lean 4.33.1 and PATH1 fixed at
 `38522f90a0b2c1115db61d56809e2e57ec133aeb`.
 Both `lake build Path2` and `lake env lean Lean/Verification/M1.lean` exited 0.
-The verifier accepted exactly **306 selected declarations**, all within
+The verifier accepted exactly **341 selected declarations**, all within
 `propext`, `Classical.choice`, and `Quot.sound`. This is a selected audit, not
 an inventory of every theorem in the dependency closure.
 
@@ -335,7 +335,7 @@ Fixed primitive prices remain an explicit representation obligation.
 
 ## Constructed auxiliary parent offsets
 
-All **27 new theorem declarations** are selected: 12 in `ParentOffsets` and
+All **27 parent-offset theorem declarations** remain selected: 12 in `ParentOffsets` and
 15 in `OriginParentOffsets`.
 
 The canonical list has preorder structure: a state precedes its supports,
@@ -394,18 +394,71 @@ reference representation, arithmetic bit cost and primitive prices remain
 separate obligations. Compiler execution and preparation/conversion of supplied
 CGS data are not included in this entry point's counter.
 
+## Complete indexed edge-list construction
+
+All **35 new theorem declarations** are selected across `OriginEdgeMass`,
+`OriginEdgeTargets` and `OriginIndexedEdges`.
+
+`OriginIndexedEdges.prepareTimed` constructs the canonical vertex list and
+state directory, scans auxiliary parents, counts the produced list to obtain
+the two terminal addresses, and emits a list of numerical `(source,target)`
+pairs. It retains the directory bundle. Each of these steps consumes the
+actual result of the preceding step within the same execution.
+
+Structural edges are emitted from each child's parent reference. Silent and
+move-response targets use one direct state query; move responses actually
+retrieve moves, combine coalition codes and apply `C.tau`. Every surrender
+edge and both sink loops are included. Array/key operations, move retrieval,
+complement, combination and transition charges are explicit. List lookups
+in the correctness statements are proof-only; the emitter executes no search.
+
+`prepareTimed_correspondence` proves membership equivalence between the
+numeric edge list and the original `OriginArena.Edge` relation interpreted
+through the returned vertex list. `prepareTimed_endpoints` proves both
+addresses are in range. The canonical vertex list is unchanged. The edge
+list is not yet grouped into outgoing rows, and no edge-list Nodup claim is
+needed for this extensional correspondence.
+
+Let `u=key+write+6`, `w=tag+20`, `A=reserveCell+push+19`,
+`Dparent=OriginParentOffsets.blockBudget(c.preparation,c.tag)`, and
+
+```
+lookup = key+read+8
+B = lookup+combine+transition+moves+flip+40
+Dedge = Dparent+69+55*B.
+```
+
+Here `R=p.store.next`, `Q=(programStateList p).length=2*R`,
+`N=inputNodeCount f`, and `T=moveVolume C E`, the sum of joint-move counts
+over the listed CGS states.
+
+The proof bounds the sum of reference successor lengths over the canonical
+list by `55*Q*T+2`, using local move-pair accounting. Those successor lists are
+proof weights; the implementation does not run their reference definitions.
+The actual complete preparation satisfies
+
+```
+cost <= 34+2*u+2*w+2*B + A*R + (5+Dedge*Q)*T
+     <= 34+2*u+2*w+2*B + (2*A+5+4*Dedge)*N*T.
+```
+
+With all explicit primitive prices equal to one, `B=54`, `Dparent=2155`,
+`Dedge=5194`; substitution gives **`200+20823*N*T`**. This is the conservative
+source-operation counter of the combined constructor, not a new output-size
+bound or a measured runtime. The previous `92*N*T+2` and `220*N*T+2` statements
+still concern reference enumeration sizes. Dense states `Fin n` and explicit
+fixed primitive prices remain part of the executable contract. Compiler
+execution, supplied CGS-data preparation, conversion, adjacency assembly and
+solving are outside this entry point's counter.
+
 ## Remaining obligations
 
-Emit indexed edges using the structural parent records for auxiliary links
-and the retained state directory for silent and move-response destinations.
-Add surrender edges and sink loops, charge transition queries and move
-combination, and assemble adjacency rows with a proved linear cost. Prove
-complete edge correspondence for that same constructed indexed graph.
-
+Group the emitted pairs into outgoing adjacency rows with a counted linear
+pass and prove membership correspondence for that actual array representation.
 Then complete indexed weak-game transport and solver correctness/cost, justify
 dense CGS conversion and backend primitive prices, and compose one actual
 `O(L+NT)` execution. Full indexed graph construction, whole-execution cost and
 full written M1 flags remain false. Manuscript v0.02 is unchanged.
 
-See the [checkpoint](CHECKPOINT_2026_09_24_PARENT_OFFSETS.md) and
-[retained audit](evidence/parent-offsets-ci/audit.json).
+See the [checkpoint](CHECKPOINT_2026_09_24_INDEXED_EDGES.md) and
+[retained audit](evidence/indexed-edges-ci/audit.json).

@@ -34,8 +34,7 @@ That prepared path is now integrated into the actual complete origin vertex
 list. Construction and consecutive occurrence numbering have a checked
 `O(N*T)` counter for fixed explicit primitive prices, with exact reference-list
 equality. Occurrence identifiers distinguish list positions, including repeated
-semantic vertices. Indexed edge destinations and edge-construction/solver
-costs are still open.
+semantic vertices. The canonical indexed edge-list implementation is described below.
 
 A new canonical constructor removes repeated supports and atoms only inside
 their bounded local lists (at most two and five entries). It produces each
@@ -56,12 +55,20 @@ A counted preorder scan now records every auxiliary vertex's address and its
 structural parent's address, using three optional references. The proofs cover
 all support, atom and move-choice vertices and relate each parent link to the
 original arena edge. The same preparation retains the state directory and
-these parent records with an `O(N*T)` counter. Complete indexed edges/adjacency,
+these parent records with an `O(N*T)` counter.
+
+The combined constructor now emits the complete list of numerical edge pairs.
+Structural links use those parent records; silent and move-response destinations
+use the retained state directory; counted terminal addresses cover surrender
+edges and sink loops. Edge membership is equivalent to the original arena edge
+relation, and every endpoint is in range. The same execution, including all
+earlier preparation, has an `O(N*T)` counter under explicit prices. At unit
+prices its conservative bound is `200+20823*N*T`. Outgoing adjacency grouping,
 dense-state conversion, backend primitive prices and weak solving remain open.
 
-The selected layer is Lean-checked on commit `0238672c9cccc980c242c8ded3592ea4006983e2`.
-[CI run 35984477663](https://github.com/david-arruga/ATL-LEAN-PATH2/actions/runs/35984477663) built `Path2` with Lean 4.33.1 and inspected
-**306 selected declarations**. Every selected report stayed within
+The selected layer is Lean-checked on commit `7588660a86d80b3f30555c7933bddbeb9fb15ff6`.
+[CI run 35988579147](https://github.com/david-arruga/ATL-LEAN-PATH2/actions/runs/35988579147) built `Path2` with Lean 4.33.1 and inspected
+**341 selected declarations**. Every selected report stayed within
 `propext`, `Classical.choice`, and `Quot.sound`.
 
 The chain combines compiler rank/descent, the concrete origin arena, global
@@ -76,13 +83,13 @@ The semantic proof reuses PATH1's verified solver characterization as a
 logical lemma. It does not execute that solver or claim its cost as the PATH2
 target. Exact coverage, successor correspondence, finiteness and linear
 output bounds are checked for the implemented origin presentation, including
-silent atoms and surrender/totalization edges. Efficient indexed construction,
-weak solving and a same-execution cost certificate remain open. The full
+silent atoms and surrender/totalization edges. Indexed adjacency assembly,
+weak solving and the whole-execution cost certificate remain open. The full
 written M1 flag remains unset pending explicit reconciliation with the reduced
 manuscript presentation; its numerical constants are not claimed here.
 
 See the [statement inventory](docs/RESULTS.md),
-[current checkpoint](docs/CHECKPOINT_2026_09_24_PARENT_OFFSETS.md),
+[current checkpoint](docs/CHECKPOINT_2026_09_24_INDEXED_EDGES.md),
 [module map](docs/MODULE_MAP.md), and
 [original repository/CI setup](docs/REPOSITORY_SETUP.md).
 Earlier dated checkpoints describe historical states.
@@ -117,10 +124,10 @@ checking and model-checker experiments.
 
 ## Layout
 
-`Lean/Path2/` contains twenty-four proof modules; `Lean/Verification/M1.lean` is the
+`Lean/Path2/` contains twenty-seven proof modules; `Lean/Verification/M1.lean` is the
 inspection entry; `scripts/` contains the evidence helper; `docs/` records
 statements and retained evidence; `provenance/` records fixed source identities.
 The workflow is `.github/workflows/m1-verification.yml`.
 
-Package checkpoint: 0.0.13. The academic LaTeX/PDF remains manuscript v0.02;
+Package checkpoint: 0.0.14. The academic LaTeX/PDF remains manuscript v0.02;
 this Lean checkpoint is not a manuscript revision.
