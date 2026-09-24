@@ -1,10 +1,10 @@
 # PATH2 selected Lean layer — checked status
 
-Checked source: `d615b8cd2ab6722c95abb32e86e604cf7d8740ad`.
-[CI run 36010161230](https://github.com/david-arruga/ATL-LEAN-PATH2/actions/runs/36010161230) succeeded with Lean 4.33.1 and PATH1 fixed at
+Checked source: `39a5c0d8c65199511c2da09f660f89851614ed22`.
+[CI run 36017669784](https://github.com/david-arruga/ATL-LEAN-PATH2/actions/runs/36017669784) succeeded with Lean 4.33.1 and PATH1 fixed at
 `38522f90a0b2c1115db61d56809e2e57ec133aeb`.
 Both `lake build Path2` and `lake env lean Lean/Verification/M1.lean` exited 0.
-The verifier accepted exactly **416 selected declarations**, all within
+The verifier accepted exactly **448 selected declarations**, all within
 `propext`, `Classical.choice`, and `Quot.sound`. This is a selected audit, not
 an inventory of every theorem in the dependency closure.
 
@@ -591,7 +591,7 @@ primitive price remain explicit representation obligations.
 
 ## Computed cap and constructed indexed weak game
 
-All **29 new theorem declarations** are selected: eight in `RankCap`, four in
+All **29 computed-cap/game theorem declarations** remain selected: eight in `RankCap`, four in
 `CappedOrigin`, two in `GameTransport`, fourteen in `ConstructedWeakGame`, and
 the new metadata assembly cost theorem. Previous selected statements remain
 selected and checked.
@@ -659,17 +659,81 @@ The executable array game and its initial winning characterization are now
 connected. The logical bridge still reuses the earlier verified semantic
 chain; it does not execute PATH1's solver as the PATH2 decision algorithm.
 
+## Predecessor and outdegree preparation for the weak solver
+
+All **32 new theorem declarations** are selected: seven in `IndexedRowMass`,
+sixteen in `IndexedSolverData`, and nine in `OriginSolverData`. The previous
+416 selected statements remain selected and checked. There are 38 proof modules.
+
+`IndexedRowMass.mass` counts stored edge occurrences by summing actual outgoing
+row lengths. It is a proof-only quantity. Its constructor theorem proves that
+outgoing-array mass equals the length of the numerical edge list that produced
+it. Repeated pairs are counted, so the earlier bound `440*N*T+4` on that actual
+list applies to the work of the new row scan.
+
+`IndexedSolverData.prepareTimed` initializes a predecessor array and a degree
+array. The cached vertex count drives its outer loop. For each outgoing row it
+reads the row once, visits each destination occurrence once, prepends the source
+to that destination's predecessor row and counts the visited entries. It writes
+the resulting degree once. It does not execute the mass sum, reconstruct edge
+pairs, search semantic vertices or deduplicate any list.
+
+The checked occurrence invariant is
+
+```
+count(i, predecessors[j]) = count(j, outgoing[i]).
+degree[i] = length(outgoing[i]).
+```
+
+This is stronger than equality of edge membership. In particular, a repeated
+edge contributes once per occurrence to both the counter and the corresponding
+future predecessor processing. The returned predecessor indices are all in
+range. Their membership is exactly the reverse of the constructed game's edge
+relation. Original totality implies strictly positive initial outdegrees.
+This block initializes counters; it does not prove a decrement/queue invariant.
+
+Let `V` be the cached vertex count and `M` the stored outgoing occurrence mass.
+With predecessor-array prices `p` and degree-array prices `q`, define
+
+```
+arcUnit    = p.read + p.write + 11
+vertexUnit = p.initCell + q.initCell + p.read + q.write + 8.
+```
+
+The actual generic preparation has exact counter
+`2 + vertexUnit*V + arcUnit*M`. At unit prices this is `2+12*V+13*M`.
+Direct predecessor queries reuse the existing row query with counter `read+1`;
+the degree query also has counter `read+1`.
+
+`OriginSolverData.prepareTimed` calls the capped game constructor once, then
+prepares these data from its returned outgoing rows. Its game projection is
+exactly the previous constructed game, and the initial winning iff compiled ATL
+satisfaction theorem applies directly to this new entry point as well. Bundle
+certificates are derived from actual computations and erased at runtime.
+
+The exact extra counter over the capped constructor is
+`4+vertexUnit*V+arcUnit*M`, including the outer assembly. Since `V<=92*N*T+2`
+and `M<=440*N*T+4`, the composed conservative unit-price bound is
+**`405+35241*N*T`**. It remains `O(N*T)` under fixed explicit primitive prices.
+The old constructor and its `325+28417*N*T` bound are unchanged. Initial-state
+lookup remains a separate constant query (`11` at unit prices).
+
+These are source-operation counters, not measured runtimes. `Fin n` state
+inputs, explicit Listing/labels, array mutation/allocation, fixed-word arithmetic
+and input/backend representation obligations are unchanged.
+
 ## Remaining obligations
 
-Implement and prove the weak-game solver over these arrays, including its
-predecessor, queue/counter or component data and total cost. Keep semantic
-decoding/inverses confined to proofs. Justify dense CGS conversion and backend
-primitive prices, and compose compiler/input preparation, constructed game,
-initial lookup and solving into one actual `O(L+NT)` execution.
+Implement queue/counter propagation and the weak-game decision procedure over
+these arrays. Prove its result against `ConstructedWeakGame.game` and its total
+work, including any priority grouping or other auxiliary preparation. Use the
+occurrence invariant above consistently when decrementing counters. A linear
+round repeated up to V times does not establish linear total work.
 
-The counted sufficient-cap and concrete indexed Accept-winning connection
-are now checked. Full written M1, its reduced manuscript presentation and the
-whole-execution certificate remain open. Manuscript v0.02 is unchanged.
+Compose compiler/input preparation, dense conversion, the constructed game,
+these solver data, initial lookup and verified solving into the actual
+`O(L+NT)` execution, with justified backend prices. Full written M1 and its
+reduced manuscript reconciliation remain open; manuscript v0.02 is unchanged.
 
-See the [checkpoint](CHECKPOINT_2026_09_24_CAPPED_GAME.md) and
-[retained audit](evidence/capped-game-ci/audit.json).
+See the [checkpoint](CHECKPOINT_2026_09_24_SOLVER_DATA.md) and
+[retained audit](evidence/solver-data-ci/audit.json).

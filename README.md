@@ -95,9 +95,18 @@ inverse choice are confined to proofs. Initial lookup has a separate fixed
 counter `directory.key+directory.read+9`. Program/input preparation, dense
 conversion, backend prices and verified weak solving remain open.
 
-The selected layer is Lean-checked on commit `d615b8cd2ab6722c95abb32e86e604cf7d8740ad`.
-[CI run 36010161230](https://github.com/david-arruga/ATL-LEAN-PATH2/actions/runs/36010161230) built `Path2` with Lean 4.33.1 and inspected
-**416 selected declarations**. Every selected report stayed within
+The next constructor now prepares predecessor rows and initial outdegree
+counters by scanning each actual outgoing row once. It preserves exact edge
+multiplicities, including repeated targets, and proves bounded predecessors,
+reverse edge membership and positive correct initial degrees. It retains the
+same capped game and initial ATL characterization. Its complete conservative
+unit-price counter is `405+35241*N*T`, still `O(N*T)` under explicit prices.
+The finite sum of row lengths is proof-only. Queue propagation, weak-game
+decisions and their total cost remain open.
+
+The selected layer is Lean-checked on commit `39a5c0d8c65199511c2da09f660f89851614ed22`.
+[CI run 36017669784](https://github.com/david-arruga/ATL-LEAN-PATH2/actions/runs/36017669784) built `Path2` with Lean 4.33.1 and inspected
+**448 selected declarations**. Every selected report stayed within
 `propext`, `Classical.choice`, and `Quot.sound`.
 
 The chain combines compiler rank/descent, the concrete origin arena, global
@@ -118,7 +127,7 @@ written M1 flag remains unset pending explicit reconciliation with the reduced
 manuscript presentation; its numerical constants are not claimed here.
 
 See the [statement inventory](docs/RESULTS.md),
-[current checkpoint](docs/CHECKPOINT_2026_09_24_CAPPED_GAME.md),
+[current checkpoint](docs/CHECKPOINT_2026_09_24_SOLVER_DATA.md),
 [module map](docs/MODULE_MAP.md), and
 [original repository/CI setup](docs/REPOSITORY_SETUP.md).
 Earlier dated checkpoints describe historical states.
@@ -153,10 +162,10 @@ checking and model-checker experiments.
 
 ## Layout
 
-`Lean/Path2/` contains thirty-five proof modules; `Lean/Verification/M1.lean` is the
+`Lean/Path2/` contains thirty-eight proof modules; `Lean/Verification/M1.lean` is the
 inspection entry; `scripts/` contains the evidence helper; `docs/` records
 statements and retained evidence; `provenance/` records fixed source identities.
 The workflow is `.github/workflows/m1-verification.yml`.
 
-Package checkpoint: 0.0.17. The academic LaTeX/PDF remains manuscript v0.02;
+Package checkpoint: 0.0.18. The academic LaTeX/PDF remains manuscript v0.02;
 this Lean checkpoint is not a manuscript revision.

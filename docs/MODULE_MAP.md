@@ -1,9 +1,9 @@
 # Module map
 
 Physical source root: `Lean/`. Logical library target: `Path2`.
-The aggregate `Lean/Path2.lean` imports all thirty-five proof modules below.
+The aggregate `Lean/Path2.lean` imports all thirty-eight proof modules below.
 `Lean/Verification/M1.lean` imports `Path2` and issues signatures and the
-416 selected axiom queries; it is an inspection entry, not a proof module.
+448 selected axiom queries; it is an inspection entry, not a proof module.
 
 | Module | Direct proof imports | Role |
 | --- | --- | --- |
@@ -42,6 +42,9 @@ The aggregate `Lean/Path2.lean` imports all thirty-five proof modules below.
 | `Path2.CappedOrigin` | `Path2.RankCap` | Single combined construction with computed cap, retained edge/totality certificates and linear counter |
 | `Path2.GameTransport` | `Path2.OriginWeakGame` | Proof-only two-way positional Accept winning transport through owner/edge/objective-preserving bijections |
 | `Path2.ConstructedWeakGame` | `Path2.CappedOrigin`, `Path2.GameTransport`, `Path2.WeakAcceptance` | Actual array weak game, semantic bijection, direct initial index and winning iff ACG acceptance / ATL satisfaction |
+| `Path2.IndexedRowMass` | `Path2.IndexedAdjacency` | Proof-only stored occurrence mass, prefix sums and equality with emitted edge-list length |
+| `Path2.IndexedSolverData` | `Path2.IndexedRowMass` | Actual predecessor/degree arrays, exact multiplicities, boundedness and linear scan counter |
+| `Path2.OriginSolverData` | `Path2.IndexedSolverData`, `Path2.ConstructedWeakGame` | Preparation from the constructed game's actual rows, inherited initial ATL theorem and composed linear counter |
 
 PATH1 is imported at the fixed commit in `VERSION.json`; no local stub or
 second source copy is supplied. Source modules import the actual upstream
@@ -114,7 +117,9 @@ constructor, counts its returned vertices and constructs the rows. Its result
 retains the state directory, cached vertex count and array, with semantic edge
 equivalence, bounded targets and nonempty rows. Semantic vertex-list decoding
 remains proof-only. The subsequent `OriginMetadata` entry point now constructs owner/priority
-arrays; weak solver data remain open. Backend primitive prices stay explicit.
+arrays. `OriginSolverData` subsequently prepares predecessor rows and initial
+degree counters; queue propagation and winning decisions remain open. Backend
+primitive prices stay explicit.
 
 
 `IndexedRank` computes rank and both acceptance bits from actual source rows,
@@ -142,3 +147,13 @@ inverse used by `GameTransport` are proof-only. Runtime initial indexing uses
 the existing state directory, with its own fixed counter. The new winning
 characterization applies directly to the constructor result; no solver is
 implemented or priced by these modules.
+
+
+`IndexedRowMass` provides erased occurrence accounting for actual outgoing
+arrays. `IndexedSolverData` scans those arrays once to build predecessor rows
+and degree counters; repeated edges are retained on both sides of the exact
+count invariant. `OriginSolverData` runs the capped constructor once and calls
+this preparation on its returned rows. The game projection remains exactly
+the old game, and the new entry point inherits its initial ATL characterization.
+This prepares solver data; it does not implement queue propagation, a winning
+decision or the full solver cost proof.
