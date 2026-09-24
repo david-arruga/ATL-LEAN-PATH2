@@ -20,3 +20,5 @@ import Path2.CanonicalConstruction
 import Path2.CanonicalIndex
 import Path2.PositionDirectory
 import Path2.OriginStateDirectory
+import Path2.ParentOffsets
+import Path2.OriginParentOffsets

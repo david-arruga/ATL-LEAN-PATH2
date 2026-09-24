@@ -668,3 +668,84 @@ import Path2
 #print axioms Path2.OriginStateDirectory.prepareTimed_bound
 #check Path2.OriginStateDirectory.compiled_prepareTimed_linear
 #print axioms Path2.OriginStateDirectory.compiled_prepareTimed_linear
+
+#check Path2.ParentOffsets.parent_map
+#print axioms Path2.ParentOffsets.parent_map
+
+#check Path2.ParentOffsets.enter_map
+#print axioms Path2.ParentOffsets.enter_map
+
+#check Path2.ParentOffsets.finish_append
+#print axioms Path2.ParentOffsets.finish_append
+
+#check Path2.ParentOffsets.follows_append
+#print axioms Path2.ParentOffsets.follows_append
+
+#check Path2.ParentOffsets.follows_flatMap
+#print axioms Path2.ParentOffsets.follows_flatMap
+
+#check Path2.ParentOffsets.scanTimed_erase
+#print axioms Path2.ParentOffsets.scanTimed_erase
+
+#check Path2.ParentOffsets.scanTimed_length
+#print axioms Path2.ParentOffsets.scanTimed_length
+
+#check Path2.ParentOffsets.scanTimed_cost
+#print axioms Path2.ParentOffsets.scanTimed_cost
+
+#check Path2.ParentOffsets.scanTimed_parents
+#print axioms Path2.ParentOffsets.scanTimed_parents
+
+#check Path2.ParentOffsets.sound_empty
+#print axioms Path2.ParentOffsets.sound_empty
+
+#check Path2.ParentOffsets.sound_enter
+#print axioms Path2.ParentOffsets.sound_enter
+
+#check Path2.ParentOffsets.scanTimed_sound
+#print axioms Path2.ParentOffsets.scanTimed_sound
+
+#check Path2.OriginParentOffsets.choices_follow
+#print axioms Path2.OriginParentOffsets.choices_follow
+
+#check Path2.OriginParentOffsets.atomBlock_follows
+#print axioms Path2.OriginParentOffsets.atomBlock_follows
+
+#check Path2.OriginParentOffsets.supportBlock_follows
+#print axioms Path2.OriginParentOffsets.supportBlock_follows
+
+#check Path2.OriginParentOffsets.stateBlock_follows
+#print axioms Path2.OriginParentOffsets.stateBlock_follows
+
+#check Path2.OriginParentOffsets.vertices_follow
+#print axioms Path2.OriginParentOffsets.vertices_follow
+
+#check Path2.OriginParentOffsets.parentVertex_edge
+#print axioms Path2.OriginParentOffsets.parentVertex_edge
+
+#check Path2.OriginParentOffsets.scan_parent_spec
+#print axioms Path2.OriginParentOffsets.scan_parent_spec
+
+#check Path2.OriginParentOffsets.prepareTimed_vertices
+#print axioms Path2.OriginParentOffsets.prepareTimed_vertices
+
+#check Path2.OriginParentOffsets.prepareTimed_entries
+#print axioms Path2.OriginParentOffsets.prepareTimed_entries
+
+#check Path2.OriginParentOffsets.prepareTimed_erase
+#print axioms Path2.OriginParentOffsets.prepareTimed_erase
+
+#check Path2.OriginParentOffsets.prepareTimed_parent_spec
+#print axioms Path2.OriginParentOffsets.prepareTimed_parent_spec
+
+#check Path2.OriginParentOffsets.prepareTimed_covers
+#print axioms Path2.OriginParentOffsets.prepareTimed_covers
+
+#check Path2.OriginParentOffsets.prepareTimed_auxiliary_complete
+#print axioms Path2.OriginParentOffsets.prepareTimed_auxiliary_complete
+
+#check Path2.OriginParentOffsets.prepareTimed_bound
+#print axioms Path2.OriginParentOffsets.prepareTimed_bound
+
+#check Path2.OriginParentOffsets.compiled_prepareTimed_linear
+#print axioms Path2.OriginParentOffsets.compiled_prepareTimed_linear
