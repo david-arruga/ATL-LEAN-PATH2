@@ -33,3 +33,6 @@ import Path2.RankCap
 import Path2.CappedOrigin
 import Path2.GameTransport
 import Path2.ConstructedWeakGame
+import Path2.IndexedRowMass
+import Path2.IndexedSolverData
+import Path2.OriginSolverData

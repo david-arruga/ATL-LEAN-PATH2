@@ -1081,3 +1081,99 @@ import Path2
 
 #check Path2.ConstructedWeakGame.prepared_initial_win_iff_models
 #print axioms Path2.ConstructedWeakGame.prepared_initial_win_iff_models
+
+#check Path2.IndexedRowMass.prefix_zero
+#print axioms Path2.IndexedRowMass.prefix_zero
+
+#check Path2.IndexedRowMass.prefix_full
+#print axioms Path2.IndexedRowMass.prefix_full
+
+#check Path2.IndexedRowMass.prefix_succ
+#print axioms Path2.IndexedRowMass.prefix_succ
+
+#check Path2.IndexedRowMass.mass_empty
+#print axioms Path2.IndexedRowMass.mass_empty
+
+#check Path2.IndexedRowMass.mass_push
+#print axioms Path2.IndexedRowMass.mass_push
+
+#check Path2.IndexedRowMass.scanTimed_mass
+#print axioms Path2.IndexedRowMass.scanTimed_mass
+
+#check Path2.IndexedRowMass.prepareTimed_mass
+#print axioms Path2.IndexedRowMass.prepareTimed_mass
+
+#check Path2.IndexedSolverData.degree_zero
+#print axioms Path2.IndexedSolverData.degree_zero
+
+#check Path2.IndexedSolverData.degree_set
+#print axioms Path2.IndexedSolverData.degree_set
+
+#check Path2.IndexedSolverData.rowTimed_count
+#print axioms Path2.IndexedSolverData.rowTimed_count
+
+#check Path2.IndexedSolverData.rowTimed_cost
+#print axioms Path2.IndexedSolverData.rowTimed_cost
+
+#check Path2.IndexedSolverData.rowTimed_multiplicity
+#print axioms Path2.IndexedSolverData.rowTimed_multiplicity
+
+#check Path2.IndexedSolverData.rowTimed_bounded
+#print axioms Path2.IndexedSolverData.rowTimed_bounded
+
+#check Path2.IndexedSolverData.scanTimed_degree
+#print axioms Path2.IndexedSolverData.scanTimed_degree
+
+#check Path2.IndexedSolverData.scanTimed_multiplicity
+#print axioms Path2.IndexedSolverData.scanTimed_multiplicity
+
+#check Path2.IndexedSolverData.scanTimed_bounded
+#print axioms Path2.IndexedSolverData.scanTimed_bounded
+
+#check Path2.IndexedSolverData.scanTimed_cost
+#print axioms Path2.IndexedSolverData.scanTimed_cost
+
+#check Path2.IndexedSolverData.prepareTimed_degree
+#print axioms Path2.IndexedSolverData.prepareTimed_degree
+
+#check Path2.IndexedSolverData.prepareTimed_multiplicity
+#print axioms Path2.IndexedSolverData.prepareTimed_multiplicity
+
+#check Path2.IndexedSolverData.prepareTimed_mem
+#print axioms Path2.IndexedSolverData.prepareTimed_mem
+
+#check Path2.IndexedSolverData.prepareTimed_bounded
+#print axioms Path2.IndexedSolverData.prepareTimed_bounded
+
+#check Path2.IndexedSolverData.prepareTimed_cost
+#print axioms Path2.IndexedSolverData.prepareTimed_cost
+
+#check Path2.IndexedSolverData.degreeTimed_cost
+#print axioms Path2.IndexedSolverData.degreeTimed_cost
+
+#check Path2.OriginSolverData.rows_bounded
+#print axioms Path2.OriginSolverData.rows_bounded
+
+#check Path2.OriginSolverData.prepareTimed_game
+#print axioms Path2.OriginSolverData.prepareTimed_game
+
+#check Path2.OriginSolverData.predecessor_iff
+#print axioms Path2.OriginSolverData.predecessor_iff
+
+#check Path2.OriginSolverData.degree_pos
+#print axioms Path2.OriginSolverData.degree_pos
+
+#check Path2.OriginSolverData.constructed_mass
+#print axioms Path2.OriginSolverData.constructed_mass
+
+#check Path2.OriginSolverData.prepareTimed_cost
+#print axioms Path2.OriginSolverData.prepareTimed_cost
+
+#check Path2.OriginSolverData.compiled_prepareTimed_additional
+#print axioms Path2.OriginSolverData.compiled_prepareTimed_additional
+
+#check Path2.OriginSolverData.compiled_prepareTimed_linear
+#print axioms Path2.OriginSolverData.compiled_prepareTimed_linear
+
+#check Path2.OriginSolverData.prepared_initial_win_iff_models
+#print axioms Path2.OriginSolverData.prepared_initial_win_iff_models
