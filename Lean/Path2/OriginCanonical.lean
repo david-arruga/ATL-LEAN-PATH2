@@ -164,7 +164,7 @@ theorem programStateList_nodup : (programStateList p).Nodup := by
   · exact List.nodup_finRange _
   · intro i _; simp
   · intro i _ q hq
-    simp only [List.mem_cons, List.mem_singleton] at hq
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
     rcases hq with rfl | rfl <;> rfl
 
 theorem stateFamily_nodup (E : Listing C) (letter : S → P → Bool) (s : S) :
@@ -189,7 +189,7 @@ theorem vertices_nodup (E : Listing C) (letter : S → P → Bool) :
   obtain ⟨s, _, hs⟩ := List.mem_flatMap.mp hv
   obtain ⟨q, _, hq⟩ := List.mem_flatMap.mp hs
   have ht := stateBlock_tag C p E letter q s v hq
-  simp only [List.mem_cons, List.mem_singleton] at hw
+  simp only [List.mem_cons, List.not_mem_nil, or_false] at hw
   rcases hw with rfl | rfl <;> subst v <;> cases ht
 
 /-- The canonical list uses the original semantic successors. Every target
