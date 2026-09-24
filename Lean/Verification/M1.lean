@@ -749,3 +749,109 @@ import Path2
 
 #check Path2.OriginParentOffsets.compiled_prepareTimed_linear
 #print axioms Path2.OriginParentOffsets.compiled_prepareTimed_linear
+
+#check Path2.OriginEdgeMass.supportBlock_mass
+#print axioms Path2.OriginEdgeMass.supportBlock_mass
+
+#check Path2.OriginEdgeMass.stateBlock_mass
+#print axioms Path2.OriginEdgeMass.stateBlock_mass
+
+#check Path2.OriginEdgeMass.vertices_mass
+#print axioms Path2.OriginEdgeMass.vertices_mass
+
+#check Path2.OriginEdgeTargets.countTimed_value
+#print axioms Path2.OriginEdgeTargets.countTimed_value
+
+#check Path2.OriginEdgeTargets.countTimed_cost
+#print axioms Path2.OriginEdgeTargets.countTimed_cost
+
+#check Path2.OriginEdgeTargets.append_two_at
+#print axioms Path2.OriginEdgeTargets.append_two_at
+
+#check Path2.OriginEdgeTargets.lookup_unique
+#print axioms Path2.OriginEdgeTargets.lookup_unique
+
+#check Path2.OriginEdgeTargets.canonical_terminals
+#print axioms Path2.OriginEdgeTargets.canonical_terminals
+
+#check Path2.OriginEdgeTargets.terminalsTimed_cost
+#print axioms Path2.OriginEdgeTargets.terminalsTimed_cost
+
+#check Path2.OriginEdgeTargets.remaining_subset
+#print axioms Path2.OriginEdgeTargets.remaining_subset
+
+#check Path2.OriginEdgeTargets.edge_split
+#print axioms Path2.OriginEdgeTargets.edge_split
+
+#check Path2.OriginEdgeTargets.remaining_length_le
+#print axioms Path2.OriginEdgeTargets.remaining_length_le
+
+#check Path2.OriginEdgeTargets.successor_length_pos
+#print axioms Path2.OriginEdgeTargets.successor_length_pos
+
+#check Path2.OriginEdgeTargets.query_lookup
+#print axioms Path2.OriginEdgeTargets.query_lookup
+
+#check Path2.OriginEdgeTargets.responseTimed_cost
+#print axioms Path2.OriginEdgeTargets.responseTimed_cost
+
+#check Path2.OriginEdgeTargets.responseTimed_decode
+#print axioms Path2.OriginEdgeTargets.responseTimed_decode
+
+#check Path2.OriginEdgeTargets.remainingTimed_decode
+#print axioms Path2.OriginEdgeTargets.remainingTimed_decode
+
+#check Path2.OriginEdgeTargets.remainingTimed_length
+#print axioms Path2.OriginEdgeTargets.remainingTimed_length
+
+#check Path2.OriginEdgeTargets.remainingTimed_bound
+#print axioms Path2.OriginEdgeTargets.remainingTimed_bound
+
+#check Path2.OriginEdgeTargets.remainingTimed_sound
+#print axioms Path2.OriginEdgeTargets.remainingTimed_sound
+
+#check Path2.OriginEdgeTargets.remainingTimed_complete
+#print axioms Path2.OriginEdgeTargets.remainingTimed_complete
+
+#check Path2.OriginIndexedEdges.recordTimed_value
+#print axioms Path2.OriginIndexedEdges.recordTimed_value
+
+#check Path2.OriginIndexedEdges.recordTimed_bound
+#print axioms Path2.OriginIndexedEdges.recordTimed_bound
+
+#check Path2.OriginIndexedEdges.prepared_good
+#print axioms Path2.OriginIndexedEdges.prepared_good
+
+#check Path2.OriginIndexedEdges.entry_valid
+#print axioms Path2.OriginIndexedEdges.entry_valid
+
+#check Path2.OriginIndexedEdges.entries_cover
+#print axioms Path2.OriginIndexedEdges.entries_cover
+
+#check Path2.OriginIndexedEdges.recordTimed_sound
+#print axioms Path2.OriginIndexedEdges.recordTimed_sound
+
+#check Path2.OriginIndexedEdges.records_complete
+#print axioms Path2.OriginIndexedEdges.records_complete
+
+#check Path2.OriginIndexedEdges.buildTimed_correspondence
+#print axioms Path2.OriginIndexedEdges.buildTimed_correspondence
+
+#check Path2.OriginIndexedEdges.buildTimed_bound
+#print axioms Path2.OriginIndexedEdges.buildTimed_bound
+
+#check Path2.OriginIndexedEdges.prepareTimed_vertices
+#print axioms Path2.OriginIndexedEdges.prepareTimed_vertices
+
+#check Path2.OriginIndexedEdges.prepareTimed_correspondence
+#print axioms Path2.OriginIndexedEdges.prepareTimed_correspondence
+
+#check Path2.OriginIndexedEdges.prepareTimed_endpoints
+#print axioms Path2.OriginIndexedEdges.prepareTimed_endpoints
+
+#check Path2.OriginIndexedEdges.prepareTimed_bound
+#print axioms Path2.OriginIndexedEdges.prepareTimed_bound
+
+#check Path2.OriginIndexedEdges.compiled_prepareTimed_linear
+#print axioms Path2.OriginIndexedEdges.compiled_prepareTimed_linear
+

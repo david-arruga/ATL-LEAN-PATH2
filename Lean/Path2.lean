@@ -22,3 +22,6 @@ import Path2.PositionDirectory
 import Path2.OriginStateDirectory
 import Path2.ParentOffsets
 import Path2.OriginParentOffsets
+import Path2.OriginEdgeMass
+import Path2.OriginEdgeTargets
+import Path2.OriginIndexedEdges
