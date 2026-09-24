@@ -227,13 +227,13 @@ theorem remainingTimed_bound (c : Prices) {E : Listing C} {letter : Fin n → P 
   cases v with
   | atom q s H a =>
       cases a <;> simp only [remainingTimed, remaining, OriginStateDirectory.queryTimed_cost,
-        List.length_cons, List.length_nil, Nat.mul_one, rowBudget, lookupPrice] <;> omega
+        List.length_cons, List.length_nil, rowBudget, lookupPrice] <;> omega
   | boxChoice | diaChoice =>
       simp only [remainingTimed, responseTimed_cost, remaining, List.length_append, List.length_map,
         List.length_cons, List.length_nil]
       exact hr _
   | _ =>
-      simp only [remainingTimed, remaining, List.length_cons, List.length_nil, Nat.mul_one, rowBudget]
+      simp only [remainingTimed, remaining, List.length_cons, List.length_nil, rowBudget]
       omega
 
 theorem remainingTimed_sound (c : Prices) {E : Listing C} {letter : Fin n → P → Bool}

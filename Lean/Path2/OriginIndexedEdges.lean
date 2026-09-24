@@ -102,7 +102,9 @@ theorem recordTimed_sound (c : Prices) {E : Listing C} {letter : Fin n → P →
         have heq : (i, j) = (k, e.address) := by simpa [parentPairs, hp] using h
         have hpar : OriginParentOffsets.parentVertex C p e.value = some v := by
           simpa [hp] using hs.2.1.symm
-        cases heq
+        rcases Prod.mk.inj heq with ⟨hi, hj⟩
+        subst i
+        subst j
         exact ⟨v, e.value, hs.2.2 k v hp, hs.1,
           OriginParentOffsets.parentVertex_edge C p letter v e.value hv hpar⟩
   · obtain ⟨k, hk, heq⟩ := List.mem_map.mp h
@@ -204,7 +206,9 @@ theorem prepareTimed_endpoints (c : Prices) (E : Listing C) (letter : Fin n → 
     i < (prepareTimed C p c E letter).1.1.vertices.length ∧
       j < (prepareTimed C p c E letter).1.1.vertices.length := by
   obtain ⟨v, w, hi, hj, _⟩ := (prepareTimed_correspondence C p c E letter i j).mp h
-  exact ⟨(List.getElem?_eq_some_iff.mp hi).1, (List.getElem?_eq_some_iff.mp hj).1⟩
+  obtain ⟨hbi, _⟩ := List.getElem?_eq_some_iff.mp hi
+  obtain ⟨hbj, _⟩ := List.getElem?_eq_some_iff.mp hj
+  exact ⟨hbi, hbj⟩
 
 def blockBudget (c : Prices) : Nat :=
   OriginParentOffsets.blockBudget c.preparation c.tag + 69 + 55 * edgeBudget c
