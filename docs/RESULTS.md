@@ -1,10 +1,10 @@
 # PATH2 selected Lean layer — checked status
 
-Checked source: `e41a8639deb1e0a686710967e4a020c18ab52389`.
-[CI run 35997119598](https://github.com/david-arruga/ATL-LEAN-PATH2/actions/runs/35997119598) succeeded with Lean 4.33.1 and PATH1 fixed at
+Checked source: `955840bbf6a7a57a0c103c4e0707446ec90fdd1a`.
+[CI run 36003835331](https://github.com/david-arruga/ATL-LEAN-PATH2/actions/runs/36003835331) succeeded with Lean 4.33.1 and PATH1 fixed at
 `38522f90a0b2c1115db61d56809e2e57ec133aeb`.
 Both `lake build Path2` and `lake env lean Lean/Verification/M1.lean` exited 0.
-The verifier accepted exactly **365 selected declarations**, all within
+The verifier accepted exactly **387 selected declarations**, all within
 `propext`, `Classical.choice`, and `Quot.sound`. This is a selected audit, not
 an inventory of every theorem in the dependency closure.
 
@@ -454,7 +454,7 @@ solving are outside this entry point's counter.
 
 ## Constructed outgoing adjacency arrays
 
-All **24 new theorem declarations** are selected across `IndexedAdjacency`
+All **24 adjacency theorem declarations** remain selected across `IndexedAdjacency`
 and `OriginAdjacency`.
 
 `IndexedAdjacency.prepareTimed` initializes an `Array (List Nat)` with one
@@ -520,21 +520,88 @@ The executable contract remains `CGS P Agt (Fin n)` with a supplied complete
 listing and fixed explicit primitive prices. Compiler/input preparation and
 dense conversion are outside this entry point's counter.
 
+## Constructed rank and vertex metadata arrays
+
+All **22 new theorem declarations** are selected across `IndexedRank` and
+`OriginMetadata`. The executable code computes the existing semantic ranks;
+it does not change the rank function, priorities, graph or weak objective.
+
+`IndexedRank.packTimed` visits the actual newest-first program rows, recursively
+prepares the older rows and pushes one record per allocation ID. Each record
+stores the exact semantic rank and both polarity acceptance bits. A row reads
+at most two previously computed ranks. Formula reconstruction, coalition
+denotation and semantic list lookup occur only in specifications/proofs.
+The proof relates the actual table to `rowMeaning` and `programLabel` and
+establishes exact rank/flag correspondence for every signed program state.
+
+With rank-table array prices `m`, write
+
+```
+rowUnit = 2*m.read + m.push + 20
+K = m.reserveCell + rowUnit
+rank-table preparation counter = 2 + K*R
+rank/flag query counter = m.read + 5.
+```
+
+Here `R=p.store.next`. The reserve uses the cached count. For a compiled input,
+`R <= 2*N`, so preparation is linear in the coded input size under fixed
+primitive prices. Both flags are computed from row constructor tags; the query
+uses one bounded array read and selects the flag for the requested polarity.
+
+`OriginMetadata.prepareTimed` calls the checked adjacency constructor once,
+prepares the rank/flag table once, maps the returned canonical vertices to
+owner/priority records, then packs those records into an array in the same
+order. The map uses one rank-table read for a live origin and fixed work for
+sinks. It does not run `programRank` or reconstruct a formula per vertex.
+The result retains the actual adjacency bundle and a metadata array with one
+record per vertex. Direct metadata queries use one bounded array read.
+
+Correspondence is with `OriginArena.ownerAcc` and exactly
+`OriginWeakGame.originPriority`, including every auxiliary vertex and both
+sinks. Priorities are bounded by `2*cap+3`; they are nondecreasing along the
+actual stored outgoing rows when `cap` bounds all program ranks. The earlier
+compiled cap `N+1` meets that semantic condition. A complete game interface
+and winning-strategy transport to this concrete array presentation are still
+separate obligations.
+
+Let `V` be the actual canonical vertex count and `H=m.read+28+copyCell`, where
+`copyCell` is the explicit per-cell price of the `List.toArray` allocation/copy
+primitive. Its charge uses the cached vertex count; no new length scan runs.
+The exact same-execution composition is
+
+```
+metadata constructor counter = adjacency counter + 7 + K*R + H*V
+                             <= adjacency counter + (7+2*H)
+                                + (2*K+92*H)*N*T.
+```
+
+At unit prices, `K=24`, `H=30`: the additional bound is `67+2808*N*T`.
+Together with the preceding adjacency bound, the constructor has conservative
+counter **`322+28399*N*T`**. Metadata queries have counter `2`. This remains
+`O(N*T)` under fixed prices; the constants are source-operation budgets, not
+measured execution times or a finished model-checker complexity theorem.
+
+The executable contract remains `CGS P Agt (Fin n)` with a supplied complete
+listing. A `Program` and a numerical `cap` are inputs to this entry point.
+The cost theorem does not include compilation, obtaining a sufficient cap,
+input preparation or dense-state conversion. Nat arithmetic uses the agreed
+fixed-word model; rank bit sizes for arbitrary shared Programs are not bounded
+by this module. Backend array allocation/copy-on-write and the list-to-array
+primitive price remain explicit representation obligations.
+
 ## Remaining obligations
 
-Construct directly accessible vertex-owner/priority metadata and transport
-the origin weak-game objective to this actual indexed representation. Account
-for preparation of cached program-rank/acceptance data used by those fields.
-The existing semantic `programRank` reconstructs `programLabel`; its direct
-use per emitted vertex has no constant-cost certificate here. Then
-implement and prove weak solving, including its queue/counter data and total
-cost. Justify dense CGS conversion and backend primitive prices, and compose
-compiler/input preparation, adjacency construction and solving into one actual
+Construct the concrete indexed weak-game interface and transport the semantic
+winning characterization through the actual arrays. Produce a sufficient cap
+with a counted computation, then implement/prove weak solving and its required
+predecessor, queue/counter or component data. The semantic vertex-list decoder
+must stay proof-only. Justify dense conversion and backend prices, then compose
+compiler/input preparation, graph construction and solving into one actual
 `O(L+NT)` execution.
 
-The adjacency relation is now constructed and checked. Full executable
+Rank and owner/priority preparation/access are now checked. Full executable
 weak-game construction, whole-execution cost and full written M1 flags remain
 false. Manuscript v0.02 is unchanged.
 
-See the [checkpoint](CHECKPOINT_2026_09_24_ADJACENCY.md) and
-[retained audit](evidence/adjacency-ci/audit.json).
+See the [checkpoint](CHECKPOINT_2026_09_24_METADATA.md) and
+[retained audit](evidence/metadata-ci/audit.json).

@@ -1,9 +1,9 @@
 # Module map
 
 Physical source root: `Lean/`. Logical library target: `Path2`.
-The aggregate `Lean/Path2.lean` imports all twenty-nine proof modules below.
+The aggregate `Lean/Path2.lean` imports all thirty-one proof modules below.
 `Lean/Verification/M1.lean` imports `Path2` and issues signatures and the
-365 selected axiom queries; it is an inspection entry, not a proof module.
+387 selected axiom queries; it is an inspection entry, not a proof module.
 
 | Module | Direct proof imports | Role |
 | --- | --- | --- |
@@ -36,6 +36,9 @@ The aggregate `Lean/Path2.lean` imports all twenty-nine proof modules below.
 | `Path2.OriginIndexedEdges` | `Path2.OriginEdgeTargets` | Complete numerical edge-list emission, exact edge correspondence, bounded endpoints and composed linear counter |
 | `Path2.IndexedAdjacency` | `Path2.PositionDirectory` | Actual array-of-lists allocation and pair scan; exact membership, bounded destinations and direct-query counters |
 | `Path2.OriginAdjacency` | `Path2.IndexedAdjacency`, `Path2.OriginIndexedEdges` | Composed origin adjacency, cached size, original-edge equivalence, bounded/total rows and linear preparation counter |
+
+| `Path2.IndexedRank` | `Path2.IndexedProgram`, `Path2.ProgramRank` | Actual row-based rank/acceptance array, exact semantic values, linear preparation and direct-query counters |
+| `Path2.OriginMetadata` | `Path2.IndexedRank`, `Path2.OriginAdjacency`, `Path2.OriginWeakGame` | Combined indexed owner/priority preparation, same weak priorities, nondecrease on stored edges and linear counter |
 
 PATH1 is imported at the fixed commit in `VERSION.json`; no local stub or
 second source copy is supplied. Source modules import the actual upstream
@@ -107,5 +110,19 @@ input pairs. Bound proofs erase; they are not runtime membership checks.
 constructor, counts its returned vertices and constructs the rows. Its result
 retains the state directory, cached vertex count and array, with semantic edge
 equivalence, bounded targets and nonempty rows. Semantic vertex-list decoding
-remains proof-only. Vertex-owner/priority arrays and weak solver data are not
-yet constructed by this entry point; backend primitive prices stay explicit.
+remains proof-only. The subsequent `OriginMetadata` entry point now constructs owner/priority
+arrays; weak solver data remain open. Backend primitive prices stay explicit.
+
+
+`IndexedRank` computes rank and both acceptance bits from actual source rows,
+pushing in allocation order and reading at most two older rank cells per row.
+Its correctness invariant uses formula denotations only in erased proofs.
+`OriginMetadata` calls the complete adjacency constructor once, prepares this
+rank table once, maps the returned vertices and packs the metadata array in
+the same order. It preserves exact owners and weak priorities; a sufficient
+cap implies nondecrease along stored rows. The same computation's counter
+includes rank preparation, every metadata record and list-to-array packing.
+Program and cap are inputs, and the packing primitive has an explicit
+per-cell price. No executable formula reconstruction or semantic vertex-list
+decoder is used for metadata. Sufficient-cap computation and concrete indexed
+weak-game/strategy transport remain open before verified weak solving.

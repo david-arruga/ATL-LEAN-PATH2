@@ -71,12 +71,23 @@ by direct reads, prepends and writes. Every stored row has exactly the original
 edge membership, all targets are in range and every vertex has a successor.
 The combined preparation includes all earlier construction and remains
 `O(N*T)` under explicit prices, with conservative unit-price bound
-`255+25591*N*T`. Direct row queries have counter `read+1`. Executable game
-metadata, dense-state conversion, backend prices and weak solving remain open.
+`255+25591*N*T`. Direct row queries have counter `read+1`.
 
-The selected layer is Lean-checked on commit `e41a8639deb1e0a686710967e4a020c18ab52389`.
-[CI run 35997119598](https://github.com/david-arruga/ATL-LEAN-PATH2/actions/runs/35997119598) built `Path2` with Lean 4.33.1 and inspected
-**365 selected declarations**. Every selected report stayed within
+Exact semantic ranks and both polarity acceptance bits are now computed once
+from the actual program rows, using at most two prior array cells per row.
+The combined metadata constructor runs adjacency preparation once and uses
+those cached ranks to produce an indexed array of owner/priority records.
+Each record equals the original owner and weak priority. Priorities remain
+bounded and nondecreasing on stored edges under the established cap condition.
+Direct metadata queries have counter `read+1`; the complete constructor's
+conservative unit-price bound is `322+28399*N*T`. Array and list-to-array
+primitive prices stay explicit. Program and cap are supplied inputs. Counted
+cap preparation, indexed weak-game transport/solving, dense-state conversion
+and backend prices remain open.
+
+The selected layer is Lean-checked on commit `955840bbf6a7a57a0c103c4e0707446ec90fdd1a`.
+[CI run 36003835331](https://github.com/david-arruga/ATL-LEAN-PATH2/actions/runs/36003835331) built `Path2` with Lean 4.33.1 and inspected
+**387 selected declarations**. Every selected report stayed within
 `propext`, `Classical.choice`, and `Quot.sound`.
 
 The chain combines compiler rank/descent, the concrete origin arena, global
@@ -91,13 +102,13 @@ The semantic proof reuses PATH1's verified solver characterization as a
 logical lemma. It does not execute that solver or claim its cost as the PATH2
 target. Exact coverage, successor correspondence, finiteness and linear
 output bounds are checked for the implemented origin presentation, including
-silent atoms and surrender/totalization edges. Executable vertex-owner/priority metadata,
+silent atoms and surrender/totalization edges. Concrete indexed weak-game transport,
 weak solving and the whole-execution cost certificate remain open. The full
 written M1 flag remains unset pending explicit reconciliation with the reduced
 manuscript presentation; its numerical constants are not claimed here.
 
 See the [statement inventory](docs/RESULTS.md),
-[current checkpoint](docs/CHECKPOINT_2026_09_24_ADJACENCY.md),
+[current checkpoint](docs/CHECKPOINT_2026_09_24_METADATA.md),
 [module map](docs/MODULE_MAP.md), and
 [original repository/CI setup](docs/REPOSITORY_SETUP.md).
 Earlier dated checkpoints describe historical states.
@@ -132,10 +143,10 @@ checking and model-checker experiments.
 
 ## Layout
 
-`Lean/Path2/` contains twenty-nine proof modules; `Lean/Verification/M1.lean` is the
+`Lean/Path2/` contains thirty-one proof modules; `Lean/Verification/M1.lean` is the
 inspection entry; `scripts/` contains the evidence helper; `docs/` records
 statements and retained evidence; `provenance/` records fixed source identities.
 The workflow is `.github/workflows/m1-verification.yml`.
 
-Package checkpoint: 0.0.15. The academic LaTeX/PDF remains manuscript v0.02;
+Package checkpoint: 0.0.16. The academic LaTeX/PDF remains manuscript v0.02;
 this Lean checkpoint is not a manuscript revision.
