@@ -52,19 +52,33 @@ structure Bundle (E : Listing C) (letter : Fin n → P → Bool) (cap : Nat) whe
   size_ok : metadata.size = graph.vertexCount
   lookup_ok : ∀ i : Nat, metadata[i]? = (graph.states.vertices[i]?).map (spec C p cap)
 
+def assembleTimed (m : IndexedProgram.ArrayPrices) (copyCell : Nat)
+    {E : Listing C} {letter : Fin n → P → Bool} (cap : Nat)
+    (b : OriginAdjacency.Bundle C p E letter) (t : IndexedRank.Table decodeCoal p) :
+    Bundle C p E letter cap × Nat :=
+  let r := mapTimed (m.read + 25) (record C p t cap) b.states.vertices
+  (⟨b, r.1.toArray,
+      by simpa only [r, mapTimed_value, List.size_toArray, List.length_map] using b.count_ok.symm,
+      by
+        intro i
+        have hf : record C p t cap = spec C p cap := funext (record_spec C p t cap)
+        simp only [List.getElem?_toArray, r, mapTimed_value, List.getElem?_map, hf]⟩,
+    r.2 + copyCell * b.vertexCount + 2)
+
+theorem assembleTimed_cost (m : IndexedProgram.ArrayPrices) (copyCell : Nat)
+    {E : Listing C} {letter : Fin n → P → Bool} (cap : Nat)
+    (b : OriginAdjacency.Bundle C p E letter) (t : IndexedRank.Table decodeCoal p) :
+    (assembleTimed C p m copyCell cap b t).2 = 3 + mapUnit m copyCell * b.vertexCount := by
+  simp only [assembleTimed, mapTimed_cost, ← b.count_ok, mapUnit]
+  ring
+
 def prepareTimed (c : OriginEdgeTargets.Prices) (a : IndexedAdjacency.Prices)
     (m : IndexedProgram.ArrayPrices) (copyCell : Nat) (E : Listing C)
     (letter : Fin n → P → Bool) (cap : Nat) : Bundle C p E letter cap × Nat :=
   let x := OriginAdjacency.prepareTimed C p c a E letter
   let t := IndexedRank.prepareTimed decodeCoal m p
-  let r := mapTimed (m.read + 25) (record C p t.1 cap) x.1.states.vertices
-  (⟨x.1, r.1.toArray,
-      by simpa only [r, mapTimed_value, List.size_toArray, List.length_map] using x.1.count_ok.symm,
-      by
-        intro i
-        have hf : record C p t.1 cap = spec C p cap := funext (record_spec C p t.1 cap)
-        simp only [List.getElem?_toArray, r, mapTimed_value, List.getElem?_map, hf]⟩,
-    x.2 + t.2 + r.2 + copyCell * x.1.vertexCount + 4)
+  let r := assembleTimed C p m copyCell cap x.1 t.1
+  (r.1, x.2 + t.2 + r.2 + 2)
 
 theorem prepareTimed_graph (c : OriginEdgeTargets.Prices) (a : IndexedAdjacency.Prices)
     (m : IndexedProgram.ArrayPrices) (copyCell : Nat) (E : Listing C)
@@ -144,7 +158,7 @@ theorem prepareTimed_cost (c : OriginEdgeTargets.Prices) (a : IndexedAdjacency.P
     (prepareTimed C p c a m copyCell E letter cap).2 =
       (OriginAdjacency.prepareTimed C p c a E letter).2 + 7 + rankUnit m * p.store.next +
         mapUnit m copyCell * (OriginCanonical.vertices C p E letter).length := by
-  simp only [prepareTimed, IndexedRank.prepareTimed_cost, mapTimed_cost,
+  simp only [prepareTimed, assembleTimed_cost, IndexedRank.prepareTimed_cost,
     OriginAdjacency.prepareTimed_vertices, OriginAdjacency.prepareTimed_vertexCount,
     rankUnit, mapUnit]
   ring

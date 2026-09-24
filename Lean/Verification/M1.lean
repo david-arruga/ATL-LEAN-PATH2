@@ -994,3 +994,87 @@ import Path2
 
 #check Path2.OriginMetadata.compiled_prepareTimed_linear
 #print axioms Path2.OriginMetadata.compiled_prepareTimed_linear
+
+#check Path2.OriginMetadata.assembleTimed_cost
+#print axioms Path2.OriginMetadata.assembleTimed_cost
+
+#check Path2.RankCap.scanTimed_cost
+#print axioms Path2.RankCap.scanTimed_cost
+
+#check Path2.RankCap.scanTimed_covers
+#print axioms Path2.RankCap.scanTimed_covers
+
+#check Path2.RankCap.scanTimed_le
+#print axioms Path2.RankCap.scanTimed_le
+
+#check Path2.RankCap.cell_rank
+#print axioms Path2.RankCap.cell_rank
+
+#check Path2.RankCap.capTimed_covers
+#print axioms Path2.RankCap.capTimed_covers
+
+#check Path2.RankCap.capTimed_le
+#print axioms Path2.RankCap.capTimed_le
+
+#check Path2.RankCap.capTimed_cost
+#print axioms Path2.RankCap.capTimed_cost
+
+#check Path2.RankCap.compiled_capTimed_bound
+#print axioms Path2.RankCap.compiled_capTimed_bound
+
+#check Path2.CappedOrigin.prepareTimed_values
+#print axioms Path2.CappedOrigin.prepareTimed_values
+
+#check Path2.CappedOrigin.prepareTimed_cost
+#print axioms Path2.CappedOrigin.prepareTimed_cost
+
+#check Path2.CappedOrigin.compiled_cap_bound
+#print axioms Path2.CappedOrigin.compiled_cap_bound
+
+#check Path2.CappedOrigin.compiled_prepareTimed_linear
+#print axioms Path2.CappedOrigin.compiled_prepareTimed_linear
+
+#check Path2.GameTransport.winningAcc_forward
+#print axioms Path2.GameTransport.winningAcc_forward
+
+#check Path2.GameTransport.winningAcc_iff
+#print axioms Path2.GameTransport.winningAcc_iff
+
+#check Path2.ConstructedWeakGame.decode_lookup
+#print axioms Path2.ConstructedWeakGame.decode_lookup
+
+#check Path2.ConstructedWeakGame.decode_injective
+#print axioms Path2.ConstructedWeakGame.decode_injective
+
+#check Path2.ConstructedWeakGame.decode_surjective
+#print axioms Path2.ConstructedWeakGame.decode_surjective
+
+#check Path2.ConstructedWeakGame.owner_iff
+#print axioms Path2.ConstructedWeakGame.owner_iff
+
+#check Path2.ConstructedWeakGame.edge_iff
+#print axioms Path2.ConstructedWeakGame.edge_iff
+
+#check Path2.ConstructedWeakGame.colour_eq
+#print axioms Path2.ConstructedWeakGame.colour_eq
+
+#check Path2.ConstructedWeakGame.colour_nondecreasing
+#print axioms Path2.ConstructedWeakGame.colour_nondecreasing
+
+#check Path2.ConstructedWeakGame.play_win_iff
+#print axioms Path2.ConstructedWeakGame.play_win_iff
+
+#check Path2.ConstructedWeakGame.winningRegion_iff
+#print axioms Path2.ConstructedWeakGame.winningRegion_iff
+
+#check Path2.ConstructedWeakGame.initial_decode
+#print axioms Path2.ConstructedWeakGame.initial_decode
+
+#check Path2.ConstructedWeakGame.initialTimed_cost
+#print axioms Path2.ConstructedWeakGame.initialTimed_cost
+
+#check Path2.ConstructedWeakGame.initial_win_iff_accepts
+#print axioms Path2.ConstructedWeakGame.initial_win_iff_accepts
+
+#check Path2.ConstructedWeakGame.compiled_initial_win_iff_models
+#print axioms Path2.ConstructedWeakGame.compiled_initial_win_iff_models
