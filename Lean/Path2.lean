@@ -25,3 +25,5 @@ import Path2.OriginParentOffsets
 import Path2.OriginEdgeMass
 import Path2.OriginEdgeTargets
 import Path2.OriginIndexedEdges
+import Path2.IndexedAdjacency
+import Path2.OriginAdjacency

@@ -855,3 +855,76 @@ import Path2
 #check Path2.OriginIndexedEdges.compiled_prepareTimed_linear
 #print axioms Path2.OriginIndexedEdges.compiled_prepareTimed_linear
 
+
+#check Path2.IndexedAdjacency.read_empty
+#print axioms Path2.IndexedAdjacency.read_empty
+
+#check Path2.IndexedAdjacency.read_push
+#print axioms Path2.IndexedAdjacency.read_push
+
+#check Path2.IndexedAdjacency.mem_push
+#print axioms Path2.IndexedAdjacency.mem_push
+
+#check Path2.IndexedAdjacency.scanTimed_cost
+#print axioms Path2.IndexedAdjacency.scanTimed_cost
+
+#check Path2.IndexedAdjacency.scanTimed_mem
+#print axioms Path2.IndexedAdjacency.scanTimed_mem
+
+#check Path2.IndexedAdjacency.prepareTimed_cost
+#print axioms Path2.IndexedAdjacency.prepareTimed_cost
+
+#check Path2.IndexedAdjacency.prepareTimed_mem
+#print axioms Path2.IndexedAdjacency.prepareTimed_mem
+
+#check Path2.IndexedAdjacency.prepareTimed_targets_bounded
+#print axioms Path2.IndexedAdjacency.prepareTimed_targets_bounded
+
+#check Path2.IndexedAdjacency.queryTimed_value
+#print axioms Path2.IndexedAdjacency.queryTimed_value
+
+#check Path2.IndexedAdjacency.queryTimed_cost
+#print axioms Path2.IndexedAdjacency.queryTimed_cost
+
+#check Path2.OriginAdjacency.record_length_le
+#print axioms Path2.OriginAdjacency.record_length_le
+
+#check Path2.OriginAdjacency.build_edges_length_le
+#print axioms Path2.OriginAdjacency.build_edges_length_le
+
+#check Path2.OriginAdjacency.edges_length_le
+#print axioms Path2.OriginAdjacency.edges_length_le
+
+#check Path2.OriginAdjacency.compiled_edges_length_le
+#print axioms Path2.OriginAdjacency.compiled_edges_length_le
+
+#check Path2.OriginAdjacency.prepared_edges_fit
+#print axioms Path2.OriginAdjacency.prepared_edges_fit
+
+#check Path2.OriginAdjacency.prepareTimed_vertices
+#print axioms Path2.OriginAdjacency.prepareTimed_vertices
+
+#check Path2.OriginAdjacency.prepareTimed_vertexCount
+#print axioms Path2.OriginAdjacency.prepareTimed_vertexCount
+
+#check Path2.OriginAdjacency.prepareTimed_rows_size
+#print axioms Path2.OriginAdjacency.prepareTimed_rows_size
+
+#check Path2.OriginAdjacency.prepareTimed_correspondence
+#print axioms Path2.OriginAdjacency.prepareTimed_correspondence
+
+#check Path2.OriginAdjacency.prepareTimed_targets_bounded
+#print axioms Path2.OriginAdjacency.prepareTimed_targets_bounded
+
+#check Path2.OriginAdjacency.prepareTimed_total
+#print axioms Path2.OriginAdjacency.prepareTimed_total
+
+#check Path2.OriginAdjacency.prepareTimed_query_correspondence
+#print axioms Path2.OriginAdjacency.prepareTimed_query_correspondence
+
+#check Path2.OriginAdjacency.prepareTimed_bound
+#print axioms Path2.OriginAdjacency.prepareTimed_bound
+
+#check Path2.OriginAdjacency.compiled_prepareTimed_linear
+#print axioms Path2.OriginAdjacency.compiled_prepareTimed_linear
+
