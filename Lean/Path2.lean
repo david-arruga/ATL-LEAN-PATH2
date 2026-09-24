@@ -18,3 +18,5 @@ import Path2.LocalUnique
 import Path2.OriginCanonical
 import Path2.CanonicalConstruction
 import Path2.CanonicalIndex
+import Path2.PositionDirectory
+import Path2.OriginStateDirectory

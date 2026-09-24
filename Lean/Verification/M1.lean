@@ -622,3 +622,49 @@ import Path2
 #print axioms Path2.CanonicalIndex.blockSlot_lt
 #check Path2.CanonicalIndex.blockSlot_injective
 #print axioms Path2.CanonicalIndex.blockSlot_injective
+#check Path2.PositionDirectory.read_empty
+#print axioms Path2.PositionDirectory.read_empty
+#check Path2.PositionDirectory.read_write
+#print axioms Path2.PositionDirectory.read_write
+#check Path2.PositionDirectory.read_writeOption
+#print axioms Path2.PositionDirectory.read_writeOption
+#check Path2.PositionDirectory.scanTimed_cost
+#print axioms Path2.PositionDirectory.scanTimed_cost
+#check Path2.PositionDirectory.scanTimed_read_absent
+#print axioms Path2.PositionDirectory.scanTimed_read_absent
+#check Path2.PositionDirectory.scanTimed_read_at
+#print axioms Path2.PositionDirectory.scanTimed_read_at
+#check Path2.PositionDirectory.prepareTimed_cost
+#print axioms Path2.PositionDirectory.prepareTimed_cost
+#check Path2.PositionDirectory.prepareTimed_read_at
+#print axioms Path2.PositionDirectory.prepareTimed_read_at
+#check Path2.PositionDirectory.prepareTimed_read_absent
+#print axioms Path2.PositionDirectory.prepareTimed_read_absent
+#check Path2.OriginStateDirectory.vertexKey_some
+#print axioms Path2.OriginStateDirectory.vertexKey_some
+#check Path2.OriginStateDirectory.vertexKey_reflects
+#print axioms Path2.OriginStateDirectory.vertexKey_reflects
+#check Path2.OriginStateDirectory.states_length
+#print axioms Path2.OriginStateDirectory.states_length
+#check Path2.OriginStateDirectory.state_count_le_volume
+#print axioms Path2.OriginStateDirectory.state_count_le_volume
+#check Path2.OriginStateDirectory.compiled_directory_cells_bound
+#print axioms Path2.OriginStateDirectory.compiled_directory_cells_bound
+#check Path2.OriginStateDirectory.directory_lookup_spec
+#print axioms Path2.OriginStateDirectory.directory_lookup_spec
+#check Path2.OriginStateDirectory.prepareTimed_vertices
+#print axioms Path2.OriginStateDirectory.prepareTimed_vertices
+#check Path2.OriginStateDirectory.prepareTimed_directory_size
+#print axioms Path2.OriginStateDirectory.prepareTimed_directory_size
+#check Path2.OriginStateDirectory.stateOffset_spec
+#print axioms Path2.OriginStateDirectory.stateOffset_spec
+#check Path2.OriginStateDirectory.stateIndex_decode
+#print axioms Path2.OriginStateDirectory.stateIndex_decode
+#check Path2.OriginStateDirectory.queryTimed_decode
+#print axioms Path2.OriginStateDirectory.queryTimed_decode
+#check Path2.OriginStateDirectory.queryTimed_cost
+#print axioms Path2.OriginStateDirectory.queryTimed_cost
+#check Path2.OriginStateDirectory.prepareTimed_bound
+#print axioms Path2.OriginStateDirectory.prepareTimed_bound
+#check Path2.OriginStateDirectory.compiled_prepareTimed_linear
+#print axioms Path2.OriginStateDirectory.compiled_prepareTimed_linear
