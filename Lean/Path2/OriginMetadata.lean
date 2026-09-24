@@ -59,11 +59,11 @@ def prepareTimed (c : OriginEdgeTargets.Prices) (a : IndexedAdjacency.Prices)
   let t := IndexedRank.prepareTimed decodeCoal m p
   let r := mapTimed (m.read + 25) (record C p t.1 cap) x.1.states.vertices
   (⟨x.1, r.1.toArray,
-      by simpa only [mapTimed_value, List.size_toArray, List.length_map] using x.1.count_ok.symm,
+      by simpa only [r, mapTimed_value, List.size_toArray, List.length_map] using x.1.count_ok.symm,
       by
         intro i
         have hf : record C p t.1 cap = spec C p cap := funext (record_spec C p t.1 cap)
-        simp only [List.getElem?_toArray, mapTimed_value, List.getElem?_map, hf]⟩,
+        simp only [List.getElem?_toArray, r, mapTimed_value, List.getElem?_map, hf]⟩,
     x.2 + t.2 + r.2 + copyCell * x.1.vertexCount + 4)
 
 theorem prepareTimed_graph (c : OriginEdgeTargets.Prices) (a : IndexedAdjacency.Prices)
