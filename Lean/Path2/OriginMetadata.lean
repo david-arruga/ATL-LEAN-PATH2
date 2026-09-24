@@ -50,7 +50,7 @@ structure Bundle (E : Listing C) (letter : Fin n → P → Bool) (cap : Nat) whe
   graph : OriginAdjacency.Bundle C p E letter
   metadata : Array Datum
   size_ok : metadata.size = graph.vertexCount
-  lookup_ok : ∀ i, metadata[i]? = (graph.states.vertices[i]?).map (spec C p cap)
+  lookup_ok : ∀ i : Nat, metadata[i]? = (graph.states.vertices[i]?).map (spec C p cap)
 
 def prepareTimed (c : OriginEdgeTargets.Prices) (a : IndexedAdjacency.Prices)
     (m : IndexedProgram.ArrayPrices) (copyCell : Nat) (E : Listing C)
