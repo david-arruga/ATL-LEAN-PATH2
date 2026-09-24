@@ -64,7 +64,11 @@ theorem scanTimed_cost {n : Nat} (c : Prices) (d : Rows n)
   induction es generalizing d with
   | nil => rfl
   | cons e es ih =>
-      simp only [scanTimed, ih, List.length_cons, Nat.mul_add, Nat.mul_one]
+      let i : Fin n := ⟨e.1, h e (by simp)⟩
+      have ht : Fits n es := fun a ha => h a (by simp [ha])
+      have hc := ih (push d i e.2) ht
+      change (scanTimed c (push d i e.2) es ht).2 + edgeUnit c = _
+      rw [hc, List.length_cons, Nat.mul_add, Nat.mul_one]
       omega
 
 theorem scanTimed_mem {n : Nat} (c : Prices) (d : Rows n)
