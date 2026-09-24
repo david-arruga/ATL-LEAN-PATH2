@@ -1,9 +1,9 @@
 # Module map
 
 Physical source root: `Lean/`. Logical library target: `Path2`.
-The aggregate `Lean/Path2.lean` imports all sixteen proof modules below.
+The aggregate `Lean/Path2.lean` imports all twenty proof modules below.
 `Lean/Verification/M1.lean` imports `Path2` and issues signatures and the
-204 selected axiom queries; it is an inspection entry, not a proof module.
+256 selected axiom queries; it is an inspection entry, not a proof module.
 
 | Module | Direct proof imports | Role |
 | --- | --- | --- |
@@ -23,6 +23,10 @@ The aggregate `Lean/Path2.lean` imports all sixteen proof modules below.
 | `Path2.IndexedSupports` | `Path2.IndexedProgram`, PATH1 `ACGFiniteProgramSupportCost` | Real support preparation from array reads and prepare-once batch counters with explicit primitive prices |
 | `Path2.PreparedOrigin` | `Path2.IndexedSupports`, `Path2.OriginSize`, PATH1 `ACGFiniteAtomPreparationCost` | Actual prepared vertex enumeration, weighted counter bounds and exact vertex/successor correspondence |
 | `Path2.OriginOccurrenceIndex` | `Path2.PreparedOrigin` | Counted consecutive occurrence addresses, erasure/position laws and composed linear construction counter |
+| `Path2.LocalUnique` | `Path2.PreparedOrigin` | Counted local deduplication, membership/nodup/length laws and quadratic local bound |
+| `Path2.OriginCanonical` | `Path2.LocalUnique` | Duplicate-free origin enumeration with exact valid-vertex and semantic-edge coverage |
+| `Path2.CanonicalConstruction` | `Path2.OriginCanonical`, `Path2.OriginOccurrenceIndex` | Actual prepared canonical construction with local deduplication charged |
+| `Path2.CanonicalIndex` | `Path2.CanonicalConstruction` | Unique destination specifications, composed numbering counter and arithmetic directory keys |
 
 PATH1 is imported at the fixed commit in `VERSION.json`; no local stub or
 second source copy is supplied. Source modules import the actual upstream
@@ -47,3 +51,10 @@ the reference definition remains unchanged. `OriginOccurrenceIndex` numbers
 output positions; it does not implement a canonical raw-vertex index map or
 indexed edge destinations. Primitive prices stay explicit, and no backend
 machine-runtime or allocator bound is supplied.
+
+`OriginCanonical` enumerates the same semantic arena, keeping the reference
+enumeration intact. `CanonicalIndex.decode` is a specification using list
+lookup, not a constant-time runtime decoder. `programSlot` and `blockSlot`
+compute arithmetic directory keys, with an explicit dense state number for
+the latter. Directory values, efficient state-number conversion and indexed
+edge construction remain to be implemented.

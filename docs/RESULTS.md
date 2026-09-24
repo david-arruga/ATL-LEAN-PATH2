@@ -1,10 +1,10 @@
 # PATH2 selected Lean layer — checked status
 
-Checked source: `61abd58b293735acd670beeee3818291a34a2955`.
-[CI run 35884257336](https://github.com/david-arruga/ATL-LEAN-PATH2/actions/runs/35884257336) succeeded with Lean 4.33.1 and PATH1 fixed at
+Checked source: `142246c24a1e261a149629320c935d0578e77f44`.
+[CI run 35971221952](https://github.com/david-arruga/ATL-LEAN-PATH2/actions/runs/35971221952) succeeded with Lean 4.33.1 and PATH1 fixed at
 `38522f90a0b2c1115db61d56809e2e57ec133aeb`.
 Both `lake build Path2` and `lake env lean Lean/Verification/M1.lean` exited 0.
-The verifier accepted exactly **204 selected declarations**, all within
+The verifier accepted exactly **256 selected declarations**, all within
 `propext`, `Classical.choice`, and `Quot.sound`. This is a selected audit, not
 an inventory of every theorem in the dependency closure.
 
@@ -58,7 +58,7 @@ is listed, and every valid vertex has a successor.
 Let `Q = (programStateList p).length`, `N = inputNodeCount f`,
 `d_s = jointMoveCount C s` and `T = moveVolume C E = sum_s d_s`.
 The proved bounds count repeated entries, and thus also bound distinct graph
-elements. No duplicate-free indexed representation is asserted.
+elements. These reference lists can contain duplicates. The canonical enumeration below is separately proved duplicate-free; complete indexed adjacency remains open.
 
 | Quantity | Proved upper bound |
 | --- | --- |
@@ -136,7 +136,7 @@ Principal new statements:
 
 ## Prepared origin construction and occurrence addresses
 
-All **40 new theorem declarations** are selected: 26 in `PreparedOrigin` and
+All **40 prepared-origin/occurrence theorem declarations** remain selected: 26 in `PreparedOrigin` and
 14 in `OriginOccurrenceIndex`.
 
 `PreparedOrigin.verticesTimed` prepares the node array and signed program-state
@@ -207,27 +207,88 @@ Principal new statements include:
 - `Path2.OriginOccurrenceIndex.numberedVerticesTimed_erase`
 - `Path2.OriginOccurrenceIndex.compiled_numberedVerticesTimed_linear`
 
+## Canonical origin vertices and unique position meanings
+
+All **52 new theorem declarations** are selected: 8 in `LocalUnique`, 19 in
+`OriginCanonical`, 14 in `CanonicalConstruction` and 11 in `CanonicalIndex`.
+
+The chosen duplicate-handling route is local canonicalization. `uniqueTimed`
+recursively retains the first occurrence and filters later copies. Its value
+preserves membership, has no duplicates and has no greater length. For input
+length `m` its checked counter is at most `1+(k+8)*m*m`, where `k` prices the
+equality predicate. This quadratic routine is applied only to the at-most-two
+support entries and at-most-five filtered schema atoms. It is never applied
+to the global vertex list. The existing Listing contract already supplies
+duplicate-free CGS-state and move lists.
+
+`OriginCanonical.vertices_nodup` combines local uniqueness with tags proving
+that distinct source, support and atom blocks are disjoint. Membership is
+exactly the old valid-vertex predicate. The original semantic successor rows
+remain closed in this list, and edge-list membership is the original `Edge`
+relation. Vertex owners and priorities remain those of the same raw semantic
+vertices. The old enumeration and its exact ordered-output results are
+retained; canonical output has the same membership, not the same multiplicity.
+Repeated edge entries from distinct moves with the same outcome are allowed.
+
+`CanonicalConstruction.verticesTimed` actually prepares the Program array and
+signed-state list, computes supports/atoms, deduplicates the bounded local
+lists and emits the complete canonical list. Its output equals the canonical
+reference list. Traversals, filters, equality-predicate calls, move access,
+concatenations and numbering are counted under the stated primitive prices.
+
+With `c.base` the preceding prepared-origin prices, define
+
+```
+H = 200 + 5*c.base.member + 5*PreparedOrigin.choiceBudget(c.base)
+        + 25*(c.atomEq+8)
+B = IndexedSupports.supportBudget(c.base.arrays,c.base.support)
+        + PreparedOrigin.atomsBudget(c.base) + 2*H + 100 + 4*(c.supportEq+8).
+```
+
+The constructor has counter bound
+`12+(reserveCell+push+19)*R+(5+(B+211)*Q)*T` and output length at most
+`23*Q*T+2`, where `R=p.store.next`, `Q=2*R` and `T=moveVolume C E`.
+The actual construction followed by numbering satisfies
+
+```
+cost <= 24 + K(c)*N*T
+K(c) = 2*(c.base.arrays.reserveCell+c.base.arrays.push+19)+5+4*(B+326).
+```
+
+With all primitive prices one, substitution gives `H=475`, `B=1276` and
+`K=6455`. The larger conservative constant includes local canonicalization;
+the asymptotic counter remains linear. This is not a physical runtime or
+bit-complexity result. Compilation and preparation of supplied CGS data,
+labels and primitive representations remain outside this entry point.
+
+`CanonicalIndex.decode_bijective` proves that positions `Fin vertices.length`
+biject with valid origin vertices. `edge_destination_unique` proves existence
+and uniqueness of a position for every legal edge target. Both are proof
+specifications: the decoder uses list indexing, and no efficient inverse is
+implemented or hidden as an oracle.
+
+`programSlot(q)=2*q.nodeId+sign(q)` and, for an explicitly dense CGS state
+`s : Fin n`, `blockSlot(s,q)=s*(2*R)+programSlot(q)` are bounded and injective.
+These are direct keys for a future directory of state-block starting offsets.
+They are not the offsets of variable-sized blocks. Directory allocation and
+filling, local child offsets and transition-destination routing must still be
+implemented and charged.
+
 ## Remaining obligations
 
-The complete origin vertex list and its occurrence numbering now have a
-same-execution linear counter under explicit primitive prices. The input
-Program, CGS Listing and label callbacks remain supplied inputs. Compilation,
-preparing the CGS/labels/move-access representation and justifying primitive
-prices must be included when composing the whole-execution bound.
+Local canonicalization has resolved vertex multiplicity, with a checked
+linear counter. Next retain block lengths/child offsets during construction,
+fill the directory indexed by the proved arithmetic keys, and generate actual
+indexed successor rows. Supply or construct the dense CGS-state representation
+with its correspondence and cost; resolve cross-block targets through that
+directory. Charge move combination, transition queries and all row work.
 
-Next construct indexed successor rows with direct destinations. Choose and
-justify local canonical representatives, or retain duplicate occurrences with
-a proved game/strategy correspondence. Resolve state, support, atom and move
-addresses without whole-vertex-list scans, and account for transition queries,
-row generation and any deduplication. Then complete efficient weak solving
-and compose one actual `O(L+NT)` execution.
+Then establish the concrete indexed weak game and solver correctness/cost,
+justify backend primitive prices, and compose one actual `O(L+NT)` execution.
+`efficient_origin_construction_cost_checked=false` continues to mean the FULL
+indexed graph, including edges. The separate canonical-vertex and arithmetic
+key flags are true. Whole-execution and full written M1 flags remain false;
+the manuscript stays v0.02 pending its separate presentation reconciliation.
 
-`efficient_origin_construction_cost_checked=false` still refers to the FULL
-graph, including indexed edge construction. The new vertex-only counter and
-occurrence-address flags are true. `whole_execution_cost_certificate=false`
-and the full written M1 flag remain unchanged. The manuscript stays v0.02;
-its reduced-presentation reconciliation remains separate from these results.
-No runtime benchmark or Python model-checker experiment was performed.
-
-See the [checkpoint](CHECKPOINT_2026_09_23_PREPARED_ORIGIN.md) and
-[retained audit](evidence/prepared-origin-ci/audit.json).
+See the [checkpoint](CHECKPOINT_2026_09_24_CANONICAL_ORIGIN.md) and
+[retained audit](evidence/canonical-origin-ci/audit.json).

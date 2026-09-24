@@ -37,9 +37,18 @@ equality. Occurrence identifiers distinguish list positions, including repeated
 semantic vertices. Indexed edge destinations and edge-construction/solver
 costs are still open.
 
-The selected layer is Lean-checked on commit `61abd58b293735acd670beeee3818291a34a2955`.
-[CI run 35884257336](https://github.com/david-arruga/ATL-LEAN-PATH2/actions/runs/35884257336) built `Path2` with Lean 4.33.1 and inspected
-**204 selected declarations**. Every selected report stayed within
+A new canonical constructor removes repeated supports and atoms only inside
+their bounded local lists (at most two and five entries). It produces each
+valid semantic vertex exactly once, preserves the origin edge relation, and
+retains an `O(N*T)` construction-and-numbering counter under explicit prices.
+Canonical positions biject with valid semantic vertices. Direct arithmetic
+keys for program/sign and dense CGS-state blocks are proved bounded and
+injective. Filling the block-offset directory and routing indexed edges are
+the next implementation steps.
+
+The selected layer is Lean-checked on commit `142246c24a1e261a149629320c935d0578e77f44`.
+[CI run 35971221952](https://github.com/david-arruga/ATL-LEAN-PATH2/actions/runs/35971221952) built `Path2` with Lean 4.33.1 and inspected
+**256 selected declarations**. Every selected report stayed within
 `propext`, `Classical.choice`, and `Quot.sound`.
 
 The chain combines compiler rank/descent, the concrete origin arena, global
@@ -60,7 +69,7 @@ written M1 flag remains unset pending explicit reconciliation with the reduced
 manuscript presentation; its numerical constants are not claimed here.
 
 See the [statement inventory](docs/RESULTS.md),
-[current checkpoint](docs/CHECKPOINT_2026_09_23_PREPARED_ORIGIN.md),
+[current checkpoint](docs/CHECKPOINT_2026_09_24_CANONICAL_ORIGIN.md),
 [module map](docs/MODULE_MAP.md), and
 [original repository/CI setup](docs/REPOSITORY_SETUP.md).
 Earlier dated checkpoints describe historical states.
@@ -95,10 +104,10 @@ checking and model-checker experiments.
 
 ## Layout
 
-`Lean/Path2/` contains sixteen proof modules; `Lean/Verification/M1.lean` is the
+`Lean/Path2/` contains twenty proof modules; `Lean/Verification/M1.lean` is the
 inspection entry; `scripts/` contains the evidence helper; `docs/` records
 statements and retained evidence; `provenance/` records fixed source identities.
 The workflow is `.github/workflows/m1-verification.yml`.
 
-Package checkpoint: 0.0.10. The academic LaTeX/PDF remains manuscript v0.02;
+Package checkpoint: 0.0.11. The academic LaTeX/PDF remains manuscript v0.02;
 this Lean checkpoint is not a manuscript revision.
