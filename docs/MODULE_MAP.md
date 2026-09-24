@@ -1,9 +1,9 @@
 # Module map
 
 Physical source root: `Lean/`. Logical library target: `Path2`.
-The aggregate `Lean/Path2.lean` imports all twenty-two proof modules below.
+The aggregate `Lean/Path2.lean` imports all twenty-four proof modules below.
 `Lean/Verification/M1.lean` imports `Path2` and issues signatures and the
-279 selected axiom queries; it is an inspection entry, not a proof module.
+306 selected axiom queries; it is an inspection entry, not a proof module.
 
 | Module | Direct proof imports | Role |
 | --- | --- | --- |
@@ -29,6 +29,8 @@ The aggregate `Lean/Path2.lean` imports all twenty-two proof modules below.
 | `Path2.CanonicalIndex` | `Path2.CanonicalConstruction` | Unique destination specifications, composed numbering counter and arithmetic directory keys |
 | `Path2.PositionDirectory` | `Path2.CanonicalIndex`, `Init.Data.Array.Lemmas` | Counted array initialization and selected-position scan; no-overwrite lookup proofs |
 | `Path2.OriginStateDirectory` | `Path2.PositionDirectory` | Constructed state-block offsets, executable direct state queries and composed linear preparation counter for dense CGSs |
+| `Path2.ParentOffsets` | `Path2.OriginStateDirectory` | Counted three-slot preorder annotation; reference/address soundness and parent-value correspondence |
+| `Path2.OriginParentOffsets` | `Path2.ParentOffsets` | Canonical preorder proof, every auxiliary parent link, original-edge correspondence and composed linear preparation counter |
 
 PATH1 is imported at the fixed commit in `VERSION.json`; no local stub or
 second source copy is supplied. Source modules import the actual upstream
@@ -59,10 +61,22 @@ enumeration intact. `CanonicalIndex.decode` is a specification using list
 lookup, not a constant-time runtime decoder. `programSlot` and `blockSlot`
 compute arithmetic directory keys, with an explicit dense state number for
 the latter. `OriginStateDirectory` now fills those directory values from the
-actual canonical list, independently of Listing order. State-number conversion,
-auxiliary child offsets and full indexed edge construction remain open.
+actual canonical list, independently of Listing order. `OriginParentOffsets`
+now retains the numerical parent and child addresses of all structural
+auxiliary links. Complete indexed edge construction and state-number conversion
+remain open.
 
 The new entry point explicitly uses `CGS P Agt (Fin n)`. `stateIndex` performs
 one array read and an Option.get whose presence proof is erased. It does not
 execute the specification decoder or a proof-only existence search. Array
 primitive prices remain abstract, including initialization and write costs.
+
+
+`ParentOffsets` has one executable scan and proof-only preorder specifications.
+Its three optional references track the current state, support and atom;
+constructor tags select the parent without payload equality or a search.
+`OriginParentOffsets.prepareTimed` preserves the actual state-directory bundle
+and annotates its returned vertices. Parent records remain in vertex order;
+outgoing adjacency rows, response/silent/surrender edges and sink loops are
+the next implementation layer. The combined entry point inherits `Fin n`
+states; its preorder and parent-edge lemmas retain general finite state types.

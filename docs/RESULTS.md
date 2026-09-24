@@ -1,10 +1,10 @@
 # PATH2 selected Lean layer — checked status
 
-Checked source: `4c902d8f2e4f05ccf5ca59367ce46cf52ecb00a4`.
-[CI run 35980611467](https://github.com/david-arruga/ATL-LEAN-PATH2/actions/runs/35980611467) succeeded with Lean 4.33.1 and PATH1 fixed at
+Checked source: `0238672c9cccc980c242c8ded3592ea4006983e2`.
+[CI run 35984477663](https://github.com/david-arruga/ATL-LEAN-PATH2/actions/runs/35984477663) succeeded with Lean 4.33.1 and PATH1 fixed at
 `38522f90a0b2c1115db61d56809e2e57ec133aeb`.
 Both `lake build Path2` and `lake env lean Lean/Verification/M1.lean` exited 0.
-The verifier accepted exactly **279 selected declarations**, all within
+The verifier accepted exactly **306 selected declarations**, all within
 `propext`, `Classical.choice`, and `Quot.sound`. This is a selected audit, not
 an inventory of every theorem in the dependency closure.
 
@@ -276,7 +276,7 @@ complete transition-row generation remain separate obligations.
 
 ## Constructed state-offset directory and direct state queries
 
-All **23 new theorem declarations** are selected: 9 in `PositionDirectory`
+All **23 state-directory theorem declarations** remain selected: 9 in `PositionDirectory`
 and 14 in `OriginStateDirectory`.
 
 The new executable entry point takes `C : CGS P Agt (Fin n)`. This is an
@@ -333,19 +333,79 @@ included in the linear bound. Unit substitution gives `u=8`, `D=1672` and
 not benchmarks, allocator/copy-on-write theorems or bit-complexity bounds.
 Fixed primitive prices remain an explicit representation obligation.
 
+## Constructed auxiliary parent offsets
+
+All **27 new theorem declarations** are selected: 12 in `ParentOffsets` and
+15 in `OriginParentOffsets`.
+
+The canonical list has preorder structure: a state precedes its supports,
+each support precedes its atoms, and each modal atom precedes its move choices.
+`ParentOffsets.scanTimed` uses three optional references for the current
+state, support and atom. Every output entry retains its own numerical address,
+its vertex and its optional parent's numerical address and vertex. Constructor
+tags select and update these references. No payload equality, list search,
+subtree-length computation or supplied offset map runs in this scan.
+
+The generic proof separates two properties. `scanTimed_sound` proves that the
+own address and every stored parent address refer to the corresponding values
+in the actual input list, with each parent strictly before its child.
+`scanTimed_parents` relates those references to an explicitly specified parent
+function when the preorder follows that function. `vertices_follow` proves
+this premise for the actual canonical origin blocks and their concatenation;
+it is not an additional assumption on callers of the combined preparation.
+
+| Auxiliary vertex | Recorded parent | Original arena edge |
+| --- | --- | --- |
+| Support | Its `(q,s)` state | `state_support` |
+| Atom | Its support in that state | `support_atom` |
+| Box choice | Its box atom | `atom_box_choice` |
+| Diamond choice | Its diamond atom | `atom_dia_choice` |
+
+`prepareTimed_parent_spec` proves every recorded parent link is an original
+arena edge and both addresses have the claimed list values.
+`prepareTimed_auxiliary_complete` covers every valid auxiliary vertex and its
+structural parent. States and sinks have no structural parent. These are
+addressed parent records in canonical vertex order; adjacency rows and the
+other edge families are not yet emitted by this layer.
+
+`OriginParentOffsets.prepareTimed` calls the actual state-directory constructor
+once, scans its returned list once and retains both the bundle and parent
+records. Erasing the record metadata gives exactly the bundle's vertex list.
+The existing direct state queries remain available on that retained bundle.
+The composed entry point inherits the explicit `CGS P Agt (Fin n)` contract;
+the preorder and parent-edge proofs themselves work with the preceding general
+finite-state presentation.
+
+Let `u = c.directory.key+c.directory.write+6`, `w = tagPrice+20`,
+`A = reserveCell+push+19`, and `D = OriginStateDirectory.blockBudget(c)`.
+The scanner has exact counter `1+w*xs.length` and emits `xs.length` records.
+The combined actual execution has checked bound
+
+```
+cost <= 20+2*u+2*w + A*R + (5+(D+23*w)*Q)*T
+     <= 20+2*u+2*w + (2*A+5+4*(D+23*w))*N*T.
+```
+
+Thus vertex construction, directory initialization/filling and auxiliary-parent
+annotation together remain `O(N*T)` for fixed explicit primitive prices.
+Unit substitution gives `u=8`, `w=21`, `D=1672` and `78+8667*N*T`.
+This is an upper bound for the instrumented source counter. Backend allocation,
+reference representation, arithmetic bit cost and primitive prices remain
+separate obligations. Compiler execution and preparation/conversion of supplied
+CGS data are not included in this entry point's counter.
+
 ## Remaining obligations
 
-The executable state-only inverse is now built and checked for dense-state
-CGSs. Next retain or compute local support/atom/choice offsets with a charged
-linear pass, then emit indexed successor rows. State targets of silent and
-move-response edges can use the new directory; local auxiliary targets need
-their corresponding child offsets. Charge move combination, transition
-queries, preparation and all row generation, and prove edge correspondence.
+Emit indexed edges using the structural parent records for auxiliary links
+and the retained state directory for silent and move-response destinations.
+Add surrender edges and sink loops, charge transition queries and move
+combination, and assemble adjacency rows with a proved linear cost. Prove
+complete edge correspondence for that same constructed indexed graph.
 
-Then complete the indexed weak game and solver correctness/cost, justify dense
-CGS conversion and backend primitive prices, and compose one actual
+Then complete indexed weak-game transport and solver correctness/cost, justify
+dense CGS conversion and backend primitive prices, and compose one actual
 `O(L+NT)` execution. Full indexed graph construction, whole-execution cost and
 full written M1 flags remain false. Manuscript v0.02 is unchanged.
 
-See the [checkpoint](CHECKPOINT_2026_09_24_STATE_DIRECTORY.md) and
-[retained audit](evidence/state-directory-ci/audit.json).
+See the [checkpoint](CHECKPOINT_2026_09_24_PARENT_OFFSETS.md) and
+[retained audit](evidence/parent-offsets-ci/audit.json).

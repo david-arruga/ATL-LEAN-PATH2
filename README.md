@@ -50,12 +50,18 @@ directory is now actually initialized and filled by one scan of the generated
 canonical list. Queries compute a key and read an array cell, returning the
 proved correct canonical state index without a list search or fallback. The
 same preparation execution has an `O(N*T)` counter; query counter is fixed
-by the explicit primitive prices. Dense-state conversion, auxiliary child
-offsets, indexed edge rows and solver costs remain separate obligations.
+by the explicit primitive prices.
 
-The selected layer is Lean-checked on commit `4c902d8f2e4f05ccf5ca59367ce46cf52ecb00a4`.
-[CI run 35980611467](https://github.com/david-arruga/ATL-LEAN-PATH2/actions/runs/35980611467) built `Path2` with Lean 4.33.1 and inspected
-**279 selected declarations**. Every selected report stayed within
+A counted preorder scan now records every auxiliary vertex's address and its
+structural parent's address, using three optional references. The proofs cover
+all support, atom and move-choice vertices and relate each parent link to the
+original arena edge. The same preparation retains the state directory and
+these parent records with an `O(N*T)` counter. Complete indexed edges/adjacency,
+dense-state conversion, backend primitive prices and weak solving remain open.
+
+The selected layer is Lean-checked on commit `0238672c9cccc980c242c8ded3592ea4006983e2`.
+[CI run 35984477663](https://github.com/david-arruga/ATL-LEAN-PATH2/actions/runs/35984477663) built `Path2` with Lean 4.33.1 and inspected
+**306 selected declarations**. Every selected report stayed within
 `propext`, `Classical.choice`, and `Quot.sound`.
 
 The chain combines compiler rank/descent, the concrete origin arena, global
@@ -76,7 +82,7 @@ written M1 flag remains unset pending explicit reconciliation with the reduced
 manuscript presentation; its numerical constants are not claimed here.
 
 See the [statement inventory](docs/RESULTS.md),
-[current checkpoint](docs/CHECKPOINT_2026_09_24_STATE_DIRECTORY.md),
+[current checkpoint](docs/CHECKPOINT_2026_09_24_PARENT_OFFSETS.md),
 [module map](docs/MODULE_MAP.md), and
 [original repository/CI setup](docs/REPOSITORY_SETUP.md).
 Earlier dated checkpoints describe historical states.
@@ -111,10 +117,10 @@ checking and model-checker experiments.
 
 ## Layout
 
-`Lean/Path2/` contains twenty-two proof modules; `Lean/Verification/M1.lean` is the
+`Lean/Path2/` contains twenty-four proof modules; `Lean/Verification/M1.lean` is the
 inspection entry; `scripts/` contains the evidence helper; `docs/` records
 statements and retained evidence; `provenance/` records fixed source identities.
 The workflow is `.github/workflows/m1-verification.yml`.
 
-Package checkpoint: 0.0.12. The academic LaTeX/PDF remains manuscript v0.02;
+Package checkpoint: 0.0.13. The academic LaTeX/PDF remains manuscript v0.02;
 this Lean checkpoint is not a manuscript revision.
