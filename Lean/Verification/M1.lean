@@ -1330,3 +1330,151 @@ import Path2
 
 #check Path2.OriginPropagation.compiled_runTimed_linear
 #print axioms Path2.OriginPropagation.compiled_runTimed_linear
+
+#check Path2.PropagationMembership.mem_take_imp_mem
+#print axioms Path2.PropagationMembership.mem_take_imp_mem
+
+#check Path2.PropagationMembership.done_mem
+#print axioms Path2.PropagationMembership.done_mem
+
+#check Path2.PropagationMembership.done_eq_items
+#print axioms Path2.PropagationMembership.done_eq_items
+
+#check Path2.PropagationMembership.popTimed_items
+#print axioms Path2.PropagationMembership.popTimed_items
+
+#check Path2.PropagationMembership.popTimed_mem
+#print axioms Path2.PropagationMembership.popTimed_mem
+
+#check Path2.PropagationMembership.transpose_edge
+#print axioms Path2.PropagationMembership.transpose_edge
+
+#check Path2.PropagationMembership.rowTimed_mem
+#print axioms Path2.PropagationMembership.rowTimed_mem
+
+#check Path2.PropagationMembership.stepTimed_none
+#print axioms Path2.PropagationMembership.stepTimed_none
+
+#check Path2.PropagationMembership.stepTimed_mem_some
+#print axioms Path2.PropagationMembership.stepTimed_mem_some
+
+#check Path2.PropagationMembership.stepTimed_degree_some
+#print axioms Path2.PropagationMembership.stepTimed_degree_some
+
+#check Path2.PropagationMembership.stepTimed_mono
+#print axioms Path2.PropagationMembership.stepTimed_mono
+
+#check Path2.PropagationMembership.runTimed_mono
+#print axioms Path2.PropagationMembership.runTimed_mono
+
+#check Path2.PropagationMembership.invariant_zero_fin
+#print axioms Path2.PropagationMembership.invariant_zero_fin
+
+#check Path2.PropagationMembership.invariant_zero_of_fin
+#print axioms Path2.PropagationMembership.invariant_zero_of_fin
+
+#check Path2.AttractorClosure.pre_mono
+#print axioms Path2.AttractorClosure.pre_mono
+
+#check Path2.AttractorClosure.region_seed
+#print axioms Path2.AttractorClosure.region_seed
+
+#check Path2.AttractorClosure.region_least
+#print axioms Path2.AttractorClosure.region_least
+
+#check Path2.AttractorClosure.region_closed
+#print axioms Path2.AttractorClosure.region_closed
+
+#check Path2.AttractorClosure.region_unfold
+#print axioms Path2.AttractorClosure.region_unfold
+
+#check Path2.AttractorClosure.stepTimed_settled
+#print axioms Path2.AttractorClosure.stepTimed_settled
+
+#check Path2.AttractorClosure.runTimed_settled
+#print axioms Path2.AttractorClosure.runTimed_settled
+
+#check Path2.AttractorClosure.exhausted_closed
+#print axioms Path2.AttractorClosure.exhausted_closed
+
+#check Path2.AttractorClosure.stepTimed_sound
+#print axioms Path2.AttractorClosure.stepTimed_sound
+
+#check Path2.AttractorClosure.runTimed_sound
+#print axioms Path2.AttractorClosure.runTimed_sound
+
+#check Path2.AttractorClosure.runTimed_region_iff
+#print axioms Path2.AttractorClosure.runTimed_region_iff
+
+#check Path2.SeededPropagation.seedTimed_mem
+#print axioms Path2.SeededPropagation.seedTimed_mem
+
+#check Path2.SeededPropagation.seedTimed_done
+#print axioms Path2.SeededPropagation.seedTimed_done
+
+#check Path2.SeededPropagation.seedTimed_cursor
+#print axioms Path2.SeededPropagation.seedTimed_cursor
+
+#check Path2.SeededPropagation.seedTimed_cost
+#print axioms Path2.SeededPropagation.seedTimed_cost
+
+#check Path2.SeededPropagation.initialTimed_mem
+#print axioms Path2.SeededPropagation.initialTimed_mem
+
+#check Path2.SeededPropagation.initialTimed_done
+#print axioms Path2.SeededPropagation.initialTimed_done
+
+#check Path2.SeededPropagation.initialTimed_cursor
+#print axioms Path2.SeededPropagation.initialTimed_cursor
+
+#check Path2.SeededPropagation.initialTimed_counts
+#print axioms Path2.SeededPropagation.initialTimed_counts
+
+#check Path2.SeededPropagation.initialTimed_invariant
+#print axioms Path2.SeededPropagation.initialTimed_invariant
+
+#check Path2.SeededPropagation.initialTimed_settled
+#print axioms Path2.SeededPropagation.initialTimed_settled
+
+#check Path2.SeededPropagation.initialTimed_cost
+#print axioms Path2.SeededPropagation.initialTimed_cost
+
+#check Path2.SeededPropagation.runTimed_invariant
+#print axioms Path2.SeededPropagation.runTimed_invariant
+
+#check Path2.SeededPropagation.runTimed_exhausted
+#print axioms Path2.SeededPropagation.runTimed_exhausted
+
+#check Path2.SeededPropagation.runTimed_region_iff
+#print axioms Path2.SeededPropagation.runTimed_region_iff
+
+#check Path2.SeededPropagation.runTimed_cost
+#print axioms Path2.SeededPropagation.runTimed_cost
+
+#check Path2.SeededPropagation.markedTimed_iff
+#print axioms Path2.SeededPropagation.markedTimed_iff
+
+#check Path2.SeededPropagation.markedTimed_cost
+#print axioms Path2.SeededPropagation.markedTimed_cost
+
+#check Path2.OriginAttractor.runTimed_exhausted
+#print axioms Path2.OriginAttractor.runTimed_exhausted
+
+#check Path2.OriginAttractor.runTimed_region_iff
+#print axioms Path2.OriginAttractor.runTimed_region_iff
+
+#check Path2.OriginAttractor.runTimed_mark_iff
+#print axioms Path2.OriginAttractor.runTimed_mark_iff
+
+#check Path2.OriginAttractor.owner_accept_iff
+#print axioms Path2.OriginAttractor.owner_accept_iff
+
+#check Path2.OriginAttractor.owner_reject_iff
+#print axioms Path2.OriginAttractor.owner_reject_iff
+
+#check Path2.OriginAttractor.runTimed_cost
+#print axioms Path2.OriginAttractor.runTimed_cost
+
+#check Path2.OriginAttractor.compiled_runTimed_linear
+#print axioms Path2.OriginAttractor.compiled_runTimed_linear
+

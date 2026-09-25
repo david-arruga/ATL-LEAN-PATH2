@@ -41,3 +41,7 @@ import Path2.RemainingCounters
 import Path2.CounterPropagation
 import Path2.PredecessorMass
 import Path2.OriginPropagation
+import Path2.PropagationMembership
+import Path2.AttractorClosure
+import Path2.SeededPropagation
+import Path2.OriginAttractor
