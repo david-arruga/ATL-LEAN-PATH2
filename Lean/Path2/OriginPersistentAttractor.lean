@@ -72,7 +72,7 @@ theorem phaseTimed_potential (c : CounterPropagation.Prices) (player : Bool)
         PropagationAmortized.potential c b.data.predecessors s.state := by
   have h := PersistentAttractor.phaseTimed_potential c (OriginPropagation.owner C p b) player
     b.data.predecessors b.bounded_ok s.state seeds
-  change _ + 1 + _ ≤ _
+  simp only [phaseTimed]
   omega
 
 def runScheduleTimed (c : CounterPropagation.Prices) (b : OriginSolverData.Bundle C p E letter)
@@ -101,6 +101,7 @@ theorem runScheduleTimed_cost (c : CounterPropagation.Prices)
         (WorkQueue.requestUnit c.queue + 3) * PersistentAttractor.seedCount qs := by
   have h := PersistentAttractor.phasesTimed_cost c (OriginPropagation.owner C p b)
     b.data.predecessors b.bounded_ok qs (OriginPropagation.initTimed C p c.queue b).1.state
+  simp only [Nat.add_mul] at h
   simp only [runScheduleTimed, OriginPropagation.initTimed_cost, OriginAttractor.vertexUnit,
     Nat.add_mul]
   omega
