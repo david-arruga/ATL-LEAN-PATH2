@@ -101,12 +101,24 @@ multiplicities, including repeated targets, and proves bounded predecessors,
 reverse edge membership and positive correct initial degrees. It retains the
 same capped game and initial ATL characterization. Its complete conservative
 unit-price counter is `405+35241*N*T`, still `O(N*T)` under explicit prices.
-The finite sum of row lengths is proof-only. Queue propagation, weak-game
-decisions and their total cost remain open.
+The finite sum of row lengths is proof-only. Weak-game decisions and their
+total cost remain open.
 
-The selected layer is Lean-checked on commit `39a5c0d8c65199511c2da09f660f89851614ed22`.
-[CI run 36017669784](https://github.com/david-arruga/ATL-LEAN-PATH2/actions/runs/36017669784) built `Path2` with Lean 4.33.1 and inspected
-**448 selected declarations**. Every selected report stayed within
+A marked array queue now propagates through those actual predecessor rows.
+It processes each queued vertex once and maintains exact residual successor
+counts, including repeated edges. The complete run exhausts the queue within
+the automatically selected `V-cursor` fuel. A remaining-work argument bounds
+one complete propagation phase linearly in vertices plus stored edge occurrences.
+With unit array prices the concrete wrapper has counter at most
+`10+14*V+27*M`, hence `146+13168*N*T` for the compiled construction.
+Queue initialization and seed requests are counted separately. This proves
+bookkeeping, exhaustion and phase cost; equality with a semantic attractor,
+priority scheduling, weak winning decisions and the cost across all phases
+remain open.
+
+The selected layer is Lean-checked on commit `b92ce2588ace97626ec23c8c2a00b4acfaa5f4e1`.
+[CI run 36108981861](https://github.com/david-arruga/ATL-LEAN-PATH2/actions/runs/36108981861) built `Path2` with Lean 4.33.1 and inspected
+**499 selected declarations**. Every selected report stayed within
 `propext`, `Classical.choice`, and `Quot.sound`.
 
 The chain combines compiler rank/descent, the concrete origin arena, global
@@ -127,7 +139,7 @@ written M1 flag remains unset pending explicit reconciliation with the reduced
 manuscript presentation; its numerical constants are not claimed here.
 
 See the [statement inventory](docs/RESULTS.md),
-[current checkpoint](docs/CHECKPOINT_2026_09_24_SOLVER_DATA.md),
+[current checkpoint](docs/CHECKPOINT_2026_09_25_PROPAGATION.md),
 [module map](docs/MODULE_MAP.md), and
 [original repository/CI setup](docs/REPOSITORY_SETUP.md).
 Earlier dated checkpoints describe historical states.
@@ -162,10 +174,10 @@ checking and model-checker experiments.
 
 ## Layout
 
-`Lean/Path2/` contains thirty-eight proof modules; `Lean/Verification/M1.lean` is the
+`Lean/Path2/` contains forty-three proof modules; `Lean/Verification/M1.lean` is the
 inspection entry; `scripts/` contains the evidence helper; `docs/` records
 statements and retained evidence; `provenance/` records fixed source identities.
 The workflow is `.github/workflows/m1-verification.yml`.
 
-Package checkpoint: 0.0.18. The academic LaTeX/PDF remains manuscript v0.02;
+Package checkpoint: 0.0.19. The academic LaTeX/PDF remains manuscript v0.02;
 this Lean checkpoint is not a manuscript revision.

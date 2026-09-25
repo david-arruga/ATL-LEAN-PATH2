@@ -1,9 +1,9 @@
 # Module map
 
 Physical source root: `Lean/`. Logical library target: `Path2`.
-The aggregate `Lean/Path2.lean` imports all thirty-eight proof modules below.
+The aggregate `Lean/Path2.lean` imports all forty-three proof modules below.
 `Lean/Verification/M1.lean` imports `Path2` and issues signatures and the
-448 selected axiom queries; it is an inspection entry, not a proof module.
+499 selected axiom queries; it is an inspection entry, not a proof module.
 
 | Module | Direct proof imports | Role |
 | --- | --- | --- |
@@ -45,6 +45,11 @@ The aggregate `Lean/Path2.lean` imports all thirty-eight proof modules below.
 | `Path2.IndexedRowMass` | `Path2.IndexedAdjacency` | Proof-only stored occurrence mass, prefix sums and equality with emitted edge-list length |
 | `Path2.IndexedSolverData` | `Path2.IndexedRowMass` | Actual predecessor/degree arrays, exact multiplicities, boundedness and linear scan counter |
 | `Path2.OriginSolverData` | `Path2.IndexedSolverData`, `Path2.ConstructedWeakGame` | Preparation from the constructed game's actual rows, inherited initial ATL theorem and composed linear counter |
+| `Path2.WorkQueue` | `Path2.IndexedSolverData` | Marked append-only FIFO, no repeated insertion, bounded cursor, exact processed prefix and counted requests/pops |
+| `Path2.RemainingCounters` | `Path2.IndexedSolverData` | Erased residual occurrence specification and executable point-decrement laws |
+| `Path2.CounterPropagation` | `Path2.WorkQueue`, `Path2.RemainingCounters` | Actual predecessor propagation, exact residual invariant, queue exhaustion and linear phase counter |
+| `Path2.PredecessorMass` | `Path2.IndexedSolverData` | Actual transpose preserves total occurrence mass |
+| `Path2.OriginPropagation` | `Path2.CounterPropagation`, `Path2.PredecessorMass`, `Path2.OriginSolverData` | Concrete game-array initialization, seed requests and complete single-player propagation phase |
 
 PATH1 is imported at the fixed commit in `VERSION.json`; no local stub or
 second source copy is supplied. Source modules import the actual upstream
@@ -118,7 +123,8 @@ retains the state directory, cached vertex count and array, with semantic edge
 equivalence, bounded targets and nonempty rows. Semantic vertex-list decoding
 remains proof-only. The subsequent `OriginMetadata` entry point now constructs owner/priority
 arrays. `OriginSolverData` subsequently prepares predecessor rows and initial
-degree counters; queue propagation and winning decisions remain open. Backend
+degree counters; the new propagation modules consume these data. Winning
+decisions remain open. Backend
 primitive prices stay explicit.
 
 
@@ -155,5 +161,16 @@ and degree counters; repeated edges are retained on both sides of the exact
 count invariant. `OriginSolverData` runs the capped constructor once and calls
 this preparation on its returned rows. The game projection remains exactly
 the old game, and the new entry point inherits its initial ATL characterization.
-This prepares solver data; it does not implement queue propagation, a winning
-decision or the full solver cost proof.
+That data-preparation block is used by the new propagation modules below.
+Winning decisions and the full solver cost proof remain open.
+
+
+`WorkQueue` certifies fresh processing with a mark array and cached cursor.
+`RemainingCounters` supplies proof-only residual occurrence accounting;
+`CounterPropagation` executes decrements and marked requests over actual rows.
+Its automatically bounded run exhausts the queue and has a complete linear
+phase counter. `PredecessorMass` relates that counter's edge volume to the
+already bounded outgoing rows. `OriginPropagation` connects the loop to the
+actual game metadata, predecessor rows and degree arrays. The residual
+invariant is not yet an attractor characterization, and the one-phase bound
+is not a bound for all weak-game phases together.

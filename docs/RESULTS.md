@@ -1,10 +1,10 @@
 # PATH2 selected Lean layer — checked status
 
-Checked source: `39a5c0d8c65199511c2da09f660f89851614ed22`.
-[CI run 36017669784](https://github.com/david-arruga/ATL-LEAN-PATH2/actions/runs/36017669784) succeeded with Lean 4.33.1 and PATH1 fixed at
+Checked source: `b92ce2588ace97626ec23c8c2a00b4acfaa5f4e1`.
+[CI run 36108981861](https://github.com/david-arruga/ATL-LEAN-PATH2/actions/runs/36108981861) succeeded with Lean 4.33.1 and PATH1 fixed at
 `38522f90a0b2c1115db61d56809e2e57ec133aeb`.
 Both `lake build Path2` and `lake env lean Lean/Verification/M1.lean` exited 0.
-The verifier accepted exactly **448 selected declarations**, all within
+The verifier accepted exactly **499 selected declarations**, all within
 `propext`, `Classical.choice`, and `Quot.sound`. This is a selected audit, not
 an inventory of every theorem in the dependency closure.
 
@@ -661,9 +661,9 @@ chain; it does not execute PATH1's solver as the PATH2 decision algorithm.
 
 ## Predecessor and outdegree preparation for the weak solver
 
-All **32 new theorem declarations** are selected: seven in `IndexedRowMass`,
+All **32 predecessor/degree theorem declarations** remain selected: seven in `IndexedRowMass`,
 sixteen in `IndexedSolverData`, and nine in `OriginSolverData`. The previous
-416 selected statements remain selected and checked. There are 38 proof modules.
+416 selected statements remain selected and checked. That checkpoint had 38 proof modules.
 
 `IndexedRowMass.mass` counts stored edge occurrences by summing actual outgoing
 row lengths. It is a proof-only quantity. Its constructor theorem proves that
@@ -722,18 +722,100 @@ These are source-operation counters, not measured runtimes. `Fin n` state
 inputs, explicit Listing/labels, array mutation/allocation, fixed-word arithmetic
 and input/backend representation obligations are unchanged.
 
+## Counted queue and residual-counter propagation
+
+All **51 new theorem declarations** are selected across `WorkQueue` (14),
+`RemainingCounters` (7), `CounterPropagation` (20), `PredecessorMass` (3) and
+`OriginPropagation` (7). The preceding 448 declarations remain selected.
+There are 43 proof modules. Earlier proof modules are unchanged.
+
+`WorkQueue` uses an append-only array of bounded vertex indices, a cached read
+cursor and a directly indexed mark array. A request reads a mark and appends
+only if the vertex has never been queued. The returned queue certifies no
+duplicates and exact mark/list membership. Its array length and cursor are at
+most the vertex count. A successful pop reads the cursor position and advances
+the cursor once. The processed prefix grows by precisely that vertex, which
+was not in the preceding processed prefix. Requests preserve that prefix.
+Array/list views in these invariants are proof-only.
+
+`CounterPropagation.visitTimed` reads a source counter once, writes its decrement
+and requests the source if its owner matches the current player or its old
+counter is at most one. It still visits repeated predecessor occurrences.
+Queue marks suppress repeated requests. Point-decrement lemmas identify exact
+subtraction and the zero transition when the old counter is positive.
+
+The row invariant counts every occurrence:
+
+```
+newCounter[i] = oldCounter[i] - count(i, processedPredecessorRow).
+```
+
+The stronger state invariant relates counters to the actual outgoing graph:
+
+```
+counter[i] = number of occurrences in outgoing[i]
+             whose destination is not in the processed queue prefix.
+```
+
+`stepTimed_invariant` proves preservation using the preceding block's exact
+transpose multiplicities and the freshness of a popped vertex. Hence a zero
+counter means exactly that all outgoing targets have been processed. This is
+a statement about processed vertices, not a supplied winning-region oracle.
+The residual-list specification is never run by the counter code.
+
+`runTimed` performs these steps until the queue is empty or the explicit fuel
+is exhausted. The proof shows that fuel at least `V-cursor` suffices to exhaust
+the queue, including vertices discovered during the run. `OriginPropagation`
+chooses exactly that bound, reads owners from the actual metadata array and
+uses the actual prepared predecessor rows. Its initialization reuses prepared
+degree counters and constructs an empty marked queue. `seedTimed` provides a
+counted request operation for subsequent priority/seed selection.
+
+The loop's cost proof uses a proof-only remaining-work sum: each successful
+pop removes exactly its predecessor-row length from that sum. This accounts
+for the complete run without multiplying a per-row upper bound by V.
+`PredecessorMass` proves that the actual transposition preserves total edge
+occurrence mass, so the loop's edge volume equals the already bounded outgoing
+volume. No residual-work sum or semantic decoder is executed by the loop.
+
+For propagation prices `c`, the generic complete run satisfies
+
+```
+cost <= popUnit(c.queue) + 2
+        + vertexUnit(c)*V + arcUnit(c)*M,
+vertexUnit(c) = popUnit(c.queue) + c.rowRead + 5,
+arcUnit(c) = c.counters.read + c.counters.write + c.owner + 9
+             + requestUnit(c.queue) + 3.
+```
+
+Here M is predecessor occurrence mass, and every primitive price is explicit.
+With unit array prices and the existing `read+1` owner/row-query convention,
+the wrapped phase counter is at most `10+14*V+27*M`; the compiled-game
+specialization is at most `146+13168*N*T`. Queue initialization separately
+costs `4+2*V`, and each seed request costs at most 12 at those unit prices.
+The preceding construction/predecessor preparation bound `405+35241*N*T`
+is unchanged. These separate costs have not yet been composed with priority
+selection and all phases into the complete weak solver.
+
 ## Remaining obligations
 
-Implement queue/counter propagation and the weak-game decision procedure over
-these arrays. Prove its result against `ConstructedWeakGame.game` and its total
-work, including any priority grouping or other auxiliary preparation. Use the
-occurrence invariant above consistently when decrementing counters. A linear
-round repeated up to V times does not establish linear total work.
+Prove that the completed propagation phase computes exactly the chosen-player
+attractor from its supplied seeds, including strategy/soundness and closure or
+leastness arguments. The new correctness theorem is a residual-counter
+invariant plus queue exhaustion; it is not yet that attractor theorem.
 
-Compose compiler/input preparation, dense conversion, the constructed game,
-these solver data, initial lookup and verified solving into the actual
-`O(L+NT)` execution, with justified backend prices. Full written M1 and its
-reduced manuscript reconciliation remain open; manuscript v0.02 is unchanged.
+Implement priority grouping/seed selection and the scheduling of weak-game
+phases. Prove the winning result against `ConstructedWeakGame.game`, account
+for all scheduling, seeding and phase work together, and extract the final
+initial-state Boolean decision. A linear bound for one phase must not be
+multiplied by an unpriced number of phases and then called globally linear.
+The present invariant refers to the original outgoing rows; it does not yet
+describe a graph with removed vertices or edges. Any reuse in restricted weak
+subgames must establish its own active-graph invariant. Likewise, reinitializing
+all V queue/counter cells at every priority cannot be assumed globally linear.
 
-See the [checkpoint](CHECKPOINT_2026_09_24_SOLVER_DATA.md) and
-[retained audit](evidence/solver-data-ci/audit.json).
+Compiler/input/dense conversion, backend array/word prices, the full `O(L+NT)`
+execution and full written M1 remain open. Manuscript v0.02 is unchanged.
+
+See the [checkpoint](CHECKPOINT_2026_09_25_PROPAGATION.md) and
+[retained audit](evidence/propagation-ci/audit.json).
