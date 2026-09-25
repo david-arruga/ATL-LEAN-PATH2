@@ -61,3 +61,6 @@ import Path2.PhaseLabels
 import Path2.LabelledPropagation
 import Path2.LabelledAttractor
 import Path2.OriginLabelledSchedule
+import Path2.PhaseRegionSafety
+import Path2.LabelledRegionSafety
+import Path2.OriginRegionSafety

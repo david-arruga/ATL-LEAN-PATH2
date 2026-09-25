@@ -1892,3 +1892,81 @@ import Path2
 
 #check Path2.OriginLabelledSchedule.compiled_runTimed_unit_linear
 #print axioms Path2.OriginLabelledSchedule.compiled_runTimed_unit_linear
+
+#check Path2.PhaseRegionSafety.top_seed_stable
+#print axioms Path2.PhaseRegionSafety.top_seed_stable
+
+#check Path2.PhaseRegionSafety.guard_after
+#print axioms Path2.PhaseRegionSafety.guard_after
+
+#check Path2.PhaseRegionSafety.opponent_exit
+#print axioms Path2.PhaseRegionSafety.opponent_exit
+
+#check Path2.PhaseRegionSafety.relative_owned_successor
+#print axioms Path2.PhaseRegionSafety.relative_owned_successor
+
+#check Path2.PhaseRegionSafety.relative_opponent_successor
+#print axioms Path2.PhaseRegionSafety.relative_opponent_successor
+
+#check Path2.PhaseRegionSafety.expanded_closed
+#print axioms Path2.PhaseRegionSafety.expanded_closed
+
+#check Path2.PhaseRegionSafety.follows_stays
+#print axioms Path2.PhaseRegionSafety.follows_stays
+
+#check Path2.PhaseRegionSafety.staying_strategy
+#print axioms Path2.PhaseRegionSafety.staying_strategy
+
+#check Path2.PhaseRegionSafety.extension_follows
+#print axioms Path2.PhaseRegionSafety.extension_follows
+
+#check Path2.PhaseRegionSafety.extension_preserves_objective
+#print axioms Path2.PhaseRegionSafety.extension_preserves_objective
+
+#check Path2.LabelledRegionSafety.region_disjoint
+#print axioms Path2.LabelledRegionSafety.region_disjoint
+
+#check Path2.LabelledRegionSafety.region_inactive
+#print axioms Path2.LabelledRegionSafety.region_inactive
+
+#check Path2.LabelledRegionSafety.inactive_covered
+#print axioms Path2.LabelledRegionSafety.inactive_covered
+
+#check Path2.LabelledRegionSafety.phase_region_iff
+#print axioms Path2.LabelledRegionSafety.phase_region_iff
+
+#check Path2.LabelledRegionSafety.phase_active_iff
+#print axioms Path2.LabelledRegionSafety.phase_active_iff
+
+#check Path2.LabelledRegionSafety.phase_guard
+#print axioms Path2.LabelledRegionSafety.phase_guard
+
+#check Path2.LabelledRegionSafety.phase_closed
+#print axioms Path2.LabelledRegionSafety.phase_closed
+
+#check Path2.LabelledRegionSafety.phase_safe
+#print axioms Path2.LabelledRegionSafety.phase_safe
+
+#check Path2.LabelledRegionSafety.phases_safe
+#print axioms Path2.LabelledRegionSafety.phases_safe
+
+#check Path2.OriginRegionSafety.initial_safe
+#print axioms Path2.OriginRegionSafety.initial_safe
+
+#check Path2.OriginRegionSafety.runTimed_safe
+#print axioms Path2.OriginRegionSafety.runTimed_safe
+
+#check Path2.OriginRegionSafety.runTimed_closed
+#print axioms Path2.OriginRegionSafety.runTimed_closed
+
+#check Path2.OriginRegionSafety.runTimed_owned_successor
+#print axioms Path2.OriginRegionSafety.runTimed_owned_successor
+
+#check Path2.OriginRegionSafety.runTimed_opponent_successor
+#print axioms Path2.OriginRegionSafety.runTimed_opponent_successor
+
+#check Path2.OriginRegionSafety.runTimed_unique_region
+#print axioms Path2.OriginRegionSafety.runTimed_unique_region
+
+#check Path2.OriginRegionSafety.runTimed_staying_strategy
+#print axioms Path2.OriginRegionSafety.runTimed_staying_strategy
