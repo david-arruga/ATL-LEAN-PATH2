@@ -72,7 +72,13 @@ theorem rowTimed_mem {n : Nat} (c : Prices) (owner : Fin n → Bool) (player : B
           true_or, true_and]
         have hm : i.val ∈ xs ↔ 0 < xs.count i.val := List.count_pos_iff.symm
         rw [hm]
-        by_cases ho : owner i = player <;> simp only [ho, true_or, false_or] <;> omega
+        have har : (degree s.counts i ≤ 1 ∨
+            (0 < xs.count i.val ∧ degree s.counts i - 1 ≤ xs.count i.val)) ↔
+            degree s.counts i ≤ xs.count i.val + 1 := by omega
+        by_cases ho : owner i = player
+        · simp [ho]
+        · simpa [ho, or_assoc] using
+            (or_congr (Iff.rfl : (i ∈ s.queue.items.toList) ↔ i ∈ s.queue.items.toList) har)
       · have hv : j ≠ i.val := fun hval => he (Fin.ext hval)
         simp only [if_neg he, Ne.symm he, false_and, or_false]
         simp [List.count_cons, List.mem_cons, hv, Ne.symm hv]
