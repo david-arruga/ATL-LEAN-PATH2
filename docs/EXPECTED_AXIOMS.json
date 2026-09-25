@@ -749,5 +749,21 @@
   "Path2.OriginDecision.prepared_runTimed_iff_models",
   "Path2.OriginDecision.runTimed_cost",
   "Path2.OriginDecision.runTimed_unit_cost",
-  "Path2.OriginDecision.compiled_runTimed_unit_linear"
+  "Path2.OriginDecision.compiled_runTimed_unit_linear",
+  "Path2.OriginPipeline.unit_constructionConstant",
+  "Path2.OriginPipeline.unit_constructionCoefficient",
+  "Path2.OriginPipeline.unit_decisionConstant",
+  "Path2.OriginPipeline.unit_decisionCoefficient",
+  "Path2.OriginPipeline.unit_constant",
+  "Path2.OriginPipeline.unit_coefficient",
+  "Path2.OriginPipeline.runTimed_value",
+  "Path2.OriginPipeline.runTimed_cost",
+  "Path2.OriginPipeline.compiled_runTimed_true_iff_models",
+  "Path2.OriginPipeline.compiled_runTimed_false_iff_not_models",
+  "Path2.OriginPipeline.compiled_construction_linear",
+  "Path2.OriginPipeline.compiled_decision_linear",
+  "Path2.OriginPipeline.compiled_runTimed_linear",
+  "Path2.OriginPipeline.compiled_runTimed_unit_linear",
+  "Path2.OriginPipeline.compiled_correct_cost",
+  "Path2.OriginPipeline.compiled_unit_correct_cost"
 ]

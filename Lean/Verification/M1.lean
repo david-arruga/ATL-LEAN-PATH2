@@ -2087,3 +2087,51 @@ import Path2
 
 #check Path2.OriginDecision.compiled_runTimed_unit_linear
 #print axioms Path2.OriginDecision.compiled_runTimed_unit_linear
+
+#check Path2.OriginPipeline.unit_constructionConstant
+#print axioms Path2.OriginPipeline.unit_constructionConstant
+
+#check Path2.OriginPipeline.unit_constructionCoefficient
+#print axioms Path2.OriginPipeline.unit_constructionCoefficient
+
+#check Path2.OriginPipeline.unit_decisionConstant
+#print axioms Path2.OriginPipeline.unit_decisionConstant
+
+#check Path2.OriginPipeline.unit_decisionCoefficient
+#print axioms Path2.OriginPipeline.unit_decisionCoefficient
+
+#check Path2.OriginPipeline.unit_constant
+#print axioms Path2.OriginPipeline.unit_constant
+
+#check Path2.OriginPipeline.unit_coefficient
+#print axioms Path2.OriginPipeline.unit_coefficient
+
+#check Path2.OriginPipeline.runTimed_value
+#print axioms Path2.OriginPipeline.runTimed_value
+
+#check Path2.OriginPipeline.runTimed_cost
+#print axioms Path2.OriginPipeline.runTimed_cost
+
+#check Path2.OriginPipeline.compiled_runTimed_true_iff_models
+#print axioms Path2.OriginPipeline.compiled_runTimed_true_iff_models
+
+#check Path2.OriginPipeline.compiled_runTimed_false_iff_not_models
+#print axioms Path2.OriginPipeline.compiled_runTimed_false_iff_not_models
+
+#check Path2.OriginPipeline.compiled_construction_linear
+#print axioms Path2.OriginPipeline.compiled_construction_linear
+
+#check Path2.OriginPipeline.compiled_decision_linear
+#print axioms Path2.OriginPipeline.compiled_decision_linear
+
+#check Path2.OriginPipeline.compiled_runTimed_linear
+#print axioms Path2.OriginPipeline.compiled_runTimed_linear
+
+#check Path2.OriginPipeline.compiled_runTimed_unit_linear
+#print axioms Path2.OriginPipeline.compiled_runTimed_unit_linear
+
+#check Path2.OriginPipeline.compiled_correct_cost
+#print axioms Path2.OriginPipeline.compiled_correct_cost
+
+#check Path2.OriginPipeline.compiled_unit_correct_cost
+#print axioms Path2.OriginPipeline.compiled_unit_correct_cost

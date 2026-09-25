@@ -70,3 +70,4 @@ import Path2.PhaseWinning
 import Path2.LabelledWinning
 import Path2.OriginWinning
 import Path2.OriginDecision
+import Path2.OriginPipeline
