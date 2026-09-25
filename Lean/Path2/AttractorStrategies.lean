@@ -84,8 +84,12 @@ theorem reaches_within_rank (vertices : List X) (hv : ∀ i, i ∈ vertices)
         have he : k = 0 := by omega
         simpa only [he] using hi
       · have hd := follows_descent E owner player seeds vertices hv sigma hs rho hf 0 hi hn
+        have hnext : rank E owner player seeds (rho 1) ≤ bound := by
+          have hlt : rank E owner player seeds (rho 1) <
+              rank E owner player seeds (rho 0) := hd.2
+          omega
         obtain ⟨t, ht, hm, hreg⟩ := ih (fun k => rho (k + 1))
-          (follows_tail E owner player sigma rho hf) hd.1 (by dsimp; omega)
+          (follows_tail E owner player sigma rho hf) hd.1 hnext
         refine ⟨t + 1, by omega, hm, ?_⟩
         intro k hk
         cases k with
