@@ -94,8 +94,11 @@ theorem compiled_runTimed_linear (c : OriginEdgeTargets.Prices) (a : IndexedAdja
   have hvc : (OriginSolverData.prepareTimed C (compileInput f) c a m copyCell pred deg E letter).1.game.values.graph.vertexCount =
       (OriginCanonical.vertices C (compileInput f) E letter).length :=
     OriginAdjacency.prepareTimed_vertexCount C (compileInput f) c a E letter
-  rw [hvc] at h
-  have hvm := Nat.mul_le_mul_left (vertexUnit r) hv'
+  have hvb : (OriginSolverData.prepareTimed C (compileInput f) c a m copyCell pred deg E letter).1.game.values.graph.vertexCount ≤
+      92 * inputNodeCount f * moveVolume C E + 2 := by
+    rw [hvc]
+    exact hv'
+  have hvm := Nat.mul_le_mul_left (vertexUnit r) hvb
   have hem := Nat.mul_le_mul_left (CounterPropagation.arcUnit r)
     (OriginAdjacency.compiled_edges_length_le C c f E letter)
   nlinarith
