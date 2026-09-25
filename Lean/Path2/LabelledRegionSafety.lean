@@ -45,6 +45,8 @@ variable (hb : Bounded out) (hp : Bounded pred)
 variable (hm : ∀ i j : Fin n, (IndexedAdjacency.read pred j).count i.val =
   (IndexedAdjacency.read out i).count j.val)
 
+include hb hm
+
 theorem phase_region_iff (player : Bool) (s : State n)
     (hs : PersistentAttractor.Boundary out s.core) (ha : Assigned s)
     (seeds : List (Fin n)) (w : Bool) (i : Fin n) :
@@ -57,10 +59,10 @@ theorem phase_region_iff (player : Bool) (s : State n)
   · have he := LabelledAttractor.phaseTimed_old_read c l owner player pred hp s hs.2.1 seeds i hold
     constructor
     · intro hi
-      exact Or.inl (he ▸ hi)
+      exact Or.inl (he.symm.trans hi)
     · intro hi
       rcases hi with hi | ⟨_, hr⟩
-      · exact he.symm ▸ hi
+      · exact he.trans hi
       · exact (RelativeAttractor.region_active (PropagationMembership.edge out) owner player
           (PersistentAttractor.active s.core) seeds i hr hold).elim
   · have hre := LabelledAttractor.phaseTimed_relative_label c l owner player out pred hb hp hm
