@@ -1682,3 +1682,96 @@ import Path2
 
 #check Path2.OriginPersistentAttractor.compiled_runScheduleTimed_linear
 #print axioms Path2.OriginPersistentAttractor.compiled_runScheduleTimed_linear
+
+#check Path2.PriorityBuckets.fillTimed_cost
+#print axioms Path2.PriorityBuckets.fillTimed_cost
+
+#check Path2.PriorityBuckets.fillTimed_bounded
+#print axioms Path2.PriorityBuckets.fillTimed_bounded
+
+#check Path2.PriorityBuckets.fillTimed_mass
+#print axioms Path2.PriorityBuckets.fillTimed_mass
+
+#check Path2.PriorityBuckets.fillTimed_mem
+#print axioms Path2.PriorityBuckets.fillTimed_mem
+
+#check Path2.PriorityBuckets.fillTimed_full_mem
+#print axioms Path2.PriorityBuckets.fillTimed_full_mem
+
+#check Path2.PrioritySchedule.liftTimed_length
+#print axioms Path2.PrioritySchedule.liftTimed_length
+
+#check Path2.PrioritySchedule.liftTimed_mem
+#print axioms Path2.PrioritySchedule.liftTimed_mem
+
+#check Path2.PrioritySchedule.liftTimed_cost
+#print axioms Path2.PrioritySchedule.liftTimed_cost
+
+#check Path2.PrioritySchedule.collectTimed_length
+#print axioms Path2.PrioritySchedule.collectTimed_length
+
+#check Path2.PrioritySchedule.collectTimed_seedCount
+#print axioms Path2.PrioritySchedule.collectTimed_seedCount
+
+#check Path2.PrioritySchedule.collectTimed_cost
+#print axioms Path2.PrioritySchedule.collectTimed_cost
+
+#check Path2.PrioritySchedule.collectTimed_ordered
+#print axioms Path2.PrioritySchedule.collectTimed_ordered
+
+#check Path2.PrioritySchedule.prepareTimed_length
+#print axioms Path2.PrioritySchedule.prepareTimed_length
+
+#check Path2.PrioritySchedule.prepareTimed_seedCount
+#print axioms Path2.PrioritySchedule.prepareTimed_seedCount
+
+#check Path2.PrioritySchedule.prepareTimed_ordered
+#print axioms Path2.PrioritySchedule.prepareTimed_ordered
+
+#check Path2.PrioritySchedule.prepareTimed_cost
+#print axioms Path2.PrioritySchedule.prepareTimed_cost
+
+#check Path2.ScheduledPropagation.phaseTimed_seed
+#print axioms Path2.ScheduledPropagation.phaseTimed_seed
+
+#check Path2.ScheduledPropagation.phaseTimed_priorityBound
+#print axioms Path2.ScheduledPropagation.phaseTimed_priorityBound
+
+#check Path2.ScheduledPropagation.phasesTimed_exhaustive
+#print axioms Path2.ScheduledPropagation.phasesTimed_exhaustive
+
+#check Path2.ScheduledPropagation.generated_exhaustive
+#print axioms Path2.ScheduledPropagation.generated_exhaustive
+
+#check Path2.OriginPrioritySchedule.scheduleTimed_length
+#print axioms Path2.OriginPrioritySchedule.scheduleTimed_length
+
+#check Path2.OriginPrioritySchedule.scheduleTimed_seedCount
+#print axioms Path2.OriginPrioritySchedule.scheduleTimed_seedCount
+
+#check Path2.OriginPrioritySchedule.scheduleTimed_ordered
+#print axioms Path2.OriginPrioritySchedule.scheduleTimed_ordered
+
+#check Path2.OriginPrioritySchedule.scheduleTimed_cost
+#print axioms Path2.OriginPrioritySchedule.scheduleTimed_cost
+
+#check Path2.OriginPrioritySchedule.runTimed_boundary
+#print axioms Path2.OriginPrioritySchedule.runTimed_boundary
+
+#check Path2.OriginPrioritySchedule.runTimed_all_marked
+#print axioms Path2.OriginPrioritySchedule.runTimed_all_marked
+
+#check Path2.OriginPrioritySchedule.runTimed_cost
+#print axioms Path2.OriginPrioritySchedule.runTimed_cost
+
+#check Path2.OriginPrioritySchedule.compiled_bucketCount_bound
+#print axioms Path2.OriginPrioritySchedule.compiled_bucketCount_bound
+
+#check Path2.OriginPrioritySchedule.compiled_runTimed_linear
+#print axioms Path2.OriginPrioritySchedule.compiled_runTimed_linear
+
+#check Path2.OriginPrioritySchedule.runTimed_unit_cost
+#print axioms Path2.OriginPrioritySchedule.runTimed_unit_cost
+
+#check Path2.OriginPrioritySchedule.compiled_runTimed_unit_linear
+#print axioms Path2.OriginPrioritySchedule.compiled_runTimed_unit_linear

@@ -53,3 +53,7 @@ import Path2.RelativePropagation
 import Path2.PropagationAmortized
 import Path2.PersistentAttractor
 import Path2.OriginPersistentAttractor
+import Path2.PriorityBuckets
+import Path2.PrioritySchedule
+import Path2.ScheduledPropagation
+import Path2.OriginPrioritySchedule
