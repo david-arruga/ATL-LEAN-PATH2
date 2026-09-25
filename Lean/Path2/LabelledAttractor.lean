@@ -105,7 +105,8 @@ theorem phaseTimed_relative_label {n : Nat} (c : CounterPropagation.Prices) (l :
     have hp' : w = player := Option.some.inj (hw.symm.trans hl)
     rw [phaseTimed_core] at hdone
     exact ⟨hp', hre.mp ⟨hi, hdone⟩⟩
-  · rintro ⟨rfl, hr⟩
+  · rintro ⟨hw, hr⟩
+    rw [hw]
     apply phaseTimed_new_read c l owner player pred hp s hs.2.1 seeds i
     · rw [phaseTimed_core]
       exact (hre.mpr hr).2
