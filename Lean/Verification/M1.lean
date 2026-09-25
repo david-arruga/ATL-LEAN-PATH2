@@ -1775,3 +1775,120 @@ import Path2
 
 #check Path2.OriginPrioritySchedule.compiled_runTimed_unit_linear
 #print axioms Path2.OriginPrioritySchedule.compiled_runTimed_unit_linear
+
+#check Path2.PhaseLabels.read_empty
+#print axioms Path2.PhaseLabels.read_empty
+
+#check Path2.PhaseLabels.read_set
+#print axioms Path2.PhaseLabels.read_set
+
+#check Path2.PhaseLabels.assigned_set
+#print axioms Path2.PhaseLabels.assigned_set
+
+#check Path2.PhaseLabels.read_none_iff
+#print axioms Path2.PhaseLabels.read_none_iff
+
+#check Path2.PhaseLabels.emptyTimed_cost
+#print axioms Path2.PhaseLabels.emptyTimed_cost
+
+#check Path2.PhaseLabels.queryTimed_value
+#print axioms Path2.PhaseLabels.queryTimed_value
+
+#check Path2.PhaseLabels.queryTimed_cost
+#print axioms Path2.PhaseLabels.queryTimed_cost
+
+#check Path2.LabelledPropagation.runTimed_core
+#print axioms Path2.LabelledPropagation.runTimed_core
+
+#check Path2.LabelledPropagation.coreRun_cursor_mono
+#print axioms Path2.LabelledPropagation.coreRun_cursor_mono
+
+#check Path2.LabelledPropagation.runTimed_cost_difference
+#print axioms Path2.LabelledPropagation.runTimed_cost_difference
+
+#check Path2.LabelledPropagation.step_assigned
+#print axioms Path2.LabelledPropagation.step_assigned
+
+#check Path2.LabelledPropagation.runTimed_assigned
+#print axioms Path2.LabelledPropagation.runTimed_assigned
+
+#check Path2.LabelledPropagation.runTimed_old_read
+#print axioms Path2.LabelledPropagation.runTimed_old_read
+
+#check Path2.LabelledPropagation.runTimed_new_read
+#print axioms Path2.LabelledPropagation.runTimed_new_read
+
+#check Path2.LabelledAttractor.phaseTimed_core
+#print axioms Path2.LabelledAttractor.phaseTimed_core
+
+#check Path2.LabelledAttractor.phaseTimed_exhausted
+#print axioms Path2.LabelledAttractor.phaseTimed_exhausted
+
+#check Path2.LabelledAttractor.phaseTimed_cursor_mono
+#print axioms Path2.LabelledAttractor.phaseTimed_cursor_mono
+
+#check Path2.LabelledAttractor.phaseTimed_assigned
+#print axioms Path2.LabelledAttractor.phaseTimed_assigned
+
+#check Path2.LabelledAttractor.phaseTimed_cost_difference
+#print axioms Path2.LabelledAttractor.phaseTimed_cost_difference
+
+#check Path2.LabelledAttractor.phaseTimed_old_read
+#print axioms Path2.LabelledAttractor.phaseTimed_old_read
+
+#check Path2.LabelledAttractor.phaseTimed_new_read
+#print axioms Path2.LabelledAttractor.phaseTimed_new_read
+
+#check Path2.LabelledAttractor.phaseTimed_relative_label
+#print axioms Path2.LabelledAttractor.phaseTimed_relative_label
+
+#check Path2.LabelledAttractor.phasesTimed_core
+#print axioms Path2.LabelledAttractor.phasesTimed_core
+
+#check Path2.LabelledAttractor.phasesTimed_cursor_mono
+#print axioms Path2.LabelledAttractor.phasesTimed_cursor_mono
+
+#check Path2.LabelledAttractor.phasesTimed_assigned
+#print axioms Path2.LabelledAttractor.phasesTimed_assigned
+
+#check Path2.LabelledAttractor.phasesTimed_cost_difference
+#print axioms Path2.LabelledAttractor.phasesTimed_cost_difference
+
+#check Path2.LabelledAttractor.phasesTimed_old_read
+#print axioms Path2.LabelledAttractor.phasesTimed_old_read
+
+#check Path2.OriginLabelledSchedule.initial_assigned
+#print axioms Path2.OriginLabelledSchedule.initial_assigned
+
+#check Path2.OriginLabelledSchedule.runTimed_core
+#print axioms Path2.OriginLabelledSchedule.runTimed_core
+
+#check Path2.OriginLabelledSchedule.runTimed_boundary
+#print axioms Path2.OriginLabelledSchedule.runTimed_boundary
+
+#check Path2.OriginLabelledSchedule.runTimed_assigned
+#print axioms Path2.OriginLabelledSchedule.runTimed_assigned
+
+#check Path2.OriginLabelledSchedule.runTimed_all_assigned
+#print axioms Path2.OriginLabelledSchedule.runTimed_all_assigned
+
+#check Path2.OriginLabelledSchedule.query_after_run_some
+#print axioms Path2.OriginLabelledSchedule.query_after_run_some
+
+#check Path2.OriginLabelledSchedule.runTimed_cost_difference
+#print axioms Path2.OriginLabelledSchedule.runTimed_cost_difference
+
+#check Path2.OriginLabelledSchedule.runTimed_additional
+#print axioms Path2.OriginLabelledSchedule.runTimed_additional
+
+#check Path2.OriginLabelledSchedule.runTimed_cost
+#print axioms Path2.OriginLabelledSchedule.runTimed_cost
+
+#check Path2.OriginLabelledSchedule.compiled_runTimed_linear
+#print axioms Path2.OriginLabelledSchedule.compiled_runTimed_linear
+
+#check Path2.OriginLabelledSchedule.runTimed_unit_cost
+#print axioms Path2.OriginLabelledSchedule.runTimed_unit_cost
+
+#check Path2.OriginLabelledSchedule.compiled_runTimed_unit_linear
+#print axioms Path2.OriginLabelledSchedule.compiled_runTimed_unit_linear

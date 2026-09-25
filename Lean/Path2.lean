@@ -57,3 +57,7 @@ import Path2.PriorityBuckets
 import Path2.PrioritySchedule
 import Path2.ScheduledPropagation
 import Path2.OriginPrioritySchedule
+import Path2.PhaseLabels
+import Path2.LabelledPropagation
+import Path2.LabelledAttractor
+import Path2.OriginLabelledSchedule
