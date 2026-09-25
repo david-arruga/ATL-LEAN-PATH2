@@ -1,9 +1,12 @@
 # Module map
 
+Each module description records its own scope. The winning modules at the
+end now close the classification/decision obligations of the earlier layers.
+
 Physical source root: `Lean/`. Logical library target: `Path2`.
-The aggregate `Lean/Path2.lean` imports all sixty-six proof modules below.
+The aggregate `Lean/Path2.lean` imports all seventy-two proof modules below.
 `Lean/Verification/M1.lean` imports `Path2` and issues signatures and the
-712 selected axiom queries; it is an inspection entry, not a proof module.
+751 selected axiom queries; it is an inspection entry, not a proof module.
 
 | Module | Direct proof imports | Role |
 | --- | --- | --- |
@@ -73,6 +76,12 @@ The aggregate `Lean/Path2.lean` imports all sixty-six proof modules below.
 | `Path2.PhaseRegionSafety` | `Path2.RelativeAttractor`, `Path2.AttractorStrategies` | Exit guard, top-seed stability, cumulative closure, staying strategies and preservation under strategy extension |
 | `Path2.LabelledRegionSafety` | `Path2.PhaseRegionSafety`, `Path2.LabelledAttractor`, `Path2.ScheduledPropagation` | Exact stored-region updates and safety induction through actual descending labelled phases |
 | `Path2.OriginRegionSafety` | `Path2.LabelledRegionSafety`, `Path2.OriginLabelledSchedule` | Actual generated-game region safety, unique partition and uniform positional permanence |
+| `Path2.RelativeAttractorRanks` | `Path2.RelativeAttractor` | Active finite layers, least proof ranks and strict relative descent |
+| `Path2.RelativeProgress` | `Path2.RelativeAttractorRanks`, `Path2.PhaseRegionSafety` | Extend old strategies, force seed reachability on active plays and stabilize top seeds |
+| `Path2.PhaseWinning` | `Path2.RelativeProgress`, `Path2.Sequences` | Both eventual-parity objectives and positional winning composition for a descending phase |
+| `Path2.LabelledWinning` | `Path2.PhaseWinning`, `Path2.LabelledRegionSafety` | Winning invariant through the actual labelled phase-list execution |
+| `Path2.OriginWinning` | `Path2.LabelledWinning`, `Path2.OriginRegionSafety`, `Path2.OriginAttractorStrategies` | Exact stored-label/winning-region equivalences and initial ATL truth |
+| `Path2.OriginDecision` | `Path2.OriginWinning` | Executable initial Boolean, ATL correctness and solve-and-query source counter |
 
 PATH1 is imported at the fixed commit in `VERSION.json`; no local stub or
 second source copy is supplied. Source modules import the actual upstream
@@ -256,3 +265,12 @@ phases. `OriginRegionSafety` instantiates the invariant from empty labels on
 the constructed game and proves positional permanence within the final stored
 regions. These are proof-only results; eventual-priority classification still
 needs the progress and parity argument.
+
+
+The winning modules close the classification obligation of the preceding
+safety layers. Relative finite ranks provide progress; strategy extension and
+the exit guard handle old regions; level parity yields the eventual objective.
+The actual final table classifies both positional winning regions exactly.
+`OriginDecision` runs the labelled solver and returns the initial-state Boolean,
+proved equivalent to ATL satisfaction. Its unit counter is `395+16806*N*T`
+on a prepared compiled game; constructing that game remains separately charged.

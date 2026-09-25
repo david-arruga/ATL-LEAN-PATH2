@@ -1,10 +1,14 @@
 # PATH2 selected Lean layer — checked status
 
-Checked source: `5cb3d467eadfb5fe361e61d2794cc86a7138c90f`.
-[CI run 36132024613](https://github.com/david-arruga/ATL-LEAN-PATH2/actions/runs/36132024613) succeeded with Lean 4.33.1 and PATH1 fixed at
+The sections below describe successive construction and solver layers. Later
+sections close obligations left open at earlier checkpoints; the current
+winning/Boolean result and remaining obligations appear at the end.
+
+Checked source: `f70ea5f1d80b095fc14bd36e9cc5f4d586c0f6fd`.
+[CI run 36135392788](https://github.com/david-arruga/ATL-LEAN-PATH2/actions/runs/36135392788) succeeded with Lean 4.33.1 and PATH1 fixed at
 `38522f90a0b2c1115db61d56809e2e57ec133aeb`.
 Both `lake build Path2` and `lake env lean Lean/Verification/M1.lean` exited 0.
-The verifier accepted exactly **712 selected declarations**, all within
+The verifier accepted exactly **751 selected declarations**, all within
 `propext`, `Classical.choice`, and `Quot.sound`. This is a selected audit, not
 an inventory of every theorem in the dependency closure.
 
@@ -25,6 +29,9 @@ an inventory of every theorem in the dependency closure.
 | Support-query counter | Prepare once, then actual ordered support computation; bound linear in program size plus query count under explicit prices |
 | Prepared vertex construction | Complete actual origin vertex list; exact order/multiplicity equality and weighted counter |
 | Occurrence numbering | Consecutive position addresses with erasure, lookup, bounds and injectivity laws; composed `O(N*T)` counter |
+| Winning labels | Actual final labels characterize both positional winning regions exactly |
+| Initial Boolean | Executable solve-and-query answer iff compiled ATL satisfaction |
+| Solve-and-query counter | Unit bound `395+16806*N*T` on the constructed game; construction separately charged |
 
 The existing `Path2.WeakAcceptance.atl_weak_initial_iff_models` and its
 coded-input/ACG-acceptance versions are unchanged. Their finite-CGS contract
@@ -1179,23 +1186,112 @@ The labelled generated entry remains bounded by `14+53*V+27*M+25*B`, hence
 `378+16806*N*T` under the existing unit-price contract. The separate complete
 construction/predecessor counter remains `405+35241*N*T`.
 
+## Eventual-priority winning labels and the initial Boolean
+
+Six modules add 39 selected theorems: `RelativeAttractorRanks` (9),
+`RelativeProgress` (5), `PhaseWinning` (7), `LabelledWinning` (2),
+`OriginWinning` (8), and `OriginDecision` (8). All earlier 712 declarations
+remain selected and all 66 preceding proof modules are unchanged. The library
+now has 72 proof modules and 751 selected declarations.
+
+`RelativeAttractorRanks` proves that every vertex in a relative attractor has
+a finite predecessor layer inside the active subarena. Layer zero requires
+both seed membership and activity. The least layer is a proof-only natural
+rank. At a nonseed vertex of the attractor, the chosen player has a successor
+with smaller rank, while all active successors at an opponent vertex have
+smaller rank. No layer enumeration or rank computation is executed by the
+array solver.
+
+`RelativeProgress.extension_strategy` constructs one legal positional strategy
+that agrees with an old strategy on its inactive region and progresses inside
+the new relative attractor. For every consistent play that remains active,
+`reaches_within_rank` bounds the first seed visit by the initial relative rank.
+Once a play reaches a top seed, seed stability keeps its remaining active
+suffix at the same priority. The strategies remain proof-only witnesses.
+
+`PhaseWinning.EventuallyFor colour player rho` means that the colour eventually
+becomes constant, with evenness equal to the indicated Boolean player. Its
+true-player case is exactly the constructed game's `EventuallyEven` objective;
+the false-player case excludes that objective. The condition is preserved
+when restoring a finite prefix. `Dominion` records a uniform legal positional
+strategy, closure of its chosen moves and this eventual-parity guarantee from
+every vertex in its region. Opponent closure comes from the separate safety
+invariant.
+
+The winning induction now handles both kinds of play explicitly. If a play
+enters an earlier region of the same player, closure and strategy agreement
+retain the old winning suffix; adding back the finite prefix preserves the
+objective. If it never enters that old region, the exit guard and closure keep
+it inside the relative attractor. Its rank forces a seed visit, after which
+the actual current-level parity gives the eventual winning colour. The other
+player's region is unchanged by that phase. Thus each descending phase
+preserves uniform positional victory of both cumulative regions.
+
+`LabelledWinning.phases_winning` carries this stronger invariant through the
+actual labelled phase-list execution, using the parity field of the generated
+schedule as well as its seed coverage. `OriginWinning.runTimed_winning`
+starts it at the empty label table and actual constructed arena. Neither
+winning regions, strategies nor ranks are supplied to the executable solver.
+
+The final stored labels now have the exact interpretation
+
+```
+label(i) = some true  iff Accept has a positional winning strategy from i;
+label(i) = some false iff Reject has a positional winning strategy from i.
+```
+
+Both implications are checked, using label coverage and the existing general
+disjointness of the two winning regions. At the directory-computed initial
+index, `some true` is consequently equivalent to satisfaction of the compiled
+ATL input at the CGS initial state. The prepared-result theorem instantiates
+the actual game/predecessor constructor, rather than an externally supplied
+arena or winner certificate.
+
+`OriginDecision.runTimed` is a new executable entry on an already constructed
+bundle. It runs the existing labelled solver once, computes the initial index,
+reads the stored label and returns a Boolean. Coverage proves that the optional
+read has a value; its `getD false` case cannot turn a missing label into an
+undetected negative answer. The checked semantic statement is
+
+```
+OriginDecision.runTimed(...).value = true
+  iff the CGS satisfies the compiled ATL formula at its initial state.
+```
+
+The exact counter is the existing labelled counter plus
+
+```
+directory.key + directory.read + labels.read + 14.
+```
+
+This is an additional **17 units** at the established unit prices, including
+the initial lookup, label query and four wrapper/default operations. The new
+solve-and-answer entry has unit bound **`31+53*V+27*M+25*B`**, hence
+**`395+16806*N*T`** on the compiled constructed game. The earlier labelled
+entry remains bounded by `378+16806*N*T`. These are source-operation counters
+under explicit primitive prices, not measurements of native running time.
+
+The semantic prepared-result theorem constructs the actual bundle, but the
+displayed `.2` counter belongs to `OriginDecision.runTimed` on that result:
+it does **not** charge the construction expression. The separate complete
+construction/predecessor counter remains `405+35241*N*T`; a single composed
+constructor/decision counter is still a next obligation.
+
 ## Remaining obligations
 
-Prove that the stored phase player wins the eventual-priority objective.
-Region closure and positional permanence are now checked, but neither alone
-forces a play to reach or remain at a priority of the right parity. Use finite
-relative-attractor ranks to build strategies that reach the current top seeds
-or enter an earlier region of the same player, while agreeing with the earlier
-winning strategy there. Then combine top-priority stability, the current
-level's player parity and the checked strategy-extension lemma to complete
-the induction on priorities. Establish both player directions before exposing
-the initial winning Boolean.
+Winning-label classification and the initial ATL Boolean are now checked.
+Combine the actual construction and decision calls in one execution with a
+single counter, preserving sharing of the constructed bundle. Account for
+the front-end input/compiler preparation, the explicit CGS listing/label
+representation and any dense conversion. Close the primitive/backend price
+contract before claiming a complete machine-level `O(L+NT)` pipeline.
 
-The final model-checking answer must then be related to ATL satisfaction using
-the existing constructed-game equivalence. Compose the actual construction,
-labelled solver and query counters. Executable strategy extraction,
-compiler/input preparation, dense conversion, backend prices, complete
-`O(L+NT)` execution, full written M1 and manuscript reconciliation remain open.
-Manuscript v0.02 is unchanged.
+Executable strategy extraction remains separate: the decision returns a
+Boolean, while winning strategies and finite ranks are logical witnesses.
+Full written M1, reconciliation with the reduced manuscript presentation and
+the complete whole-execution cost certificate remain open. Manuscript v0.02
+is unchanged. The earlier generic Büchi round bound is not used to claim a
+linear global cost; the present bound is inherited from the checked persistent
+work-potential accounting of the actual descending weak-game execution.
 
-See the [checkpoint](CHECKPOINT_2026_09_25_REGION_SAFETY.md) and [retained audit](evidence/safety-ci/audit.json).
+See the [checkpoint](CHECKPOINT_2026_09_25_WINNING.md) and [retained audit](evidence/winning-ci/audit.json).
