@@ -1970,3 +1970,120 @@ import Path2
 
 #check Path2.OriginRegionSafety.runTimed_staying_strategy
 #print axioms Path2.OriginRegionSafety.runTimed_staying_strategy
+
+#check Path2.RelativeAttractorRanks.layer_seed
+#print axioms Path2.RelativeAttractorRanks.layer_seed
+
+#check Path2.RelativeAttractorRanks.layer_step
+#print axioms Path2.RelativeAttractorRanks.layer_step
+
+#check Path2.RelativeAttractorRanks.layer_mono
+#print axioms Path2.RelativeAttractorRanks.layer_mono
+
+#check Path2.RelativeAttractorRanks.layer_region
+#print axioms Path2.RelativeAttractorRanks.layer_region
+
+#check Path2.RelativeAttractorRanks.list_layer_bound
+#print axioms Path2.RelativeAttractorRanks.list_layer_bound
+
+#check Path2.RelativeAttractorRanks.region_iff_layer
+#print axioms Path2.RelativeAttractorRanks.region_iff_layer
+
+#check Path2.RelativeAttractorRanks.rank_layer
+#print axioms Path2.RelativeAttractorRanks.rank_layer
+
+#check Path2.RelativeAttractorRanks.rank_le
+#print axioms Path2.RelativeAttractorRanks.rank_le
+
+#check Path2.RelativeAttractorRanks.rank_descent
+#print axioms Path2.RelativeAttractorRanks.rank_descent
+
+#check Path2.RelativeProgress.extension_strategy
+#print axioms Path2.RelativeProgress.extension_strategy
+
+#check Path2.RelativeProgress.follows_descent
+#print axioms Path2.RelativeProgress.follows_descent
+
+#check Path2.RelativeProgress.reaches_within_rank
+#print axioms Path2.RelativeProgress.reaches_within_rank
+
+#check Path2.RelativeProgress.seeds_forever
+#print axioms Path2.RelativeProgress.seeds_forever
+
+#check Path2.RelativeProgress.follows_shift
+#print axioms Path2.RelativeProgress.follows_shift
+
+#check Path2.PhaseWinning.eventuallyFor_true_iff
+#print axioms Path2.PhaseWinning.eventuallyFor_true_iff
+
+#check Path2.PhaseWinning.eventuallyFor_false_not_even
+#print axioms Path2.PhaseWinning.eventuallyFor_false_not_even
+
+#check Path2.PhaseWinning.eventuallyFor_of_shift
+#print axioms Path2.PhaseWinning.eventuallyFor_of_shift
+
+#check Path2.PhaseWinning.dominion_congr
+#print axioms Path2.PhaseWinning.dominion_congr
+
+#check Path2.PhaseWinning.dominion_empty
+#print axioms Path2.PhaseWinning.dominion_empty
+
+#check Path2.PhaseWinning.expanded_dominion
+#print axioms Path2.PhaseWinning.expanded_dominion
+
+#check Path2.PhaseWinning.phase_dominions
+#print axioms Path2.PhaseWinning.phase_dominions
+
+#check Path2.LabelledWinning.phase_winning
+#print axioms Path2.LabelledWinning.phase_winning
+
+#check Path2.LabelledWinning.phases_winning
+#print axioms Path2.LabelledWinning.phases_winning
+
+#check Path2.OriginWinning.initial_winning
+#print axioms Path2.OriginWinning.initial_winning
+
+#check Path2.OriginWinning.runTimed_winning
+#print axioms Path2.OriginWinning.runTimed_winning
+
+#check Path2.OriginWinning.label_true_wins
+#print axioms Path2.OriginWinning.label_true_wins
+
+#check Path2.OriginWinning.label_false_wins
+#print axioms Path2.OriginWinning.label_false_wins
+
+#check Path2.OriginWinning.label_true_iff_wins
+#print axioms Path2.OriginWinning.label_true_iff_wins
+
+#check Path2.OriginWinning.label_false_iff_wins
+#print axioms Path2.OriginWinning.label_false_iff_wins
+
+#check Path2.OriginWinning.compiled_initial_label_iff_models
+#print axioms Path2.OriginWinning.compiled_initial_label_iff_models
+
+#check Path2.OriginWinning.prepared_initial_label_iff_models
+#print axioms Path2.OriginWinning.prepared_initial_label_iff_models
+
+#check Path2.OriginDecision.option_true_iff
+#print axioms Path2.OriginDecision.option_true_iff
+
+#check Path2.OriginDecision.runTimed_value
+#print axioms Path2.OriginDecision.runTimed_value
+
+#check Path2.OriginDecision.runTimed_true_iff_wins
+#print axioms Path2.OriginDecision.runTimed_true_iff_wins
+
+#check Path2.OriginDecision.compiled_runTimed_iff_models
+#print axioms Path2.OriginDecision.compiled_runTimed_iff_models
+
+#check Path2.OriginDecision.prepared_runTimed_iff_models
+#print axioms Path2.OriginDecision.prepared_runTimed_iff_models
+
+#check Path2.OriginDecision.runTimed_cost
+#print axioms Path2.OriginDecision.runTimed_cost
+
+#check Path2.OriginDecision.runTimed_unit_cost
+#print axioms Path2.OriginDecision.runTimed_unit_cost
+
+#check Path2.OriginDecision.compiled_runTimed_unit_linear
+#print axioms Path2.OriginDecision.compiled_runTimed_unit_linear
