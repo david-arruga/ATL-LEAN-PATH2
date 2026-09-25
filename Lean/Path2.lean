@@ -45,3 +45,6 @@ import Path2.PropagationMembership
 import Path2.AttractorClosure
 import Path2.SeededPropagation
 import Path2.OriginAttractor
+import Path2.AttractorRanks
+import Path2.AttractorStrategies
+import Path2.OriginAttractorStrategies

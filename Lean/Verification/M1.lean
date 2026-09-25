@@ -1478,3 +1478,90 @@ import Path2
 #check Path2.OriginAttractor.compiled_runTimed_linear
 #print axioms Path2.OriginAttractor.compiled_runTimed_linear
 
+
+#check Path2.AttractorRanks.layer_seed
+#print axioms Path2.AttractorRanks.layer_seed
+
+#check Path2.AttractorRanks.layer_step
+#print axioms Path2.AttractorRanks.layer_step
+
+#check Path2.AttractorRanks.layer_mono
+#print axioms Path2.AttractorRanks.layer_mono
+
+#check Path2.AttractorRanks.layer_region
+#print axioms Path2.AttractorRanks.layer_region
+
+#check Path2.AttractorRanks.list_layer_bound
+#print axioms Path2.AttractorRanks.list_layer_bound
+
+#check Path2.AttractorRanks.region_iff_layer
+#print axioms Path2.AttractorRanks.region_iff_layer
+
+#check Path2.AttractorRanks.rank_layer
+#print axioms Path2.AttractorRanks.rank_layer
+
+#check Path2.AttractorRanks.rank_le
+#print axioms Path2.AttractorRanks.rank_le
+
+#check Path2.AttractorRanks.rank_descent
+#print axioms Path2.AttractorRanks.rank_descent
+
+#check Path2.AttractorStrategies.follows_tail
+#print axioms Path2.AttractorStrategies.follows_tail
+
+#check Path2.AttractorStrategies.decreasing_strategy
+#print axioms Path2.AttractorStrategies.decreasing_strategy
+
+#check Path2.AttractorStrategies.follows_descent
+#print axioms Path2.AttractorStrategies.follows_descent
+
+#check Path2.AttractorStrategies.reaches_within_rank
+#print axioms Path2.AttractorStrategies.reaches_within_rank
+
+#check Path2.AttractorStrategies.reachability_strategy
+#print axioms Path2.AttractorStrategies.reachability_strategy
+
+#check Path2.AttractorStrategies.outside_seed
+#print axioms Path2.AttractorStrategies.outside_seed
+
+#check Path2.AttractorStrategies.outside_owned
+#print axioms Path2.AttractorStrategies.outside_owned
+
+#check Path2.AttractorStrategies.outside_opponent
+#print axioms Path2.AttractorStrategies.outside_opponent
+
+#check Path2.AttractorStrategies.outside_total
+#print axioms Path2.AttractorStrategies.outside_total
+
+#check Path2.AttractorStrategies.avoidance_strategy
+#print axioms Path2.AttractorStrategies.avoidance_strategy
+
+#check Path2.AttractorStrategies.paired_follows
+#print axioms Path2.AttractorStrategies.paired_follows
+
+#check Path2.AttractorStrategies.region_iff_forces
+#print axioms Path2.AttractorStrategies.region_iff_forces
+
+#check Path2.OriginAttractorStrategies.follows_accept_iff
+#print axioms Path2.OriginAttractorStrategies.follows_accept_iff
+
+#check Path2.OriginAttractorStrategies.follows_reject_iff
+#print axioms Path2.OriginAttractorStrategies.follows_reject_iff
+
+#check Path2.OriginAttractorStrategies.mark_iff_forces
+#print axioms Path2.OriginAttractorStrategies.mark_iff_forces
+
+#check Path2.OriginAttractorStrategies.mark_accept_iff
+#print axioms Path2.OriginAttractorStrategies.mark_accept_iff
+
+#check Path2.OriginAttractorStrategies.mark_reject_iff
+#print axioms Path2.OriginAttractorStrategies.mark_reject_iff
+
+#check Path2.OriginAttractorStrategies.uniform_reachability
+#print axioms Path2.OriginAttractorStrategies.uniform_reachability
+
+#check Path2.OriginAttractorStrategies.uniform_avoidance
+#print axioms Path2.OriginAttractorStrategies.uniform_avoidance
+
+#check Path2.OriginAttractorStrategies.unmarked_subarena
+#print axioms Path2.OriginAttractorStrategies.unmarked_subarena
