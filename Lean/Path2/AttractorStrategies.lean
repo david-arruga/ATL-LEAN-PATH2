@@ -73,10 +73,16 @@ theorem reaches_within_rank (vertices : List X) (hv : ∀ i, i ∈ vertices)
       have hl := rank_layer E owner player seeds (rho 0)
         ((region_iff_layer E owner player seeds vertices hv _).mp hi)
       rw [hr] at hl
-      exact ⟨0, Nat.le_refl _, hl, fun k hk => by have he : k = 0 := by omega; simpa only [he] using hi⟩
+      refine ⟨0, Nat.le_refl _, hl, ?_⟩
+      intro k hk
+      have he : k = 0 := by omega
+      simpa only [he] using hi
   | succ bound ih =>
       by_cases hn : rho 0 ∈ seeds
-      · exact ⟨0, by omega, hn, fun k hk => by have he : k = 0 := by omega; simpa only [he] using hi⟩
+      · refine ⟨0, by omega, hn, ?_⟩
+        intro k hk
+        have he : k = 0 := by omega
+        simpa only [he] using hi
       · have hd := follows_descent E owner player seeds vertices hv sigma hs rho hf 0 hi hn
         obtain ⟨t, ht, hm, hreg⟩ := ih (fun k => rho (k + 1))
           (follows_tail E owner player sigma rho hf) hd.1 (by dsimp; omega)
@@ -160,7 +166,7 @@ def Forces (i : X) : Prop :=
 def paired (sigma tau : X → X) (i : X) : Nat → X
   | 0 => i
   | k + 1 =>
-      let j := paired owner player sigma tau i k
+      let j := paired sigma tau i k
       if owner j = player then sigma j else tau j
 
 theorem paired_follows (sigma tau : X → X)

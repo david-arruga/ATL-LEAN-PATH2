@@ -11,7 +11,7 @@ variable (seeds : List X)
 
 def Layer : Nat → X → Prop
   | 0, i => i ∈ seeds
-  | k + 1, i => i ∈ seeds ∨ Pre E owner player (Layer E owner player seeds k) i
+  | k + 1, i => i ∈ seeds ∨ Pre E owner player (Layer k) i
 
 theorem layer_seed (k : Nat) (i : X) (hi : i ∈ seeds) :
     Layer E owner player seeds k i := by
@@ -31,7 +31,9 @@ theorem layer_step (k : Nat) (i : X) :
 theorem layer_mono {k l : Nat} (h : k ≤ l) (i : X)
     (hi : Layer E owner player seeds k i) : Layer E owner player seeds l i := by
   induction l with
-  | zero => have hk : k = 0 := by omega; simpa only [hk] using hi
+  | zero =>
+      have hk : k = 0 := by omega
+      simpa only [hk] using hi
   | succ l ih =>
       by_cases he : k = l + 1
       · simpa only [he] using hi
