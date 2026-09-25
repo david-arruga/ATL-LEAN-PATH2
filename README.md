@@ -113,8 +113,8 @@ With unit array prices the concrete wrapper has counter at most
 `10+14*V+27*M`, hence `146+13168*N*T` for the compiled construction.
 Queue initialization and seed requests are separate in that phase-only
 result. The new complete seeded entry point below counts them as well. The
-supplied-schedule cost is addressed below; generating the weak schedule and
-winning decisions remain open.
+supplied and generated schedule costs are addressed below; the final winning
+decision remains open.
 
 The complete seeded call now returns exactly the least controllable-predecessor
 fixed point containing its supplied seeds, for either player of the actual
@@ -123,9 +123,9 @@ are proved independently of the executable loop. A direct array-mark query
 returns precisely its membership Boolean. The complete call includes queue
 allocation, every supplied seed request and exhaustive propagation, with unit
 counter `17+16*V+27*M+14*S`, hence `157+13352*N*T+14*S` on the compiled game.
-Repeated seeds contribute to S. Selecting seeds, runtime strategy extraction,
-generating weak phases and the full solver counter remain open. In
-particular, repeated full-queue initialization is not yet a linear global solver.
+Repeated seeds contribute to S. The generated schedule below supplies these
+seeds from priority buckets and reuses one queue. Runtime strategy extraction
+and the full winning-decision counter remain open.
 
 The mark now also has an exact positional reachability interpretation for
 either player: it is true exactly when a legal strategy forces eventual
@@ -145,13 +145,24 @@ sequence. Including one queue initialization, its unit counter is
 `6+16*V+27*M+15*K+14*S`, or `146+13352*N*T+15*K+14*S` on the compiled game.
 K counts supplied phases and S all supplied seed occurrences, including repeats
 and previously removed seeds. V and M are paid once across the sequence.
-Priority/schedule generation, K/S bounds, winning labels, strategy composition
-and the final weak winning decision remain open; this is not yet a complete
-`O(L+NT)` model-checking execution.
+The generated entry below now supplies the priority schedule and bounds K/S.
+Winning labels, strategy composition and the final weak winning decision remain
+open; this is not yet a complete `O(L+NT)` model-checking execution.
 
-The selected layer is Lean-checked on commit `edb2d62553c188eb28a10abb40de6315004d4de8`.
-[CI run 36119398240](https://github.com/david-arruga/ATL-LEAN-PATH2/actions/runs/36119398240) built `Path2` with Lean 4.33.1 and inspected
-**616 selected declarations**. Every selected report stayed within
+Priority buckets are now built from the actual colour metadata in one vertex
+pass. The schedule traverses all `B=2*cap+4` levels in descending order, with
+the level parity selecting the player. Its exact counts are `K=B` and `S=V`;
+for compiled games, `B<=2*N+6`. Generation has unit counter `4+10*B+18*V`.
+The new combined entry includes generation, one queue initialization and all
+persistent phases, with checked unit source counter `11+48*V+27*M+25*B`, hence
+`365+16346*N*T`. The boundary invariant is retained and every vertex is removed.
+These marks record removal; winning labels and eventual-priority classification
+are still needed for a model-checking answer. Primitive/backend prices remain
+explicit, and construction retains its separate counter.
+
+The selected layer is Lean-checked on commit `c038f0212a3769bb6983641a42dc515ff593051c`.
+[CI run 36123778264](https://github.com/david-arruga/ATL-LEAN-PATH2/actions/runs/36123778264) built `Path2` with Lean 4.33.1 and inspected
+**647 selected declarations**. Every selected report stayed within
 `propext`, `Classical.choice`, and `Quot.sound`.
 
 The chain combines compiler rank/descent, the concrete origin arena, global
@@ -172,7 +183,7 @@ written M1 flag remains unset pending explicit reconciliation with the reduced
 manuscript presentation; its numerical constants are not claimed here.
 
 See the [statement inventory](docs/RESULTS.md),
-[current checkpoint](docs/CHECKPOINT_2026_09_25_PERSISTENT.md),
+[current checkpoint](docs/CHECKPOINT_2026_09_25_PRIORITY.md),
 [module map](docs/MODULE_MAP.md), and
 [original repository/CI setup](docs/REPOSITORY_SETUP.md).
 Earlier dated checkpoints describe historical states.
@@ -207,10 +218,10 @@ checking and model-checker experiments.
 
 ## Layout
 
-`Lean/Path2/` contains fifty-five proof modules; `Lean/Verification/M1.lean` is the
+`Lean/Path2/` contains fifty-nine proof modules; `Lean/Verification/M1.lean` is the
 inspection entry; `scripts/` contains the evidence helper; `docs/` records
 statements and retained evidence; `provenance/` records fixed source identities.
 The workflow is `.github/workflows/m1-verification.yml`.
 
-Package checkpoint: 0.0.22. The academic LaTeX/PDF remains manuscript v0.02;
+Package checkpoint: 0.0.23. The academic LaTeX/PDF remains manuscript v0.02;
 this Lean checkpoint is not a manuscript revision.

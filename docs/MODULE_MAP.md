@@ -1,9 +1,9 @@
 # Module map
 
 Physical source root: `Lean/`. Logical library target: `Path2`.
-The aggregate `Lean/Path2.lean` imports all fifty-five proof modules below.
+The aggregate `Lean/Path2.lean` imports all fifty-nine proof modules below.
 `Lean/Verification/M1.lean` imports `Path2` and issues signatures and the
-616 selected axiom queries; it is an inspection entry, not a proof module.
+647 selected axiom queries; it is an inspection entry, not a proof module.
 
 | Module | Direct proof imports | Role |
 | --- | --- | --- |
@@ -62,6 +62,10 @@ The aggregate `Lean/Path2.lean` imports all fifty-five proof modules below.
 | `Path2.PropagationAmortized` | `Path2.PropagationMembership` | Retained vertex/edge work potential and telescoping run inequality |
 | `Path2.PersistentAttractor` | `Path2.RelativePropagation`, `Path2.PropagationAmortized`, `Path2.SeededPropagation` | Actual persistent seeding/phases, preserved boundary and aggregate supplied-schedule counter |
 | `Path2.OriginPersistentAttractor` | `Path2.PersistentAttractor`, `Path2.OriginAttractor` | Concrete game-array relative phases and complete one-initialization schedule execution/counter |
+| `Path2.PriorityBuckets` | `Path2.IndexedRowMass` | Counted vertex-to-colour grouping, exact membership and total seed mass |
+| `Path2.PrioritySchedule` | `Path2.PriorityBuckets`, `Path2.PersistentAttractor` | Descending parity-selected phases, exact K/B and S/V accounting, generation counter |
+| `Path2.ScheduledPropagation` | `Path2.PrioritySchedule` | Decreasing active-priority bound and complete removal by generated phases |
+| `Path2.OriginPrioritySchedule` | `Path2.ScheduledPropagation`, `Path2.OriginPersistentAttractor` | Actual metadata schedule, persistent execution and aggregate compiled O(NT) source counter |
 
 PATH1 is imported at the fixed commit in `VERSION.json`; no local stub or
 second source copy is supplied. Source modules import the actual upstream
@@ -217,5 +221,14 @@ changing players. `PropagationAmortized` retains unused work in the cost bound.
 `PersistentAttractor` seeds and drains the existing queue, preserves the total
 remaining subarena, and traverses supplied phase lists with telescoping cost.
 `OriginPersistentAttractor` applies these operations to the actual constructed
-bundle, including one initial allocation. Priority generation, winner labels,
-strategy composition and the final winning Boolean remain separate obligations.
+bundle, including one initial allocation. The priority modules below now generate
+the phases; winner labels, strategy composition and the final winning Boolean
+remain separate obligations.
+
+
+`PriorityBuckets` stores bounded vertex ids by their actual metadata priority.
+`PrioritySchedule` creates descending phase/seed lists and counts all generation.
+`ScheduledPropagation` proves the active priority bound decreases to zero.
+`OriginPrioritySchedule` uses the retained cap, metadata and predecessor arrays;
+its complete generated propagation execution has unit bound `365+16346*N*T`.
+It returns removal marks, with winning-player classification still pending.
