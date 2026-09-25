@@ -91,6 +91,7 @@ theorem runTimed_cost_difference {n : Nat} (c : Prices) (l : IndexedAdjacency.Pr
           change (CounterPropagation.stepTimed c owner player pred hp s.core).2 +
             (runTimed c l owner player pred hp fuel t).2 + 2 + writeUnit l = _
           rw [ht, he, Nat.mul_add, Nat.mul_one]
+          simp only [t]
           omega
 
 theorem step_assigned {n : Nat} (s : State n) (hs : Assigned s)

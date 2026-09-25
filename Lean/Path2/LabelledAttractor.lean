@@ -28,7 +28,7 @@ theorem phaseTimed_exhausted {n : Nat} (c : CounterPropagation.Prices) (l : Inde
     (s : State n) (seeds : List (Fin n)) :
     (phaseTimed c l owner player pred hp s seeds).1.core.queue.cursor =
       (phaseTimed c l owner player pred hp s seeds).1.core.queue.items.size := by
-  rw [phaseTimed_core]
+  simp only [phaseTimed_core]
   exact PersistentAttractor.phaseTimed_exhausted c owner player pred hp s.core seeds
 
 theorem phaseTimed_cursor_mono {n : Nat} (c : CounterPropagation.Prices) (l : IndexedAdjacency.Prices)
@@ -176,6 +176,7 @@ theorem phasesTimed_cost_difference {n : Nat} (c : CounterPropagation.Prices) (l
         (PersistentAttractor.phaseTimed c owner q.1 pred hp s.core q.2).2 +
         (PersistentAttractor.phasesTimed c owner pred hp qs mid.core).2 + 3 +
         writeUnit l * (finalState.core.queue.cursor - s.core.queue.cursor)
+      simp only [mid, finalState] at *
       omega
 
 theorem phasesTimed_old_read {n : Nat} (c : CounterPropagation.Prices) (l : IndexedAdjacency.Prices)
