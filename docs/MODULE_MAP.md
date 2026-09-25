@@ -1,9 +1,9 @@
 # Module map
 
 Physical source root: `Lean/`. Logical library target: `Path2`.
-The aggregate `Lean/Path2.lean` imports all forty-three proof modules below.
+The aggregate `Lean/Path2.lean` imports all forty-seven proof modules below.
 `Lean/Verification/M1.lean` imports `Path2` and issues signatures and the
-499 selected axiom queries; it is an inspection entry, not a proof module.
+548 selected axiom queries; it is an inspection entry, not a proof module.
 
 | Module | Direct proof imports | Role |
 | --- | --- | --- |
@@ -50,6 +50,10 @@ The aggregate `Lean/Path2.lean` imports all forty-three proof modules below.
 | `Path2.CounterPropagation` | `Path2.WorkQueue`, `Path2.RemainingCounters` | Actual predecessor propagation, exact residual invariant, queue exhaustion and linear phase counter |
 | `Path2.PredecessorMass` | `Path2.IndexedSolverData` | Actual transpose preserves total occurrence mass |
 | `Path2.OriginPropagation` | `Path2.CounterPropagation`, `Path2.PredecessorMass`, `Path2.OriginSolverData` | Concrete game-array initialization, seed requests and complete single-player propagation phase |
+| `Path2.PropagationMembership` | `Path2.CounterPropagation` | Exact row/step mark effects, queue monotonicity and finite-index residual consequences |
+| `Path2.AttractorClosure` | `Path2.PropagationMembership` | Independent least controllable-predecessor fixed point; soundness, processed effects and exact exhaustion characterization |
+| `Path2.SeededPropagation` | `Path2.AttractorClosure` | Counted fresh-queue allocation, supplied seed insertion, exact attractor call and direct Boolean mark query |
+| `Path2.OriginAttractor` | `Path2.SeededPropagation`, `Path2.OriginPropagation` | Actual constructed-game attractor equality for either player and complete single-call counter |
 
 PATH1 is imported at the fixed commit in `VERSION.json`; no local stub or
 second source copy is supplied. Source modules import the actual upstream
@@ -171,6 +175,17 @@ Winning decisions and the full solver cost proof remain open.
 Its automatically bounded run exhausts the queue and has a complete linear
 phase counter. `PredecessorMass` relates that counter's edge volume to the
 already bounded outgoing rows. `OriginPropagation` connects the loop to the
-actual game metadata, predecessor rows and degree arrays. The residual
-invariant is not yet an attractor characterization, and the one-phase bound
-is not a bound for all weak-game phases together.
+actual game metadata, predecessor rows and degree arrays. The following modules now turn these primitives into a seeded attractor
+characterization. The phase bound remains separate from all weak phases together.
+
+
+`PropagationMembership` describes exactly which predecessors become marked.
+`AttractorClosure` defines an independent least fixed point and proves the
+existing loop's soundness and closure at exhaustion. `SeededPropagation`
+initializes and seeds the actual queue, proves its exact attractor result and
+counts the complete call; its direct mark query returns the membership Boolean.
+`OriginAttractor` discharges the graph/counter hypotheses using the actual
+constructed bundle and identifies either player's attractor in that arena.
+Strategy extraction and the scheduled weak-game winning decision remain open.
+The new call uses fresh initialization, so its cost is not automatically a
+linear bound for a sequence of weak phases.

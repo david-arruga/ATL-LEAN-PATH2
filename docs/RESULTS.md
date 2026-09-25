@@ -1,10 +1,10 @@
 # PATH2 selected Lean layer — checked status
 
-Checked source: `b92ce2588ace97626ec23c8c2a00b4acfaa5f4e1`.
-[CI run 36108981861](https://github.com/david-arruga/ATL-LEAN-PATH2/actions/runs/36108981861) succeeded with Lean 4.33.1 and PATH1 fixed at
+Checked source: `8285e52865eef0edb790aa9f20f1ce5a2dcccabe`.
+[CI run 36112842889](https://github.com/david-arruga/ATL-LEAN-PATH2/actions/runs/36112842889) succeeded with Lean 4.33.1 and PATH1 fixed at
 `38522f90a0b2c1115db61d56809e2e57ec133aeb`.
 Both `lake build Path2` and `lake env lean Lean/Verification/M1.lean` exited 0.
-The verifier accepted exactly **499 selected declarations**, all within
+The verifier accepted exactly **548 selected declarations**, all within
 `propext`, `Classical.choice`, and `Quot.sound`. This is a selected audit, not
 an inventory of every theorem in the dependency closure.
 
@@ -724,10 +724,10 @@ and input/backend representation obligations are unchanged.
 
 ## Counted queue and residual-counter propagation
 
-All **51 new theorem declarations** are selected across `WorkQueue` (14),
+All **51 queue/counter theorem declarations** remain selected across `WorkQueue` (14),
 `RemainingCounters` (7), `CounterPropagation` (20), `PredecessorMass` (3) and
 `OriginPropagation` (7). The preceding 448 declarations remain selected.
-There are 43 proof modules. Earlier proof modules are unchanged.
+That checkpoint had 43 proof modules; the preceding proof modules were unchanged.
 
 `WorkQueue` uses an append-only array of bounded vertex indices, a cached read
 cursor and a directly indexed mark array. A request reads a mark and appends
@@ -797,25 +797,92 @@ The preceding construction/predecessor preparation bound `405+35241*N*T`
 is unchanged. These separate costs have not yet been composed with priority
 selection and all phases into the complete weak solver.
 
+## Exact seeded attractors of the constructed game
+
+All **49 new theorem declarations** are selected across `PropagationMembership`
+(14), `AttractorClosure` (11), `SeededPropagation` (17) and `OriginAttractor`
+(7). The preceding 499 declarations remain selected. There are 47 proof
+modules; earlier proof modules and executable propagation definitions are unchanged.
+
+`AttractorClosure.Pre` is the chosen player's controllable predecessor:
+a vertex owned by that player has some successor in S; a vertex owned by the
+other player has all successors in S. `Region` is the intersection of all
+predecessor-closed predicates containing the supplied seeds. Its theorems prove
+seed inclusion, closure, leastness and the fixed-point equation
+
+```
+Region = seeds union Pre(Region).
+```
+
+This is an independent proof-only specification over an edge relation and
+owner map. The executable routines never evaluate it, test membership in it,
+or receive a winning-region oracle.
+
+`PropagationMembership.rowTimed_mem` identifies all marks introduced by a row:
+the source occurs in that row and either has the selected owner or its initial
+residual degree is at most the source's occurrence count in the row. Previous
+marks persist. This handles repeated edges and requests exactly.
+
+`AttractorClosure.Settled` records that every already processed successor has
+triggered its owned predecessors and that every zero residual counter is
+marked. The loop preserves this property. When the queue is exhausted, the
+processed prefix is the entire marked list; the residual invariant and Settled
+then make that list predecessor-closed. Separately, every step preserves
+containment in any closed predicate containing the initial queue. Together,
+these prove that the exhausted result is exactly the least attractor.
+
+`SeededPropagation` actually allocates the empty marked queue, inserts every
+supplied seed, reuses the previously prepared degrees and executes the existing
+propagation loop with V fuel. Initial totality establishes positive degrees,
+so the initial Settled invariant holds. The generic correctness theorem assumes
+bounded outgoing/predecessor rows, exact transpose multiplicities, correctly
+initialized degrees and totality; all of these are discharged by the actual
+constructed-game bundle in `OriginAttractor`.
+
+The concrete theorem applies for either Boolean player and any list of bounded
+seed indices, including repeated seeds. Owner true/false is proved to match
+the constructed game's Accept/Reject partition. The returned marked vertices
+are exactly `Region` for that game's actual edge relation and owner metadata.
+The constant-price `markedTimed` query reads a queue mark and returns a Boolean
+that is true exactly for membership in that attractor. It does not scan the
+returned list and is not yet the final weak-game winning decision.
+
+The complete concrete attractor call counts queue allocation, every supplied
+seed request, the full propagation run and outer assembly. For S supplied seed
+occurrences and M stored predecessor occurrences, its counter has the following
+upper bound, where `vertexUnit` and `arcUnit` refer to `CounterPropagation`:
+
+```
+popUnit(c.queue) + 10
+  + (c.queue.initCell + c.queue.reserveCell + vertexUnit(c))*V
+  + arcUnit(c)*M + (requestUnit(c.queue)+3)*S.
+```
+
+With unit array prices and the established owner/row-read conventions this is
+**`17+16*V+27*M+14*S`**. On the compiled construction it is bounded by
+**`157+13352*N*T+14*S`**, hence `O(N*T+S)` under fixed explicit prices.
+The mark query costs `read+2` (3 at unit prices). S counts every supplied seed,
+even a duplicate; no unproved S<=V assumption is used. Computing or selecting
+the seeds is not included. Previous game/predecessor preparation remains a
+separate `405+35241*N*T` bound and has not yet been composed with all weak phases.
+
 ## Remaining obligations
 
-Prove that the completed propagation phase computes exactly the chosen-player
-attractor from its supplied seeds, including strategy/soundness and closure or
-leastness arguments. The new correctness theorem is a residual-counter
-invariant plus queue exhaustion; it is not yet that attractor theorem.
+The least-fixed-point attractor equality is now checked. Extracting a concrete
+attractor strategy and proving its playwise reachability property are separate
+from this fixed-point characterization and remain open.
 
-Implement priority grouping/seed selection and the scheduling of weak-game
-phases. Prove the winning result against `ConstructedWeakGame.game`, account
-for all scheduling, seeding and phase work together, and extract the final
-initial-state Boolean decision. A linear bound for one phase must not be
-multiplied by an unpriced number of phases and then called globally linear.
-The present invariant refers to the original outgoing rows; it does not yet
-describe a graph with removed vertices or edges. Any reuse in restricted weak
-subgames must establish its own active-graph invariant. Likewise, reinitializing
-all V queue/counter cells at every priority cannot be assumed globally linear.
+Implement priority grouping/seed selection and weak-game phase scheduling.
+Relate the returned winning classification to `ConstructedWeakGame.game` and
+its eventual-priority objective, then extract the initial-state winning Boolean.
+The present complete attractor call initializes a fresh queue. Repeating that
+O(V) initialization, or the whole O(V+M+S) call, per priority cannot simply be
+called globally linear. A persistent implementation or other valid aggregate
+accounting must establish the active-graph/winner invariants and total cost.
 
-Compiler/input/dense conversion, backend array/word prices, the full `O(L+NT)`
-execution and full written M1 remain open. Manuscript v0.02 is unchanged.
+Compiler/input/dense conversion, backend array/word prices, the complete
+`O(L+NT)` execution, full written M1 and the reduced-manuscript reconciliation
+remain open. Manuscript v0.02 is unchanged.
 
-See the [checkpoint](CHECKPOINT_2026_09_25_PROPAGATION.md) and
-[retained audit](evidence/propagation-ci/audit.json).
+See the [checkpoint](CHECKPOINT_2026_09_25_ATTRACTOR.md) and
+[retained audit](evidence/attractor-ci/audit.json).

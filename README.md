@@ -111,14 +111,24 @@ the automatically selected `V-cursor` fuel. A remaining-work argument bounds
 one complete propagation phase linearly in vertices plus stored edge occurrences.
 With unit array prices the concrete wrapper has counter at most
 `10+14*V+27*M`, hence `146+13168*N*T` for the compiled construction.
-Queue initialization and seed requests are counted separately. This proves
-bookkeeping, exhaustion and phase cost; equality with a semantic attractor,
-priority scheduling, weak winning decisions and the cost across all phases
-remain open.
+Queue initialization and seed requests are separate in that phase-only
+result. The new complete seeded entry point below counts them as well. Priority
+scheduling, weak winning decisions and the cost across all phases remain open.
 
-The selected layer is Lean-checked on commit `b92ce2588ace97626ec23c8c2a00b4acfaa5f4e1`.
-[CI run 36108981861](https://github.com/david-arruga/ATL-LEAN-PATH2/actions/runs/36108981861) built `Path2` with Lean 4.33.1 and inspected
-**499 selected declarations**. Every selected report stayed within
+The complete seeded call now returns exactly the least controllable-predecessor
+fixed point containing its supplied seeds, for either player of the actual
+constructed game. Seed inclusion, closure, leastness and the fixed-point equation
+are proved independently of the executable loop. A direct array-mark query
+returns precisely its membership Boolean. The complete call includes queue
+allocation, every supplied seed request and exhaustive propagation, with unit
+counter `17+16*V+27*M+14*S`, hence `157+13352*N*T+14*S` on the compiled game.
+Repeated seeds contribute to S. Selecting seeds, extracting strategies,
+scheduling weak phases and proving their aggregate cost remain open. In
+particular, repeated full-queue initialization is not yet a linear global solver.
+
+The selected layer is Lean-checked on commit `8285e52865eef0edb790aa9f20f1ce5a2dcccabe`.
+[CI run 36112842889](https://github.com/david-arruga/ATL-LEAN-PATH2/actions/runs/36112842889) built `Path2` with Lean 4.33.1 and inspected
+**548 selected declarations**. Every selected report stayed within
 `propext`, `Classical.choice`, and `Quot.sound`.
 
 The chain combines compiler rank/descent, the concrete origin arena, global
@@ -139,7 +149,7 @@ written M1 flag remains unset pending explicit reconciliation with the reduced
 manuscript presentation; its numerical constants are not claimed here.
 
 See the [statement inventory](docs/RESULTS.md),
-[current checkpoint](docs/CHECKPOINT_2026_09_25_PROPAGATION.md),
+[current checkpoint](docs/CHECKPOINT_2026_09_25_ATTRACTOR.md),
 [module map](docs/MODULE_MAP.md), and
 [original repository/CI setup](docs/REPOSITORY_SETUP.md).
 Earlier dated checkpoints describe historical states.
@@ -174,10 +184,10 @@ checking and model-checker experiments.
 
 ## Layout
 
-`Lean/Path2/` contains forty-three proof modules; `Lean/Verification/M1.lean` is the
+`Lean/Path2/` contains forty-seven proof modules; `Lean/Verification/M1.lean` is the
 inspection entry; `scripts/` contains the evidence helper; `docs/` records
 statements and retained evidence; `provenance/` records fixed source identities.
 The workflow is `.github/workflows/m1-verification.yml`.
 
-Package checkpoint: 0.0.19. The academic LaTeX/PDF remains manuscript v0.02;
+Package checkpoint: 0.0.20. The academic LaTeX/PDF remains manuscript v0.02;
 this Lean checkpoint is not a manuscript revision.
