@@ -75,6 +75,7 @@ theorem runTimed_unit_cost (b : OriginSolverData.Bundle C p E letter) :
   have hc := runTimed_cost C p (OriginPrioritySchedule.prices ⟨1, 1, 1⟩ 1)
     (OriginPropagation.prices ⟨1, 1, 1, 1, 1⟩ ⟨1, 1, 1⟩ 1 1) ⟨1, 1, 1⟩ ⟨1, 1, 1, 1⟩ b
   have h := OriginLabelledSchedule.runTimed_unit_cost C p b
+  dsimp only at hc
   omega
 
 theorem compiled_runTimed_unit_linear (c : OriginEdgeTargets.Prices) (a : IndexedAdjacency.Prices)
@@ -88,6 +89,7 @@ theorem compiled_runTimed_unit_linear (c : OriginEdgeTargets.Prices) (a : Indexe
     (OriginPropagation.prices ⟨1, 1, 1, 1, 1⟩ ⟨1, 1, 1⟩ 1 1) ⟨1, 1, 1⟩ ⟨1, 1, 1, 1⟩
     (OriginSolverData.prepareTimed C (compileInput f) c a m copyCell pred deg E letter).1
   have h := OriginLabelledSchedule.compiled_runTimed_unit_linear C c a m copyCell pred deg f E letter
+  dsimp only at hc
   omega
 
 end Path2.OriginDecision
