@@ -71,8 +71,7 @@ theorem requestTimed_done {n : Nat} (c : Prices) (q : Queue n) (i : Fin n) :
   unfold requestTimed
   split
   · rfl
-  · have h : q.cursor ≤ q.items.toList.length := by simpa using q.cursor_le
-    simp [done, List.take_append, Nat.sub_eq_zero_of_le h]
+  · simp [done, List.take_append, Nat.sub_eq_zero_of_le q.cursor_le]
 
 theorem requestTimed_cost {n : Nat} (c : Prices) (q : Queue n) (i : Fin n) :
     (requestTimed c q i).2 ≤ requestUnit c := by
