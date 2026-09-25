@@ -13,7 +13,8 @@ theorem phaseTimed_seed {n : Nat} (c : Prices) (owner : Fin n → Bool) (player 
     (pred : IndexedAdjacency.Rows n) (hp : IndexedSolverData.Bounded pred)
     (s : State n) (seeds : List (Fin n)) (i : Fin n) (hi : i ∈ seeds) :
     i ∈ (phaseTimed c owner player pred hp s seeds).1.queue.items.toList :=
-  runTimed_mono c owner player pred hp _ _ i ((seedTimed_mem c.queue s seeds i).mpr (Or.inr hi))
+  PropagationMembership.runTimed_mono c owner player pred hp _ _ i
+    ((seedTimed_mem c.queue s seeds i).mpr (Or.inr hi))
 
 theorem phaseTimed_priorityBound {n : Nat} (c : Prices) (owner : Fin n → Bool) (player : Bool)
     (pred : IndexedAdjacency.Rows n) (hp : IndexedSolverData.Bounded pred)
