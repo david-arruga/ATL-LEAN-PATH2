@@ -48,3 +48,8 @@ import Path2.OriginAttractor
 import Path2.AttractorRanks
 import Path2.AttractorStrategies
 import Path2.OriginAttractorStrategies
+import Path2.RelativeAttractor
+import Path2.RelativePropagation
+import Path2.PropagationAmortized
+import Path2.PersistentAttractor
+import Path2.OriginPersistentAttractor

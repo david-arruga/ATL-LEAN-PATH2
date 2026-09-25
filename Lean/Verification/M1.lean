@@ -1565,3 +1565,120 @@ import Path2
 
 #check Path2.OriginAttractorStrategies.unmarked_subarena
 #print axioms Path2.OriginAttractorStrategies.unmarked_subarena
+
+#check Path2.RelativeAttractor.pre_mono
+#print axioms Path2.RelativeAttractor.pre_mono
+
+#check Path2.RelativeAttractor.region_active
+#print axioms Path2.RelativeAttractor.region_active
+
+#check Path2.RelativeAttractor.region_seed
+#print axioms Path2.RelativeAttractor.region_seed
+
+#check Path2.RelativeAttractor.region_closed
+#print axioms Path2.RelativeAttractor.region_closed
+
+#check Path2.RelativeAttractor.region_unfold
+#print axioms Path2.RelativeAttractor.region_unfold
+
+#check Path2.RelativeAttractor.region_induced_iff
+#print axioms Path2.RelativeAttractor.region_induced_iff
+
+#check Path2.RelativeAttractor.outside_total
+#print axioms Path2.RelativeAttractor.outside_total
+
+#check Path2.RelativePropagation.stepTimed_covered
+#print axioms Path2.RelativePropagation.stepTimed_covered
+
+#check Path2.RelativePropagation.runTimed_covered
+#print axioms Path2.RelativePropagation.runTimed_covered
+
+#check Path2.RelativePropagation.stepTimed_settled
+#print axioms Path2.RelativePropagation.stepTimed_settled
+
+#check Path2.RelativePropagation.runTimed_settled
+#print axioms Path2.RelativePropagation.runTimed_settled
+
+#check Path2.RelativePropagation.exhausted_closed
+#print axioms Path2.RelativePropagation.exhausted_closed
+
+#check Path2.RelativePropagation.stepTimed_sound
+#print axioms Path2.RelativePropagation.stepTimed_sound
+
+#check Path2.RelativePropagation.runTimed_sound
+#print axioms Path2.RelativePropagation.runTimed_sound
+
+#check Path2.RelativePropagation.runTimed_region_iff
+#print axioms Path2.RelativePropagation.runTimed_region_iff
+
+#check Path2.PropagationAmortized.potential_le
+#print axioms Path2.PropagationAmortized.potential_le
+
+#check Path2.PropagationAmortized.stepTimed_potential
+#print axioms Path2.PropagationAmortized.stepTimed_potential
+
+#check Path2.PropagationAmortized.runTimed_potential
+#print axioms Path2.PropagationAmortized.runTimed_potential
+
+#check Path2.PersistentAttractor.seedTimed_mem
+#print axioms Path2.PersistentAttractor.seedTimed_mem
+
+#check Path2.PersistentAttractor.seedTimed_invariant
+#print axioms Path2.PersistentAttractor.seedTimed_invariant
+
+#check Path2.PersistentAttractor.seedTimed_covered
+#print axioms Path2.PersistentAttractor.seedTimed_covered
+
+#check Path2.PersistentAttractor.seedTimed_settled
+#print axioms Path2.PersistentAttractor.seedTimed_settled
+
+#check Path2.PersistentAttractor.phaseTimed_invariant
+#print axioms Path2.PersistentAttractor.phaseTimed_invariant
+
+#check Path2.PersistentAttractor.phaseTimed_exhausted
+#print axioms Path2.PersistentAttractor.phaseTimed_exhausted
+
+#check Path2.PersistentAttractor.phaseTimed_mono
+#print axioms Path2.PersistentAttractor.phaseTimed_mono
+
+#check Path2.PersistentAttractor.phaseTimed_relative_iff
+#print axioms Path2.PersistentAttractor.phaseTimed_relative_iff
+
+#check Path2.PersistentAttractor.phaseTimed_boundary
+#print axioms Path2.PersistentAttractor.phaseTimed_boundary
+
+#check Path2.PersistentAttractor.seedTimed_potential
+#print axioms Path2.PersistentAttractor.seedTimed_potential
+
+#check Path2.PersistentAttractor.phaseTimed_potential
+#print axioms Path2.PersistentAttractor.phaseTimed_potential
+
+#check Path2.PersistentAttractor.phasesTimed_boundary
+#print axioms Path2.PersistentAttractor.phasesTimed_boundary
+
+#check Path2.PersistentAttractor.phasesTimed_potential
+#print axioms Path2.PersistentAttractor.phasesTimed_potential
+
+#check Path2.PersistentAttractor.phasesTimed_cost
+#print axioms Path2.PersistentAttractor.phasesTimed_cost
+
+#check Path2.OriginPersistentAttractor.initial_boundary
+#print axioms Path2.OriginPersistentAttractor.initial_boundary
+
+#check Path2.OriginPersistentAttractor.phaseTimed_relative_iff
+#print axioms Path2.OriginPersistentAttractor.phaseTimed_relative_iff
+
+#check Path2.OriginPersistentAttractor.phaseTimed_mark_iff
+#print axioms Path2.OriginPersistentAttractor.phaseTimed_mark_iff
+
+#check Path2.OriginPersistentAttractor.phaseTimed_potential
+#print axioms Path2.OriginPersistentAttractor.phaseTimed_potential
+
+#check Path2.OriginPersistentAttractor.runScheduleTimed_boundary
+#print axioms Path2.OriginPersistentAttractor.runScheduleTimed_boundary
+
+#check Path2.OriginPersistentAttractor.runScheduleTimed_cost
+#print axioms Path2.OriginPersistentAttractor.runScheduleTimed_cost
+
+#check Path2.OriginPersistentAttractor.compiled_runScheduleTimed_linear
+#print axioms Path2.OriginPersistentAttractor.compiled_runScheduleTimed_linear
