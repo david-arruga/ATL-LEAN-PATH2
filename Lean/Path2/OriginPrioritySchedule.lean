@@ -40,7 +40,7 @@ theorem scheduleTimed_seedCount (g : PriorityBuckets.Prices) (b : OriginSolverDa
 theorem scheduleTimed_ordered (g : PriorityBuckets.Prices) (b : OriginSolverData.Bundle C p E letter) :
     PrioritySchedule.Ordered (fun i => (OriginMetadata.read C p b.game.values i).colour)
       (bucketCount C p b) (scheduleTimed C p g b).1 :=
-  PrioritySchedule.prepareTimed_ordered _ _
+  PrioritySchedule.prepareTimed_ordered g (colour C p b)
 
 theorem scheduleTimed_cost (g : PriorityBuckets.Prices) (b : OriginSolverData.Bundle C p E letter) :
     (scheduleTimed C p g b).2 = 4 + PrioritySchedule.bucketUnit g * bucketCount C p b +
