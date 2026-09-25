@@ -1,10 +1,10 @@
 # PATH2 selected Lean layer — checked status
 
-Checked source: `8285e52865eef0edb790aa9f20f1ce5a2dcccabe`.
-[CI run 36112842889](https://github.com/david-arruga/ATL-LEAN-PATH2/actions/runs/36112842889) succeeded with Lean 4.33.1 and PATH1 fixed at
+Checked source: `6c18cd1cbf8e6666ee6bac7c928e2fa5771fdc89`.
+[CI run 36116674670](https://github.com/david-arruga/ATL-LEAN-PATH2/actions/runs/36116674670) succeeded with Lean 4.33.1 and PATH1 fixed at
 `38522f90a0b2c1115db61d56809e2e57ec133aeb`.
 Both `lake build Path2` and `lake env lean Lean/Verification/M1.lean` exited 0.
-The verifier accepted exactly **548 selected declarations**, all within
+The verifier accepted exactly **577 selected declarations**, all within
 `propext`, `Classical.choice`, and `Quot.sound`. This is a selected audit, not
 an inventory of every theorem in the dependency closure.
 
@@ -799,7 +799,7 @@ selection and all phases into the complete weak solver.
 
 ## Exact seeded attractors of the constructed game
 
-All **49 new theorem declarations** are selected across `PropagationMembership`
+All **49 theorem declarations from the preceding attractor checkpoint** remain selected across `PropagationMembership`
 (14), `AttractorClosure` (11), `SeededPropagation` (17) and `OriginAttractor`
 (7). The preceding 499 declarations remain selected. There are 47 proof
 modules; earlier proof modules and executable propagation definitions are unchanged.
@@ -866,23 +866,74 @@ even a duplicate; no unproved S<=V assumption is used. Computing or selecting
 the seeds is not included. Previous game/predecessor preparation remains a
 separate `405+35241*N*T` bound and has not yet been composed with all weak phases.
 
+## Positional semantics of the computed attractor
+
+The new proof modules are `AttractorRanks` (9 theorems),
+`AttractorStrategies` (12) and `OriginAttractorStrategies` (8).
+All 29 new theorems join the unchanged preceding 548 selected declarations.
+There are 50 proof modules. Earlier executable definitions and proof modules
+are unchanged.
+
+`Layer 0` is the seed predicate, and `Layer (k+1)` is seeds union the chosen
+player's controllable predecessor of `Layer k`. Layers are monotone and lie
+inside the least fixed point. A finite complete vertex list gives a common
+finite layer for every finite family of successors. This proves that the
+independently defined least fixed point is exactly the union of finite layers.
+No finite-branching inference is made for an infinite arena.
+
+The least layer number supplies a natural rank. At a nonseed vertex in the
+attractor, the selected player has an edge to a strictly smaller rank; at a
+vertex of the other player, every edge goes to a strictly smaller rank.
+One legal positional strategy works simultaneously for all vertices in the
+attractor. Every valid play following it reaches a seed in at most the initial
+rank, staying in the attractor until that visit. No claim that this rank is
+bounded by V, and no runtime evaluation of ranks, is needed for this result.
+
+Outside the attractor, every selected-player move stays outside, and the
+opponent has a move staying outside. The complement is a total subarena.
+One legal positional opponent strategy keeps every play that starts outside
+outside forever, hence avoids all seeds. Pairing this strategy with any
+proposed forcing strategy proves the converse. Thus `Region` holds exactly
+when a legal positional strategy forces eventual visitation of a supplied
+seed against every valid consistent play.
+
+`OriginAttractorStrategies.mark_iff_forces` composes that characterization
+with the existing actual queue result: its constant-price array mark query
+is true exactly for positional reachability in the constructed arena.
+`mark_accept_iff` and `mark_reject_iff` state this using PATH1's existing
+`validMemorylessStrategy`, `playConsistentAcc` and `playConsistentRej`.
+The constructed arena supplies totality, its finite index type supplies the
+complete vertex list, and the actual metadata supplies the owner partition.
+Uniform reachability, uniform opponent avoidance, and totality of the
+unmarked induced subarena are also checked on that actual constructor bundle.
+
+These are logical strategy witnesses; finite layers, minimum ranks, classical
+choice and paired plays are proof-only. The Boolean solver does not receive
+a strategy or a rank oracle and does not execute these witnesses. Runtime
+strategy extraction and its cost are not claimed. All executable counters
+remain unchanged: the complete single call is bounded by
+`17+16*V+27*M+14*S`, or `157+13352*N*T+14*S` on the compiled game, under the
+previous explicit unit-price convention. This is still reachability to
+supplied seeds, not the eventual-priority weak winning decision.
+
 ## Remaining obligations
 
-The least-fixed-point attractor equality is now checked. Extracting a concrete
-attractor strategy and proving its playwise reachability property are separate
-from this fixed-point characterization and remain open.
+Implement relative attractors over the remaining active subarena, priority
+grouping/seed selection, and weak-game phase scheduling. Prove strategy
+composition for the eventual-priority objective, the returned winning
+classification, and the initial-state Boolean. The rank argument here closes
+finite attractor reachability; it does not by itself solve the weak game.
 
-Implement priority grouping/seed selection and weak-game phase scheduling.
-Relate the returned winning classification to `ConstructedWeakGame.game` and
-its eventual-priority objective, then extract the initial-state winning Boolean.
-The present complete attractor call initializes a fresh queue. Repeating that
-O(V) initialization, or the whole O(V+M+S) call, per priority cannot simply be
-called globally linear. A persistent implementation or other valid aggregate
-accounting must establish the active-graph/winner invariants and total cost.
+For global linearity, establish an invariant across changes of player/priority
+and a total accounting for all vertex, predecessor, seed and bucket work.
+The existing fresh-queue call cannot simply be repeated per priority and
+called globally linear. A persistent queue with residual counters is the
+candidate continuation; its relative semantics and telescoping cost remain
+unproved. The currently checked complement-subarena fact is one prerequisite,
+not an implementation of those phases.
 
-Compiler/input/dense conversion, backend array/word prices, the complete
-`O(L+NT)` execution, full written M1 and the reduced-manuscript reconciliation
-remain open. Manuscript v0.02 is unchanged.
+Compiler/input preparation, dense conversion, backend primitive prices,
+the complete `O(L+NT)` execution, full written M1 and reduced-manuscript
+reconciliation remain open. Manuscript v0.02 is unchanged.
 
-See the [checkpoint](CHECKPOINT_2026_09_25_ATTRACTOR.md) and
-[retained audit](evidence/attractor-ci/audit.json).
+See the [checkpoint](CHECKPOINT_2026_09_25_STRATEGIES.md) and [retained audit](evidence/strategies-ci/audit.json).

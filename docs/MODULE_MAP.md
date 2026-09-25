@@ -1,9 +1,9 @@
 # Module map
 
 Physical source root: `Lean/`. Logical library target: `Path2`.
-The aggregate `Lean/Path2.lean` imports all forty-seven proof modules below.
+The aggregate `Lean/Path2.lean` imports all fifty proof modules below.
 `Lean/Verification/M1.lean` imports `Path2` and issues signatures and the
-548 selected axiom queries; it is an inspection entry, not a proof module.
+577 selected axiom queries; it is an inspection entry, not a proof module.
 
 | Module | Direct proof imports | Role |
 | --- | --- | --- |
@@ -54,6 +54,9 @@ The aggregate `Lean/Path2.lean` imports all forty-seven proof modules below.
 | `Path2.AttractorClosure` | `Path2.PropagationMembership` | Independent least controllable-predecessor fixed point; soundness, processed effects and exact exhaustion characterization |
 | `Path2.SeededPropagation` | `Path2.AttractorClosure` | Counted fresh-queue allocation, supplied seed insertion, exact attractor call and direct Boolean mark query |
 | `Path2.OriginAttractor` | `Path2.SeededPropagation`, `Path2.OriginPropagation` | Actual constructed-game attractor equality for either player and complete single-call counter |
+| `Path2.AttractorRanks` | `Path2.AttractorClosure` | Finite-layer characterization of the attractor and least natural ranks with strict predecessor descent |
+| `Path2.AttractorStrategies` | `Path2.AttractorRanks` | Uniform positional reachability and avoidance, complement totality, and exact forcing characterization |
+| `Path2.OriginAttractorStrategies` | `Path2.AttractorStrategies`, `Path2.OriginAttractor` | Actual mark iff positional seed reachability for either player; uniform strategies and total unmarked subarena |
 
 PATH1 is imported at the fixed commit in `VERSION.json`; no local stub or
 second source copy is supplied. Source modules import the actual upstream
@@ -186,6 +189,17 @@ initializes and seeds the actual queue, proves its exact attractor result and
 counts the complete call; its direct mark query returns the membership Boolean.
 `OriginAttractor` discharges the graph/counter hypotheses using the actual
 constructed bundle and identifies either player's attractor in that arena.
-Strategy extraction and the scheduled weak-game winning decision remain open.
+Logical positional strategy witnesses and seed reachability are now checked
+by the following modules. Runtime strategy extraction and the scheduled
+weak-game winning decision remain open.
 The new call uses fresh initialization, so its cost is not automatically a
 linear bound for a sequence of weak phases.
+
+
+`AttractorRanks` proves that a finite attractor is the union of its finite
+predecessor layers and assigns the least such layer as a proof-only rank.
+`AttractorStrategies` constructs uniform positional reachability and avoidance
+witnesses and proves the exact forcing equivalence. `OriginAttractorStrategies`
+connects that equivalence to the actual mark query, both existing Accept/Reject
+play predicates, and the induced subarena of unmarked vertices. These modules
+add no runtime operations and do not close weak-phase composition or global cost.

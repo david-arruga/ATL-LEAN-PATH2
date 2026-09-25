@@ -122,13 +122,22 @@ are proved independently of the executable loop. A direct array-mark query
 returns precisely its membership Boolean. The complete call includes queue
 allocation, every supplied seed request and exhaustive propagation, with unit
 counter `17+16*V+27*M+14*S`, hence `157+13352*N*T+14*S` on the compiled game.
-Repeated seeds contribute to S. Selecting seeds, extracting strategies,
+Repeated seeds contribute to S. Selecting seeds, runtime strategy extraction,
 scheduling weak phases and proving their aggregate cost remain open. In
 particular, repeated full-queue initialization is not yet a linear global solver.
 
-The selected layer is Lean-checked on commit `8285e52865eef0edb790aa9f20f1ce5a2dcccabe`.
-[CI run 36112842889](https://github.com/david-arruga/ATL-LEAN-PATH2/actions/runs/36112842889) built `Path2` with Lean 4.33.1 and inspected
-**548 selected declarations**. Every selected report stayed within
+The mark now also has an exact positional reachability interpretation for
+either player: it is true exactly when a legal strategy forces eventual
+visitation of a supplied seed against every consistent valid play. A uniform
+strategy reaches within the initial finite layer rank; a uniform opponent
+strategy avoids all seeds from every unmarked vertex. The unmarked vertices
+form a total subarena. Ranks and strategies are proof-only witnesses, with no
+new runtime computation or cost. Relative attractors, weak-phase strategy
+composition and the final eventual-priority winning decision remain open.
+
+The selected layer is Lean-checked on commit `6c18cd1cbf8e6666ee6bac7c928e2fa5771fdc89`.
+[CI run 36116674670](https://github.com/david-arruga/ATL-LEAN-PATH2/actions/runs/36116674670) built `Path2` with Lean 4.33.1 and inspected
+**577 selected declarations**. Every selected report stayed within
 `propext`, `Classical.choice`, and `Quot.sound`.
 
 The chain combines compiler rank/descent, the concrete origin arena, global
@@ -149,7 +158,7 @@ written M1 flag remains unset pending explicit reconciliation with the reduced
 manuscript presentation; its numerical constants are not claimed here.
 
 See the [statement inventory](docs/RESULTS.md),
-[current checkpoint](docs/CHECKPOINT_2026_09_25_ATTRACTOR.md),
+[current checkpoint](docs/CHECKPOINT_2026_09_25_STRATEGIES.md),
 [module map](docs/MODULE_MAP.md), and
 [original repository/CI setup](docs/REPOSITORY_SETUP.md).
 Earlier dated checkpoints describe historical states.
@@ -184,10 +193,10 @@ checking and model-checker experiments.
 
 ## Layout
 
-`Lean/Path2/` contains forty-seven proof modules; `Lean/Verification/M1.lean` is the
+`Lean/Path2/` contains fifty proof modules; `Lean/Verification/M1.lean` is the
 inspection entry; `scripts/` contains the evidence helper; `docs/` records
 statements and retained evidence; `provenance/` records fixed source identities.
 The workflow is `.github/workflows/m1-verification.yml`.
 
-Package checkpoint: 0.0.20. The academic LaTeX/PDF remains manuscript v0.02;
+Package checkpoint: 0.0.21. The academic LaTeX/PDF remains manuscript v0.02;
 this Lean checkpoint is not a manuscript revision.
