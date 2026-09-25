@@ -1,9 +1,9 @@
 # Module map
 
 Physical source root: `Lean/`. Logical library target: `Path2`.
-The aggregate `Lean/Path2.lean` imports all fifty proof modules below.
+The aggregate `Lean/Path2.lean` imports all fifty-five proof modules below.
 `Lean/Verification/M1.lean` imports `Path2` and issues signatures and the
-577 selected axiom queries; it is an inspection entry, not a proof module.
+616 selected axiom queries; it is an inspection entry, not a proof module.
 
 | Module | Direct proof imports | Role |
 | --- | --- | --- |
@@ -57,6 +57,11 @@ The aggregate `Lean/Path2.lean` imports all fifty proof modules below.
 | `Path2.AttractorRanks` | `Path2.AttractorClosure` | Finite-layer characterization of the attractor and least natural ranks with strict predecessor descent |
 | `Path2.AttractorStrategies` | `Path2.AttractorRanks` | Uniform positional reachability and avoidance, complement totality, and exact forcing characterization |
 | `Path2.OriginAttractorStrategies` | `Path2.AttractorStrategies`, `Path2.OriginAttractor` | Actual mark iff positional seed reachability for either player; uniform strategies and total unmarked subarena |
+| `Path2.RelativeAttractor` | `Path2.AttractorClosure` | Guarded active-set least attractor, induced-subtype equivalence and total complement |
+| `Path2.RelativePropagation` | `Path2.RelativeAttractor` | Processed-old-vertex coverage, relative closure/soundness and exact new-mark characterization |
+| `Path2.PropagationAmortized` | `Path2.PropagationMembership` | Retained vertex/edge work potential and telescoping run inequality |
+| `Path2.PersistentAttractor` | `Path2.RelativePropagation`, `Path2.PropagationAmortized`, `Path2.SeededPropagation` | Actual persistent seeding/phases, preserved boundary and aggregate supplied-schedule counter |
+| `Path2.OriginPersistentAttractor` | `Path2.PersistentAttractor`, `Path2.OriginAttractor` | Concrete game-array relative phases and complete one-initialization schedule execution/counter |
 
 PATH1 is imported at the fixed commit in `VERSION.json`; no local stub or
 second source copy is supplied. Source modules import the actual upstream
@@ -203,3 +208,14 @@ witnesses and proves the exact forcing equivalence. `OriginAttractorStrategies`
 connects that equivalence to the actual mark query, both existing Accept/Reject
 play predicates, and the induced subarena of unmarked vertices. These modules
 add no runtime operations and do not close weak-phase composition or global cost.
+
+
+`RelativeAttractor` restricts both controllable-predecessor alternatives to the
+active subgraph and proves equivalence to the ordinary induced-subtype attractor.
+`RelativePropagation` adapts the loop invariants to already removed vertices and
+changing players. `PropagationAmortized` retains unused work in the cost bound.
+`PersistentAttractor` seeds and drains the existing queue, preserves the total
+remaining subarena, and traverses supplied phase lists with telescoping cost.
+`OriginPersistentAttractor` applies these operations to the actual constructed
+bundle, including one initial allocation. Priority generation, winner labels,
+strategy composition and the final winning Boolean remain separate obligations.

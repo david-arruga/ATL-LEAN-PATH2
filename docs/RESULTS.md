@@ -1,10 +1,10 @@
 # PATH2 selected Lean layer — checked status
 
-Checked source: `6c18cd1cbf8e6666ee6bac7c928e2fa5771fdc89`.
-[CI run 36116674670](https://github.com/david-arruga/ATL-LEAN-PATH2/actions/runs/36116674670) succeeded with Lean 4.33.1 and PATH1 fixed at
+Checked source: `edb2d62553c188eb28a10abb40de6315004d4de8`.
+[CI run 36119398240](https://github.com/david-arruga/ATL-LEAN-PATH2/actions/runs/36119398240) succeeded with Lean 4.33.1 and PATH1 fixed at
 `38522f90a0b2c1115db61d56809e2e57ec133aeb`.
 Both `lake build Path2` and `lake env lean Lean/Verification/M1.lean` exited 0.
-The verifier accepted exactly **577 selected declarations**, all within
+The verifier accepted exactly **616 selected declarations**, all within
 `propext`, `Classical.choice`, and `Quot.sound`. This is a selected audit, not
 an inventory of every theorem in the dependency closure.
 
@@ -916,24 +916,87 @@ remain unchanged: the complete single call is bounded by
 previous explicit unit-price convention. This is still reachability to
 supplied seeds, not the eventual-priority weak winning decision.
 
+## Persistent relative phases and aggregate schedule cost
+
+Five modules add 39 selected theorems: `RelativeAttractor` (7),
+`RelativePropagation` (8), `PropagationAmortized` (3), `PersistentAttractor`
+(14), and `OriginPersistentAttractor` (7). All preceding 577 declarations
+remain selected and all 50 earlier proof modules are unchanged. The aggregate
+now contains 55 proof modules.
+
+The relative specification explicitly guards source and target vertices by
+the active predicate. At a selected-player vertex it requires an active
+successor in the region; at an opponent vertex it quantifies over active
+successors. Supplied seeds outside the active set are ignored semantically.
+The least closed set has seed inclusion, closure, its fixed-point equation,
+and containment in the active set. `region_induced_iff` identifies it with
+the ordinary attractor on the active subtype, under an explicit correspondence
+between seed lists. This is a proof interface, not a seed-list oracle consumed
+by the executable routines.
+
+At a phase boundary, all earlier marks have already been processed: the cursor
+equals the queue size. Residual counters still count outgoing occurrences whose
+targets are unprocessed, and the unmarked vertices form a total subarena.
+The selected player may change at every phase. The relative processed-successor
+invariant refers only to targets that were active at the start of this phase;
+it does not incorrectly treat older marks as part of the new player's attractor.
+Every newly popped target is active because the queue has no duplicates and
+all old marks are already in its processed prefix.
+
+`PersistentAttractor.phaseTimed` inserts supplied seeds into the existing queue
+and runs the existing propagation loop using the remaining vertex fuel. It
+does not allocate a fresh marked queue, rebuild the graph, or reset the counters.
+The newly marked active vertices are exactly the relative attractor. Old marks
+persist, and the resulting unmarked complement is again total. Thus the full
+boundary invariant is preserved and phases can be chained for arbitrary
+supplied players and seed lists. Repeated seeds and seeds already removed are
+allowed; every supplied occurrence is still charged.
+
+The proof-only potential is
+
+```
+vertexUnit(c) * (V - cursor) + arcUnit(c) * remainingWork(predecessors, state).
+```
+
+A successful propagation step decreases this potential enough to pay for the
+step and its loop overhead. A complete run preserves the unused potential in
+its inequality. Seeding changes neither the processed prefix nor the potential.
+Consequently, the inequalities telescope across all phases of the executable
+`phasesTimed` list traversal. This is an aggregate argument; it does not multiply
+an O(V+M) single-call estimate by the number of phases.
+
+On the actual constructed bundle, `OriginPersistentAttractor.phaseTimed_mark_iff`
+says a final mark is present exactly when it was present before the phase or
+the vertex belongs to that phase's relative attractor. `runScheduleTimed`
+initializes one queue, executes all supplied phases and returns a certified
+boundary state. Its complete source counter is bounded by
+
+```
+6 + (initCell + reserveCell + vertexUnit)*V + arcUnit*M
+  + (popUnit+8)*K + (requestUnit+3)*S.
+```
+
+Here K is the supplied schedule length and S is the sum of all supplied seed
+list lengths, including repeats and already removed vertices. With the existing
+unit-price convention the bound is **`6+16*V+27*M+15*K+14*S`**. On the compiled
+game it becomes **`146+13352*N*T+15*K+14*S`**, hence `O(N*T+K+S)` for fixed
+explicit prices. V and M are paid once across the whole supplied schedule.
+No bound on K or S is assumed or silently substituted. The earlier fresh-call
+bound remains unchanged as a separate entry point.
+
 ## Remaining obligations
 
-Implement relative attractors over the remaining active subarena, priority
-grouping/seed selection, and weak-game phase scheduling. Prove strategy
-composition for the eventual-priority objective, the returned winning
-classification, and the initial-state Boolean. The rank argument here closes
-finite attractor reachability; it does not by itself solve the weak game.
+The supplied schedule is not yet generated by priority buckets. Implement
+priority grouping and seed selection, account for that work, and prove bounds
+on total phases and seed occurrences. Store the winning player for vertices
+removed by each phase and prove strategy composition/classification for the
+eventual-priority objective. The returned marked union alone is not a winning
+classification or an initial-state model-checking Boolean.
 
-For global linearity, establish an invariant across changes of player/priority
-and a total accounting for all vertex, predecessor, seed and bucket work.
-The existing fresh-queue call cannot simply be repeated per priority and
-called globally linear. A persistent queue with residual counters is the
-candidate continuation; its relative semantics and telescoping cost remain
-unproved. The currently checked complement-subarena fact is one prerequisite,
-not an implementation of those phases.
+The persistent relative semantics and aggregate cost for a supplied schedule
+are checked. The full constructed weak solver, its generated schedule and total
+winning-decision cost remain open. Compiler/input preparation, dense conversion,
+backend array/word prices, complete `O(L+NT)` execution, full written M1 and the
+reduced-manuscript reconciliation also remain open. Manuscript v0.02 is unchanged.
 
-Compiler/input preparation, dense conversion, backend primitive prices,
-the complete `O(L+NT)` execution, full written M1 and reduced-manuscript
-reconciliation remain open. Manuscript v0.02 is unchanged.
-
-See the [checkpoint](CHECKPOINT_2026_09_25_STRATEGIES.md) and [retained audit](evidence/strategies-ci/audit.json).
+See the [checkpoint](CHECKPOINT_2026_09_25_PERSISTENT.md) and [retained audit](evidence/persistent-ci/audit.json).
