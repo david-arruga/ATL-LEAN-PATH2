@@ -1,9 +1,9 @@
 # Module map
 
 Physical source root: `Lean/`. Logical library target: `Path2`.
-The aggregate `Lean/Path2.lean` imports all sixty-three proof modules below.
+The aggregate `Lean/Path2.lean` imports all sixty-six proof modules below.
 `Lean/Verification/M1.lean` imports `Path2` and issues signatures and the
-686 selected axiom queries; it is an inspection entry, not a proof module.
+712 selected axiom queries; it is an inspection entry, not a proof module.
 
 | Module | Direct proof imports | Role |
 | --- | --- | --- |
@@ -70,6 +70,9 @@ The aggregate `Lean/Path2.lean` imports all sixty-three proof modules below.
 | `Path2.LabelledPropagation` | `Path2.PhaseLabels`, `Path2.PropagationMembership` | Label on unique pop, exact core erasure, assignment invariant and cursor-based extra counter |
 | `Path2.LabelledAttractor` | `Path2.LabelledPropagation`, `Path2.PersistentAttractor` | Persistent relative phase attribution, old-label preservation and telescoping schedule cost |
 | `Path2.OriginLabelledSchedule` | `Path2.LabelledAttractor`, `Path2.OriginPrioritySchedule` | Complete actual generated phase-player table, coverage and compiled O(NT) source counter |
+| `Path2.PhaseRegionSafety` | `Path2.RelativeAttractor`, `Path2.AttractorStrategies` | Exit guard, top-seed stability, cumulative closure, staying strategies and preservation under strategy extension |
+| `Path2.LabelledRegionSafety` | `Path2.PhaseRegionSafety`, `Path2.LabelledAttractor`, `Path2.ScheduledPropagation` | Exact stored-region updates and safety induction through actual descending labelled phases |
+| `Path2.OriginRegionSafety` | `Path2.LabelledRegionSafety`, `Path2.OriginLabelledSchedule` | Actual generated-game region safety, unique partition and uniform positional permanence |
 
 PATH1 is imported at the fixed commit in `VERSION.json`; no local stub or
 second source copy is supplied. Source modules import the actual upstream
@@ -244,3 +247,12 @@ records the chosen player on each successful pop and proves exact core erasure.
 old assignments across the schedule. `OriginLabelledSchedule` returns a complete
 phase-player table with unit bound `378+16806*N*T`. Proving that those players
 win the eventual-priority game is still a separate semantic obligation.
+
+
+`PhaseRegionSafety` isolates the exit invariant and the closure needed to retain
+old strategy behavior while extending it. `LabelledRegionSafety` connects those
+predicates to the actual label table and proves the induction over descending
+phases. `OriginRegionSafety` instantiates the invariant from empty labels on
+the constructed game and proves positional permanence within the final stored
+regions. These are proof-only results; eventual-priority classification still
+needs the progress and parity argument.

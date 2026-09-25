@@ -1,10 +1,10 @@
 # PATH2 selected Lean layer — checked status
 
-Checked source: `713eebb730782f849b9bd252c903f765d9214935`.
-[CI run 36128015119](https://github.com/david-arruga/ATL-LEAN-PATH2/actions/runs/36128015119) succeeded with Lean 4.33.1 and PATH1 fixed at
+Checked source: `5cb3d467eadfb5fe361e61d2794cc86a7138c90f`.
+[CI run 36132024613](https://github.com/david-arruga/ATL-LEAN-PATH2/actions/runs/36132024613) succeeded with Lean 4.33.1 and PATH1 fixed at
 `38522f90a0b2c1115db61d56809e2e57ec133aeb`.
 Both `lake build Path2` and `lake env lean Lean/Verification/M1.lean` exited 0.
-The verifier accepted exactly **686 selected declarations**, all within
+The verifier accepted exactly **712 selected declarations**, all within
 `propext`, `Classical.choice`, and `Quot.sound`. This is a selected audit, not
 an inventory of every theorem in the dependency closure.
 
@@ -1116,19 +1116,86 @@ the **O(NT)** source counter under fixed explicit primitive prices. Queries
 and game/predecessor construction retain their separate counters; the latter
 remains `405+35241*N*T`. Backend array/word costs remain an explicit contract.
 
+## Safety of cumulative phase regions
+
+Three proof-only modules add 26 selected theorems: `PhaseRegionSafety` (10),
+`LabelledRegionSafety` (9), and `OriginRegionSafety` (7). All earlier 686
+declarations remain selected. The 63 preceding proof modules, their executable
+definitions and every source counter are unchanged. There are now 66 proof
+modules and 712 selected declarations.
+
+For active vertices U and stored player regions W(q), the guard invariant is
+
+```
+i in U and edge(i,j) imply j is not in W(owner(i)).
+```
+
+Thus an active vertex owned by q cannot move directly into an earlier region
+labelled q. This is initially vacuous and is preserved after each relative
+attractor phase: otherwise an existential predecessor into the newly removed
+q-attractor would itself have been removed. The proof handles old and new
+assignments separately through an exact update equation for the actual table:
+
+```
+W_next(q) = W_old(q) union (if q = phasePlayer then relativeAttractor else empty).
+U_next = U_old minus relativeAttractor.
+```
+
+The old inactive vertices are covered by the table, and the two player regions
+are disjoint. Combining coverage and the guard proves a useful exit theorem:
+at a vertex owned by the opponent of player p, an edge from the active graph
+to an earlier labelled region can only enter W(p). This rules out the adverse
+exit that a relative-subarena proof alone would leave uncontrolled.
+
+The new proof uses nondecreasing priorities on actual stored edges. When all
+active priorities are at most k, every active successor of a level-k seed also
+has priority k. Together with active-subarena totality and the relative
+attractor equation, this yields closure of the enlarged cumulative region:
+
+- At a vertex owned by its labelled player, at least one legal successor
+  has that same label.
+- At a vertex owned by the other player, every legal successor has that
+  same label, including successors outside the current active subarena.
+
+`LabelledRegionSafety.phases_safe` carries boundary validity, assignment,
+the exit guard and both closure properties through the actual descending
+phase-list execution. `OriginRegionSafety.runTimed_safe` instantiates this
+induction using the actual constructed rows, metadata, generated schedule and
+empty initial table. It needs no supplied guard or region certificate.
+`runTimed_unique_region` says every vertex belongs to exactly one final stored
+region. `runTimed_staying_strategy` gives each player one uniform legal
+positional strategy that keeps every consistent play in that player's stored
+region, from every vertex in that region.
+
+The strategies are proof-only choice witnesses. A separate checked extension
+lemma says that an extended strategy which agrees with an old staying strategy
+throughout its closed region produces the same consistent plays there. Any
+objective already enforced there is consequently preserved. This is a
+conditional composition lemma; it does not assume or prove that an arbitrary
+phase-player label already denotes an eventual-priority winner.
+
+No runtime scans, stored strategy tables or new counters are introduced.
+The labelled generated entry remains bounded by `14+53*V+27*M+25*B`, hence
+`378+16806*N*T` under the existing unit-price contract. The separate complete
+construction/predecessor counter remains `405+35241*N*T`.
+
 ## Remaining obligations
 
-Prove that the stored phase player is the actual winner for the eventual-priority
-objective. Maintain separate cumulative regions for both players and compose
-relative attractor strategies while accounting for exits into earlier regions.
-Use nondecreasing edge priorities and the descending active-priority bound to
-justify the local top-level parity case. Coverage and correct phase attribution
-alone are insufficient to prove winning classification.
+Prove that the stored phase player wins the eventual-priority objective.
+Region closure and positional permanence are now checked, but neither alone
+forces a play to reach or remain at a priority of the right parity. Use finite
+relative-attractor ranks to build strategies that reach the current top seeds
+or enter an earlier region of the same player, while agreeing with the earlier
+winning strategy there. Then combine top-priority stability, the current
+level's player parity and the checked strategy-extension lemma to complete
+the induction on priorities. Establish both player directions before exposing
+the initial winning Boolean.
 
-Then expose a verified initial-state winning Boolean and compose its correctness
-and cost with the constructed-game/ATL equivalence and the actual construction.
-Executable strategy extraction, compiler/input preparation, dense conversion,
-backend prices, complete `O(L+NT)` execution, full written M1 and manuscript
-reconciliation remain open. Manuscript v0.02 is unchanged.
+The final model-checking answer must then be related to ATL satisfaction using
+the existing constructed-game equivalence. Compose the actual construction,
+labelled solver and query counters. Executable strategy extraction,
+compiler/input preparation, dense conversion, backend prices, complete
+`O(L+NT)` execution, full written M1 and manuscript reconciliation remain open.
+Manuscript v0.02 is unchanged.
 
-See the [checkpoint](CHECKPOINT_2026_09_25_LABELS.md) and [retained audit](evidence/labels-ci/audit.json).
+See the [checkpoint](CHECKPOINT_2026_09_25_REGION_SAFETY.md) and [retained audit](evidence/safety-ci/audit.json).

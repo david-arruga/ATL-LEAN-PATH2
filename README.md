@@ -173,9 +173,22 @@ the full labelled generated entry has bound `14+53*V+27*M+25*B`, hence
 player is not yet proved to win the eventual-priority objective: classification,
 the initial winning Boolean and full model-checking execution remain open.
 
-The selected layer is Lean-checked on commit `713eebb730782f849b9bd252c903f765d9214935`.
-[CI run 36128015119](https://github.com/david-arruga/ATL-LEAN-PATH2/actions/runs/36128015119) built `Path2` with Lean 4.33.1 and inspected
-**686 selected declarations**. Every selected report stayed within
+The actual cumulative label regions now satisfy a checked safety invariant.
+An active vertex cannot have an edge into an earlier region labelled for its
+owner. Exact phase updates preserve this guard. Nondecreasing edge priorities
+make the current top seeds stable within the active arena; consequently each
+cumulative player region is closed under an appropriate positional strategy.
+This holds throughout the generated schedule from empty initial labels. At
+the end, each vertex belongs to exactly one stored region, and each player has
+a uniform legal strategy that keeps every consistent play inside its region.
+A checked conditional extension lemma preserves objectives already enforced
+by a strategy on an old closed region. These new results are proof-only and
+leave every executable definition and counter unchanged. Eventual-priority
+winning still requires a progress/parity argument in addition to permanence.
+
+The selected layer is Lean-checked on commit `5cb3d467eadfb5fe361e61d2794cc86a7138c90f`.
+[CI run 36132024613](https://github.com/david-arruga/ATL-LEAN-PATH2/actions/runs/36132024613) built `Path2` with Lean 4.33.1 and inspected
+**712 selected declarations**. Every selected report stayed within
 `propext`, `Classical.choice`, and `Quot.sound`.
 
 The chain combines compiler rank/descent, the concrete origin arena, global
@@ -196,7 +209,7 @@ written M1 flag remains unset pending explicit reconciliation with the reduced
 manuscript presentation; its numerical constants are not claimed here.
 
 See the [statement inventory](docs/RESULTS.md),
-[current checkpoint](docs/CHECKPOINT_2026_09_25_LABELS.md),
+[current checkpoint](docs/CHECKPOINT_2026_09_25_REGION_SAFETY.md),
 [module map](docs/MODULE_MAP.md), and
 [original repository/CI setup](docs/REPOSITORY_SETUP.md).
 Earlier dated checkpoints describe historical states.
@@ -231,10 +244,10 @@ checking and model-checker experiments.
 
 ## Layout
 
-`Lean/Path2/` contains sixty-three proof modules; `Lean/Verification/M1.lean` is the
+`Lean/Path2/` contains sixty-six proof modules; `Lean/Verification/M1.lean` is the
 inspection entry; `scripts/` contains the evidence helper; `docs/` records
 statements and retained evidence; `provenance/` records fixed source identities.
 The workflow is `.github/workflows/m1-verification.yml`.
 
-Package checkpoint: 0.0.24. The academic LaTeX/PDF remains manuscript v0.02;
+Package checkpoint: 0.0.25. The academic LaTeX/PDF remains manuscript v0.02;
 this Lean checkpoint is not a manuscript revision.
