@@ -53,8 +53,11 @@ theorem visitTimed_mem {n : Nat} (c : Prices) (owner : Fin n → Bool) (player :
     (s : State n) (i j : Fin n) :
     j ∈ (visitTimed c owner player s i).1.queue.items.toList ↔
       j ∈ s.queue.items.toList ∨ (j = i ∧ (owner i = player ∨ degree s.counts i ≤ 1)) := by
-  by_cases h : owner i = player ∨ degree s.counts i ≤ 1 <;>
-    simp [visitTimed, h, WorkQueue.requestTimed_mem, or_comm]
+  by_cases h : owner i = player ∨ degree s.counts i ≤ 1
+  · simp only [visitTimed, if_pos h]
+    rw [WorkQueue.requestTimed_mem]
+    simp only [h, and_true, or_comm]
+  · simp [visitTimed, h]
 
 theorem visitTimed_cost {n : Nat} (c : Prices) (owner : Fin n → Bool) (player : Bool)
     (s : State n) (i : Fin n) : (visitTimed c owner player s i).2 ≤ visitUnit c := by
