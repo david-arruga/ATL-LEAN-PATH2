@@ -35,35 +35,33 @@ def visitTimed {n : Nat} (c : Prices) (owner : Fin n → Bool) (player : Bool)
 
 theorem visitTimed_counts {n : Nat} (c : Prices) (owner : Fin n → Bool) (player : Bool)
     (s : State n) (i : Fin n) : (visitTimed c owner player s i).1.counts = decrement s.counts i := by
-  unfold visitTimed; split <;> rfl
+  by_cases h : owner i = player ∨ degree s.counts i ≤ 1 <;>
+    simp [visitTimed, h, decrement]
 
 theorem visitTimed_done {n : Nat} (c : Prices) (owner : Fin n → Bool) (player : Bool)
     (s : State n) (i : Fin n) :
     WorkQueue.done (visitTimed c owner player s i).1.queue = WorkQueue.done s.queue := by
-  unfold visitTimed; split
-  · exact WorkQueue.requestTimed_done _ _ _
-  · rfl
+  by_cases h : owner i = player ∨ degree s.counts i ≤ 1 <;>
+    simp [visitTimed, h, WorkQueue.requestTimed_done]
 
 theorem visitTimed_cursor {n : Nat} (c : Prices) (owner : Fin n → Bool) (player : Bool)
     (s : State n) (i : Fin n) : (visitTimed c owner player s i).1.queue.cursor = s.queue.cursor := by
-  unfold visitTimed; split
-  · exact WorkQueue.requestTimed_cursor _ _ _
-  · rfl
+  by_cases h : owner i = player ∨ degree s.counts i ≤ 1 <;>
+    simp [visitTimed, h, WorkQueue.requestTimed_cursor]
 
 theorem visitTimed_mem {n : Nat} (c : Prices) (owner : Fin n → Bool) (player : Bool)
     (s : State n) (i j : Fin n) :
     j ∈ (visitTimed c owner player s i).1.queue.items.toList ↔
       j ∈ s.queue.items.toList ∨ (j = i ∧ (owner i = player ∨ degree s.counts i ≤ 1)) := by
-  unfold visitTimed; split
-  · rename_i h
-    simpa only [h, and_true, or_comm] using WorkQueue.requestTimed_mem c.queue s.queue i j
-  · rename_i h
-    simp [h]
+  by_cases h : owner i = player ∨ degree s.counts i ≤ 1 <;>
+    simp [visitTimed, h, WorkQueue.requestTimed_mem, or_comm]
 
 theorem visitTimed_cost {n : Nat} (c : Prices) (owner : Fin n → Bool) (player : Bool)
     (s : State n) (i : Fin n) : (visitTimed c owner player s i).2 ≤ visitUnit c := by
   have h := WorkQueue.requestTimed_cost c.queue s.queue i
-  unfold visitTimed visitUnit; split <;> omega
+  by_cases hc : owner i = player ∨ degree s.counts i ≤ 1
+  · simpa only [visitTimed, if_pos hc, visitUnit] using Nat.add_le_add_left h (visitBase c)
+  · simp [visitTimed, hc, visitUnit]
 
 def rowTimed {n : Nat} (c : Prices) (owner : Fin n → Bool) (player : Bool) :
     State n → (xs : List Nat) → (∀ j ∈ xs, j < n) → State n × Nat
@@ -135,7 +133,7 @@ def stepTimed {n : Nat} (c : Prices) (owner : Fin n → Bool) (player : Bool)
 theorem stepTimed_tag {n : Nat} (c : Prices) (owner : Fin n → Bool) (player : Bool)
     (pred : IndexedAdjacency.Rows n) (hp : Bounded pred) (s : State n) :
     (stepTimed c owner player pred hp s).1.1 = (WorkQueue.popTimed c.queue s.queue).1.1 := by
-  unfold stepTimed; cases (WorkQueue.popTimed c.queue s.queue).1.1 <;> rfl
+  cases h : (WorkQueue.popTimed c.queue s.queue).1.1 <;> simp [stepTimed, h]
 
 theorem stepTimed_progress {n : Nat} (c : Prices) (owner : Fin n → Bool) (player : Bool)
     (pred : IndexedAdjacency.Rows n) (hp : Bounded pred) (s : State n) (j : Fin n)
@@ -183,9 +181,18 @@ def remainingWork {n : Nat} (pred : IndexedAdjacency.Rows n) (s : State n) : Nat
 
 theorem remainingWork_le {n : Nat} (pred : IndexedAdjacency.Rows n) (s : State n) :
     remainingWork pred s ≤ IndexedRowMass.mass pred := by
-  apply Finset.sum_le_sum
-  intro i _
-  split <;> omega
+  have he : ∀ i : Fin n,
+      (if i ∈ WorkQueue.done s.queue then 0 else (IndexedAdjacency.read pred i).length) +
+      (if i ∈ WorkQueue.done s.queue then (IndexedAdjacency.read pred i).length else 0) =
+      (IndexedAdjacency.read pred i).length := by
+    intro i
+    by_cases h : i ∈ WorkQueue.done s.queue <;> simp [h]
+  have hs := congrArg (fun f : Fin n → Nat => ∑ i, f i) (funext he)
+  have hsum : remainingWork pred s +
+      (∑ i : Fin n, if i ∈ WorkQueue.done s.queue then (IndexedAdjacency.read pred i).length else 0) =
+      IndexedRowMass.mass pred := by
+    simpa only [Finset.sum_add_distrib, remainingWork, IndexedRowMass.mass] using hs
+  omega
 
 theorem remainingWork_step {n : Nat} (c : Prices) (owner : Fin n → Bool) (player : Bool)
     (pred : IndexedAdjacency.Rows n) (hp : Bounded pred) (s : State n) (j : Fin n)
@@ -239,10 +246,9 @@ theorem runTimed_invariant {n : Nat} (c : Prices) (owner : Fin n → Bool) (play
   | zero => exact hs
   | succ fuel ih =>
       have ht := stepTimed_invariant c owner player out pred hp hm s hs
-      unfold runTimed
       cases h : (stepTimed c owner player pred hp s).1.1
-      · exact ht
-      · exact ih _ ht
+      · simpa only [runTimed, h] using ht
+      · simpa only [runTimed, h] using ih _ ht
 
 theorem runTimed_exhausted {n : Nat} (c : Prices) (owner : Fin n → Bool) (player : Bool)
     (pred : IndexedAdjacency.Rows n) (hp : Bounded pred) (fuel : Nat) (s : State n)
