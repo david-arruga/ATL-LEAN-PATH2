@@ -1,10 +1,10 @@
 # PATH2 selected Lean layer — checked status
 
-Checked source: `c038f0212a3769bb6983641a42dc515ff593051c`.
-[CI run 36123778264](https://github.com/david-arruga/ATL-LEAN-PATH2/actions/runs/36123778264) succeeded with Lean 4.33.1 and PATH1 fixed at
+Checked source: `713eebb730782f849b9bd252c903f765d9214935`.
+[CI run 36128015119](https://github.com/david-arruga/ATL-LEAN-PATH2/actions/runs/36128015119) succeeded with Lean 4.33.1 and PATH1 fixed at
 `38522f90a0b2c1115db61d56809e2e57ec133aeb`.
 Both `lake build Path2` and `lake env lean Lean/Verification/M1.lean` exited 0.
-The verifier accepted exactly **647 selected declarations**, all within
+The verifier accepted exactly **686 selected declarations**, all within
 `propext`, `Classical.choice`, and `Quot.sound`. This is a selected audit, not
 an inventory of every theorem in the dependency closure.
 
@@ -1042,18 +1042,93 @@ player. The present proof of exhaustion does not require priority monotonicity
 on edges. That game-specific property must enter the eventual-priority winner
 classification proof, which remains a separate obligation.
 
+## Persistent phase-player labels and aggregate write accounting
+
+Four modules add 39 selected theorems: `PhaseLabels` (7),
+`LabelledPropagation` (7), `LabelledAttractor` (13), and
+`OriginLabelledSchedule` (12). All preceding 647 declarations remain selected;
+the 59 earlier proof modules are unchanged. The aggregate has 63 proof modules.
+
+`PhaseLabels` is an actual indexed `Array (Option Bool)`. Initially every cell
+is `none`. A successful queue pop writes `some player` at that vertex. The
+checked read/set equations and direct query expose those stored assignments;
+`none` distinguishes an unassigned vertex from a false-player assignment.
+Initialization has counter `2+initCell*V`, and a query after execution has
+counter `read+1` (2 at unit prices).
+
+`LabelledPropagation.runTimed` calls the existing propagation step and records
+its returned vertex when the pop succeeds. Erasing the label table gives
+exactly the old propagation result, including all marks, queue entries, cursor
+and residual counters. The assignment invariant says that a cell contains a
+player exactly when its vertex belongs to the processed prefix. A previously
+processed vertex retains its label; a newly processed vertex receives the
+current phase player. The existing queue has no duplicate entries, so the
+write happens on the vertex's unique successful pop.
+
+For arbitrary fuel and input state, the exact extra counter of this labelled
+loop is
+
+```
+writeUnit(labels) * (finalCursor - initialCursor),
+where writeUnit(labels) = labels.write + 3.
+```
+
+`LabelledAttractor` inserts seeds into the retained state and executes that
+labelled loop. It preserves the old phase and schedule results under erasure,
+and retains the assignment invariant. At a valid boundary, all old marked
+vertices keep their assignments, also across every later phase of a supplied
+schedule. For an initially active vertex i, the precise phase theorem is
+
+```
+finalLabel(i) = some w
+  iff w = phasePlayer and i belongs to the phase's relative attractor.
+```
+
+This is an assignment/relative-attractor statement, not a weak winning theorem.
+The exact extra counter telescopes across the actual phase-list traversal:
+it is still `writeUnit*(finalCursor-initialCursor)`. It does not multiply the
+vertex count by the phase count, nor rescan the whole graph to fill the table.
+
+`OriginLabelledSchedule.runTimed` generates the already checked descending
+schedule, initializes one queue and one label table, and executes all labelled
+phases on the actual predecessor and owner arrays. Its core result equals
+`OriginPrioritySchedule.runTimed` exactly. The boundary invariant is preserved,
+and every vertex has a stored player at the end. Direct queries therefore
+return `some player` for every valid index.
+
+Including label initialization and execution, the extra counter relative to
+the preceding generated entry is exactly
+
+```
+3 + labels.initCell*V + writeUnit(labels)*finalCursor,
+```
+
+and hence at most `3+(labels.initCell+writeUnit(labels))*V`. At unit prices this
+is **`3+5*V`**. The complete labelled generated execution has unit counter
+
+```
+14 + 53*V + 27*M + 25*B,
+```
+
+and checked compiled bound **`378+16806*N*T`**. Here B=2*cap+4<=2N+6, and the
+generated schedule still has K=B and S=V. Thus phase-player storage preserves
+the **O(NT)** source counter under fixed explicit primitive prices. Queries
+and game/predecessor construction retain their separate counters; the latter
+remains `405+35241*N*T`. Backend array/word costs remain an explicit contract.
+
 ## Remaining obligations
 
-Store the phase winner for each newly removed vertex, charging all writes once.
-Prove the descending weak-game classification for the eventual-priority
-objective, with relative attractor strategies and strategy composition across
-earlier removed regions. Then expose the initial-state winning query and join
-its correctness and cost with the construction and ATL characterization.
+Prove that the stored phase player is the actual winner for the eventual-priority
+objective. Maintain separate cumulative regions for both players and compose
+relative attractor strategies while accounting for exits into earlier regions.
+Use nondecreasing edge priorities and the descending active-priority bound to
+justify the local top-level parity case. Coverage and correct phase attribution
+alone are insufficient to prove winning classification.
 
-The generated schedule, exact phase/seed counts, exhaustion and aggregate
-propagation counter are checked. The winning labels, constructed weak solver,
-complete winning-decision counter, compiler/input preparation, dense conversion,
-backend array/word prices, complete `O(L+NT)` execution, full written M1 and
-reduced-manuscript reconciliation remain open. Manuscript v0.02 is unchanged.
+Then expose a verified initial-state winning Boolean and compose its correctness
+and cost with the constructed-game/ATL equivalence and the actual construction.
+Executable strategy extraction, compiler/input preparation, dense conversion,
+backend prices, complete `O(L+NT)` execution, full written M1 and manuscript
+reconciliation remain open. Manuscript v0.02 is unchanged.
 
-See the [checkpoint](CHECKPOINT_2026_09_25_PRIORITY.md) and [retained audit](evidence/priority-ci/audit.json).
+See the [checkpoint](CHECKPOINT_2026_09_25_LABELS.md) and [retained audit](evidence/labels-ci/audit.json).

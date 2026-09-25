@@ -1,9 +1,9 @@
 # Module map
 
 Physical source root: `Lean/`. Logical library target: `Path2`.
-The aggregate `Lean/Path2.lean` imports all fifty-nine proof modules below.
+The aggregate `Lean/Path2.lean` imports all sixty-three proof modules below.
 `Lean/Verification/M1.lean` imports `Path2` and issues signatures and the
-647 selected axiom queries; it is an inspection entry, not a proof module.
+686 selected axiom queries; it is an inspection entry, not a proof module.
 
 | Module | Direct proof imports | Role |
 | --- | --- | --- |
@@ -66,6 +66,10 @@ The aggregate `Lean/Path2.lean` imports all fifty-nine proof modules below.
 | `Path2.PrioritySchedule` | `Path2.PriorityBuckets`, `Path2.PersistentAttractor` | Descending parity-selected phases, exact K/B and S/V accounting, generation counter |
 | `Path2.ScheduledPropagation` | `Path2.PrioritySchedule` | Decreasing active-priority bound and complete removal by generated phases |
 | `Path2.OriginPrioritySchedule` | `Path2.ScheduledPropagation`, `Path2.OriginPersistentAttractor` | Actual metadata schedule, persistent execution and aggregate compiled O(NT) source counter |
+| `Path2.PhaseLabels` | `Path2.IndexedSolverData` | Actual optional-player array, exact reads/writes and direct query counter |
+| `Path2.LabelledPropagation` | `Path2.PhaseLabels`, `Path2.PropagationMembership` | Label on unique pop, exact core erasure, assignment invariant and cursor-based extra counter |
+| `Path2.LabelledAttractor` | `Path2.LabelledPropagation`, `Path2.PersistentAttractor` | Persistent relative phase attribution, old-label preservation and telescoping schedule cost |
+| `Path2.OriginLabelledSchedule` | `Path2.LabelledAttractor`, `Path2.OriginPrioritySchedule` | Complete actual generated phase-player table, coverage and compiled O(NT) source counter |
 
 PATH1 is imported at the fixed commit in `VERSION.json`; no local stub or
 second source copy is supplied. Source modules import the actual upstream
@@ -222,8 +226,8 @@ changing players. `PropagationAmortized` retains unused work in the cost bound.
 remaining subarena, and traverses supplied phase lists with telescoping cost.
 `OriginPersistentAttractor` applies these operations to the actual constructed
 bundle, including one initial allocation. The priority modules below now generate
-the phases; winner labels, strategy composition and the final winning Boolean
-remain separate obligations.
+the phases. The labelled modules record phase players; strategy composition
+and the final winning Boolean remain separate obligations.
 
 
 `PriorityBuckets` stores bounded vertex ids by their actual metadata priority.
@@ -232,3 +236,11 @@ remain separate obligations.
 `OriginPrioritySchedule` uses the retained cap, metadata and predecessor arrays;
 its complete generated propagation execution has unit bound `365+16346*N*T`.
 It returns removal marks, with winning-player classification still pending.
+
+
+`PhaseLabels` supplies indexed optional-player storage. `LabelledPropagation`
+records the chosen player on each successful pop and proves exact core erasure.
+`LabelledAttractor` connects the assignments to each relative phase and retains
+old assignments across the schedule. `OriginLabelledSchedule` returns a complete
+phase-player table with unit bound `378+16806*N*T`. Proving that those players
+win the eventual-priority game is still a separate semantic obligation.

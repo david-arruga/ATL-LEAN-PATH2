@@ -146,8 +146,8 @@ sequence. Including one queue initialization, its unit counter is
 K counts supplied phases and S all supplied seed occurrences, including repeats
 and previously removed seeds. V and M are paid once across the sequence.
 The generated entry below now supplies the priority schedule and bounds K/S.
-Winning labels, strategy composition and the final weak winning decision remain
-open; this is not yet a complete `O(L+NT)` model-checking execution.
+The phase-player table is addressed below. Strategy composition and the final
+weak winning decision remain open; this is not yet a complete `O(L+NT)` model-checking execution.
 
 Priority buckets are now built from the actual colour metadata in one vertex
 pass. The schedule traverses all `B=2*cap+4` levels in descending order, with
@@ -156,13 +156,26 @@ for compiled games, `B<=2*N+6`. Generation has unit counter `4+10*B+18*V`.
 The new combined entry includes generation, one queue initialization and all
 persistent phases, with checked unit source counter `11+48*V+27*M+25*B`, hence
 `365+16346*N*T`. The boundary invariant is retained and every vertex is removed.
-These marks record removal; winning labels and eventual-priority classification
-are still needed for a model-checking answer. Primitive/backend prices remain
-explicit, and construction retains its separate counter.
+These marks record removal. The labelled entry below now stores the phase
+players; eventual-priority classification is still needed for a model-checking
+answer. Primitive/backend prices remain explicit, and construction retains its
+separate counter.
 
-The selected layer is Lean-checked on commit `c038f0212a3769bb6983641a42dc515ff593051c`.
-[CI run 36123778264](https://github.com/david-arruga/ATL-LEAN-PATH2/actions/runs/36123778264) built `Path2` with Lean 4.33.1 and inspected
-**647 selected declarations**. Every selected report stayed within
+An actual optional-player array now records each vertex's phase player on its
+unique successful queue pop. Erasing this table yields exactly the old core
+propagation result. Assigned cells are precisely processed vertices, old labels
+persist across phases and new labels characterize the current relative attractor
+with its selected player. Every vertex has an assignment after the generated
+schedule. The exact extra loop/schedule counter telescopes with cursor increase.
+Including table initialization, the additional unit counter is at most `3+5*V`;
+the full labelled generated entry has bound `14+53*V+27*M+25*B`, hence
+`378+16806*N*T`. Direct table queries cost `read+1` separately. The stored
+player is not yet proved to win the eventual-priority objective: classification,
+the initial winning Boolean and full model-checking execution remain open.
+
+The selected layer is Lean-checked on commit `713eebb730782f849b9bd252c903f765d9214935`.
+[CI run 36128015119](https://github.com/david-arruga/ATL-LEAN-PATH2/actions/runs/36128015119) built `Path2` with Lean 4.33.1 and inspected
+**686 selected declarations**. Every selected report stayed within
 `propext`, `Classical.choice`, and `Quot.sound`.
 
 The chain combines compiler rank/descent, the concrete origin arena, global
@@ -183,7 +196,7 @@ written M1 flag remains unset pending explicit reconciliation with the reduced
 manuscript presentation; its numerical constants are not claimed here.
 
 See the [statement inventory](docs/RESULTS.md),
-[current checkpoint](docs/CHECKPOINT_2026_09_25_PRIORITY.md),
+[current checkpoint](docs/CHECKPOINT_2026_09_25_LABELS.md),
 [module map](docs/MODULE_MAP.md), and
 [original repository/CI setup](docs/REPOSITORY_SETUP.md).
 Earlier dated checkpoints describe historical states.
@@ -218,10 +231,10 @@ checking and model-checker experiments.
 
 ## Layout
 
-`Lean/Path2/` contains fifty-nine proof modules; `Lean/Verification/M1.lean` is the
+`Lean/Path2/` contains sixty-three proof modules; `Lean/Verification/M1.lean` is the
 inspection entry; `scripts/` contains the evidence helper; `docs/` records
 statements and retained evidence; `provenance/` records fixed source identities.
 The workflow is `.github/workflows/m1-verification.yml`.
 
-Package checkpoint: 0.0.23. The academic LaTeX/PDF remains manuscript v0.02;
+Package checkpoint: 0.0.24. The academic LaTeX/PDF remains manuscript v0.02;
 this Lean checkpoint is not a manuscript revision.
