@@ -89,9 +89,10 @@ theorem prepared_pred_mass (c : OriginEdgeTargets.Prices) (a : IndexedAdjacency.
     (E : Listing C) (letter : Fin n → P → Bool) :
     IndexedRowMass.mass (OriginSolverData.prepareTimed C p c a m copyCell pred deg E letter).1.data.predecessors =
       (OriginIndexedEdges.prepareTimed C p c E letter).1.2.length := by
-  change IndexedRowMass.mass (IndexedSolverData.prepareTimed pred deg _ _).1.predecessors = _
-  rw [PredecessorMass.prepare_mass]
-  exact OriginSolverData.constructed_mass C p c a m copyCell E letter
+  let b := (CappedOrigin.prepareTimed C p c a m copyCell E letter).1
+  exact (PredecessorMass.prepare_mass pred deg b.values.graph.rows
+    (OriginSolverData.rows_bounded C p b)).trans
+      (OriginSolverData.constructed_mass C p c a m copyCell E letter)
 
 theorem compiled_runTimed_linear (c : OriginEdgeTargets.Prices) (a : IndexedAdjacency.Prices)
     (m : IndexedProgram.ArrayPrices) (copyCell : Nat) (pred deg : IndexedAdjacency.Prices)
