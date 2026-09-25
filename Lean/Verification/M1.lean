@@ -1177,3 +1177,156 @@ import Path2
 
 #check Path2.OriginSolverData.prepared_initial_win_iff_models
 #print axioms Path2.OriginSolverData.prepared_initial_win_iff_models
+
+#check Path2.WorkQueue.emptyTimed_done
+#print axioms Path2.WorkQueue.emptyTimed_done
+
+#check Path2.WorkQueue.emptyTimed_cost
+#print axioms Path2.WorkQueue.emptyTimed_cost
+
+#check Path2.WorkQueue.requestTimed_cursor
+#print axioms Path2.WorkQueue.requestTimed_cursor
+
+#check Path2.WorkQueue.requestTimed_mem
+#print axioms Path2.WorkQueue.requestTimed_mem
+
+#check Path2.WorkQueue.requestTimed_done
+#print axioms Path2.WorkQueue.requestTimed_done
+
+#check Path2.WorkQueue.requestTimed_cost
+#print axioms Path2.WorkQueue.requestTimed_cost
+
+#check Path2.WorkQueue.size_le
+#print axioms Path2.WorkQueue.size_le
+
+#check Path2.WorkQueue.cursor_le
+#print axioms Path2.WorkQueue.cursor_le
+
+#check Path2.WorkQueue.take_succ_lookup
+#print axioms Path2.WorkQueue.take_succ_lookup
+
+#check Path2.WorkQueue.lookup_not_mem_take
+#print axioms Path2.WorkQueue.lookup_not_mem_take
+
+#check Path2.WorkQueue.popTimed_none_iff
+#print axioms Path2.WorkQueue.popTimed_none_iff
+
+#check Path2.WorkQueue.popTimed_some
+#print axioms Path2.WorkQueue.popTimed_some
+
+#check Path2.WorkQueue.popTimed_cost
+#print axioms Path2.WorkQueue.popTimed_cost
+
+#check Path2.WorkQueue.popTimed_none_queue
+#print axioms Path2.WorkQueue.popTimed_none_queue
+
+#check Path2.RemainingCounters.remaining_nil
+#print axioms Path2.RemainingCounters.remaining_nil
+
+#check Path2.RemainingCounters.remaining_cons
+#print axioms Path2.RemainingCounters.remaining_cons
+
+#check Path2.RemainingCounters.remaining_zero_iff
+#print axioms Path2.RemainingCounters.remaining_zero_iff
+
+#check Path2.RemainingCounters.remaining_perm
+#print axioms Path2.RemainingCounters.remaining_perm
+
+#check Path2.RemainingCounters.decrement_read
+#print axioms Path2.RemainingCounters.decrement_read
+
+#check Path2.RemainingCounters.decrement_positive
+#print axioms Path2.RemainingCounters.decrement_positive
+
+#check Path2.RemainingCounters.decrement_zero_iff
+#print axioms Path2.RemainingCounters.decrement_zero_iff
+
+#check Path2.CounterPropagation.visitTimed_counts
+#print axioms Path2.CounterPropagation.visitTimed_counts
+
+#check Path2.CounterPropagation.visitTimed_done
+#print axioms Path2.CounterPropagation.visitTimed_done
+
+#check Path2.CounterPropagation.visitTimed_cursor
+#print axioms Path2.CounterPropagation.visitTimed_cursor
+
+#check Path2.CounterPropagation.visitTimed_mem
+#print axioms Path2.CounterPropagation.visitTimed_mem
+
+#check Path2.CounterPropagation.visitTimed_cost
+#print axioms Path2.CounterPropagation.visitTimed_cost
+
+#check Path2.CounterPropagation.rowTimed_degree
+#print axioms Path2.CounterPropagation.rowTimed_degree
+
+#check Path2.CounterPropagation.rowTimed_done
+#print axioms Path2.CounterPropagation.rowTimed_done
+
+#check Path2.CounterPropagation.rowTimed_cursor
+#print axioms Path2.CounterPropagation.rowTimed_cursor
+
+#check Path2.CounterPropagation.rowTimed_cost
+#print axioms Path2.CounterPropagation.rowTimed_cost
+
+#check Path2.CounterPropagation.stepTimed_tag
+#print axioms Path2.CounterPropagation.stepTimed_tag
+
+#check Path2.CounterPropagation.stepTimed_progress
+#print axioms Path2.CounterPropagation.stepTimed_progress
+
+#check Path2.CounterPropagation.stepTimed_invariant
+#print axioms Path2.CounterPropagation.stepTimed_invariant
+
+#check Path2.CounterPropagation.invariant_zero_iff
+#print axioms Path2.CounterPropagation.invariant_zero_iff
+
+#check Path2.CounterPropagation.remainingWork_le
+#print axioms Path2.CounterPropagation.remainingWork_le
+
+#check Path2.CounterPropagation.remainingWork_step
+#print axioms Path2.CounterPropagation.remainingWork_step
+
+#check Path2.CounterPropagation.stepTimed_cost_some
+#print axioms Path2.CounterPropagation.stepTimed_cost_some
+
+#check Path2.CounterPropagation.runTimed_invariant
+#print axioms Path2.CounterPropagation.runTimed_invariant
+
+#check Path2.CounterPropagation.runTimed_exhausted
+#print axioms Path2.CounterPropagation.runTimed_exhausted
+
+#check Path2.CounterPropagation.runTimed_cost_remaining
+#print axioms Path2.CounterPropagation.runTimed_cost_remaining
+
+#check Path2.CounterPropagation.runTimed_cost
+#print axioms Path2.CounterPropagation.runTimed_cost
+
+#check Path2.PredecessorMass.row_mass
+#print axioms Path2.PredecessorMass.row_mass
+
+#check Path2.PredecessorMass.scan_mass
+#print axioms Path2.PredecessorMass.scan_mass
+
+#check Path2.PredecessorMass.prepare_mass
+#print axioms Path2.PredecessorMass.prepare_mass
+
+#check Path2.OriginPropagation.initTimed_cost
+#print axioms Path2.OriginPropagation.initTimed_cost
+
+#check Path2.OriginPropagation.seedTimed_cost
+#print axioms Path2.OriginPropagation.seedTimed_cost
+
+#check Path2.OriginPropagation.runTimed_exhausted
+#print axioms Path2.OriginPropagation.runTimed_exhausted
+
+#check Path2.OriginPropagation.runTimed_zero_iff
+#print axioms Path2.OriginPropagation.runTimed_zero_iff
+
+#check Path2.OriginPropagation.runTimed_cost
+#print axioms Path2.OriginPropagation.runTimed_cost
+
+#check Path2.OriginPropagation.prepared_pred_mass
+#print axioms Path2.OriginPropagation.prepared_pred_mass
+
+#check Path2.OriginPropagation.compiled_runTimed_linear
+#print axioms Path2.OriginPropagation.compiled_runTimed_linear
