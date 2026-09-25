@@ -2,13 +2,13 @@
 
 The sections below describe successive construction and solver layers. Later
 sections close obligations left open at earlier checkpoints; the current
-combined construction/decision result and remaining obligations appear at the end.
+coded-input compilation/decision result and remaining obligations appear at the end.
 
-Checked source: `2b5cfd485b9abbd6931ce00ac07b6fb55907299e`.
-[CI run 36176146555](https://github.com/david-arruga/ATL-LEAN-PATH2/actions/runs/36176146555) succeeded with Lean 4.33.1 and PATH1 fixed at
+Checked source: `ae5ca9d8e7512bda1684134b1b93c2414b99459e`.
+[CI run 36177797160](https://github.com/david-arruga/ATL-LEAN-PATH2/actions/runs/36177797160) succeeded with Lean 4.33.1 and PATH1 fixed at
 `38522f90a0b2c1115db61d56809e2e57ec133aeb`.
 Both `lake build Path2` and `lake env lean Lean/Verification/M1.lean` exited 0.
-The verifier accepted exactly **767 selected declarations**, all within
+The verifier accepted exactly **780 selected declarations**, all within
 `propext`, `Classical.choice`, and `Quot.sound`. This is a selected audit, not
 an inventory of every theorem in the dependency closure.
 
@@ -33,6 +33,7 @@ an inventory of every theorem in the dependency closure.
 | Initial Boolean | Executable solve-and-query answer iff compiled ATL satisfaction |
 | Solve-and-query counter | Unit bound `395+16806*N*T` on the constructed game; construction separately charged |
 | Combined construction and decision | Same-result correctness and unit source counter `801+52047*N*T` |
+| Coded-input compilation and decision | Actual Program reuse, ATL correctness and unit source counter `803+52051*N*T` |
 
 The existing `Path2.WeakAcceptance.atl_weak_initial_iff_models` and its
 coded-input/ACG-acceptance versions are unchanged. Their finite-CGS contract
@@ -1334,23 +1335,92 @@ Likewise, producing the listing/letter data, dense-state conversion and backend
 implementations of the priced primitives are outside this counter. The theorem
 is not yet a complete input-to-answer machine-runtime certificate.
 
+## Counted coded-input compilation through the final Boolean
+
+`Path2.InputCompiler.compileTimed` calls PATH1's `normalizeTimed` once and
+`buildTimed` once on the returned normalized syntax. It packages that actual
+store and root as the `Program` consumed by PATH2. The well-formedness argument
+uses the inherited build theorem in a proof field; proof erasure does not run
+a second build. The checked value is exactly `ATLExecutable.compileInput f`.
+
+If `N = inputNodeCount f`, `S = syntaxSize (normalizeInput f false)` and
+`R = temporalCount (normalizeInput f false)`, its source counter is exactly
+
+```
+N + 2*S + R + 1 <= 1 + 4*N.
+```
+
+The equality composes the inherited normalization and allocation counters.
+The inequality uses `R <= S <= N`. The final unit is fixed setup/output work
+in the inherited record-operation model. No transition table is emitted at
+this stage; PATH2's existing counted array/support preparation consumes the
+returned program later. Atom and coalition payloads are supplied values.
+
+`Path2.InputDecision.runTimed` now accepts the coded formula `f`, the dense
+finite CGS, its listing and its Boolean letter function. It calls the counted
+compiler once, passes its actual returned program to `OriginPipeline.runTimed`
+once, and sums both counters with one additional wrapper unit. Rewriting the
+program to `compileInput f` occurs only in the proofs. Its exact equation is
+
+```
+input-decision counter = counted compiler + counted origin pipeline + 1.
+```
+
+Both Boolean outcomes agree with ATL satisfaction. The theorem
+`InputDecision.unit_correct_cost` certifies the Boolean and bound for the same
+returned result, under the existing complete no-duplicate Listing and correct
+Boolean-label contract. The cost statements do not require label correctness.
+
+For arbitrary existing primitive prices `c`, with `K(c)` and `D(c)` the
+`OriginPipeline` constant and coefficient, the checked bounds are
+
+```
+cost <= K(c) + 2 + 4*N + D(c)*N*T
+     <= K(c) + 2 + (D(c)+4)*N*T.
+```
+
+The second inequality uses the already proved `T >= 1`, obtained from the
+nonempty CGS and nonempty local move sets. No additional model assumption is
+introduced. At the established unit prices:
+
+| Charged stages | Bound |
+| --- | --- |
+| Normalization and Program compilation | `1+4*N` |
+| Game construction, solving and initial Boolean | `801+52047*N*T` |
+| New input wrapper | `1` |
+| Combined, retaining compiler term | `803+4*N+52047*N*T` |
+| Combined, absorbing `N <= N*T` | `803+52051*N*T` |
+
+Here `T = moveVolume C E` counts joint-move profiles over the listed states.
+This closes source-operation accounting from an already represented coded
+formula and the supplied explicit CGS interface through the final answer.
+All 73 preceding PATH2 proof modules, their algorithms/counters, PATH1, the
+dependency pins and verification gates remain unchanged. The existing
+`OriginPipeline` counter still excludes compilation; the new outer entry
+charges it explicitly instead of changing that older statement.
+
 ## Remaining obligations
 
-The combined construction/decision counter is now closed. Next, connect an
-actual counted compiler returning the `Program` consumed by `OriginPipeline`
-and charge that computation once. PATH1 already proves `normalizeTimed` and
-`buildTimed` values/costs. Its `compileTimed` returns a root and symbolic table,
-not the `Program` consumed here, so directly adding its cost to a fresh call
-to `compileInput` would not establish sharing or account for that second call.
-Use the existing normalization/build phases to retain their actual program
-result and prove its equality to `compileInput f`.
+Program compilation is now charged and its actual output is reused. The
+remaining cost boundary concerns the supplied input representation and priced
+primitives: parsing/encoding the formula's atoms and coalitions, constructing
+or loading the complete Listing, Boolean label lookup, explicit transition
+access, any dense-state conversion, and the array/word-operation backend.
+An arbitrary mathematical function supplied as a CGS operation does not by
+itself justify a constant implementation price.
 
-The explicit CGS listing/label representation, any dense conversion and the
-backend primitive-price contract still need a complete cost account. Executable
-strategy extraction remains separate from Boolean decision. Full written M1,
-reconciliation with the reduced manuscript presentation and the whole-execution
-`O(L+NT)` certificate remain open. Manuscript v0.02 is unchanged. The bound
-continues to use the persistent weak-game work potential, not a generic Büchi
-number-of-rounds argument.
+The next concrete task is to audit these existing input interfaces, choose an
+explicit finite representation and show which preprocessing is bounded by the
+encoded input size `L` and which indexed access costs realize the current
+prices. For a fixed number of agents, the cost of providing coalition and move
+tables must be made explicit rather than hidden in `Listing.moves`.
+Only then combine that preparation with `InputDecision` to claim the complete
+`O(L+N*T)` input-cost contract. No claim of full native runtime certification
+or independent manuscript audit is made at this checkpoint.
 
-See the [checkpoint](CHECKPOINT_2026_09_25_PIPELINE.md) and [retained audit](evidence/pipeline-ci/audit.json).
+Executable winning-strategy extraction remains separate from the Boolean
+decision. Full written M1 and reconciliation with the manuscript remain open;
+manuscript v0.02 is unchanged. The solver bound continues to come from the
+persistent work potential of the actual descending weak-game execution.
+
+See the [checkpoint](CHECKPOINT_2026_09_25_INPUT.md) and [retained audit](evidence/input-ci/audit.json).

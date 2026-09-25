@@ -2,11 +2,12 @@
 
 Each module description records its own scope. The winning modules close
 classification/decision; OriginPipeline adds their combined construction counter.
+InputCompiler and InputDecision now include actual coded-input compilation.
 
 Physical source root: `Lean/`. Logical library target: `Path2`.
-The aggregate `Lean/Path2.lean` imports all seventy-three proof modules below.
+The aggregate `Lean/Path2.lean` imports all seventy-five proof modules below.
 `Lean/Verification/M1.lean` imports `Path2` and issues signatures and the
-767 selected axiom queries; it is an inspection entry, not a proof module.
+780 selected axiom queries; it is an inspection entry, not a proof module.
 
 | Module | Direct proof imports | Role |
 | --- | --- | --- |
@@ -83,6 +84,8 @@ The aggregate `Lean/Path2.lean` imports all seventy-three proof modules below.
 | `Path2.OriginWinning` | `Path2.LabelledWinning`, `Path2.OriginRegionSafety`, `Path2.OriginAttractorStrategies` | Exact stored-label/winning-region equivalences and initial ATL truth |
 | `Path2.OriginDecision` | `Path2.OriginWinning` | Executable initial Boolean, ATL correctness and solve-and-query source counter |
 | `Path2.OriginPipeline` | `Path2.OriginDecision` | Shared construction and Boolean decision, exact summed counter, symbolic and unit bounds, correctness and cost of one result |
+| `Path2.InputCompiler` | PATH1 `ATLExecutable` | Counted normalization and build returning the actual Program; exact value/cost and linear compiler bound |
+| `Path2.InputDecision` | `Path2.InputCompiler`, `Path2.OriginPipeline` | Compile once and reuse the result in counted construction/decision; both Boolean outcomes and accumulated source cost |
 
 PATH1 is imported at the fixed commit in `VERSION.json`; no local stub or
 second source copy is supplied. Source modules import the actual upstream
@@ -284,3 +287,12 @@ Both Boolean outcomes agree with ATL satisfaction; `compiled_unit_correct_cost`
 proves correctness and the cost bound for the same result. All 72 preceding
 modules are unchanged. The supplied Program compilation, input representation
 preparation and backend primitive implementations remain outside this counter.
+
+
+`InputCompiler.compileTimed` retains the actual counted normalized/build result
+as a Program, equal to `compileInput f`, with counter at most `1+4*N`.
+`InputDecision.runTimed` reuses that Program and charges compilation, the origin
+pipeline and one wrapper unit. It returns the correct ATL Boolean with unit
+source bound `803+4*N+52047*N*T <= 803+52051*N*T`. All 73 earlier modules are
+unchanged. Parsing/encoding, explicit CGS preparation, dense conversion and
+backend realization of primitive prices remain separate obligations.

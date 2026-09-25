@@ -13,13 +13,14 @@ is now checked; the full execution-cost contract remains open.
 
 ## Current checked result
 
-**One executable construction-and-decision call returns the correct ATL Boolean
-and has a combined unit source counter bounded by `801+52047*N*T`.**
+**One execution compiles the coded formula, constructs and solves its game,
+and returns the correct ATL Boolean with unit source counter at most
+`803+52051*N*T`.**
 
-`Path2.OriginPipeline.compiled_unit_correct_cost` certifies correctness and
-cost of the same returned result. The execution constructs the game and its
-predecessor data once, then solves that actual returned bundle. It requires an
-explicit complete no-duplicate CGS listing and a Boolean letter function
+`Path2.InputDecision.unit_correct_cost` certifies correctness and cost of the
+same returned result. The execution normalizes and compiles the formula once,
+passes the returned Program to game construction, and solves its actual bundle.
+It requires an explicit complete no-duplicate CGS listing and a Boolean letter function
 matching the CGS labeling. It does not require a supplied arena, rank table,
 winning strategy or winner certificate.
 
@@ -68,38 +69,44 @@ over the explicitly listed CGS states. Let `V` be actual indexed vertices,
 | Generated labelled solving, unit source counter | `14+53*V+27*M+25*B <= 378+16806*N*T` |
 | Solving plus initial Boolean answer, unit source counter | `31+53*V+27*M+25*B <= 395+16806*N*T` |
 | Combined construction and Boolean decision, unit source counter | `801+52047*N*T` |
+| Normalization and Program compilation, unit source counter | `1+4*N` |
+| Coded formula through final Boolean, unit source counter | `803+4*N+52047*N*T <= 803+52051*N*T` |
 
 The final decision adds exactly `directory.key+directory.read+labels.read+14`
 to labelled solving: 17 at unit prices. It includes initial-index lookup,
 the label read and its wrapper/default operations. These are checked counters
 under explicit primitive prices, not native runtime measurements.
 
-`OriginPipeline.runTimed` now charges both actual calls and one wrapper unit:
-`(405+35241*N*T) + (395+16806*N*T) + 1 = 801+52047*N*T`.
-Its symbolic theorem keeps every primitive price explicit. The new bound is
-linear in `N*T` for fixed prices. The supplied `Program` compilation and CGS
-input preparation are outside this counter; the theorem does not yet charge
-all work from raw input to the final answer.
+`InputCompiler.compileTimed` returns the actual Program from counted
+normalization and building; its value is exactly `compileInput f`.
+`InputDecision.runTimed` passes that returned Program to `OriginPipeline` and
+charges both counters plus one wrapper unit. At unit prices this gives
+`(1+4*N) + (801+52047*N*T) + 1 = 803+4*N+52047*N*T`.
+Since `T>=1`, the checked bound is `803+52051*N*T`. The arbitrary-price theorem
+retains the existing pipeline constant and coefficient. Parsing/encoding,
+supplied CGS data preparation and backend primitive-price realization remain
+outside this source counter.
 
 ## Verification and limits
 
-The selected layer is Lean-checked on commit `2b5cfd485b9abbd6931ce00ac07b6fb55907299e`.
-[CI run 36176146555](https://github.com/david-arruga/ATL-LEAN-PATH2/actions/runs/36176146555) built `Path2` with Lean 4.33.1 and inspected
-**767 selected declarations**, including **16 new theorems**. All reports
-stay within `propext`, `Classical.choice` and `Quot.sound`. All 72 preceding
-proof modules remain unchanged; there are now 73 proof modules.
+The selected layer is Lean-checked on commit `ae5ca9d8e7512bda1684134b1b93c2414b99459e`.
+[CI run 36177797160](https://github.com/david-arruga/ATL-LEAN-PATH2/actions/runs/36177797160) built `Path2` with Lean 4.33.1 and inspected
+**780 selected declarations**, including **13 new theorems**. All reports
+stay within `propext`, `Classical.choice` and `Quot.sound`. All 73 preceding
+proof modules remain unchanged; there are now 75 proof modules.
 
-Winning labels, the initial ATL decision and the combined construction/decision
-counter are proved. Still open are front-end/compiler preparation,
-the full input and dense-representation cost contract, backend primitive
-prices, executable strategy extraction and complete `O(L+NT)` execution.
+Winning labels and the initial ATL decision are proved, with one counted
+execution including normalization, Program compilation, construction and
+solving. Still open are input parsing/encoding, the explicit CGS preparation
+and dense-representation cost contract, backend primitive-price realization,
+executable strategy extraction and the complete `O(L+NT)` input-cost contract.
 Full written M1 also awaits reconciliation with the reduced manuscript
 presentation. Manuscript v0.02 and its numerical claims are unchanged.
 
 See the [statement inventory](docs/RESULTS.md),
-[current checkpoint](docs/CHECKPOINT_2026_09_25_PIPELINE.md),
+[current checkpoint](docs/CHECKPOINT_2026_09_25_INPUT.md),
 [module map](docs/MODULE_MAP.md),
-[retained audit](docs/evidence/pipeline-ci/audit.json), and
+[retained audit](docs/evidence/input-ci/audit.json), and
 [repository setup](docs/REPOSITORY_SETUP.md).
 Earlier dated checkpoints describe historical states.
 
@@ -132,10 +139,10 @@ Static checks and evidence-helper tests are distinct from Lean theorem checking.
 
 ## Layout
 
-`Lean/Path2/` contains 73 proof modules; `Lean/Verification/M1.lean` is the
+`Lean/Path2/` contains 75 proof modules; `Lean/Verification/M1.lean` is the
 inspection entry. `scripts/` contains the evidence helper, `docs/` records
 statements and evidence, and `provenance/` records fixed source identities.
 The workflow is `.github/workflows/m1-verification.yml`.
 
-Package checkpoint: 0.0.27. The academic LaTeX/PDF remains manuscript v0.02;
+Package checkpoint: 0.0.28. The academic LaTeX/PDF remains manuscript v0.02;
 this Lean checkpoint is not a manuscript revision.
