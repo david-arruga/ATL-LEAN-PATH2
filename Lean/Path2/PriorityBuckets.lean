@@ -58,8 +58,7 @@ theorem fillTimed_mem {n B : Nat} (c : Prices) (colour : Fin n → Fin B)
       constructor
       · rintro (⟨hb, hi⟩ | ⟨hi, hb⟩)
         · have he : i = (⟨k, by omega⟩ : Fin n) := Fin.ext hi
-          subst i
-          exact ⟨by omega, hb⟩
+          exact ⟨by omega, (congrArg colour he).trans hb⟩
         · exact ⟨by omega, hb⟩
       · rintro ⟨hi, hb⟩
         by_cases he : i.val = k

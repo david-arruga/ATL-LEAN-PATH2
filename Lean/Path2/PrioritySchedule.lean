@@ -76,7 +76,7 @@ theorem collectTimed_cost {n B : Nat} (c : PriorityBuckets.Prices) (d : Rows B)
 
 theorem collectTimed_ordered {n B : Nat} (c : PriorityBuckets.Prices) (d : Rows B)
     (hd : TargetsBounded n d) (colour : Fin n → Fin B)
-    (hm : ∀ b i, i.val ∈ read d b ↔ colour i = b) (k : Nat) (hk : k ≤ B) :
+    (hm : ∀ (b : Fin B) (i : Fin n), i.val ∈ read d b ↔ colour i = b) (k : Nat) (hk : k ≤ B) :
     Ordered (fun i => (colour i).val) k (collectTimed c d hd k hk).1 := by
   induction k with
   | zero => trivial
