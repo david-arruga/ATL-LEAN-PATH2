@@ -1,12 +1,12 @@
 # Module map
 
-Each module description records its own scope. The winning modules at the
-end now close the classification/decision obligations of the earlier layers.
+Each module description records its own scope. The winning modules close
+classification/decision; OriginPipeline adds their combined construction counter.
 
 Physical source root: `Lean/`. Logical library target: `Path2`.
-The aggregate `Lean/Path2.lean` imports all seventy-two proof modules below.
+The aggregate `Lean/Path2.lean` imports all seventy-three proof modules below.
 `Lean/Verification/M1.lean` imports `Path2` and issues signatures and the
-751 selected axiom queries; it is an inspection entry, not a proof module.
+767 selected axiom queries; it is an inspection entry, not a proof module.
 
 | Module | Direct proof imports | Role |
 | --- | --- | --- |
@@ -82,6 +82,7 @@ The aggregate `Lean/Path2.lean` imports all seventy-two proof modules below.
 | `Path2.LabelledWinning` | `Path2.PhaseWinning`, `Path2.LabelledRegionSafety` | Winning invariant through the actual labelled phase-list execution |
 | `Path2.OriginWinning` | `Path2.LabelledWinning`, `Path2.OriginRegionSafety`, `Path2.OriginAttractorStrategies` | Exact stored-label/winning-region equivalences and initial ATL truth |
 | `Path2.OriginDecision` | `Path2.OriginWinning` | Executable initial Boolean, ATL correctness and solve-and-query source counter |
+| `Path2.OriginPipeline` | `Path2.OriginDecision` | Shared construction and Boolean decision, exact summed counter, symbolic and unit bounds, correctness and cost of one result |
 
 PATH1 is imported at the fixed commit in `VERSION.json`; no local stub or
 second source copy is supplied. Source modules import the actual upstream
@@ -274,3 +275,12 @@ The actual final table classifies both positional winning regions exactly.
 `OriginDecision` runs the labelled solver and returns the initial-state Boolean,
 proved equivalent to ATL satisfaction. Its unit counter is `395+16806*N*T`
 on a prepared compiled game; constructing that game remains separately charged.
+
+
+`OriginPipeline` calls the constructor once and solver once on its result.
+The combined source counter equals their counters plus one, with symbolic
+bound `constant(c)+coefficient(c)*N*T` and unit bound `801+52047*N*T`.
+Both Boolean outcomes agree with ATL satisfaction; `compiled_unit_correct_cost`
+proves correctness and the cost bound for the same result. All 72 preceding
+modules are unchanged. The supplied Program compilation, input representation
+preparation and backend primitive implementations remain outside this counter.

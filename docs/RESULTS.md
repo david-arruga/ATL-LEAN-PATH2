@@ -2,13 +2,13 @@
 
 The sections below describe successive construction and solver layers. Later
 sections close obligations left open at earlier checkpoints; the current
-winning/Boolean result and remaining obligations appear at the end.
+combined construction/decision result and remaining obligations appear at the end.
 
-Checked source: `f70ea5f1d80b095fc14bd36e9cc5f4d586c0f6fd`.
-[CI run 36135392788](https://github.com/david-arruga/ATL-LEAN-PATH2/actions/runs/36135392788) succeeded with Lean 4.33.1 and PATH1 fixed at
+Checked source: `2b5cfd485b9abbd6931ce00ac07b6fb55907299e`.
+[CI run 36176146555](https://github.com/david-arruga/ATL-LEAN-PATH2/actions/runs/36176146555) succeeded with Lean 4.33.1 and PATH1 fixed at
 `38522f90a0b2c1115db61d56809e2e57ec133aeb`.
 Both `lake build Path2` and `lake env lean Lean/Verification/M1.lean` exited 0.
-The verifier accepted exactly **751 selected declarations**, all within
+The verifier accepted exactly **767 selected declarations**, all within
 `propext`, `Classical.choice`, and `Quot.sound`. This is a selected audit, not
 an inventory of every theorem in the dependency closure.
 
@@ -32,6 +32,7 @@ an inventory of every theorem in the dependency closure.
 | Winning labels | Actual final labels characterize both positional winning regions exactly |
 | Initial Boolean | Executable solve-and-query answer iff compiled ATL satisfaction |
 | Solve-and-query counter | Unit bound `395+16806*N*T` on the constructed game; construction separately charged |
+| Combined construction and decision | Same-result correctness and unit source counter `801+52047*N*T` |
 
 The existing `Path2.WeakAcceptance.atl_weak_initial_iff_models` and its
 coded-input/ACG-acceptance versions are unchanged. Their finite-CGS contract
@@ -1274,24 +1275,82 @@ under explicit primitive prices, not measurements of native running time.
 The semantic prepared-result theorem constructs the actual bundle, but the
 displayed `.2` counter belongs to `OriginDecision.runTimed` on that result:
 it does **not** charge the construction expression. The separate complete
-construction/predecessor counter remains `405+35241*N*T`; a single composed
-constructor/decision counter is still a next obligation.
+construction/predecessor counter remains `405+35241*N*T`. The following
+`OriginPipeline` layer now charges these two calls in one execution.
+
+## Combined construction and Boolean decision
+
+`Path2.OriginPipeline.runTimed` is one executable entry on a supplied `Program`,
+dense finite CGS listing and Boolean letter function. It calls
+`OriginSolverData.prepareTimed` once, retains the returned bundle, passes it to
+`OriginDecision.runTimed` once and returns the Boolean with a combined counter.
+Its exact cost equation is
+
+```
+pipeline counter = actual construction counter + actual decision counter + 1.
+```
+
+The additional unit is the fixed wrapper charge. The two calls share the same
+constructed bundle. Proof statements may repeat its expression, but the body
+contains one let-bound construction. No new graph construction, winner oracle,
+strategy extraction or change to the previous algorithms is introduced.
+
+`compiled_runTimed_true_iff_models` and `compiled_runTimed_false_iff_not_models`
+prove both Boolean outcomes agree with ATL satisfaction for `p = compileInput f`.
+The complete no-duplicate `Listing` and the agreement of `letter` with the CGS
+labeling are explicit inputs. The cost theorem itself does not need `hletter`.
+
+A `Prices` record collects the existing primitive-price contracts without
+replacing the metadata read wrapper prices. The named construction and decision
+constants and coefficients yield, for every such price record `c`,
+
+```
+result.cost <= constant(c) + coefficient(c)*N*T,
+constant(c) = constructionConstant(c) + decisionConstant(c) + 1,
+coefficient(c) = constructionCoefficient(c) + decisionCoefficient(c).
+```
+
+Thus the bound is linear in `N*T` for fixed primitive prices. `unitPrices`
+instantiates every base price by 1 and retains the already counted accessor
+overheads. Six checked numerical identities give the following constants:
+
+| Part | Constant | Coefficient of `N*T` |
+| --- | ---: | ---: |
+| Complete game and predecessor construction | 405 | 35241 |
+| Labelled solving and initial Boolean | 395 | 16806 |
+| Combined wrapper | 1 | 0 |
+| Combined execution | 801 | 52047 |
+
+`compiled_unit_correct_cost` relates both components of the **same result**:
+the Boolean is true iff the ATL input holds, and its combined source counter
+is at most **`801+52047*N*T`**. This is a conservative bound, not an exact
+operation count or an optimal multiplicative constant. All 72 earlier proof
+modules and their algorithms/counters remain unchanged.
+
+`N` is `inputNodeCount f`; `T` is `moveVolume C E`, the sum of joint-move profile
+counts across listed states. The argument `compileInput f` is already supplied
+to this execution. Its evaluation is not charged by `OriginPipeline.runTimed`.
+Likewise, producing the listing/letter data, dense-state conversion and backend
+implementations of the priced primitives are outside this counter. The theorem
+is not yet a complete input-to-answer machine-runtime certificate.
 
 ## Remaining obligations
 
-Winning-label classification and the initial ATL Boolean are now checked.
-Combine the actual construction and decision calls in one execution with a
-single counter, preserving sharing of the constructed bundle. Account for
-the front-end input/compiler preparation, the explicit CGS listing/label
-representation and any dense conversion. Close the primitive/backend price
-contract before claiming a complete machine-level `O(L+NT)` pipeline.
+The combined construction/decision counter is now closed. Next, connect an
+actual counted compiler returning the `Program` consumed by `OriginPipeline`
+and charge that computation once. PATH1 already proves `normalizeTimed` and
+`buildTimed` values/costs. Its `compileTimed` returns a root and symbolic table,
+not the `Program` consumed here, so directly adding its cost to a fresh call
+to `compileInput` would not establish sharing or account for that second call.
+Use the existing normalization/build phases to retain their actual program
+result and prove its equality to `compileInput f`.
 
-Executable strategy extraction remains separate: the decision returns a
-Boolean, while winning strategies and finite ranks are logical witnesses.
-Full written M1, reconciliation with the reduced manuscript presentation and
-the complete whole-execution cost certificate remain open. Manuscript v0.02
-is unchanged. The earlier generic Büchi round bound is not used to claim a
-linear global cost; the present bound is inherited from the checked persistent
-work-potential accounting of the actual descending weak-game execution.
+The explicit CGS listing/label representation, any dense conversion and the
+backend primitive-price contract still need a complete cost account. Executable
+strategy extraction remains separate from Boolean decision. Full written M1,
+reconciliation with the reduced manuscript presentation and the whole-execution
+`O(L+NT)` certificate remain open. Manuscript v0.02 is unchanged. The bound
+continues to use the persistent weak-game work potential, not a generic Büchi
+number-of-rounds argument.
 
-See the [checkpoint](CHECKPOINT_2026_09_25_WINNING.md) and [retained audit](evidence/winning-ci/audit.json).
+See the [checkpoint](CHECKPOINT_2026_09_25_PIPELINE.md) and [retained audit](evidence/pipeline-ci/audit.json).
