@@ -71,3 +71,5 @@ import Path2.LabelledWinning
 import Path2.OriginWinning
 import Path2.OriginDecision
 import Path2.OriginPipeline
+import Path2.InputCompiler
+import Path2.InputDecision

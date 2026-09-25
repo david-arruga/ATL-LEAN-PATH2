@@ -2135,3 +2135,42 @@ import Path2
 
 #check Path2.OriginPipeline.compiled_unit_correct_cost
 #print axioms Path2.OriginPipeline.compiled_unit_correct_cost
+
+#check Path2.InputCompiler.compileTimed_value
+#print axioms Path2.InputCompiler.compileTimed_value
+
+#check Path2.InputCompiler.compileTimed_cost
+#print axioms Path2.InputCompiler.compileTimed_cost
+
+#check Path2.InputCompiler.compileTimed_linear
+#print axioms Path2.InputCompiler.compileTimed_linear
+
+#check Path2.InputDecision.runTimed_value
+#print axioms Path2.InputDecision.runTimed_value
+
+#check Path2.InputDecision.runTimed_cost
+#print axioms Path2.InputDecision.runTimed_cost
+
+#check Path2.InputDecision.runTimed_true_iff_models
+#print axioms Path2.InputDecision.runTimed_true_iff_models
+
+#check Path2.InputDecision.runTimed_false_iff_not_models
+#print axioms Path2.InputDecision.runTimed_false_iff_not_models
+
+#check Path2.InputDecision.runTimed_cost_separated
+#print axioms Path2.InputDecision.runTimed_cost_separated
+
+#check Path2.InputDecision.runTimed_linear
+#print axioms Path2.InputDecision.runTimed_linear
+
+#check Path2.InputDecision.runTimed_unit_cost_separated
+#print axioms Path2.InputDecision.runTimed_unit_cost_separated
+
+#check Path2.InputDecision.runTimed_unit_linear
+#print axioms Path2.InputDecision.runTimed_unit_linear
+
+#check Path2.InputDecision.correct_cost
+#print axioms Path2.InputDecision.correct_cost
+
+#check Path2.InputDecision.unit_correct_cost
+#print axioms Path2.InputDecision.unit_correct_cost

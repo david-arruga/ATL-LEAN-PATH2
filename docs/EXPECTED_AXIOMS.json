@@ -765,5 +765,18 @@
   "Path2.OriginPipeline.compiled_runTimed_linear",
   "Path2.OriginPipeline.compiled_runTimed_unit_linear",
   "Path2.OriginPipeline.compiled_correct_cost",
-  "Path2.OriginPipeline.compiled_unit_correct_cost"
+  "Path2.OriginPipeline.compiled_unit_correct_cost",
+  "Path2.InputCompiler.compileTimed_value",
+  "Path2.InputCompiler.compileTimed_cost",
+  "Path2.InputCompiler.compileTimed_linear",
+  "Path2.InputDecision.runTimed_value",
+  "Path2.InputDecision.runTimed_cost",
+  "Path2.InputDecision.runTimed_true_iff_models",
+  "Path2.InputDecision.runTimed_false_iff_not_models",
+  "Path2.InputDecision.runTimed_cost_separated",
+  "Path2.InputDecision.runTimed_linear",
+  "Path2.InputDecision.runTimed_unit_cost_separated",
+  "Path2.InputDecision.runTimed_unit_linear",
+  "Path2.InputDecision.correct_cost",
+  "Path2.InputDecision.unit_correct_cost"
 ]
