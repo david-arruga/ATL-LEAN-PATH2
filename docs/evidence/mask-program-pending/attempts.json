@@ -1,0 +1,62 @@
+{
+  "status": "CI_START_BLOCKED_NOT_LEAN_CHECKED",
+  "candidate_version": "0.0.37",
+  "last_checked_version": "0.0.36",
+  "last_checked_source": "65ab70a57632644c594563a1cf74bef8c9a4b5d5",
+  "last_checked_run": 36431706738,
+  "starting_head": "b97b0e5a1c93209d41e6eef5011be080fe536a4d",
+  "source_commit": "0418cd6fd3f3a5766b4ba638071c039791f5f070",
+  "source_tree": "02660bb6b53a0dc1c8f5bb6fcbfe86c52026333b",
+  "candidate_proof_modules": 103,
+  "checked_preceding_modules": 100,
+  "old_modules_unchanged": true,
+  "candidate_selected_declarations": 1124,
+  "checked_preceding_selections": 1074,
+  "new_unverified_selections": 50,
+  "source_delta": [
+    "Lean/Path2.lean",
+    "Lean/Path2/MaskEmission.lean",
+    "Lean/Path2/MaskProgram.lean",
+    "Lean/Path2/PayloadMap.lean",
+    "Lean/Verification/M1.lean",
+    "docs/EXPECTED_AXIOMS.json"
+  ],
+  "attempts": [
+    {
+      "source": "685eec3c8b6834f1781dd8e0862d258627120502",
+      "run": 36435030853,
+      "attempt": 1,
+      "job": 108970610083,
+      "conclusion": "failure",
+      "steps": [],
+      "runner_id": 0
+    },
+    {
+      "source": "0418cd6fd3f3a5766b4ba638071c039791f5f070",
+      "run": 36435239777,
+      "attempt": 1,
+      "job": 108971339355,
+      "conclusion": "failure",
+      "steps": [],
+      "runner_id": 0
+    },
+    {
+      "source": "0418cd6fd3f3a5766b4ba638071c039791f5f070",
+      "run": 36435239777,
+      "attempt": 2,
+      "job": 108971652511,
+      "conclusion": "failure",
+      "steps": [],
+      "runner_id": 0
+    }
+  ],
+  "artifacts": 0,
+  "static_status": "STATIC_ONLY_NOT_LEAN_CHECKED",
+  "diagnosis": "No runner was assigned and no workflow step ran. Lean did not run. Exact GitHub annotation unavailable through the connector's supported endpoints; no billing/quota or source failure inferred.",
+  "source_change_between_runs": "Rename the generic syntax payload map to syntaxMap to avoid a reserved identifier. This was a manual source correction, not a response to Lean diagnostics.",
+  "main_branches_unchanged": true,
+  "repository_private": true,
+  "pr_draft": true,
+  "pr_merged": false,
+  "pins_workflow_verifier_unchanged": true
+}

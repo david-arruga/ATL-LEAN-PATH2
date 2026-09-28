@@ -5,6 +5,14 @@
 Private development branch: `development/m1-verification`. PATH1 and both
 original `main` branches remain fixed.
 
+**Pending candidate:** the branch now also contains three unverified modules
+for retaining concrete masks through compilation and counted atom emission.
+GitHub Actions failed before allocating a runner or executing any step, on two
+source commits and one retry. The last Lean-checked state remains **0.0.36**;
+the 50 new selected declarations have not been checked. See the
+[pending handoff](docs/CHECKPOINT_2026_09_28_MASK_PROGRAM_PENDING.md).
+All checked results below refer to their explicitly identified checked source.
+
 PATH2 retains the ATL-to-ACG compilation of PATH1 and connects it to an
 explicit constructed weak game and a persistent solver. The target is a
 correct complete execution with an accounted `O(L+NT)` cost under the finite,

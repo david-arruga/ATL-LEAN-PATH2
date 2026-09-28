@@ -2,7 +2,7 @@
   "project": "ATL to ACG Thesis Project / PATH2",
   "package_version": "0.0.36",
   "document_revision": "v0.02",
-  "repository_stage": "concrete-model-and-local-origin-consumers-lean-checked",
+  "repository_stage": "concrete-mask-program-candidate-ci-start-blocked",
   "date": "2026-09-28",
   "repository": "david-arruga/ATL-LEAN-PATH2",
   "development_branch": "development/m1-verification",
@@ -10,7 +10,7 @@
   "lean_checked_ci_run": 36431706738,
   "path2_main_baseline": "d1410a13cf0c526f17ba6ae473b1139273747010",
   "path1_commit": "38522f90a0b2c1115db61d56809e2e57ec133aeb",
-  "lean_status": "LEAN_CHECKED_SELECTED_LAYER",
+  "lean_status": "LAST_CHECKED_0.0.36_CURRENT_CANDIDATE_UNVERIFIED",
   "selected_theorem_declarations": 1074,
   "concrete_origin_arena_instantiated": true,
   "local_projection_to_path1_checked": true,
@@ -175,5 +175,12 @@
   "concrete_local_consumer_refinement_checked": true,
   "reference_listing_alignment_checked": true,
   "concrete_consumer_scope": "ConcreteModel retains both actual prepared results and reuses tuple backing from the view directory. ConcreteChoices and ConcreteResponses are new local consumers with actual counted mask complement, cache lookup, combination/transition and state-index lookup. Erasure/refinement preserves exact ordered lists under the explicit Aligned condition, with a complete referenceListing witness. Reference Listing and functional packing are specification only. Input atoms and stored choices retain concrete masks/tuples; constructing them from the actual compiled input/supports and installing these consumers throughout canonical vertex/edge generation are not yet checked. The old decision pipeline is unchanged.",
-  "concrete_consumer_counter_scope": "Unit model primitives: joint preparation <=7+(43+21*a+(51+32*a)*2^a)*T; tuple-list query 12+6*a; actual combined transition <=12+21*a+7*a*a; choice row <=(20+11*a)*D_s. Response row <=(41+32*a+7*a*a+I(c))*row.length, I(c)=key+read+8; unit key/read coefficient 51+32*a+7*a*a. Existing state-index/terminal preparation is a supplied prepared input here. No full new-constructor or decision execution bound is asserted."
+  "concrete_consumer_counter_scope": "Unit model primitives: joint preparation <=7+(43+21*a+(51+32*a)*2^a)*T; tuple-list query 12+6*a; actual combined transition <=12+21*a+7*a*a; choice row <=(20+11*a)*D_s. Response row <=(41+32*a+7*a*a+I(c))*row.length, I(c)=key+read+8; unit key/read coefficient 51+32*a+7*a*a. Existing state-index/terminal preparation is a supplied prepared input here. No full new-constructor or decision execution bound is asserted.",
+  "pending_candidate_version": "0.0.37",
+  "pending_candidate_source": "0418cd6fd3f3a5766b4ba638071c039791f5f070",
+  "pending_candidate_tree": "02660bb6b53a0dc1c8f5bb6fcbfe86c52026333b",
+  "pending_candidate_status": "CI_START_BLOCKED_NOT_LEAN_CHECKED",
+  "pending_candidate_new_selections": 50,
+  "pending_candidate_selected_declarations": 1124,
+  "pending_checkpoint": "docs/CHECKPOINT_2026_09_28_MASK_PROGRAM_PENDING.md"
 }
