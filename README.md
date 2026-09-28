@@ -30,14 +30,19 @@ Neither entry needs a supplied arena, rank table, winning strategy or winner
 certificate. Full inherited listing construction and integration of the actual prepared
 input directories into these decision entries remain open.
 
-The latest representation component counts **mask/profile adapters, concrete
-complement and equality, and coalition/complement combination**. It separates
-view creation from evaluation and requires explicit bounds for arbitrary input
-readers. A combined concrete profile is passed to the actual prepared transition
-query, with the correct CGS response and unit bound `12+21*a+7*a*a`. The quadratic
-agent factor is explicit. Global state/mask cache preparation and direct stored
-list queries remain checked from 0.0.33. Full inherited `Listing` construction,
-formula mask representation and decision-consumer integration remain open.
+The latest representation component builds **ordinary coalition/move function
+lists once from actual cached tuples**, retains both representations and returns
+the stored functional lists through direct state/mask access. Unit preparation
+is bounded by `3+C(a)*T`, with `C(a)=28+17*a+(51+32*a)*2^a`; a CGS-facing stored
+move-list query costs `12+6*a`, without a query-time map. View evaluation is
+charged separately.
+
+`MaskInput` now converts a concrete-mask formula in `N+2*M<=3*N` source units
+and passes the actual returned formula to `InputDecision`, preserving ATL meaning.
+Its inherited supplied-interface unit bound is `804+52054*N*T`. The newly prepared
+model directories are not installed in that decision's origin consumers yet;
+full Listing wiring, concrete mask/backing identity and equality/membership
+operations remain open.
 
 The checked semantic chain includes the ATL compiler and operational ACG
 acceptance, the semantic origin game, Büchi/weak objective equivalence,
@@ -95,6 +100,9 @@ over the explicitly listed CGS states. Let `V` be actual indexed vertices,
 | CGS-facing query returning the actual stored concrete move list | `12+6*a` |
 | Concrete coalition/complement combination | `<=2+15*a+7*a*a` |
 | Actual combined tuple through prepared transition query | `<=12+21*a+7*a*a` |
+| Concrete caches plus retained ordinary view lists, unit preparation | `<=3+(28+17*a+(51+32*a)*2^a)*T` |
+| Actual stored ordinary CGS move-list query | `12+6*a` |
+| Concrete-mask formula through supplied-interface decision, unit convention | `<=804+52054*N*T` |
 
 The final decision adds exactly `directory.key+directory.read+labels.read+14`
 to labelled solving: 17 at unit prices. It includes initial-index lookup,
@@ -113,11 +121,11 @@ outside this source counter.
 
 ## Verification and limits
 
-The selected layer is Lean-checked on commit `5e04f30692494d1d2e30bac1aab3981d2a60381d`.
-[CI run 36419351217](https://github.com/david-arruga/ATL-LEAN-PATH2/actions/runs/36419351217) built `Path2` with Lean 4.33.1 and inspected
-**985 selected declarations**, including **33 new theorems**. All reports stay
-within `propext`, `Classical.choice` and `Quot.sound`. All 89 previous proof
-modules are unchanged; there are now 93 proof modules.
+The selected layer is Lean-checked on commit `e4137a6561efa10deee4cb404eb08e4df7f5eb00`.
+[CI run 36425390109](https://github.com/david-arruga/ATL-LEAN-PATH2/actions/runs/36425390109) built `Path2` with Lean 4.33.1 and inspected
+**1045 selected declarations**, including **60 new theorems**. All reports stay
+within `propext`, `Classical.choice` and `Quot.sound`. All 93 previous proof
+modules are unchanged; there are now 97 proof modules.
 
 Dense label preparation, its actual indexed queries and their composition with
 the correct ATL Boolean are checked. Joint-profile indexing and global
@@ -125,16 +133,16 @@ transition-directory preparation/query are also checked, as are concrete
 coalition generation and global cache queries. Counted coordinate adapters,
 concrete complement/equality and actual combination/transition composition are
 checked. Parsing/encoding, sparse-to-dense and external-name conversion, full
-functional listing construction, formula mask representation, prepared-input integration,
+inherited Listing consumer wiring, concrete mask/backing identity, equality/membership, prepared-model integration,
 backend primitive realization and the complete `O(L+NT)` contract remain open.
 Runtime strategy extraction and manuscript reconciliation are separate.
 Manuscript v0.02 and its numerical claims are unchanged.
 
 See the [statement inventory](docs/RESULTS.md),
-[current checkpoint](docs/CHECKPOINT_2026_09_28_COALITION_ADAPTERS.md),
+[current checkpoint](docs/CHECKPOINT_2026_09_28_COALITION_VIEWS.md),
 [input representation audit](docs/INPUT_REPRESENTATION.md),
 [module map](docs/MODULE_MAP.md), and
-[retained audit](docs/evidence/coalition-adapters-ci/audit.json).
+[retained audit](docs/evidence/coalition-views-ci/audit.json).
 Earlier dated checkpoints describe historical states.
 
 ## Fixed dependencies
@@ -166,10 +174,10 @@ Static checks and evidence-helper tests are distinct from Lean theorem checking.
 
 ## Layout
 
-`Lean/Path2/` contains 93 proof modules; `Lean/Verification/M1.lean` is the
+`Lean/Path2/` contains 97 proof modules; `Lean/Verification/M1.lean` is the
 inspection entry. `scripts/` contains the evidence helper, `docs/` records
 statements and evidence, and `provenance/` records fixed source identities.
 The workflow is `.github/workflows/m1-verification.yml`.
 
-Package checkpoint: 0.0.34. The academic LaTeX/PDF remains manuscript v0.02;
+Package checkpoint: 0.0.35. The academic LaTeX/PDF remains manuscript v0.02;
 this Lean checkpoint is not a manuscript revision.

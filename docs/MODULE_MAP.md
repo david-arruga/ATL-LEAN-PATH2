@@ -12,13 +12,15 @@ mask/move generation, semantic equivalences and source/storage bounds. Global
 coalition caching and access are now supplied by CoalitionIndex, CoalitionCache,
 CoalitionDirectory and CoalitionDirectoryCGS. ProfileAdapters, MaskAdapters, CoalitionAdapters and CoalitionTransition add
 counted coordinate views, packing contracts, concrete mask operations and
-actual combination/transition composition. Full listing construction and
-decision integration remain open.
+actual combination/transition composition. CoalitionListViews, CoalitionViewCache
+and CoalitionViewDirectory retain ordinary views and query them directly. MaskInput
+converts concrete-mask syntax and feeds InputDecision. Full Listing wiring and
+prepared model-operation installation in origin consumers remain open.
 
 Physical source root: `Lean/`. Logical library target: `Path2`.
-The aggregate `Lean/Path2.lean` imports all ninety-three proof modules below.
+The aggregate `Lean/Path2.lean` imports all ninety-seven proof modules below.
 `Lean/Verification/M1.lean` imports `Path2` and issues signatures and the
-985 selected axiom queries; it is an inspection entry, not a proof module.
+1045 selected axiom queries; it is an inspection entry, not a proof module.
 
 | Module | Direct proof imports | Role |
 | --- | --- | --- |
@@ -121,6 +123,11 @@ The aggregate `Lean/Path2.lean` imports all ninety-three proof modules below.
 | `Path2.MaskAdapters` | `Path2.ProfileAdapters`, `Path2.CoalitionIndex` | Counted mask access/packing, concrete complement/involution and direct-key equality |
 | `Path2.CoalitionAdapters` | `Path2.MaskAdapters` | Selected-move timed views, actual coordinate merge/packing, explicit quadratic bound and CGS combination correspondence |
 | `Path2.CoalitionTransition` | `Path2.CoalitionAdapters`, `Path2.TransitionDirectoryCGS` | Actual combined tuple through prepared transition query; same-result semantic and source-counter bound |
+
+| `Path2.CoalitionListViews` | `Path2.CoalitionAdapters` | Ordinary retained view creation/evaluation, actual list mapping and dependent CGS cast correspondence |
+| `Path2.CoalitionViewCache` | `Path2.CoalitionListViews`, `Path2.CoalitionCache` | Build and retain ordinary coalition/move lists from actual source-cache queries; direct stored-list access |
+| `Path2.CoalitionViewDirectory` | `Path2.CoalitionViewCache`, `Path2.CoalitionDirectoryCGS` | Global concrete/view cache preparation, direct state/mask access, actual inherited CGS move lists and aggregate costs |
+| `Path2.MaskInput` | `Path2.CoalitionListViews`, `Path2.InputDecision` | Counted concrete-mask formula conversion, preserved meaning/size and actual supplied-interface decision composition |
 
 PATH1 is imported at the fixed commit in `VERSION.json`; no local stub or
 second source copy is supplied. Source modules import the actual upstream

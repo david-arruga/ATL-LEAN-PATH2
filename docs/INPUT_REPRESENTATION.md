@@ -1,7 +1,7 @@
 # Input representation boundary
 
 This note began with checkpoint 0.0.28; the current interface table is updated
-through checkpoint 0.0.34. Dated component sections retain their historical scope.
+through checkpoint 0.0.35. Dated component sections retain their historical scope.
 It does not replace the academic manuscript or claim complete input-cost closure.
 The historical generic `InputDecision` entry and its theorems are unchanged.
 
@@ -9,10 +9,10 @@ The historical generic `InputDecision` entry and its theorems are unchanged.
 
 | Interface | Current executable use | Remaining representation obligation |
 | --- | --- | --- |
-| `Input P (CoalitionCode Agt)` | Normalize and compile the supplied syntax once | Parse/encode atoms and coalition payloads; justify their representation prices |
+| `Input P (CoalitionCode Agt)` | Normalize and compile the supplied syntax once | MaskInput adds counted concrete-mask payload conversion; parsing/encoding and downstream support/equality representation prices remain open |
 | `Listing.states` | Complete no-duplicate list, with states already `Fin n` | Construct/load the list; account for any conversion from external identifiers |
-| `Listing.coalitions` | Complete list of Boolean masks in the inherited listing contract | Concrete mask generation is checked in 0.0.32; constructing and pricing the inherited functional listing adapter remains open |
-| `Listing.moves A s` | Fetch a coalition move list during vertex construction and response generation | Generation/caching/lookup are checked through 0.0.33; 0.0.34 adds timed selected-coordinate views. Whole-list view preparation and consumer wiring remain open |
+| `Listing.coalitions` | Complete list of Boolean masks in the inherited listing contract | 0.0.35 prepares complete retained ordinary coalition-code lists and direct retrieval; installation in a full runtime Listing remains open |
+| `Listing.moves A s` | Fetch a coalition move list during vertex construction and response generation | 0.0.35 prepares and directly returns stored inherited move-function lists; preserving concrete mask/backing identity and wiring this total functional-A consumer remain open |
 | `letter s p` | Evaluate atoms during support construction | The new dense-label entry prepares a cell array and charges its actual arithmetic/read wrapper |
 | `C.tau s (combineCodes ... )` | Compute response destinations during indexed-edge generation | 0.0.34 checks actual concrete combination followed by the prepared transition query; replacement of this inherited consumer remains open |
 | Array and natural-number primitives | Prices passed through construction and solving | Realize the stated abstract prices in a specified backend/word model |
@@ -31,9 +31,10 @@ per-state transition-row preparation/lookup. Checkpoint 0.0.31 adds the global
 directory, aggregate cell mass and preparation/query counters. Checkpoint 0.0.32
 adds counted concrete mask/move generation; 0.0.33 adds global coalition caching
 and direct access. Checkpoint 0.0.34 adds timed coordinate views/packing, concrete
-mask complement/equality and actual combination/transition composition. Full
-listing preparation, formula mask representation and input-to-decision integration
-still require implementation and proof. This note does not mark the complete candidate
+mask complement/equality and actual combination/transition composition.
+Checkpoint 0.0.35 adds retained ordinary function lists and a concrete-mask
+formula entry into InputDecision. Full inherited Listing wiring and prepared
+model-operation replacement inside the decision still require proof. This note does not mark the complete candidate
 design as verified. The checked
 profile/row counters retain agent-count dependence explicitly.
 
@@ -62,7 +63,8 @@ the profile bijection, valid row addresses, complete no-duplicate joint
 enumeration, semantic agreement with `combineCodes` and `C.tau`, and the
 per-row preparation/query counters. Checkpoint 0.0.31 adds an array of row descriptors with direct dense-state
 access and aggregate preparation costs. Coalition enumeration, global caching and access costs are now checked through
-0.0.33. Functional adapters and actual pipeline integration remain open.
+0.0.33. Functional adapters are checked through 0.0.35; their actual prepared
+model-operation installation in the origin pipeline remains open.
 Output size alone does not establish these remaining execution-cost claims.
 
 ## First concrete component: dense Boolean labels
@@ -619,3 +621,146 @@ remain false.
 
 The current continuation point is
 [checkpoint 0.0.34](CHECKPOINT_2026_09_28_COALITION_ADAPTERS.md).
+
+## Retained ordinary views and concrete-mask formula entry (0.0.35)
+
+## Completed component
+
+`CoalitionListViews` creates ordinary coalition-code and selected-move functions
+from concrete masks/profiles. These functions return the inherited values,
+not pairs containing counters. A view is one retained closure, capturing the
+actual tuple; no coordinate is read during its creation. Its instrumented
+body separately proves the returned coordinate and evaluation counter.
+A selected-move view evaluates in `5+3*i.val` source units, and a coalition
+bit view in `4+3*i.val`. Mapping a supplied list actually creates each closure
+and list cell once, costing exactly `1+4*length`. The resulting list equals
+the inherited representation-equivalence map, with no semantic map executed
+again at query time.
+
+The radix-coordinate function is specification/type data. The counted runtime
+getter traverses the captured tuple; it does not evaluate an arbitrary radix
+function or `C.num_moves`. Cast/naturality lemmas connect these views to the
+existing CGS coalition-move equivalence. Equality of semantic functions alone
+is not used to assert a cost for an arbitrary extensionally equal implementation.
+The evaluation counters describe these implemented view bodies.
+
+`CoalitionViewCache.prepareTimed` extends an actual concrete `CoalitionCache`.
+It enumerates binary masks, creates and retains their ordinary code-function
+list, queries the supplied concrete cache for each mask, and builds views of
+the actual returned move list. The original concrete cache remains retained.
+The view rows are stored in an array in the proved descending mask order.
+Preparation includes mask enumeration, all original-cache reads, closure/list
+construction, array reservation and pushes. No move profile is re-enumerated
+while extending the source cache. The array size uses the source cache's
+stored size; it does not recompute an exponent at runtime.
+
+A view-cache query reads its actual stored functional list by the direct binary
+mask key and reverse index. The result is complete, duplicate-free and has the
+exact masked-volume length. It performs no mapping, copying of list elements,
+length calculation or move generation. Subsequent consumer traversal and view
+evaluation remain separate costs. Its retained coalition-code list is also
+complete and duplicate-free.
+
+`CoalitionViewDirectory` prepares these caches from the actual state-ordered
+raw rows. For each row, it constructs one concrete cache and extends that
+actual returned cache once. Both concrete and ordinary functional lists remain
+available. Binary-mask enumeration and code-view lists are repeated per state
+in this version; their work is included in the bound. The outer directory
+preserves input shape order. State/mask access uses two array reads and returns
+the stored move-function list. Access to a state's retained coalition-code list
+uses one state-array read.
+
+The CGS wrapper returns exactly the inherited `CoalitionMoveCode` list, rather
+than merely a concrete list with a semantic map stated about it. The list equals
+the preceding `cgsMoves` specification, is complete and duplicate-free, and has
+exactly `coalitionMoveCount` entries. Shape/type casts erase. Aggregate preparation
+is bounded against the existing exact `T=moveVolume` correspondence, and the
+prepare/query theorem relates correctness and cost of the same returned result.
+
+`MaskInput` accepts `Input P (Mask a)`. It walks the actual input syntax once,
+creating an ordinary coalition-code view at each strategic occurrence and
+preserving all propositional constructors and their order. A reference mapping
+using `maskCode` occurs only in proofs. With `N` input nodes and `M` strategic
+occurrences, the actual conversion costs exactly `N+2*M<=3*N` and preserves
+node count and ATL meaning. Already supplied concrete masks are retained;
+external parsing/encoding and mask construction are not included in this
+conversion counter. There is no arbitrary functional coalition reader at this
+new formula boundary.
+
+`MaskInput.runTimed` passes that actual converted input to the existing
+`InputDecision.runTimed`, once. It proves the correct ATL Boolean and combines
+both returned counters. Its arbitrary-price bound is
+`OriginPipeline.constant c + 3 + (OriginPipeline.coefficient c+7)*N*T`.
+The inherited supplied-interface unit convention gives `804+52054*N*T`.
+This is a real formula-entry composition, but the CGS listing, transition and
+other primitive interfaces used inside that decision are still supplied.
+The new view directory is not yet installed in those origin consumers, and the
+new mask/view evaluation prices are not silently substituted into unitPrices.
+
+## Counters and scope
+
+Let `a` be agent count, `n` state count, `D_s` a full joint-move count,
+`B=2^a`, `T=sum_s D_s`, and `K=multiply+add+4`. All are abstract source
+counters with explicitly priced primitives, not native/bit/heap certificates.
+
+| Operation | Checked exact counter or upper bound |
+| --- | --- |
+| Create one ordinary retained function view | `1` |
+| Evaluate an ordinary coalition-bit view at coordinate i | `4+3*i.val` |
+| Evaluate an ordinary selected-move view at selected coordinate i | `5+3*i.val` |
+| Build ordinary views for a supplied list of length q | `1+4*q` |
+| Extend one concrete state cache with all retained views, unit bound | `11+7*a+(30+12*a)*B*D_s` |
+| Prepare all concrete caches and ordinary views, unit bound | `3+(28+17*a)*n+(51+32*a)*B*T <= 3+C(a)*T` |
+| Agent coefficient for the preceding bound | `C(a)=28+17*a+(51+32*a)*2^a` |
+| Query one stored move-view list from a state cache | `4+K*a+2*subtract+read`; unit `7+6*a` |
+| Global state/mask query | `7+K*a+2*subtract+2*read`; unit `11+6*a` |
+| CGS-facing ordinary move-function-list query | `8+K*a+2*subtract+2*read`; unit `12+6*a` |
+| Retrieve a retained coalition-code list from the directory | `read+3`; unit `4` |
+| Prepare once and return actual CGS-facing stored list | `<=16+C(a)*T+6*a` |
+| Convert concrete-mask formula to ordinary code views | `N+2*M<=3*N` |
+| Converted formula through existing supplied-interface decision, unit convention | `<=804+52054*N*T` |
+
+The directory coefficient is constant only under the established fixed-agent
+contract. Storage statements count list entries, not native bytes or peak heap.
+The original immutable tuples remain retained and are shared by their views.
+The runtime preparation does not traverse the proof-only cost sums or semantic
+list specifications. General backend realization is still an open obligation.
+
+## Next step and remaining obligations
+
+The next integration point is the origin consumer boundary. Construct a concrete
+runtime operation interface for `PreparedOrigin.choiceTimed` and
+`OriginEdgeTargets.remainingTimed` that carries concrete mask identity and actual
+movement backing through the operations. Install the retained directory lookups
+and the checked `CoalitionTransition` operation as actual calls, preserving their
+returned data and counters. Support emission/complement operations must retain
+or recover concrete masks with a counted implementation. Complete the necessary
+state listing and formula/atom/support equality and membership operations.
+
+Do not define `Listing.moves A s` for an arbitrary functional `A` by silently
+calling unpriced `packMask A`; the total inherited Listing type permits such
+functions, while the new bounded lookup takes a concrete mask. Likewise, do not
+infer implementation cost merely from extensional function equality, nor just
+increase an old price constant while leaving the semantic callback executed.
+The concrete-mask formula entry gives a controlled initial source of coalition
+views; emitted complements and payloads must preserve this provenance through
+the remaining consumer integration.
+
+The existing generic and dense-label decision entries remain unchanged. The new
+mask-input entry still requires an explicit complete `Listing C`, Boolean labels
+and the existing supplied-interface primitive price contract. Its unit bound is
+not a certificate that those abstract prices are realized by the newly prepared
+model directories. `mask_formula_input_integrated` is true for the new formula
+conversion entry; `coalition_input_pipeline_integrated` and
+`transition_input_pipeline_integrated` remain false for model-data consumers.
+
+Full input parsing/validation, external name conversion, backend price realization,
+runtime strategy extraction and manuscript reconciliation remain open as applicable.
+The complete `O(L+N*T)` execution certificate is not claimed. PATH1, both main
+branches, Lean/mathlib pins, verifier/workflow, manuscript v0.02 and the Python
+model checker remain unchanged. The 12 Python tests cover evidence helpers only.
+PR #1 stays draft/unmerged. `m1_complete`, `whole_execution_cost_certificate` and
+`efficient_origin_construction_cost_checked` remain false.
+
+The current continuation point is
+[checkpoint 0.0.35](CHECKPOINT_2026_09_28_COALITION_VIEWS.md).
