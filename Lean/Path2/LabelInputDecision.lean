@@ -101,8 +101,9 @@ theorem runTimed_unit_linear (f : Input (Fin k) (CoalitionCode Agt)) (E : Listin
     (raw : DenseInputTable.Raw Bool n k) :
     (runTimed C OriginPipeline.unitPrices unitArrayPrices f E raw).2 ≤
       807 + 5 * (n * k) + 52111 * inputNodeCount f * moveVolume C E := by
-  simpa only [unit_constant, unit_coefficient, unitArrayPrices, Nat.reduceAdd] using
-    runTimed_linear C OriginPipeline.unitPrices unitArrayPrices f E raw
+  have h := runTimed_linear C OriginPipeline.unitPrices unitArrayPrices f E raw
+  rw [unit_constant, unit_coefficient] at h
+  simpa only [unitArrayPrices, Nat.reduceAdd] using h
 
 theorem correct_cost (c : OriginPipeline.Prices) (a : IndexedProgram.ArrayPrices)
     (f : Input (Fin k) (CoalitionCode Agt)) (E : Listing C)
