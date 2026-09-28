@@ -133,6 +133,7 @@ theorem prepareQueryTimed_unit_correct_bound {raw : Raw (Fin n) a n}
     (prepareQueryTimed C unitPrices ⟨1, 1, 1⟩ h s p).2 ≤
       13 + (15 + 4 * a) * moveVolume C E + 6 * a := by
   have hp := prepareTimed_unit_linear C h E
+  simp only [unitPrices] at hp
   constructor
   · exact queryTimed_eq_tau C unitPrices ⟨1, 1, 1⟩ h _ s p
   · simp only [prepareQueryTimed, queryTimed_cost, unitPrices]
