@@ -2791,3 +2791,183 @@ import Path2
 
 #check Path2.CoalitionTransition.queryTimed_unit_correct_bound
 #print axioms Path2.CoalitionTransition.queryTimed_unit_correct_bound
+
+#check Path2.CoalitionListViews.coordinate_radices
+#print axioms Path2.CoalitionListViews.coordinate_radices
+
+#check Path2.CoalitionListViews.radices_coordinate
+#print axioms Path2.CoalitionListViews.radices_coordinate
+
+#check Path2.CoalitionListViews.evalTimed_value
+#print axioms Path2.CoalitionListViews.evalTimed_value
+
+#check Path2.CoalitionListViews.evalTimed_cost
+#print axioms Path2.CoalitionListViews.evalTimed_cost
+
+#check Path2.CoalitionListViews.viewTimed_value
+#print axioms Path2.CoalitionListViews.viewTimed_value
+
+#check Path2.CoalitionListViews.viewTimed_cost
+#print axioms Path2.CoalitionListViews.viewTimed_cost
+
+#check Path2.CoalitionListViews.listTimed_value
+#print axioms Path2.CoalitionListViews.listTimed_value
+
+#check Path2.CoalitionListViews.listTimed_cost
+#print axioms Path2.CoalitionListViews.listTimed_cost
+
+#check Path2.CoalitionListViews.maskViewTimed_value
+#print axioms Path2.CoalitionListViews.maskViewTimed_value
+
+#check Path2.CoalitionListViews.maskViewTimed_cost
+#print axioms Path2.CoalitionListViews.maskViewTimed_cost
+
+#check Path2.CoalitionListViews.maskEvalTimed_cost
+#print axioms Path2.CoalitionListViews.maskEvalTimed_cost
+
+#check Path2.CoalitionListViews.masksTimed_value
+#print axioms Path2.CoalitionListViews.masksTimed_value
+
+#check Path2.CoalitionListViews.masksTimed_cost
+#print axioms Path2.CoalitionListViews.masksTimed_cost
+
+#check Path2.CoalitionListViews.equiv_radices
+#print axioms Path2.CoalitionListViews.equiv_radices
+
+#check Path2.CoalitionViewCache.values_rows
+#print axioms Path2.CoalitionViewCache.values_rows
+
+#check Path2.CoalitionViewCache.rowTimed_value
+#print axioms Path2.CoalitionViewCache.rowTimed_value
+
+#check Path2.CoalitionViewCache.rowTimed_cost
+#print axioms Path2.CoalitionViewCache.rowTimed_cost
+
+#check Path2.CoalitionViewCache.rowsTimed_value
+#print axioms Path2.CoalitionViewCache.rowsTimed_value
+
+#check Path2.CoalitionViewCache.rowsTimed_length
+#print axioms Path2.CoalitionViewCache.rowsTimed_length
+
+#check Path2.CoalitionViewCache.rowsTimed_unit_bound
+#print axioms Path2.CoalitionViewCache.rowsTimed_unit_bound
+
+#check Path2.CoalitionViewCache.Table.size_eq
+#print axioms Path2.CoalitionViewCache.Table.size_eq
+
+#check Path2.CoalitionViewCache.Table.coalitions_rows
+#print axioms Path2.CoalitionViewCache.Table.coalitions_rows
+
+#check Path2.CoalitionViewCache.prepareTimed_cost
+#print axioms Path2.CoalitionViewCache.prepareTimed_cost
+
+#check Path2.CoalitionViewCache.prepareTimed_unit_bound
+#print axioms Path2.CoalitionViewCache.prepareTimed_unit_bound
+
+#check Path2.CoalitionViewCache.key_lt
+#print axioms Path2.CoalitionViewCache.key_lt
+
+#check Path2.CoalitionViewCache.lookup_mask
+#print axioms Path2.CoalitionViewCache.lookup_mask
+
+#check Path2.CoalitionViewCache.lookup_spec
+#print axioms Path2.CoalitionViewCache.lookup_spec
+
+#check Path2.CoalitionViewCache.queryTimed_value
+#print axioms Path2.CoalitionViewCache.queryTimed_value
+
+#check Path2.CoalitionViewCache.queryTimed_cost
+#print axioms Path2.CoalitionViewCache.queryTimed_cost
+
+#check Path2.CoalitionViewCache.queryTimed_rows
+#print axioms Path2.CoalitionViewCache.queryTimed_rows
+
+#check Path2.CoalitionViewCache.values_radices
+#print axioms Path2.CoalitionViewCache.values_radices
+
+#check Path2.CoalitionViewCache.values_cast_radices
+#print axioms Path2.CoalitionViewCache.values_cast_radices
+
+#check Path2.CoalitionViewDirectory.fillTimed_shapes
+#print axioms Path2.CoalitionViewDirectory.fillTimed_shapes
+
+#check Path2.CoalitionViewDirectory.fillTimed_cost
+#print axioms Path2.CoalitionViewDirectory.fillTimed_cost
+
+#check Path2.CoalitionViewDirectory.Table.size_eq
+#print axioms Path2.CoalitionViewDirectory.Table.size_eq
+
+#check Path2.CoalitionViewDirectory.prepareTimed_cost
+#print axioms Path2.CoalitionViewDirectory.prepareTimed_cost
+
+#check Path2.CoalitionViewDirectory.work_unit_bound
+#print axioms Path2.CoalitionViewDirectory.work_unit_bound
+
+#check Path2.CoalitionViewDirectory.prepareTimed_unit_bound
+#print axioms Path2.CoalitionViewDirectory.prepareTimed_unit_bound
+
+#check Path2.CoalitionViewDirectory.lookup_shape
+#print axioms Path2.CoalitionViewDirectory.lookup_shape
+
+#check Path2.CoalitionViewDirectory.queryTimed_value
+#print axioms Path2.CoalitionViewDirectory.queryTimed_value
+
+#check Path2.CoalitionViewDirectory.queryTimed_cost
+#print axioms Path2.CoalitionViewDirectory.queryTimed_cost
+
+#check Path2.CoalitionViewDirectory.coalitionsTimed_value
+#print axioms Path2.CoalitionViewDirectory.coalitionsTimed_value
+
+#check Path2.CoalitionViewDirectory.coalitionsTimed_cost
+#print axioms Path2.CoalitionViewDirectory.coalitionsTimed_cost
+
+#check Path2.CoalitionViewDirectoryCGS.queryTimed_value
+#print axioms Path2.CoalitionViewDirectoryCGS.queryTimed_value
+
+#check Path2.CoalitionViewDirectoryCGS.queryTimed_rows
+#print axioms Path2.CoalitionViewDirectoryCGS.queryTimed_rows
+
+#check Path2.CoalitionViewDirectoryCGS.queryTimed_cost
+#print axioms Path2.CoalitionViewDirectoryCGS.queryTimed_cost
+
+#check Path2.CoalitionViewDirectoryCGS.prepareTimed_unit_linear
+#print axioms Path2.CoalitionViewDirectoryCGS.prepareTimed_unit_linear
+
+#check Path2.CoalitionViewDirectoryCGS.prepareQueryTimed_unit_correct_bound
+#print axioms Path2.CoalitionViewDirectoryCGS.prepareQueryTimed_unit_correct_bound
+
+#check Path2.MaskInput.mapTimed_value
+#print axioms Path2.MaskInput.mapTimed_value
+
+#check Path2.MaskInput.mapped_size
+#print axioms Path2.MaskInput.mapped_size
+
+#check Path2.MaskInput.mapped_meaning
+#print axioms Path2.MaskInput.mapped_meaning
+
+#check Path2.MaskInput.coalitionCount_le
+#print axioms Path2.MaskInput.coalitionCount_le
+
+#check Path2.MaskInput.mapTimed_cost
+#print axioms Path2.MaskInput.mapTimed_cost
+
+#check Path2.MaskInput.mapTimed_linear
+#print axioms Path2.MaskInput.mapTimed_linear
+
+#check Path2.MaskInput.mapTimed_size
+#print axioms Path2.MaskInput.mapTimed_size
+
+#check Path2.MaskInput.mapTimed_meaning
+#print axioms Path2.MaskInput.mapTimed_meaning
+
+#check Path2.MaskInput.runTimed_true_iff_models
+#print axioms Path2.MaskInput.runTimed_true_iff_models
+
+#check Path2.MaskInput.runTimed_cost_separated
+#print axioms Path2.MaskInput.runTimed_cost_separated
+
+#check Path2.MaskInput.runTimed_linear
+#print axioms Path2.MaskInput.runTimed_linear
+
+#check Path2.MaskInput.unit_correct_cost
+#print axioms Path2.MaskInput.unit_correct_cost
