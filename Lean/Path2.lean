@@ -87,3 +87,7 @@ import Path2.CoalitionIndex
 import Path2.CoalitionCache
 import Path2.CoalitionDirectory
 import Path2.CoalitionDirectoryCGS
+import Path2.ProfileAdapters
+import Path2.MaskAdapters
+import Path2.CoalitionAdapters
+import Path2.CoalitionTransition

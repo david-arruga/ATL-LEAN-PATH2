@@ -2692,3 +2692,102 @@ import Path2
 
 #check Path2.CoalitionDirectoryCGS.prepareQueryTimed_unit_correct_bound
 #print axioms Path2.CoalitionDirectoryCGS.prepareQueryTimed_unit_correct_bound
+
+#check Path2.ProfileAdapters.getTimed_value
+#print axioms Path2.ProfileAdapters.getTimed_value
+
+#check Path2.ProfileAdapters.getTimed_cost
+#print axioms Path2.ProfileAdapters.getTimed_cost
+
+#check Path2.ProfileAdapters.getTimed_cost_le
+#print axioms Path2.ProfileAdapters.getTimed_cost_le
+
+#check Path2.ProfileAdapters.viewTimed_value
+#print axioms Path2.ProfileAdapters.viewTimed_value
+
+#check Path2.ProfileAdapters.viewTimed_cost
+#print axioms Path2.ProfileAdapters.viewTimed_cost
+
+#check Path2.ProfileAdapters.packTimed_value
+#print axioms Path2.ProfileAdapters.packTimed_value
+
+#check Path2.ProfileAdapters.packTimed_cost_le
+#print axioms Path2.ProfileAdapters.packTimed_cost_le
+
+#check Path2.ProfileAdapters.packTimed_roundtrip
+#print axioms Path2.ProfileAdapters.packTimed_roundtrip
+
+#check Path2.MaskAdapters.readTimed_value
+#print axioms Path2.MaskAdapters.readTimed_value
+
+#check Path2.MaskAdapters.readTimed_cost
+#print axioms Path2.MaskAdapters.readTimed_cost
+
+#check Path2.MaskAdapters.viewTimed_value
+#print axioms Path2.MaskAdapters.viewTimed_value
+
+#check Path2.MaskAdapters.viewTimed_cost
+#print axioms Path2.MaskAdapters.viewTimed_cost
+
+#check Path2.MaskAdapters.packTimed_value
+#print axioms Path2.MaskAdapters.packTimed_value
+
+#check Path2.MaskAdapters.packTimed_cost_le
+#print axioms Path2.MaskAdapters.packTimed_cost_le
+
+#check Path2.MaskAdapters.flip_code
+#print axioms Path2.MaskAdapters.flip_code
+
+#check Path2.MaskAdapters.flip_involution
+#print axioms Path2.MaskAdapters.flip_involution
+
+#check Path2.MaskAdapters.flipTimed_cost
+#print axioms Path2.MaskAdapters.flipTimed_cost
+
+#check Path2.MaskAdapters.equalTimed_correct
+#print axioms Path2.MaskAdapters.equalTimed_correct
+
+#check Path2.MaskAdapters.equalTimed_cost
+#print axioms Path2.MaskAdapters.equalTimed_cost
+
+#check Path2.CoalitionAdapters.selectedTimed_value
+#print axioms Path2.CoalitionAdapters.selectedTimed_value
+
+#check Path2.CoalitionAdapters.selectedTimed_cost
+#print axioms Path2.CoalitionAdapters.selectedTimed_cost
+
+#check Path2.CoalitionAdapters.viewTimed_value
+#print axioms Path2.CoalitionAdapters.viewTimed_value
+
+#check Path2.CoalitionAdapters.viewTimed_cost
+#print axioms Path2.CoalitionAdapters.viewTimed_cost
+
+#check Path2.CoalitionAdapters.mergeReadTimed_value
+#print axioms Path2.CoalitionAdapters.mergeReadTimed_value
+
+#check Path2.CoalitionAdapters.mergeReadTimed_cost
+#print axioms Path2.CoalitionAdapters.mergeReadTimed_cost
+
+#check Path2.CoalitionAdapters.combineTimed_value
+#print axioms Path2.CoalitionAdapters.combineTimed_value
+
+#check Path2.CoalitionAdapters.combineTimed_cost_le
+#print axioms Path2.CoalitionAdapters.combineTimed_cost_le
+
+#check Path2.CoalitionAdapters.mergeValue_eq_merge
+#print axioms Path2.CoalitionAdapters.mergeValue_eq_merge
+
+#check Path2.CoalitionAdapters.combineTimed_eq_combine
+#print axioms Path2.CoalitionAdapters.combineTimed_eq_combine
+
+#check Path2.CoalitionAdapters.combineTimed_decode
+#print axioms Path2.CoalitionAdapters.combineTimed_decode
+
+#check Path2.CoalitionTransition.queryTimed_value
+#print axioms Path2.CoalitionTransition.queryTimed_value
+
+#check Path2.CoalitionTransition.queryTimed_cost_le
+#print axioms Path2.CoalitionTransition.queryTimed_cost_le
+
+#check Path2.CoalitionTransition.queryTimed_unit_correct_bound
+#print axioms Path2.CoalitionTransition.queryTimed_unit_correct_bound
