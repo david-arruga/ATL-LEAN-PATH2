@@ -2,12 +2,13 @@
 
 Each module description records its own scope. The winning modules close
 classification/decision; OriginPipeline adds their combined construction counter.
-InputCompiler and InputDecision now include actual coded-input compilation.
+InputCompiler and InputDecision include actual coded-input compilation.
+DenseInputTable and LabelInputDecision add prepared finite label input and its cost.
 
 Physical source root: `Lean/`. Logical library target: `Path2`.
-The aggregate `Lean/Path2.lean` imports all seventy-five proof modules below.
+The aggregate `Lean/Path2.lean` imports all seventy-seven proof modules below.
 `Lean/Verification/M1.lean` imports `Path2` and issues signatures and the
-780 selected axiom queries; it is an inspection entry, not a proof module.
+804 selected axiom queries; it is an inspection entry, not a proof module.
 
 | Module | Direct proof imports | Role |
 | --- | --- | --- |
@@ -86,6 +87,9 @@ The aggregate `Lean/Path2.lean` imports all seventy-five proof modules below.
 | `Path2.OriginPipeline` | `Path2.OriginDecision` | Shared construction and Boolean decision, exact summed counter, symbolic and unit bounds, correctness and cost of one result |
 | `Path2.InputCompiler` | PATH1 `ATLExecutable` | Counted normalization and build returning the actual Program; exact value/cost and linear compiler bound |
 | `Path2.InputDecision` | `Path2.InputCompiler`, `Path2.OriginPipeline` | Compile once and reuse the result in counted construction/decision; both Boolean outcomes and accumulated source cost |
+
+| `Path2.DenseInputTable` | `Path2.IndexedProgram` | Row-major input list to actual array; complete cell preservation, valid queries and exact preparation/access counters |
+| `Path2.LabelInputDecision` | `Path2.DenseInputTable`, `Path2.InputDecision` | Reuse the actual prepared Boolean label reader, install its query price, and prove both Boolean outcomes and same-result total counter |
 
 PATH1 is imported at the fixed commit in `VERSION.json`; no local stub or
 second source copy is supplied. Source modules import the actual upstream

@@ -1,14 +1,15 @@
 # PATH2 selected Lean layer — checked status
 
 The sections below describe successive construction and solver layers. Later
-sections close obligations left open at earlier checkpoints; the current
-coded-input compilation/decision result and remaining obligations appear at the end.
+sections close obligations left open at earlier checkpoints. The latest
+component prepares dense Boolean labels and composes their actual queries with
+the coded-input decision; its scope and remaining obligations appear at the end.
 
-Checked source: `ae5ca9d8e7512bda1684134b1b93c2414b99459e`.
-[CI run 36177797160](https://github.com/david-arruga/ATL-LEAN-PATH2/actions/runs/36177797160) succeeded with Lean 4.33.1 and PATH1 fixed at
+Checked source: `6d371aef1d63a319951e7bbcddad7ec4d61d7445`.
+[CI run 36392124702](https://github.com/david-arruga/ATL-LEAN-PATH2/actions/runs/36392124702) succeeded with Lean 4.33.1 and PATH1 fixed at
 `38522f90a0b2c1115db61d56809e2e57ec133aeb`.
 Both `lake build Path2` and `lake env lean Lean/Verification/M1.lean` exited 0.
-The verifier accepted exactly **780 selected declarations**, all within
+The verifier accepted exactly **804 selected declarations**, all within
 `propext`, `Classical.choice`, and `Quot.sound`. This is a selected audit, not
 an inventory of every theorem in the dependency closure.
 
@@ -34,6 +35,7 @@ an inventory of every theorem in the dependency closure.
 | Solve-and-query counter | Unit bound `395+16806*N*T` on the constructed game; construction separately charged |
 | Combined construction and decision | Same-result correctness and unit source counter `801+52047*N*T` |
 | Coded-input compilation and decision | Actual Program reuse, ATL correctness and unit source counter `803+52051*N*T` |
+| Dense label input and decision | Actual prepared array reuse, ATL correctness and unit source counter `807+5*n*k+52111*N*T` |
 
 The existing `Path2.WeakAcceptance.atl_weak_initial_iff_models` and its
 coded-input/ACG-acceptance versions are unchanged. Their finite-CGS contract
@@ -1424,3 +1426,56 @@ manuscript v0.02 is unchanged. The solver bound continues to come from the
 persistent work potential of the actual descending weak-game execution.
 
 See the [checkpoint](CHECKPOINT_2026_09_25_INPUT.md) and [retained audit](evidence/input-ci/audit.json).
+
+## Dense label preparation and composed input decision
+
+## Completed component
+
+`DenseInputTable.Raw X n k` supplies a row-major list of exactly `n*k` cells.
+`prepareTimed` reserves one array, traverses the list once and pushes each cell
+in order. Its actual returned table is used by the direct row/column reader.
+Theorems preserve the complete cell list, array size and every valid query.
+Queries use the arithmetic index `s*k+p`, with a proved-valid array access and
+no fallback value. The list reader `Raw.read` is a semantic specification,
+not the callback executed after preparation.
+
+`LabelInputDecision.runTimed` specializes cells to Bool and propositions to
+`Fin k`. It prepares labels once, passes that returned table's reader to the
+existing `InputDecision`, and charges preparation + decision + one wrapper.
+`prices` installs the query's exact source charge `read+3` in the existing
+support-evaluation price field. All other primitive prices are retained.
+The generic earlier `InputDecision` theorems and algorithms are unchanged.
+
+For a matrix representing `C.labeling`, both Boolean outcomes agree with ATL
+satisfaction. `LabelInputDecision.correct_cost` and `unit_correct_cost` prove
+correctness and cost of the same returned result. No extra arena, strategy,
+rank or winning-region oracle is supplied.
+
+## Counters and their scope
+
+Let `L_labels=n*k`, `N=inputNodeCount f`, and `T=moveVolume C E`.
+
+| Component | Counter/bound |
+| --- | --- |
+| Matrix preparation | `3+(reserveCell+push+3)*L_labels` |
+| One prepared label query | `read+3` |
+| Unit matrix preparation | `3+5*L_labels` |
+| Unit query, including its wrapper | `4` |
+| Existing pipeline with that query price | `801+52107*N*T` |
+| Preparation + coded-input decision | `807+5*L_labels+52111*N*T` |
+
+The old `803+52051*N*T` remains valid for the earlier supplied-callback entry.
+The new bound charges more work and a different explicit callback price.
+These are source counters with abstract array prices and the inherited unit
+arithmetic/record model, not native runtime or allocation certificates.
+
+The matrix size is part of a dense-input contract. This does not prove an
+O(sparse-file-size) conversion to a dense matrix. The input shape and its
+agreement with the mathematical CGS are proof contracts, not runtime input
+validation. External names and arbitrary proposition/state types have not
+been converted by this component.
+
+
+The remaining movement/transition and full input-size obligations are described in
+[INPUT_REPRESENTATION.md](INPUT_REPRESENTATION.md) and the
+[latest checkpoint](CHECKPOINT_2026_09_28_LABEL_INPUT.md).

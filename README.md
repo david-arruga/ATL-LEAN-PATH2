@@ -13,16 +13,21 @@ is now checked; the full execution-cost contract remains open.
 
 ## Current checked result
 
-**One execution compiles the coded formula, constructs and solves its game,
-and returns the correct ATL Boolean with unit source counter at most
-`803+52051*N*T`.**
+**The finite dense-label entry prepares its label array, compiles the coded
+formula, constructs and solves the game, and returns the correct ATL Boolean
+with unit source counter at most `807+5*n*k+52111*N*T`.**
 
-`Path2.InputDecision.unit_correct_cost` certifies correctness and cost of the
-same returned result. The execution normalizes and compiles the formula once,
-passes the returned Program to game construction, and solves its actual bundle.
-It requires an explicit complete no-duplicate CGS listing and a Boolean letter function
-matching the CGS labeling. It does not require a supplied arena, rank table,
-winning strategy or winner certificate.
+`Path2.LabelInputDecision.unit_correct_cost` certifies correctness and cost of
+the same result. Its explicit row-major Boolean input has `n*k` cells; both
+states and propositions already use dense indices. It prepares the array once
+and passes its actual reader to `InputDecision`, charging each query's four
+unit operations. An explicit complete no-duplicate CGS listing, transition
+interface and agreement of the input cells with CGS labeling are still supplied.
+
+The earlier generic `InputDecision.unit_correct_cost` and its bound
+`803+52051*N*T` remain unchanged for their supplied-callback price convention.
+Neither entry needs a supplied arena, rank table, winning strategy or winner
+certificate. Move/transition preparation and the full input contract remain open.
 
 The checked semantic chain includes the ATL compiler and operational ACG
 acceptance, the semantic origin game, Büchi/weak objective equivalence,
@@ -30,7 +35,7 @@ transport to the actual indexed graph, correct descending weak-game solving
 and the direct initial-label query. The objective is **eventual even priority**;
 the constructed priorities are nondecreasing along edges.
 
-The final table has exact interpretations for both players:
+The solver's final player table has exact interpretations for both players:
 
 - `some true` exactly characterizes the positional Accept winning region.
 - `some false` exactly characterizes the positional Reject winning region.
@@ -71,6 +76,7 @@ over the explicitly listed CGS states. Let `V` be actual indexed vertices,
 | Combined construction and Boolean decision, unit source counter | `801+52047*N*T` |
 | Normalization and Program compilation, unit source counter | `1+4*N` |
 | Coded formula through final Boolean, unit source counter | `803+4*N+52047*N*T <= 803+52051*N*T` |
+| Dense label preparation and full coded decision, with concrete label reader | `807+5*n*k+52111*N*T` |
 
 The final decision adds exactly `directory.key+directory.read+labels.read+14`
 to labelled solving: 17 at unit prices. It includes initial-index lookup,
@@ -89,25 +95,24 @@ outside this source counter.
 
 ## Verification and limits
 
-The selected layer is Lean-checked on commit `ae5ca9d8e7512bda1684134b1b93c2414b99459e`.
-[CI run 36177797160](https://github.com/david-arruga/ATL-LEAN-PATH2/actions/runs/36177797160) built `Path2` with Lean 4.33.1 and inspected
-**780 selected declarations**, including **13 new theorems**. All reports
-stay within `propext`, `Classical.choice` and `Quot.sound`. All 73 preceding
-proof modules remain unchanged; there are now 75 proof modules.
+The selected layer is Lean-checked on commit `6d371aef1d63a319951e7bbcddad7ec4d61d7445`.
+[CI run 36392124702](https://github.com/david-arruga/ATL-LEAN-PATH2/actions/runs/36392124702) built `Path2` with Lean 4.33.1 and inspected
+**804 selected declarations**, including **24 new theorems**. All reports stay
+within `propext`, `Classical.choice` and `Quot.sound`. All 75 previous proof
+modules are unchanged; there are now 77 proof modules.
 
-Winning labels and the initial ATL decision are proved, with one counted
-execution including normalization, Program compilation, construction and
-solving. Still open are input parsing/encoding, the explicit CGS preparation
-and dense-representation cost contract, backend primitive-price realization,
-executable strategy extraction and the complete `O(L+NT)` input-cost contract.
-Full written M1 also awaits reconciliation with the reduced manuscript
-presentation. Manuscript v0.02 and its numerical claims are unchanged.
+Dense label preparation, its actual indexed queries and their composition with
+the correct ATL Boolean are checked. Parsing/encoding, sparse-to-dense and
+external-name conversion, move/coalition listings, explicit transition data,
+backend primitive realization and the complete `O(L+NT)` contract remain open.
+Runtime strategy extraction and manuscript reconciliation are separate.
+Manuscript v0.02 and its numerical claims are unchanged.
 
 See the [statement inventory](docs/RESULTS.md),
-[current checkpoint](docs/CHECKPOINT_2026_09_25_INPUT.md),
-[module map](docs/MODULE_MAP.md),
-[retained audit](docs/evidence/input-ci/audit.json), and
-[repository setup](docs/REPOSITORY_SETUP.md).
+[current checkpoint](docs/CHECKPOINT_2026_09_28_LABEL_INPUT.md),
+[input representation audit](docs/INPUT_REPRESENTATION.md),
+[module map](docs/MODULE_MAP.md), and
+[retained audit](docs/evidence/label-input-ci/audit.json).
 Earlier dated checkpoints describe historical states.
 
 ## Fixed dependencies
@@ -139,10 +144,10 @@ Static checks and evidence-helper tests are distinct from Lean theorem checking.
 
 ## Layout
 
-`Lean/Path2/` contains 75 proof modules; `Lean/Verification/M1.lean` is the
+`Lean/Path2/` contains 77 proof modules; `Lean/Verification/M1.lean` is the
 inspection entry. `scripts/` contains the evidence helper, `docs/` records
 statements and evidence, and `provenance/` records fixed source identities.
 The workflow is `.github/workflows/m1-verification.yml`.
 
-Package checkpoint: 0.0.28. The academic LaTeX/PDF remains manuscript v0.02;
+Package checkpoint: 0.0.29. The academic LaTeX/PDF remains manuscript v0.02;
 this Lean checkpoint is not a manuscript revision.
