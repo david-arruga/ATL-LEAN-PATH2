@@ -74,8 +74,11 @@ theorem rowsTimed_unit_bound {r : Radices a} (source : CoalitionCache.Table unit
   | nil => simp [rowsTimed]
   | cons mask masks ih =>
       have hv := Nat.mul_le_mul_left 4 (shape_volume_le r h mask)
-      simp only [rowsTimed, rowTimed_cost, unitPrices, List.length_cons] at *
-      ring_nf at ih hv ⊢
+      have hc := rowTimed_cost ⟨1, 1, 1⟩ 1 source mask
+      change (rowTimed ⟨1, 1, 1⟩ 1 source mask).2 +
+        (rowsTimed ⟨1, 1, 1⟩ 1 source masks).2 + 3 ≤ _
+      simp only [unitPrices, List.length_cons] at hc ih ⊢
+      ring_nf at hc ih hv ⊢
       omega
 
 structure Table (m : Prices) (r : Radices a) where
@@ -102,8 +105,9 @@ def prepareTimed {m : Prices} {r : Radices a} (c : IndexedProgram.ArrayPrices)
   let rows := rowsTimed c subtract source masks.1
   let arr := DenseInputTable.fillTimed c rows.1 (Array.mkEmpty source.data.size)
   (⟨source, codes.1, CoalitionListViews.masksTimed_value masks.1, arr.1, by
-    have hh := DenseInputTable.fillTimed_toList c rows.1 (Array.mkEmpty source.data.size)
-    simpa [rows, rowsTimed_value] using hh⟩,
+    have hh : arr.1.toList = rows.1 := by
+      simpa [arr] using DenseInputTable.fillTimed_toList c rows.1 (Array.mkEmpty source.data.size)
+    exact hh.trans (rowsTimed_value c subtract source masks.1)⟩,
     masks.2 + codes.2 + rows.2 + arr.2 + c.reserveCell * source.data.size + 3)
 
 theorem prepareTimed_cost {m : Prices} {r : Radices a} (c : IndexedProgram.ArrayPrices)
@@ -210,13 +214,15 @@ private theorem list_cast {a : Nat} (d e : Fin a → Nat) (h : d = e) (mask : Ma
     cast (congrArg (fun x => List (Selected x (maskCode mask))) h) xs =
       xs.map (cast (congrArg (fun x => Selected x (maskCode mask)) h)) := by
   cases h
+  change xs = xs.map id
   simp
 
 theorem values_radices (m : Prices) (d : Fin a → Nat) (mask : Mask a) :
     cast (congrArg (fun x => List (Selected x (maskCode mask)))
       (CoalitionListViews.coordinate_radices d)) (values m (JointProfile.radices d) mask) =
       (movesTimed m (JointProfile.radices d) mask).1.map (moveEquiv d mask) := by
-  rw [list_cast]
+  rw [list_cast (CoalitionListViews.coordinate (JointProfile.radices d)) d
+    (CoalitionListViews.coordinate_radices d) mask (values m (JointProfile.radices d) mask)]
   simp only [values, List.map_map]
   apply List.map_congr_left
   intro p hp
