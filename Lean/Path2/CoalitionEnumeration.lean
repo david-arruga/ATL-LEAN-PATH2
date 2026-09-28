@@ -8,6 +8,13 @@ namespace Path2.CoalitionEnumeration
 open MixedRadix MixedRadixEnumeration CoalitionProfile
 open ATLExecutable ACGFiniteMoves ACGFiniteMoveVolume
 
+private theorem enumeration_cast (c : Prices) {a : Nat} (r t : Radices a)
+    (h : r = t) :
+    cast (congrArg (fun x => List (Profile x)) h) (enumerateTimed c r).1 =
+      (enumerateTimed c t).1 := by
+  cases h
+  rfl
+
 def masksTimed (c : Prices) (a : Nat) : List (Mask a) × Nat :=
   let sh := binaryTimed a
   let t := enumerateTimed c sh.1
@@ -16,7 +23,7 @@ def masksTimed (c : Prices) (a : Nat) : List (Mask a) × Nat :=
 
 theorem masksTimed_value (c : Prices) (a : Nat) :
     (masksTimed c a).1 = (enumerateTimed c (binary a)).1 := by
-  simp [masksTimed, binaryTimed_value]
+  exact enumeration_cast c _ _ (binaryTimed_value a)
 
 theorem masksTimed_length (c : Prices) (a : Nat) :
     (masksTimed c a).1.length = 2 ^ a := by
@@ -47,7 +54,7 @@ def movesTimed (c : Prices) {a : Nat} (r : Radices a) (m : Mask a) :
 
 theorem movesTimed_value (c : Prices) {a : Nat} (r : Radices a) (m : Mask a) :
     (movesTimed c r m).1 = (enumerateTimed c (shape r m)).1 := by
-  simp [movesTimed, shapeTimed_value]
+  exact enumeration_cast c _ _ (shapeTimed_value r m)
 
 theorem movesTimed_length (c : Prices) {a : Nat} (r : Radices a) (m : Mask a) :
     (movesTimed c r m).1.length = volume (shape r m) := by
@@ -88,8 +95,9 @@ theorem generateTimed_value (c : Prices) {a : Nat} (r : Radices a) (ms : List (M
 
 theorem generateTimed_masks (c : Prices) {a : Nat} (r : Radices a) (ms : List (Mask a)) :
     (generateTimed c r ms).1.map Sigma.fst = ms := by
-  rw [generateTimed_value]
-  simp [List.map_map]
+  rw [generateTimed_value, List.map_map]
+  change ms.map id = ms
+  simp
 
 theorem generateTimed_size_bound (c : Prices) {a : Nat} (r : Radices a)
     (h : Positive r) (ms : List (Mask a)) :
@@ -112,6 +120,7 @@ theorem generateTimed_unit_bound {a : Nat} (r : Radices a) (h : Positive r)
       have hv := Nat.mul_le_mul_left (4 + 6 * a) (shape_volume_le r h m)
       simp only [generateTimed, movesTimed_cost, unitPrices, List.length_cons,
         Nat.mul_add, Nat.mul_one] at *
+      ring_nf at ih hv ⊢
       omega
 
 def allTimed (c : Prices) {a : Nat} (r : Radices a) : List (Entry r) × Nat :=
@@ -166,6 +175,7 @@ theorem allTimed_unit_bound {a : Nat} (r : Radices a) (h : Positive r) :
   rw [hr]
   simp only [allTimed, masksTimed_cost, unitPrices] at *
   simp only [Nat.add_mul] at hg hx ⊢
+  ring_nf at hg hx ⊢
   omega
 
 /-- Semantic views of concrete results; mapping/evaluating these closures is
