@@ -44,8 +44,7 @@ def unpack : {a : Nat} → (d : Fin a → Nat) →
   | succ a ih =>
       change (p.1, pack (fun i => d i.succ)
         (unpack (fun i => d i.succ) p.2)) = p
-      rw [ih]
-      exact Prod.ext rfl rfl
+      exact Prod.ext rfl (ih (fun i => d i.succ) p.2)
 
 def functionEquiv {a : Nat} (d : Fin a → Nat) :
     (∀ i, Fin (d i)) ≃ Profile (radices d) where
