@@ -3059,3 +3059,153 @@ import Path2
 #check Path2.ConcreteResponses.remainingTimed_correct_cost
 #print axioms Path2.ConcreteResponses.remainingTimed_correct_cost
 
+
+#check Path2.PayloadMap.node_refsBelow
+#print axioms Path2.PayloadMap.node_refsBelow
+
+#check Path2.PayloadMap.built_store
+#print axioms Path2.PayloadMap.built_store
+
+#check Path2.PayloadMap.built_root
+#print axioms Path2.PayloadMap.built_root
+
+#check Path2.PayloadMap.store_empty
+#print axioms Path2.PayloadMap.store_empty
+
+#check Path2.PayloadMap.push_map
+#print axioms Path2.PayloadMap.push_map
+
+#check Path2.PayloadMap.rebase_map
+#print axioms Path2.PayloadMap.rebase_map
+
+#check Path2.PayloadMap.auxiliary_map
+#print axioms Path2.PayloadMap.auxiliary_map
+
+#check Path2.PayloadMap.build_map
+#print axioms Path2.PayloadMap.build_map
+
+#check Path2.PayloadMap.rowsWellFormed_map
+#print axioms Path2.PayloadMap.rowsWellFormed_map
+
+#check Path2.PayloadMap.compileProgram_map
+#print axioms Path2.PayloadMap.compileProgram_map
+
+#check Path2.PayloadMap.normalize_map
+#print axioms Path2.PayloadMap.normalize_map
+
+#check Path2.PayloadMap.compileInput_map
+#print axioms Path2.PayloadMap.compileInput_map
+
+#check Path2.PayloadMap.program_size
+#print axioms Path2.PayloadMap.program_size
+
+#check Path2.PayloadMap.program_root
+#print axioms Path2.PayloadMap.program_root
+
+#check Path2.PayloadMap.program_rows
+#print axioms Path2.PayloadMap.program_rows
+
+#check Path2.PayloadMap.initial_map
+#print axioms Path2.PayloadMap.initial_map
+
+#check Path2.PayloadMap.resolve_map
+#print axioms Path2.PayloadMap.resolve_map
+
+#check Path2.PayloadMap.lookup_map
+#print axioms Path2.PayloadMap.lookup_map
+
+#check Path2.PayloadMap.base_map
+#print axioms Path2.PayloadMap.base_map
+
+#check Path2.PayloadMap.dual_map
+#print axioms Path2.PayloadMap.dual_map
+
+#check Path2.PayloadMap.programNode_map
+#print axioms Path2.PayloadMap.programNode_map
+
+#check Path2.PayloadMap.accepting_map
+#print axioms Path2.PayloadMap.accepting_map
+
+#check Path2.PayloadMap.emit_map
+#print axioms Path2.PayloadMap.emit_map
+
+#check Path2.PayloadMap.programSchema_map
+#print axioms Path2.PayloadMap.programSchema_map
+
+#check Path2.PayloadMap.atoms_map
+#print axioms Path2.PayloadMap.atoms_map
+
+#check Path2.MaskProgram.input_map
+#print axioms Path2.MaskProgram.input_map
+
+#check Path2.MaskProgram.compiled_erasure
+#print axioms Path2.MaskProgram.compiled_erasure
+
+#check Path2.MaskProgram.prepareTimed_program
+#print axioms Path2.MaskProgram.prepareTimed_program
+
+#check Path2.MaskProgram.prepareTimed_erasure
+#print axioms Path2.MaskProgram.prepareTimed_erasure
+
+#check Path2.MaskProgram.prepareTimed_root
+#print axioms Path2.MaskProgram.prepareTimed_root
+
+#check Path2.MaskProgram.prepareTimed_rows
+#print axioms Path2.MaskProgram.prepareTimed_rows
+
+#check Path2.MaskProgram.prepareTimed_states
+#print axioms Path2.MaskProgram.prepareTimed_states
+
+#check Path2.MaskProgram.prepareTimed_bound
+#print axioms Path2.MaskProgram.prepareTimed_bound
+
+#check Path2.MaskProgram.mask_flip_correct
+#print axioms Path2.MaskProgram.mask_flip_correct
+
+#check Path2.MaskProgram.prepareTimed_accepts_iff
+#print axioms Path2.MaskProgram.prepareTimed_accepts_iff
+
+#check Path2.MaskEmission.emitTimed_value
+#print axioms Path2.MaskEmission.emitTimed_value
+
+#check Path2.MaskEmission.emitTimed_bound
+#print axioms Path2.MaskEmission.emitTimed_bound
+
+#check Path2.MaskEmission.schemaTimed_value
+#print axioms Path2.MaskEmission.schemaTimed_value
+
+#check Path2.MaskEmission.schemaTimed_bound
+#print axioms Path2.MaskEmission.schemaTimed_bound
+
+#check Path2.MaskEmission.schemaTimed_erasure
+#print axioms Path2.MaskEmission.schemaTimed_erasure
+
+#check Path2.MaskEmission.resolveTimed_value
+#print axioms Path2.MaskEmission.resolveTimed_value
+
+#check Path2.MaskEmission.resolveTimed_cost
+#print axioms Path2.MaskEmission.resolveTimed_cost
+
+#check Path2.MaskEmission.collectTimed_eq
+#print axioms Path2.MaskEmission.collectTimed_eq
+
+#check Path2.MaskEmission.collectTimed_value
+#print axioms Path2.MaskEmission.collectTimed_value
+
+#check Path2.MaskEmission.collectTimed_emit_bound
+#print axioms Path2.MaskEmission.collectTimed_emit_bound
+
+#check Path2.MaskEmission.atomsTimed_value
+#print axioms Path2.MaskEmission.atomsTimed_value
+
+#check Path2.MaskEmission.atomsTimed_erasure
+#print axioms Path2.MaskEmission.atomsTimed_erasure
+
+#check Path2.MaskEmission.atomsTimed_length
+#print axioms Path2.MaskEmission.atomsTimed_length
+
+#check Path2.MaskEmission.atomsTimed_bound
+#print axioms Path2.MaskEmission.atomsTimed_bound
+
+#check Path2.MaskEmission.atomsTimed_correct_cost
+#print axioms Path2.MaskEmission.atomsTimed_correct_cost

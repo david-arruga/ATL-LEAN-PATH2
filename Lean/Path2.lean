@@ -98,3 +98,6 @@ import Path2.MaskInput
 import Path2.ConcreteModel
 import Path2.ConcreteChoices
 import Path2.ConcreteResponses
+import Path2.PayloadMap
+import Path2.MaskProgram
+import Path2.MaskEmission
