@@ -14,13 +14,15 @@ CoalitionDirectory and CoalitionDirectoryCGS. ProfileAdapters, MaskAdapters, Coa
 counted coordinate views, packing contracts, concrete mask operations and
 actual combination/transition composition. CoalitionListViews, CoalitionViewCache
 and CoalitionViewDirectory retain ordinary views and query them directly. MaskInput
-converts concrete-mask syntax and feeds InputDecision. Full Listing wiring and
-prepared model-operation installation in origin consumers remain open.
+converts concrete-mask syntax and feeds InputDecision. ConcreteModel,
+ConcreteChoices and ConcreteResponses execute prepared operations in new local
+consumers and prove exact semantic refinements and source bounds. Concrete
+compilation/support provenance and full pipeline installation remain open.
 
 Physical source root: `Lean/`. Logical library target: `Path2`.
-The aggregate `Lean/Path2.lean` imports all ninety-seven proof modules below.
+The aggregate `Lean/Path2.lean` imports all one hundred proof modules below.
 `Lean/Verification/M1.lean` imports `Path2` and issues signatures and the
-1045 selected axiom queries; it is an inspection entry, not a proof module.
+1074 selected axiom queries; it is an inspection entry, not a proof module.
 
 | Module | Direct proof imports | Role |
 | --- | --- | --- |
@@ -128,6 +130,10 @@ The aggregate `Lean/Path2.lean` imports all ninety-seven proof modules below.
 | `Path2.CoalitionViewCache` | `Path2.CoalitionListViews`, `Path2.CoalitionCache` | Build and retain ordinary coalition/move lists from actual source-cache queries; direct stored-list access |
 | `Path2.CoalitionViewDirectory` | `Path2.CoalitionViewCache`, `Path2.CoalitionDirectoryCGS` | Global concrete/view cache preparation, direct state/mask access, actual inherited CGS move lists and aggregate costs |
 | `Path2.MaskInput` | `Path2.CoalitionListViews`, `Path2.InputDecision` | Counted concrete-mask formula conversion, preserved meaning/size and actual supplied-interface decision composition |
+
+| `Path2.ConcreteModel` | `Path2.CoalitionViewDirectory`, `Path2.CoalitionTransition` | Joint prepared model, retained tuple backing queries, actual transitions and explicit reference-list alignment |
+| `Path2.ConcreteChoices` | `Path2.ConcreteModel`, `Path2.PreparedOrigin` | Actual concrete-mask atom choices retaining tuples, ordered legacy refinement and local counters |
+| `Path2.ConcreteResponses` | `Path2.ConcreteChoices`, `Path2.OriginEdgeTargets` | Actual tuple responses, timed transition/state-index composition, exact decoded rows and local costs |
 
 PATH1 is imported at the fixed commit in `VERSION.json`; no local stub or
 second source copy is supplied. Source modules import the actual upstream

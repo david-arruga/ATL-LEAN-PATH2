@@ -1,7 +1,7 @@
 # Input representation boundary
 
 This note began with checkpoint 0.0.28; the current interface table is updated
-through checkpoint 0.0.35. Dated component sections retain their historical scope.
+through checkpoint 0.0.36. Dated component sections retain their historical scope.
 It does not replace the academic manuscript or claim complete input-cost closure.
 The historical generic `InputDecision` entry and its theorems are unchanged.
 
@@ -12,9 +12,9 @@ The historical generic `InputDecision` entry and its theorems are unchanged.
 | `Input P (CoalitionCode Agt)` | Normalize and compile the supplied syntax once | MaskInput adds counted concrete-mask payload conversion; parsing/encoding and downstream support/equality representation prices remain open |
 | `Listing.states` | Complete no-duplicate list, with states already `Fin n` | Construct/load the list; account for any conversion from external identifiers |
 | `Listing.coalitions` | Complete list of Boolean masks in the inherited listing contract | 0.0.35 prepares complete retained ordinary coalition-code lists and direct retrieval; installation in a full runtime Listing remains open |
-| `Listing.moves A s` | Fetch a coalition move list during vertex construction and response generation | 0.0.35 prepares and directly returns stored inherited move-function lists; preserving concrete mask/backing identity and wiring this total functional-A consumer remain open |
+| `Listing.moves A s` | Fetch a coalition move list during vertex construction and response generation | 0.0.36 adds concrete local choice/response consumers using retained tuple caches; carrying masks through compilation/supports and installing the full path remain open |
 | `letter s p` | Evaluate atoms during support construction | The new dense-label entry prepares a cell array and charges its actual arithmetic/read wrapper |
-| `C.tau s (combineCodes ... )` | Compute response destinations during indexed-edge generation | 0.0.34 checks actual concrete combination followed by the prepared transition query; replacement of this inherited consumer remains open |
+| `C.tau s (combineCodes ... )` | Compute response destinations during indexed-edge generation | 0.0.36 executes the actual concrete combination/transition in new local response rows; installation throughout indexed-edge generation remains open |
 | Array and natural-number primitives | Prices passed through construction and solving | Realize the stated abstract prices in a specified backend/word model |
 
 `CoalitionCode Agt` is a Boolean-valued function. `CoalitionMoveCode C A s`
@@ -764,3 +764,133 @@ PR #1 stays draft/unmerged. `m1_complete`, `whole_execution_cost_certificate` an
 
 The current continuation point is
 [checkpoint 0.0.35](CHECKPOINT_2026_09_28_COALITION_VIEWS.md).
+
+## Concrete prepared operations in local origin consumers (0.0.36)
+
+## Completed component
+
+`ConcreteModel.prepareTimed` prepares the existing coalition/view directory and
+the existing transition directory from the same concrete raw rows. The returned
+record retains both actual results. It charges both complete preparations plus
+one record/composition unit. Existing ordinary coalition/move views remain
+stored, together with their original concrete tuple caches.
+
+`ConcreteModel.movesTimed` reads a state descriptor from that retained directory,
+then reads its original tuple cache by the concrete mask key. It returns the
+actual stored concrete list by erased shape transport. No tuple is reconstructed
+from a function; no generation, mapping or list copying runs during the query.
+The list is complete, duplicate-free, in the original enumerator's order, and
+has the exact masked-volume length. The two-read query costs `12+6*a` at unit
+model prices, including its descriptor/cast wrappers. The transition operation
+calls the existing counted concrete combination and prepared transition query
+on the actual supplied tuple pair.
+
+`ConcreteChoices.Choice` retains the strategic target, original concrete mask
+and selected concrete move tuple. A diamond choice retains the complement's
+tuple with its dependent type. `choiceTimed` accepts an actual concrete-mask
+atom. For a box it queries the retained cache and traverses the actual returned
+list to create choices. For a diamond it first constructs the concrete complement
+with `MaskAdapters.flipTimed`, then queries that returned mask and creates the
+choices. The actual tuples are shared with the cached list. Silent atoms produce
+no choices. Complement construction and list/record work are charged.
+
+Erasure to `OriginArena.Vertex` is specification/proof data: it is not an
+unpriced runtime conversion. The erased output equals the ordered output of
+`OriginEnumeration.choiceVertices`, and therefore of the earlier
+`PreparedOrigin.choiceTimed`, under the explicit `Aligned` list-order contract.
+Correctness and the new counter bound concern the same concrete execution.
+
+`ConcreteResponses.remainingTimed` consumes those concrete choices. A box
+constructs and queries its complement once for the whole response row; a
+diamond queries its original mask once. It traverses the actual returned tuple
+list. For every tuple it executes `ConcreteModel.transitionTimed`, then feeds
+the actual returned state into `OriginStateDirectory.queryTimed`. It appends the
+appropriate terminal and charges the traversal, transition, index lookup and
+append work. It never executes `E.moves`, `C.tau` or `combineCodes` as supplied
+semantic callbacks. Those occur on the theorem's specification side only.
+
+The decoded numerical response row equals `OriginEdgeTargets.remaining` on the
+erased choice, in exactly the same order and with the same multiplicities. Both
+soundness and completeness of returned destinations are checked. The counter is
+bounded by a coefficient times the actual returned row length, also rewritten
+to the corresponding semantic row length in the same-result theorem.
+
+`ConcreteModel.Aligned` fixes only list order relative to the existing concrete
+enumerator. It is not an oracle or a new mathematical assumption: the module
+constructs a complete, duplicate-free `referenceListing` and proves it aligned.
+That Listing is a specification witness only. Its total functional-coalition
+implementation uses `packMask` and is deliberately never executed or priced by
+these consumers. Arbitrary complete Listings need not share the same order;
+the exact-list refinement theorem explicitly requires alignment.
+
+## Counters and scope
+
+Let `a` be agent count, `T=moveVolume`, `D_s=jointMoveCount C s`, and
+`I(c)=c.key+c.read+8` the existing counted state-index query price.
+Model arithmetic/array primitives use their established unit source prices;
+state-index prices remain explicit. Define
+`R(a,c)=41+32*a+7*a*a+I(c)`.
+
+| Operation | Checked counter or upper bound |
+| --- | --- |
+| Prepare retained concrete/view caches and transition directory together | `<=7+(43+21*a+(51+32*a)*2^a)*T` |
+| Read actual concrete move list from retained view-directory backing | `12+6*a` |
+| Concrete pair through actual prepared transition | `<=12+21*a+7*a*a` |
+| Box choices, cached list length q | `15+6*a+4*q` |
+| Diamond choices, complement cached list length q | `16+11*a+4*q` |
+| Any concrete-mask atom's choice row | `<= (20+11*a)*D_s` |
+| Generic response row with genuinely timed outcome bound k, q moves | `<=5+(I(c)+k+8)*q` |
+| Concrete remaining-response row, including its terminal | `<=R(a,c)*row.length` |
+| The preceding coefficient with unit index key/read prices | `51+32*a+7*a*a` |
+
+These are source counters, not native runtime, bit-complexity or heap-size
+certificates. Agent-count factors are constant only under the fixed-agent
+contract. The global model preparation is charged separately and intended to
+be reused. Local consumer theorems take its returned table, a previously
+prepared state-index bundle and terminal addresses; their counters do not
+include preparing that index bundle again. No whole-graph aggregate bound is
+asserted for this new consumer execution yet.
+
+## Next step and remaining obligations
+
+The concrete local choice/response boundary now exists and actually calls the
+prepared model operations. The existing generic constructor and `InputDecision`
+remain unchanged and still execute their supplied interfaces. The new consumers
+are not yet installed in the full vertex/edge construction and solving pipeline.
+
+Next, retain concrete mask identity through occurrence compilation, node/schema
+emission, complements and support/atom generation. Connect the resulting atoms
+to `ConcreteChoices.choiceTimed`, carry its concrete choices through canonical
+numbering, and invoke `ConcreteResponses.remainingTimed` in indexed-edge
+emission. Preserve list order and multiplicity and reprove the composed bounds
+for that actual execution. Implement/prioritize counted support and atom
+equality/membership and concrete state listing as required by this path.
+
+The existing `InputCompiler.compileTimed` and `IndexedProgram.prepareTimed`
+are already polymorphic in the coalition payload `CC`, so they can retain
+`CC := Mask a` directly. Reuse those actual implementations. The next proof
+bridge should show that payload mapping preserves the compiled store's size,
+root, row order and reference addresses, and commutes with node/schema emission
+via the concrete complement theorem. Do not attempt to recover masks after
+the earlier functional `MaskInput` conversion has discarded their identity.
+
+The previous `MaskInput` entry preserves meaning and has a checked conversion
+counter, but its converted functional Program does not retain the mask/tuple
+backing required by these new consumers. It must not be treated as an already
+completed bridge. Neither an unpriced `packMask` on arbitrary functional inputs,
+extensional equality alone, nor increasing old callback prices closes this gap.
+
+`concrete_local_choice_consumer_checked` and
+`concrete_local_response_consumer_checked` record this local integration.
+`coalition_input_pipeline_integrated`, `transition_input_pipeline_integrated`,
+`efficient_origin_construction_cost_checked`, `whole_execution_cost_certificate`
+and `m1_complete` remain false. Complete parsing/validation, external identifier
+conversion, backend primitive-price realization, runtime strategy extraction
+and manuscript reconciliation remain separate obligations. The complete
+`O(L+N*T)` execution certificate is not claimed.
+
+PATH1, both main branches, Lean/mathlib pins, verification gates, the Python
+model checker and manuscript v0.02 remain unchanged. PR #1 stays draft/unmerged.
+
+The current continuation point is
+[checkpoint 0.0.36](CHECKPOINT_2026_09_28_CONCRETE_CONSUMERS.md).

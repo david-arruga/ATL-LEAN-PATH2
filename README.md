@@ -30,19 +30,24 @@ Neither entry needs a supplied arena, rank table, winning strategy or winner
 certificate. Full inherited listing construction and integration of the actual prepared
 input directories into these decision entries remain open.
 
-The latest representation component builds **ordinary coalition/move function
-lists once from actual cached tuples**, retains both representations and returns
-the stored functional lists through direct state/mask access. Unit preparation
-is bounded by `3+C(a)*T`, with `C(a)=28+17*a+(51+32*a)*2^a`; a CGS-facing stored
-move-list query costs `12+6*a`, without a query-time map. View evaluation is
-charged separately.
+The latest component adds **concrete local choice and response consumers**.
+They retain actual masks and move tuples, query the existing retained caches,
+execute counted concrete combination/transition, and feed returned states into
+the actual prepared state-index lookup. Their erased ordered outputs match the
+existing origin-game choice/response rows under an explicit list-order contract,
+with a complete specification witness. Costs belong to these new executions.
 
-`MaskInput` now converts a concrete-mask formula in `N+2*M<=3*N` source units
-and passes the actual returned formula to `InputDecision`, preserving ATL meaning.
-Its inherited supplied-interface unit bound is `804+52054*N*T`. The newly prepared
-model directories are not installed in that decision's origin consumers yet;
-full Listing wiring, concrete mask/backing identity and equality/membership
-operations remain open.
+`ConcreteModel` prepares and retains both the view/backing caches and transition
+directory with bound `7+(43+21*a+(51+32*a)*2^a)*T`. A local choice row costs at most
+`(20+11*a)*jointMoveCount`; a response row costs at most
+`(41+32*a+7*a*a+I(c))*row.length`, where `I(c)=key+read+8`.
+Their state-index bundle and terminals are already prepared inputs.
+
+These local consumers are not yet installed in the full constructor/decision.
+Concrete mask/tuple provenance through compilation, schema/support emission and
+canonical numbering, counted equality/membership and aggregate integration
+remain open. `MaskInput`'s earlier formula entry and its supplied-interface
+bound `804+52054*N*T` remain unchanged.
 
 The checked semantic chain includes the ATL compiler and operational ACG
 acceptance, the semantic origin game, Büchi/weak objective equivalence,
@@ -103,6 +108,9 @@ over the explicitly listed CGS states. Let `V` be actual indexed vertices,
 | Concrete caches plus retained ordinary view lists, unit preparation | `<=3+(28+17*a+(51+32*a)*2^a)*T` |
 | Actual stored ordinary CGS move-list query | `12+6*a` |
 | Concrete-mask formula through supplied-interface decision, unit convention | `<=804+52054*N*T` |
+| Joint retained-cache and transition preparation, unit model prices | `<=7+(43+21*a+(51+32*a)*2^a)*T` |
+| Concrete local choice row | `<= (20+11*a)*jointMoveCount C s` |
+| Concrete local response row, unit key/read prices | `<= (51+32*a+7*a*a)*row.length` |
 
 The final decision adds exactly `directory.key+directory.read+labels.read+14`
 to labelled solving: 17 at unit prices. It includes initial-index lookup,
@@ -121,11 +129,11 @@ outside this source counter.
 
 ## Verification and limits
 
-The selected layer is Lean-checked on commit `e4137a6561efa10deee4cb404eb08e4df7f5eb00`.
-[CI run 36425390109](https://github.com/david-arruga/ATL-LEAN-PATH2/actions/runs/36425390109) built `Path2` with Lean 4.33.1 and inspected
-**1045 selected declarations**, including **60 new theorems**. All reports stay
-within `propext`, `Classical.choice` and `Quot.sound`. All 93 previous proof
-modules are unchanged; there are now 97 proof modules.
+The selected layer is Lean-checked on commit `65ab70a57632644c594563a1cf74bef8c9a4b5d5`.
+[CI run 36431706738](https://github.com/david-arruga/ATL-LEAN-PATH2/actions/runs/36431706738) built `Path2` with Lean 4.33.1 and inspected
+**1074 selected declarations**, including **29 new theorems**. All reports stay
+within `propext`, `Classical.choice` and `Quot.sound`. All 97 previous proof
+modules are unchanged; there are now 100 proof modules.
 
 Dense label preparation, its actual indexed queries and their composition with
 the correct ATL Boolean are checked. Joint-profile indexing and global
@@ -139,10 +147,10 @@ Runtime strategy extraction and manuscript reconciliation are separate.
 Manuscript v0.02 and its numerical claims are unchanged.
 
 See the [statement inventory](docs/RESULTS.md),
-[current checkpoint](docs/CHECKPOINT_2026_09_28_COALITION_VIEWS.md),
+[current checkpoint](docs/CHECKPOINT_2026_09_28_CONCRETE_CONSUMERS.md),
 [input representation audit](docs/INPUT_REPRESENTATION.md),
 [module map](docs/MODULE_MAP.md), and
-[retained audit](docs/evidence/coalition-views-ci/audit.json).
+[retained audit](docs/evidence/concrete-consumers-ci/audit.json).
 Earlier dated checkpoints describe historical states.
 
 ## Fixed dependencies
@@ -174,10 +182,10 @@ Static checks and evidence-helper tests are distinct from Lean theorem checking.
 
 ## Layout
 
-`Lean/Path2/` contains 97 proof modules; `Lean/Verification/M1.lean` is the
+`Lean/Path2/` contains 100 proof modules; `Lean/Verification/M1.lean` is the
 inspection entry. `scripts/` contains the evidence helper, `docs/` records
 statements and evidence, and `provenance/` records fixed source identities.
 The workflow is `.github/workflows/m1-verification.yml`.
 
-Package checkpoint: 0.0.35. The academic LaTeX/PDF remains manuscript v0.02;
+Package checkpoint: 0.0.36. The academic LaTeX/PDF remains manuscript v0.02;
 this Lean checkpoint is not a manuscript revision.
