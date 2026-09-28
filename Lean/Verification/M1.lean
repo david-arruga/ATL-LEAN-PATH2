@@ -2331,3 +2331,94 @@ import Path2
 #check Path2.TransitionRow.query_combine_eq_tau
 #print axioms Path2.TransitionRow.query_combine_eq_tau
 
+
+#check Path2.TransitionDirectory.row_ext
+#print axioms Path2.TransitionDirectory.row_ext
+
+#check Path2.TransitionDirectory.read_cast
+#print axioms Path2.TransitionDirectory.read_cast
+
+#check Path2.TransitionDirectory.prepareEntryTimed_snapshot
+#print axioms Path2.TransitionDirectory.prepareEntryTimed_snapshot
+
+#check Path2.TransitionDirectory.prepareEntryTimed_cost
+#print axioms Path2.TransitionDirectory.prepareEntryTimed_cost
+
+#check Path2.TransitionDirectory.fillTimed_snapshot
+#print axioms Path2.TransitionDirectory.fillTimed_snapshot
+
+#check Path2.TransitionDirectory.fillTimed_size
+#print axioms Path2.TransitionDirectory.fillTimed_size
+
+#check Path2.TransitionDirectory.fillTimed_cost
+#print axioms Path2.TransitionDirectory.fillTimed_cost
+
+#check Path2.TransitionDirectory.Raw.rows_eq_map
+#print axioms Path2.TransitionDirectory.Raw.rows_eq_map
+
+#check Path2.TransitionDirectory.Table.size_eq
+#print axioms Path2.TransitionDirectory.Table.size_eq
+
+#check Path2.TransitionDirectory.prepareTimed_rows
+#print axioms Path2.TransitionDirectory.prepareTimed_rows
+
+#check Path2.TransitionDirectory.prepareTimed_cost
+#print axioms Path2.TransitionDirectory.prepareTimed_cost
+
+#check Path2.TransitionDirectory.lookup_snapshot
+#print axioms Path2.TransitionDirectory.lookup_snapshot
+
+#check Path2.TransitionDirectory.lookupTimed_cost
+#print axioms Path2.TransitionDirectory.lookupTimed_cost
+
+#check Path2.TransitionDirectory.Entry.queryTimed_value
+#print axioms Path2.TransitionDirectory.Entry.queryTimed_value
+
+#check Path2.TransitionDirectory.Entry.queryTimed_cost
+#print axioms Path2.TransitionDirectory.Entry.queryTimed_cost
+
+#check Path2.TransitionDirectory.queryTimed_value
+#print axioms Path2.TransitionDirectory.queryTimed_value
+
+#check Path2.TransitionDirectory.queryTimed_cost
+#print axioms Path2.TransitionDirectory.queryTimed_cost
+
+#check Path2.TransitionDirectory.prepareQueryTimed_correct_cost
+#print axioms Path2.TransitionDirectory.prepareQueryTimed_correct_cost
+
+#check Path2.TransitionDirectory.prepareQueryTimed_unit_correct_cost
+#print axioms Path2.TransitionDirectory.prepareQueryTimed_unit_correct_cost
+
+#check Path2.TransitionDirectoryCGS.row_volume
+#print axioms Path2.TransitionDirectoryCGS.row_volume
+
+#check Path2.TransitionDirectoryCGS.mass_eq_dense_sum
+#print axioms Path2.TransitionDirectoryCGS.mass_eq_dense_sum
+
+#check Path2.TransitionDirectoryCGS.mass_eq_moveVolume
+#print axioms Path2.TransitionDirectoryCGS.mass_eq_moveVolume
+
+#check Path2.TransitionDirectoryCGS.state_count_le_mass
+#print axioms Path2.TransitionDirectoryCGS.state_count_le_mass
+
+#check Path2.TransitionDirectoryCGS.queryTimed_eq_tau
+#print axioms Path2.TransitionDirectoryCGS.queryTimed_eq_tau
+
+#check Path2.TransitionDirectoryCGS.queryTimed_cost
+#print axioms Path2.TransitionDirectoryCGS.queryTimed_cost
+
+#check Path2.TransitionDirectoryCGS.queryTimed_combine
+#print axioms Path2.TransitionDirectoryCGS.queryTimed_combine
+
+#check Path2.TransitionDirectoryCGS.prepareTimed_cost_volume
+#print axioms Path2.TransitionDirectoryCGS.prepareTimed_cost_volume
+
+#check Path2.TransitionDirectoryCGS.prepareTimed_unit_linear
+#print axioms Path2.TransitionDirectoryCGS.prepareTimed_unit_linear
+
+#check Path2.TransitionDirectoryCGS.prepareQueryTimed_correct_cost
+#print axioms Path2.TransitionDirectoryCGS.prepareQueryTimed_correct_cost
+
+#check Path2.TransitionDirectoryCGS.prepareQueryTimed_unit_correct_bound
+#print axioms Path2.TransitionDirectoryCGS.prepareQueryTimed_unit_correct_bound
+
