@@ -101,7 +101,8 @@ theorem prepareQueryTimed_unit_correct_bound {raw : TransitionDirectory.Raw (Fin
   have hp := prepareTimed_unit_linear C h E
   simp only [unitPrices] at hp
   constructor
-  · exact queryTimed_value C _ _ _ _ _ _
+  · exact queryTimed_value C ⟨1, 1, 1⟩ 1 h
+      (CoalitionDirectory.prepareTimed unitPrices ⟨1, 1, 1⟩ raw).1 s mask
   · simp only [prepareQueryTimed, queryTimed_cost, unitPrices]
     omega
 
