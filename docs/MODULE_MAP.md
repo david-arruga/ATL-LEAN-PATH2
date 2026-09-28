@@ -7,12 +7,14 @@ DenseInputTable and LabelInputDecision add prepared finite label input and its c
 MixedRadix, JointProfile and TransitionRow add concrete joint profiles and
 counted per-state successor rows. TransitionDirectory and TransitionDirectoryCGS
 add global preparation, direct state access, aggregate costs and CGS semantics;
-decision integration remains open.
+MixedRadixEnumeration, CoalitionProfile and CoalitionEnumeration add concrete
+mask/move generation, semantic equivalences and source/storage bounds. Global
+coalition caching and decision integration remain open.
 
 Physical source root: `Lean/`. Logical library target: `Path2`.
-The aggregate `Lean/Path2.lean` imports all eighty-two proof modules below.
+The aggregate `Lean/Path2.lean` imports all eighty-five proof modules below.
 `Lean/Verification/M1.lean` imports `Path2` and issues signatures and the
-862 selected axiom queries; it is an inspection entry, not a proof module.
+912 selected axiom queries; it is an inspection entry, not a proof module.
 
 | Module | Direct proof imports | Role |
 | --- | --- | --- |
@@ -101,6 +103,10 @@ The aggregate `Lean/Path2.lean` imports all eighty-two proof modules below.
 
 | `Path2.TransitionDirectory` | `Path2.TransitionRow`, ring arithmetic | Actual global descriptor/successor arrays, ordered row preservation, direct state/profile queries and exact aggregate source counters |
 | `Path2.TransitionDirectoryCGS` | `Path2.TransitionDirectory` | Exact moveVolume mass, unchanged CGS/combineCodes semantics, same-result prepare/query correctness and aggregate bounds |
+
+| `Path2.MixedRadixEnumeration` | `Path2.MixedRadix`, ring arithmetic | Counted actual descending profile generation; length, exact membership, nodup and completeness |
+| `Path2.CoalitionProfile` | `Path2.MixedRadixEnumeration`, `Path2.JointProfile` | Counted binary/masked radix construction; mask and coalition-code equivalences; positive-volume bounds |
+| `Path2.CoalitionEnumeration` | `Path2.CoalitionProfile` | Actual all-mask/all-move generation, stored-list invariants, exact counters and storage/generation bounds; inherited CGS semantic views |
 
 PATH1 is imported at the fixed commit in `VERSION.json`; no local stub or
 second source copy is supplied. Source modules import the actual upstream

@@ -2,14 +2,15 @@
 
 The sections below describe successive construction and solver layers. Later
 sections close obligations left open at earlier checkpoints. The latest
-component adds the complete prepared transition directory and its aggregate
-cost/CGS correspondence. It is not yet connected to the coded-input decision.
+component adds concrete coalition masks and complete duplicate-free move lists
+with construction counters and storage bounds. It is not yet connected to the
+coded-input decision.
 
-Checked source: `d5c8192f6341a8978208c00a14c78ed73471aa59`.
-[CI run 36399915575](https://github.com/david-arruga/ATL-LEAN-PATH2/actions/runs/36399915575) succeeded with Lean 4.33.1 and PATH1 fixed at
+Checked source: `56cb425d25ac3fbaae07bfa305488e2a2f9db24e`.
+[CI run 36404452698](https://github.com/david-arruga/ATL-LEAN-PATH2/actions/runs/36404452698) succeeded with Lean 4.33.1 and PATH1 fixed at
 `38522f90a0b2c1115db61d56809e2e57ec133aeb`.
 Both `lake build Path2` and `lake env lean Lean/Verification/M1.lean` exited 0.
-The verifier accepted exactly **862 selected declarations**, all within
+The verifier accepted exactly **912 selected declarations**, all within
 `propext`, `Classical.choice`, and `Quot.sound`. This is a selected audit, not
 an inventory of every theorem in the dependency closure.
 
@@ -1678,3 +1679,105 @@ Continue on `development/m1-verification`. PATH1, both main branches and
 manuscript v0.02 stay fixed; PR #1 stays draft/unmerged.
 
 See [checkpoint 0.0.31](CHECKPOINT_2026_09_28_TRANSITION_DIRECTORY.md) for exact evidence.
+
+## Counted concrete coalition generation
+
+## Completed component
+
+`MixedRadixEnumeration` adds a descending bounded-index loop. It computes each
+profile with the actual `decodeTimed` result, then retains that profile in the
+returned list. Its length, exact membership characterization, completeness and
+absence of duplicates are checked. `enumerateTimed` computes the radix product
+once and uses the actual returned product as the loop limit. There is no
+supplied joint-profile listing and no post-generation deduplication. Enumeration
+is descending in mixed-radix index, including the mask list; later indexed
+storage must preserve this order or prove its chosen reindexing explicitly.
+
+`CoalitionProfile.Mask a` is a concrete nested tuple of binary digits.
+`binaryTimed` constructs and charges the radix-two tuple used to enumerate
+these masks. The mask/function equivalence covers every inherited
+`CoalitionCode (Fin a)` exactly once. A selected coordinate retains its move
+radix; an unselected coordinate receives radix one. The latter has one possible
+digit and therefore introduces no duplicate coalition representations.
+`shapeTimed` builds this masked shape by traversing the actual radix/mask tuples.
+
+`moveEquiv` and `cgsMoveEquiv` give an exact correspondence between each masked
+profile and the unchanged `CoalitionMoveCode`. The semantic view of the
+returned list is complete and duplicate-free, and its length equals
+`coalitionMoveCount`. Empty coalitions, zero agents and arbitrary positive CGS
+radices are included. Generic mixed-radix enumeration also permits zero radices;
+the size/cost domination by the full joint volume explicitly requires positive
+radices, proved from the CGS contract.
+
+`CoalitionEnumeration.movesTimed` generates from the actual shape returned by
+`shapeTimed`. `allTimed` constructs binary radices, generates the actual mask
+list, and traverses that list once, storing each mask together with its actual
+computed move list. The returned mask projection is exactly the generated mask
+list. It has exactly `2^a` distinct entries, covers all masks, and every stored
+move list is complete and duplicate-free. No list is recomputed by these
+correctness statements. Type casts reconcile dependent shapes and erase at
+runtime; the uninstrumented shape definitions are specification views.
+
+## Counters and scope
+
+Write `a` for agent count, `D` for the full joint radix product in one state,
+`D_A` for a coalition's masked product, and `q=4+(divide+modulo+4)*a`.
+The source counter charges arithmetic at the existing explicit prices, every
+constructed list/tuple cell, and fixed source control/wrapper units.
+
+| Operation | Exact counter or checked bound |
+| --- | --- |
+| Descending loop for `k` profiles | `1+q*k` |
+| Complete mixed-radix enumeration | `3+(multiply+3)*a+q*D` |
+| Construct binary radix tuple | `1+3*a` |
+| Construct and enumerate all masks | `5+(multiply+6)*a+q*2^a` |
+| Construct a masked radix tuple | `1+4*a` |
+| Construct shape and generate one coalition's moves | `5+(multiply+7)*a+q*D_A` |
+| Number of stored mask/list entries | exactly `2^a` |
+| Sum of lengths of the stored move lists | at most `2^a*D` |
+| Generate all masks and all stored move lists, unit prices | at most `7+7*a+(16+20*a)*2^a*D` |
+
+The generator receives the concrete radix tuple already present in an explicit
+transition row. Constructing this input tuple by querying an arbitrary semantic
+`C.num_moves` function is not priced here. The CGS specialization is the
+representation/cost correspondence and substitutes `D=jointMoveCount C s` into
+the last bound. A later global wrapper must pass the actual input row tuple.
+The counter and the invariants refer to the actual returned data. The previously
+written per-state `2^a*D` storage inequality is now checked for the generated
+lists, rather than only for a supplied semantic enumeration. Agent dependence
+is explicit; fixed `a` makes this per-state generation linear in `D`.
+The storage inequality counts move-list elements, not individual tuple digits,
+bytes or peak heap usage. No wall-clock, native-allocation, bit-complexity or
+Python certificate follows.
+
+`coalitionCodes` and `cgsMoves` are semantic views obtained by mapping the
+representation equivalences over generated data. Their maps, closure evaluation,
+packing of arbitrary functional inputs, complement operations and combination
+are not included in the concrete generator's counter. They are not installed
+as unpriced runtime callbacks. The old `Listing` consumer, transition directory
+and `InputDecision` are unchanged.
+
+## Next step and remaining obligations
+
+Prepare the generated coalition lists in a state/mask directory and prove the
+cost and correctness of accessing the actual stored lists. Aggregate construction
+over the input states against `T`, retaining `a` and `2^a`. Then provide counted
+runtime conversions/combination and connect the actual prepared coalition,
+transition and label data to `InputDecision`, replacing its supplied interfaces
+with justified prices. Do not merely add these preparation costs while retaining
+an unrelated arbitrary callback.
+
+Full inherited `Listing` construction/reuse at the runtime boundary, external
+identifier conversion, input parsing/validation, backend price realization,
+runtime strategy extraction and manuscript reconciliation remain open. The
+final complete `O(L+NT)` execution certificate is not claimed. Existing dense
+label/decision bounds retain their original supplied-interface scope.
+
+PATH1, both main branches, the pinned Lean/mathlib versions, verifier gates,
+workflow and manuscript v0.02 remain unchanged. PR #1 remains draft/unmerged.
+No Python model checker was changed; the 12 Python tests exercise evidence
+helpers only. `m1_complete`, `whole_execution_cost_certificate`,
+`efficient_origin_construction_cost_checked` and
+`transition_input_pipeline_integrated` remain false.
+
+See [checkpoint 0.0.32](CHECKPOINT_2026_09_28_COALITION_GENERATION.md) for exact evidence.

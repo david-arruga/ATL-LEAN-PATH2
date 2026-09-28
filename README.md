@@ -27,18 +27,18 @@ interface and agreement of the input cells with CGS labeling are still supplied.
 The earlier generic `InputDecision.unit_correct_cost` and its bound
 `803+52051*N*T` remain unchanged for their supplied-callback price convention.
 Neither entry needs a supplied arena, rank table, winning strategy or winner
-certificate. Coalition-list preparation and the integration of prepared
-transition data into these decision entries remain open.
+certificate. Global coalition-cache preparation/access and the integration of prepared
+input data into these decision entries remain open.
 
-The latest representation component builds the **complete prepared transition
-directory** from explicit state-ordered rows. Each actual descriptor retains
-its radix tuple and successor array. For `a` agents and `n` states, the unit
-preparation counter is
-`3+(10+4*a)*n+5*T <= 3+(15+4*a)*T`; a CGS-facing query costs `9+6*a`.
-The same returned table is queried, its values agree with the unchanged CGS,
-and its cell mass equals `moveVolume` for any complete state listing.
-Coalition listing/combination costs and connection to the decision above remain
-open. These are source counters with explicit primitive prices and agent count.
+The latest representation component constructs **all concrete coalition masks
+and their complete, duplicate-free move lists** for a state. It counts binary
+radix construction, arithmetic enumeration, masked shape construction and every
+retained list entry. For `a` agents and `D` joint profiles, it stores exactly
+`2^a` mask/list entries and at most `2^a*D` moves, with unit source cost at most
+`7+7*a+(16+20*a)*2^a*D`. The representation is equivalent to the unchanged CGS
+coalition move codes. The preceding global transition directory remains checked.
+Global coalition storage/access, functional conversion/combination prices and
+decision integration remain open; the `a` and `2^a` factors stay explicit.
 
 The checked semantic chain includes the ATL compiler and operational ACG
 acceptance, the semantic origin game, Büchi/weak objective equivalence,
@@ -90,6 +90,8 @@ over the explicitly listed CGS states. Let `V` be actual indexed vertices,
 | Dense label preparation and full coded decision, with concrete label reader | `807+5*n*k+52111*N*T` |
 | Global transition directory preparation, unit source counter | `3+(10+4*a)*n+5*T <= 3+(15+4*a)*T` |
 | CGS-facing query on that prepared directory | `9+6*a` |
+| Generate all masks and move lists for one state, unit source bound | `7+7*a+(16+20*a)*2^a*D` |
+| Total stored coalition moves for that state | `<= 2^a*D` |
 
 The final decision adds exactly `directory.key+directory.read+labels.read+14`
 to labelled solving: 17 at unit prices. It includes initial-index lookup,
@@ -108,25 +110,25 @@ outside this source counter.
 
 ## Verification and limits
 
-The selected layer is Lean-checked on commit `d5c8192f6341a8978208c00a14c78ed73471aa59`.
-[CI run 36399915575](https://github.com/david-arruga/ATL-LEAN-PATH2/actions/runs/36399915575) built `Path2` with Lean 4.33.1 and inspected
-**862 selected declarations**, including **30 new theorems**. All reports stay
-within `propext`, `Classical.choice` and `Quot.sound`. All 80 previous proof
-modules are unchanged; there are now 82 proof modules.
+The selected layer is Lean-checked on commit `56cb425d25ac3fbaae07bfa305488e2a2f9db24e`.
+[CI run 36404452698](https://github.com/david-arruga/ATL-LEAN-PATH2/actions/runs/36404452698) built `Path2` with Lean 4.33.1 and inspected
+**912 selected declarations**, including **50 new theorems**. All reports stay
+within `propext`, `Classical.choice` and `Quot.sound`. All 82 previous proof
+modules are unchanged; there are now 85 proof modules.
 
 Dense label preparation, its actual indexed queries and their composition with
 the correct ATL Boolean are checked. Joint-profile indexing and global
 transition-directory preparation/query are also checked. Parsing/encoding, sparse-to-dense and
-external-name conversion, move/coalition listings, global transition integration,
+external-name conversion, global coalition caching/access, transition integration,
 backend primitive realization and the complete `O(L+NT)` contract remain open.
 Runtime strategy extraction and manuscript reconciliation are separate.
 Manuscript v0.02 and its numerical claims are unchanged.
 
 See the [statement inventory](docs/RESULTS.md),
-[current checkpoint](docs/CHECKPOINT_2026_09_28_TRANSITION_DIRECTORY.md),
+[current checkpoint](docs/CHECKPOINT_2026_09_28_COALITION_GENERATION.md),
 [input representation audit](docs/INPUT_REPRESENTATION.md),
 [module map](docs/MODULE_MAP.md), and
-[retained audit](docs/evidence/transition-directory-ci/audit.json).
+[retained audit](docs/evidence/coalition-generation-ci/audit.json).
 Earlier dated checkpoints describe historical states.
 
 ## Fixed dependencies
@@ -158,10 +160,10 @@ Static checks and evidence-helper tests are distinct from Lean theorem checking.
 
 ## Layout
 
-`Lean/Path2/` contains 82 proof modules; `Lean/Verification/M1.lean` is the
+`Lean/Path2/` contains 85 proof modules; `Lean/Verification/M1.lean` is the
 inspection entry. `scripts/` contains the evidence helper, `docs/` records
 statements and evidence, and `provenance/` records fixed source identities.
 The workflow is `.github/workflows/m1-verification.yml`.
 
-Package checkpoint: 0.0.31. The academic LaTeX/PDF remains manuscript v0.02;
+Package checkpoint: 0.0.32. The academic LaTeX/PDF remains manuscript v0.02;
 this Lean checkpoint is not a manuscript revision.
