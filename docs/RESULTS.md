@@ -2,14 +2,14 @@
 
 The sections below describe successive construction and solver layers. Later
 sections close obligations left open at earlier checkpoints. The latest
-component prepares dense Boolean labels and composes their actual queries with
-the coded-input decision; its scope and remaining obligations appear at the end.
+component adds mixed-radix joint profiles and prepared transition-row queries;
+it is not yet connected to the coded-input decision. Its scope appears at the end.
 
-Checked source: `6d371aef1d63a319951e7bbcddad7ec4d61d7445`.
-[CI run 36392124702](https://github.com/david-arruga/ATL-LEAN-PATH2/actions/runs/36392124702) succeeded with Lean 4.33.1 and PATH1 fixed at
+Checked source: `ed6d79439c86b8382b309b5d6916723fc4b4c6f9`.
+[CI run 36396054014](https://github.com/david-arruga/ATL-LEAN-PATH2/actions/runs/36396054014) succeeded with Lean 4.33.1 and PATH1 fixed at
 `38522f90a0b2c1115db61d56809e2e57ec133aeb`.
 Both `lake build Path2` and `lake env lean Lean/Verification/M1.lean` exited 0.
-The verifier accepted exactly **804 selected declarations**, all within
+The verifier accepted exactly **832 selected declarations**, all within
 `propext`, `Classical.choice`, and `Quot.sound`. This is a selected audit, not
 an inventory of every theorem in the dependency closure.
 
@@ -36,6 +36,8 @@ an inventory of every theorem in the dependency closure.
 | Combined construction and decision | Same-result correctness and unit source counter `801+52047*N*T` |
 | Coded-input compilation and decision | Actual Program reuse, ATL correctness and unit source counter `803+52051*N*T` |
 | Dense label input and decision | Actual prepared array reuse, ATL correctness and unit source counter `807+5*n*k+52111*N*T` |
+| Mixed-radix joint profiles | Inverse arithmetic indexing, exact jointMoveCount, complete no-duplicate enumeration and unchanged CGS semantics |
+| Prepared transition row | Actual array preparation/query, CGS correspondence and unit same-result counter `9+10*a+5*D` |
 
 The existing `Path2.WeakAcceptance.atl_weak_initial_iff_models` and its
 coded-input/ACG-acceptance versions are unchanged. Their finite-CGS contract
@@ -1479,3 +1481,94 @@ been converted by this component.
 The remaining movement/transition and full input-size obligations are described in
 [INPUT_REPRESENTATION.md](INPUT_REPRESENTATION.md) and the
 [latest checkpoint](CHECKPOINT_2026_09_28_LABEL_INPUT.md).
+
+## Mixed-radix profiles and prepared transition rows
+
+## Completed component
+
+`MixedRadix.Radices a` stores `a` explicit natural-number radices as nested
+pairs, and `Profile r` stores one bounded digit per radix. The first agent's
+digit is least significant: `encode(head,tail)=head+radix*encode(tail)`.
+The recursion reads one pair at each step; it does not recompute suffix
+products or evaluate a supplied profile function. Division and remainder
+recover the digits. Zero agents have one empty profile. The generic layer
+also permits a zero radix, in which case there are no profiles to query.
+CGS positivity supplies the usual nonempty local move spaces.
+
+`encodeTimed` and `decodeTimed` return the actual encoded index/materialized
+tuple together with a source counter. The two inverse laws give a bijection
+with `Fin(volume r)`. Mapping the decoder over `List.finRange` gives a
+complete no-duplicate joint-profile list of exactly that length. Enumeration
+is executable, but its generation cost is not certified in this block.
+
+`JointProfile` connects this representation to agents ordered as `Fin a`.
+Packing and unpacking the inherited zero-based functional codes are inverse.
+Decoding a packed coalition/complement merge gives exactly the unchanged
+`ACGFiniteMoves.combineCodes`. The radix product equals PATH1's
+`jointMoveCount C s`, so the row has exactly one entry per full joint profile,
+including profiles that happen to share a successor. These semantic adapters
+are not assigned constant cost: materializing them from arbitrary callbacks
+and loading concrete radix tuples remain obligations of the input layer.
+
+`TransitionRow.Raw` contains an explicit successor list of this exact length.
+Preparation computes the reservation size once using `volumeTimed`, retains
+that returned size, and then reserves/fills the actual array. Its counter
+includes computing the product, reserving cells and traversing/pushing the
+list. A query calls `encodeTimed` on the concrete tuple and performs one
+proved-valid array access. It has no fallback cell and does not read the raw
+list. `Raw.read` is only the list-based semantic specification.
+
+The `Represents` input contract relates every raw cell to `C.tau` under the
+proved decoding. The prepared query agrees with `C.tau`, including on a
+coalition/complement merge. `prepareQueryTimed_correct_cost` proves value
+and exact cost for the same prepare-and-query execution, with a unit-price
+specialization. The semantic contract and shape proofs erase; there is no
+malformed-input validator here.
+
+## Counters and scope
+
+Let `a` be the agent count and `D=volume r=jointMoveCount C s` for the one
+state row. Arithmetic prices are explicit (`multiply`, `add`, `divide`,
+`modulo`); array prices retain `reserveCell`, `push`, `read`. Fixed summands
+are source record/control units, not a verified compiler instruction count.
+
+| Operation | Exact source counter | Unit prices |
+| --- | --- | --- |
+| Radix product | `1+(multiply+3)*a` | `1+4*a` |
+| Tuple encoding | `1+(multiply+add+4)*a` | `1+6*a` |
+| Tuple decoding | `1+(divide+modulo+4)*a` | `1+6*a` |
+| Row preparation, including product | `4+(multiply+3)*a+(reserveCell+push+3)*D` | `4+4*a+5*D` |
+| Query on prepared row | `3+(multiply+add+4)*a+read` | `4+6*a` |
+| Prepare and query, same returned array | Sum of previous two counters plus `1` | `9+10*a+5*D` |
+
+These bounds concern already concrete radix/digit tuples and an explicit
+row. They do not hide the agent factor in a constant. They are source
+counter theorems under abstract primitive prices, not native runtime or
+bit-complexity certificates. The old dense-label decision and its
+`807+5*n*k+52111*N*T` bound are unchanged: that entry still consumes its
+supplied transition callback, and this row layer has not replaced it yet.
+
+## Next step and remaining obligations
+
+Build an explicit, prepared directory of all state rows and local move counts,
+with direct state access and an aggregate preparation bound. Then supply
+concrete coalition masks and coalition/complement move listings, prove their
+complete no-duplicate enumeration and count their actual construction and
+access. Packing/merging must consume concrete data with accounted access,
+not arbitrary unpriced semantic functions. Reuse the new profile bijection
+and row queries; do not redo the solver or alter the generic old statements.
+
+Only after those layers are connected to the actual `InputDecision` consumer
+can the full input-size term and primitive transition/move prices be closed.
+Parsing, external-name/dense-agent conversion, validation and backend
+array/word realization remain separate. Runtime strategy extraction and
+manuscript reconciliation remain open. The written `2^a*T` coalition-size
+calculation in INPUT_REPRESENTATION.md is still not a checked enumerator cost.
+
+`m1_complete`, `whole_execution_cost_certificate` and
+`efficient_origin_construction_cost_checked` remain false. Continue in
+`development/m1-verification`; PATH1, both main branches and manuscript v0.02
+stay fixed, and PR #1 stays draft/unmerged. No Python algorithm was changed
+or certified; the 12 helper tests only check evidence tooling.
+
+See [checkpoint 0.0.30](CHECKPOINT_2026_09_28_MOVE_PROFILES.md) for exact evidence.

@@ -29,6 +29,14 @@ The earlier generic `InputDecision.unit_correct_cost` and its bound
 Neither entry needs a supplied arena, rank table, winning strategy or winner
 certificate. Move/transition preparation and the full input contract remain open.
 
+The latest representation component adds **reversible mixed-radix joint
+profiles and prepared transition-row queries**. It proves exact joint-profile
+cardinality and agreement with the unchanged CGS/coalition-combination semantics.
+A row of `D` successors is prepared with unit source counter `4+4*a+5*D`;
+indexing and querying its actual returned array costs `4+6*a` for `a` agents.
+This row component is not yet wired into the decision above. Whole-state
+row preparation, coalition listings and their access costs remain open.
+
 The checked semantic chain includes the ATL compiler and operational ACG
 acceptance, the semantic origin game, Büchi/weak objective equivalence,
 transport to the actual indexed graph, correct descending weak-game solving
@@ -95,24 +103,25 @@ outside this source counter.
 
 ## Verification and limits
 
-The selected layer is Lean-checked on commit `6d371aef1d63a319951e7bbcddad7ec4d61d7445`.
-[CI run 36392124702](https://github.com/david-arruga/ATL-LEAN-PATH2/actions/runs/36392124702) built `Path2` with Lean 4.33.1 and inspected
-**804 selected declarations**, including **24 new theorems**. All reports stay
-within `propext`, `Classical.choice` and `Quot.sound`. All 75 previous proof
-modules are unchanged; there are now 77 proof modules.
+The selected layer is Lean-checked on commit `ed6d79439c86b8382b309b5d6916723fc4b4c6f9`.
+[CI run 36396054014](https://github.com/david-arruga/ATL-LEAN-PATH2/actions/runs/36396054014) built `Path2` with Lean 4.33.1 and inspected
+**832 selected declarations**, including **28 new theorems**. All reports stay
+within `propext`, `Classical.choice` and `Quot.sound`. All 77 previous proof
+modules are unchanged; there are now 80 proof modules.
 
 Dense label preparation, its actual indexed queries and their composition with
-the correct ATL Boolean are checked. Parsing/encoding, sparse-to-dense and
-external-name conversion, move/coalition listings, explicit transition data,
+the correct ATL Boolean are checked. Joint-profile indexing and per-state
+transition-row preparation/query are also checked. Parsing/encoding, sparse-to-dense and
+external-name conversion, move/coalition listings, global transition integration,
 backend primitive realization and the complete `O(L+NT)` contract remain open.
 Runtime strategy extraction and manuscript reconciliation are separate.
 Manuscript v0.02 and its numerical claims are unchanged.
 
 See the [statement inventory](docs/RESULTS.md),
-[current checkpoint](docs/CHECKPOINT_2026_09_28_LABEL_INPUT.md),
+[current checkpoint](docs/CHECKPOINT_2026_09_28_MOVE_PROFILES.md),
 [input representation audit](docs/INPUT_REPRESENTATION.md),
 [module map](docs/MODULE_MAP.md), and
-[retained audit](docs/evidence/label-input-ci/audit.json).
+[retained audit](docs/evidence/move-profile-ci/audit.json).
 Earlier dated checkpoints describe historical states.
 
 ## Fixed dependencies
@@ -144,10 +153,10 @@ Static checks and evidence-helper tests are distinct from Lean theorem checking.
 
 ## Layout
 
-`Lean/Path2/` contains 77 proof modules; `Lean/Verification/M1.lean` is the
+`Lean/Path2/` contains 80 proof modules; `Lean/Verification/M1.lean` is the
 inspection entry. `scripts/` contains the evidence helper, `docs/` records
 statements and evidence, and `provenance/` records fixed source identities.
 The workflow is `.github/workflows/m1-verification.yml`.
 
-Package checkpoint: 0.0.29. The academic LaTeX/PDF remains manuscript v0.02;
+Package checkpoint: 0.0.30. The academic LaTeX/PDF remains manuscript v0.02;
 this Lean checkpoint is not a manuscript revision.

@@ -13,7 +13,7 @@ The historical generic `InputDecision` entry and its theorems are unchanged.
 | `Listing.coalitions` | Complete list of Boolean masks in the inherited listing contract | Supply an executable finite-mask enumeration without silently treating an arbitrary function as constant-cost |
 | `Listing.moves A s` | Fetch a coalition move list during vertex construction and response generation | Generate/cache complete no-duplicate lists and justify lookup and code-access prices |
 | `letter s p` | Evaluate atoms during support construction | The new dense-label entry prepares a cell array and charges its actual arithmetic/read wrapper |
-| `C.tau s (combineCodes ... )` | Compute response destinations during indexed-edge generation | Represent joint profiles and successors explicitly; account for indexing and transition lookup |
+| `C.tau s (combineCodes ... )` | Compute response destinations during indexed-edge generation | Per-state joint-profile indexing and prepared row access are checked in 0.0.30; global row access and actual decision integration remain open |
 | Array and natural-number primitives | Prices passed through construction and solving | Realize the stated abstract prices in a specified backend/word model |
 
 `CoalitionCode Agt` is a Boolean-valued function. `CoalitionMoveCode C A s`
@@ -23,11 +23,13 @@ of obtaining these functions or evaluating them. Likewise `Listing.moves` and
 `C.tau` are not implementation-cost certificates merely because Lean accepts
 their types.
 
-For a fixed number of agents, a finite-mask representation and mixed-radix
-joint-profile indexing are candidate next steps. Their enumeration, decoding,
-lookup and preparation bounds still require implementation and proof. This
-note does not mark that candidate design as verified, and does not assume
-unit-time access for a growing number of agents.
+The input design uses finite coalition masks and mixed-radix joint-profile
+indexing. Checkpoint 0.0.30 now checks concrete indexing/decoding,
+complete no-duplicate joint enumeration (without an enumeration counter), and
+per-state transition-row preparation/lookup. Coalition listings and the global
+input-to-decision integration still require implementation and proof. This
+note does not mark the complete candidate design as verified. The checked
+profile/row counters retain agent-count dependence explicitly.
 
 ### Candidate sizing for the next move component (not Lean-checked here)
 
@@ -47,12 +49,13 @@ has an agent-count factor. This is a written cardinality calculation only,
 not yet a bound for an implemented enumerator. Fixed `a` would make these
 factors constants; a growing `a` would not.
 
-A candidate transition input stores one successor per full joint profile,
-with state offsets and mixed-radix profile addresses. The corresponding next
-proof obligations are inverse encoding/decoding, valid addresses, exact
-complete no-duplicate enumeration, semantic agreement with `combineCodes`
-and `C.tau`, and counters for preparing/reading the actual returned tables.
-Output size alone does not establish any of those execution-cost claims.
+The transition input design stores one successor per full joint profile,
+with state offsets and mixed-radix profile addresses. Checkpoint 0.0.30 closes
+the profile bijection, valid row addresses, complete no-duplicate joint
+enumeration, semantic agreement with `combineCodes` and `C.tau`, and the
+per-row preparation/query counters. State offsets, aggregate row preparation,
+coalition enumeration costs and actual pipeline integration remain open.
+Output size alone does not establish these remaining execution-cost claims.
 
 ## First concrete component: dense Boolean labels
 
@@ -117,3 +120,73 @@ cost for an unrelated preparation expression while retaining an arbitrary
 unpriced callback. Runtime strategy extraction and manuscript reconciliation
 are separate obligations. No whole-execution or native-runtime certificate
 is asserted by this component.
+
+## Checked joint-profile and row component (0.0.30)
+
+## Completed component
+
+`MixedRadix.Radices a` stores `a` explicit natural-number radices as nested
+pairs, and `Profile r` stores one bounded digit per radix. The first agent's
+digit is least significant: `encode(head,tail)=head+radix*encode(tail)`.
+The recursion reads one pair at each step; it does not recompute suffix
+products or evaluate a supplied profile function. Division and remainder
+recover the digits. Zero agents have one empty profile. The generic layer
+also permits a zero radix, in which case there are no profiles to query.
+CGS positivity supplies the usual nonempty local move spaces.
+
+`encodeTimed` and `decodeTimed` return the actual encoded index/materialized
+tuple together with a source counter. The two inverse laws give a bijection
+with `Fin(volume r)`. Mapping the decoder over `List.finRange` gives a
+complete no-duplicate joint-profile list of exactly that length. Enumeration
+is executable, but its generation cost is not certified in this block.
+
+`JointProfile` connects this representation to agents ordered as `Fin a`.
+Packing and unpacking the inherited zero-based functional codes are inverse.
+Decoding a packed coalition/complement merge gives exactly the unchanged
+`ACGFiniteMoves.combineCodes`. The radix product equals PATH1's
+`jointMoveCount C s`, so the row has exactly one entry per full joint profile,
+including profiles that happen to share a successor. These semantic adapters
+are not assigned constant cost: materializing them from arbitrary callbacks
+and loading concrete radix tuples remain obligations of the input layer.
+
+`TransitionRow.Raw` contains an explicit successor list of this exact length.
+Preparation computes the reservation size once using `volumeTimed`, retains
+that returned size, and then reserves/fills the actual array. Its counter
+includes computing the product, reserving cells and traversing/pushing the
+list. A query calls `encodeTimed` on the concrete tuple and performs one
+proved-valid array access. It has no fallback cell and does not read the raw
+list. `Raw.read` is only the list-based semantic specification.
+
+The `Represents` input contract relates every raw cell to `C.tau` under the
+proved decoding. The prepared query agrees with `C.tau`, including on a
+coalition/complement merge. `prepareQueryTimed_correct_cost` proves value
+and exact cost for the same prepare-and-query execution, with a unit-price
+specialization. The semantic contract and shape proofs erase; there is no
+malformed-input validator here.
+
+## Counters and scope
+
+Let `a` be the agent count and `D=volume r=jointMoveCount C s` for the one
+state row. Arithmetic prices are explicit (`multiply`, `add`, `divide`,
+`modulo`); array prices retain `reserveCell`, `push`, `read`. Fixed summands
+are source record/control units, not a verified compiler instruction count.
+
+| Operation | Exact source counter | Unit prices |
+| --- | --- | --- |
+| Radix product | `1+(multiply+3)*a` | `1+4*a` |
+| Tuple encoding | `1+(multiply+add+4)*a` | `1+6*a` |
+| Tuple decoding | `1+(divide+modulo+4)*a` | `1+6*a` |
+| Row preparation, including product | `4+(multiply+3)*a+(reserveCell+push+3)*D` | `4+4*a+5*D` |
+| Query on prepared row | `3+(multiply+add+4)*a+read` | `4+6*a` |
+| Prepare and query, same returned array | Sum of previous two counters plus `1` | `9+10*a+5*D` |
+
+These bounds concern already concrete radix/digit tuples and an explicit
+row. They do not hide the agent factor in a constant. They are source
+counter theorems under abstract primitive prices, not native runtime or
+bit-complexity certificates. The old dense-label decision and its
+`807+5*n*k+52111*N*T` bound are unchanged: that entry still consumes its
+supplied transition callback, and this row layer has not replaced it yet.
+
+
+The next global-directory/listing obligations are in the
+[latest checkpoint](CHECKPOINT_2026_09_28_MOVE_PROFILES.md).

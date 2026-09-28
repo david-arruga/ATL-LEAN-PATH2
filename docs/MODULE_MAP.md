@@ -4,11 +4,13 @@ Each module description records its own scope. The winning modules close
 classification/decision; OriginPipeline adds their combined construction counter.
 InputCompiler and InputDecision include actual coded-input compilation.
 DenseInputTable and LabelInputDecision add prepared finite label input and its cost.
+MixedRadix, JointProfile and TransitionRow add concrete joint profiles and
+counted per-state successor rows; global input integration remains open.
 
 Physical source root: `Lean/`. Logical library target: `Path2`.
-The aggregate `Lean/Path2.lean` imports all seventy-seven proof modules below.
+The aggregate `Lean/Path2.lean` imports all eighty proof modules below.
 `Lean/Verification/M1.lean` imports `Path2` and issues signatures and the
-804 selected axiom queries; it is an inspection entry, not a proof module.
+832 selected axiom queries; it is an inspection entry, not a proof module.
 
 | Module | Direct proof imports | Role |
 | --- | --- | --- |
@@ -90,6 +92,10 @@ The aggregate `Lean/Path2.lean` imports all seventy-seven proof modules below.
 
 | `Path2.DenseInputTable` | `Path2.IndexedProgram` | Row-major input list to actual array; complete cell preservation, valid queries and exact preparation/access counters |
 | `Path2.LabelInputDecision` | `Path2.DenseInputTable`, `Path2.InputDecision` | Reuse the actual prepared Boolean label reader, install its query price, and prove both Boolean outcomes and same-result total counter |
+
+| `Path2.MixedRadix` | `Path2.DenseInputTable`, finite equivalence/list lemmas | Concrete radix/digit tuples; inverse arithmetic indexing, exact source counters, complete no-duplicate joint enumeration (uncounted) |
+| `Path2.JointProfile` | `Path2.MixedRadix`, `ACGFiniteMoveVolume` | Functional-code equivalence, unchanged CGS/combineCodes semantics, exact jointMoveCount cardinality |
+| `Path2.TransitionRow` | `Path2.JointProfile` | Actual per-state successor-array preparation and query with computed index, semantic correspondence and same-result source cost |
 
 PATH1 is imported at the fixed commit in `VERSION.json`; no local stub or
 second source copy is supplied. Source modules import the actual upstream
