@@ -35,7 +35,7 @@ theorem getTimed_cost {a : Nat} (d : Fin a → Nat)
       refine Fin.cases ?_ (fun j => ?_) i
       · rfl
       · change (getTimed (fun k => d k.succ) p.2 j).2 + 3 = 2 + 3 * (j.val + 1)
-        rw [ih]
+        have ht := ih (fun k => d k.succ) p.2 j
         omega
 
 theorem getTimed_cost_le {a : Nat} (d : Fin a → Nat)
@@ -80,7 +80,7 @@ theorem packTimed_cost_le {a : Nat} (d : Fin a → Nat)
     (read : (i : Fin a) → Fin (d i) × Nat) (b : Nat)
     (hb : ∀ i, (read i).2 ≤ b) :
     (packTimed d read).2 ≤ 1 + (b + 5) * a + a * a := by
-  induction a with
+  induction a generalizing b with
   | zero => simp [packTimed]
   | succ a ih =>
       have ht := ih (fun i => d i.succ)
