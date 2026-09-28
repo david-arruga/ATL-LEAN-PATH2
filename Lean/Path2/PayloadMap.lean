@@ -26,14 +26,14 @@ def schema : Schema P C R → Schema P D R
   | .conj f h => .conj (schema g f) (schema g h)
   | .disj f h => .disj (schema g f) (schema g h)
 
-def syntax : Syntax P C → Syntax P D
+def syntaxMap : Syntax P C → Syntax P D
   | .truth b => .truth b
   | .lit b p => .lit b p
-  | .conj f h => .conj (syntax g f) (syntax g h)
-  | .disj f h => .disj (syntax g f) (syntax g h)
-  | .next b A f => .next b (g A) (syntax g f)
-  | .globally b A f => .globally b (g A) (syntax g f)
-  | .until b A f h => .until b (g A) (syntax g f) (syntax g h)
+  | .conj f h => .conj (syntaxMap g f) (syntaxMap g h)
+  | .disj f h => .disj (syntaxMap g f) (syntaxMap g h)
+  | .next b A f => .next b (g A) (syntaxMap g f)
+  | .globally b A f => .globally b (g A) (syntaxMap g f)
+  | .until b A f h => .until b (g A) (syntaxMap g f) (syntaxMap g h)
 
 def input : Input P C → Input P D
   | .top => .top
@@ -82,9 +82,9 @@ theorem auxiliary_map {lower : Nat} (x : Built P C lower) (b : Bool) (A : C) :
     addAuxiliary (built g x) b (g A) = built g (addAuxiliary x b A) := rfl
 
 theorem build_map (f : Syntax P C) (s : Store P C) :
-    build (syntax g f) (store g s) = built g (build f s) := by
+    build (syntaxMap g f) (store g s) = built g (build f s) := by
   induction f generalizing s <;>
-    simp_all only [syntax, build, built_store, built_root]
+    simp_all only [syntaxMap, build, built_store, built_root]
   all_goals rfl
 
 theorem rowsWellFormed_map (rows : List (Node P C Ref)) :
@@ -101,15 +101,15 @@ def program (p : Program P C) : Program P D where
   wellFormed := (rowsWellFormed_map g p.store.rows).mpr p.wellFormed
 
 theorem compileProgram_map (f : Syntax P C) :
-    compileProgram (syntax g f) = program g (compileProgram f) := by
+    compileProgram (syntaxMap g f) = program g (compileProgram f) := by
   have hb := build_map g f (emptyStore P C)
   rw [store_empty] at hb
   simp only [compileProgram, hb, built, program]
 
 theorem normalize_map (f : Input P C) (b : Bool) :
-    normalizeInput (input g f) b = syntax g (normalizeInput f b) := by
+    normalizeInput (input g f) b = syntaxMap g (normalizeInput f b) := by
   induction f generalizing b <;> cases b <;>
-    simp_all [input, normalizeInput, syntax]
+    simp_all [input, normalizeInput, syntaxMap]
 
 theorem compileInput_map (f : Input P C) :
     compileInput (input g f) = program g (compileInput f) := by
