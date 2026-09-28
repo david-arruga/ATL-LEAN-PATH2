@@ -53,7 +53,7 @@ theorem queryTimed_unit_correct_bound {raw : TransitionDirectory.Raw (Fin n) a n
   constructor
   · exact queryTimed_value C unitPrices ⟨1, 1, 1⟩ h t s mask p q
   · have ht := queryTimed_cost_le C unitPrices ⟨1, 1, 1⟩ h t s mask p q
-    simp only [unitPrices] at ht
+    simp only [unitPrices] at ht ⊢
     omega
 
 end Path2.CoalitionTransition
