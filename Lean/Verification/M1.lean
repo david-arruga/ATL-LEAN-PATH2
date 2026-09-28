@@ -2422,3 +2422,135 @@ import Path2
 #check Path2.TransitionDirectoryCGS.prepareQueryTimed_unit_correct_bound
 #print axioms Path2.TransitionDirectoryCGS.prepareQueryTimed_unit_correct_bound
 
+
+#check Path2.MixedRadixEnumeration.loop_length
+#print axioms Path2.MixedRadixEnumeration.loop_length
+
+#check Path2.MixedRadixEnumeration.loop_mem
+#print axioms Path2.MixedRadixEnumeration.loop_mem
+
+#check Path2.MixedRadixEnumeration.loop_nodup
+#print axioms Path2.MixedRadixEnumeration.loop_nodup
+
+#check Path2.MixedRadixEnumeration.loop_cost
+#print axioms Path2.MixedRadixEnumeration.loop_cost
+
+#check Path2.MixedRadixEnumeration.enumerateTimed_length
+#print axioms Path2.MixedRadixEnumeration.enumerateTimed_length
+
+#check Path2.MixedRadixEnumeration.enumerateTimed_nodup
+#print axioms Path2.MixedRadixEnumeration.enumerateTimed_nodup
+
+#check Path2.MixedRadixEnumeration.enumerateTimed_complete
+#print axioms Path2.MixedRadixEnumeration.enumerateTimed_complete
+
+#check Path2.MixedRadixEnumeration.enumerateTimed_cost
+#print axioms Path2.MixedRadixEnumeration.enumerateTimed_cost
+
+#check Path2.CoalitionProfile.digitBool_boolDigit
+#print axioms Path2.CoalitionProfile.digitBool_boolDigit
+
+#check Path2.CoalitionProfile.boolDigit_digitBool
+#print axioms Path2.CoalitionProfile.boolDigit_digitBool
+
+#check Path2.CoalitionProfile.maskCode_packMask
+#print axioms Path2.CoalitionProfile.maskCode_packMask
+
+#check Path2.CoalitionProfile.packMask_maskCode
+#print axioms Path2.CoalitionProfile.packMask_maskCode
+
+#check Path2.CoalitionProfile.binary_volume
+#print axioms Path2.CoalitionProfile.binary_volume
+
+#check Path2.CoalitionProfile.shapeTimed_value
+#print axioms Path2.CoalitionProfile.shapeTimed_value
+
+#check Path2.CoalitionProfile.shapeTimed_cost
+#print axioms Path2.CoalitionProfile.shapeTimed_cost
+
+#check Path2.CoalitionProfile.volume_pos
+#print axioms Path2.CoalitionProfile.volume_pos
+
+#check Path2.CoalitionProfile.shape_volume_le
+#print axioms Path2.CoalitionProfile.shape_volume_le
+
+#check Path2.CoalitionProfile.shape_radices
+#print axioms Path2.CoalitionProfile.shape_radices
+
+#check Path2.CoalitionProfile.restrict_extend
+#print axioms Path2.CoalitionProfile.restrict_extend
+
+#check Path2.CoalitionProfile.extend_restrict
+#print axioms Path2.CoalitionProfile.extend_restrict
+
+#check Path2.CoalitionProfile.cgs_positive
+#print axioms Path2.CoalitionProfile.cgs_positive
+
+#check Path2.CoalitionEnumeration.masksTimed_length
+#print axioms Path2.CoalitionEnumeration.masksTimed_length
+
+#check Path2.CoalitionEnumeration.masksTimed_nodup
+#print axioms Path2.CoalitionEnumeration.masksTimed_nodup
+
+#check Path2.CoalitionEnumeration.masksTimed_complete
+#print axioms Path2.CoalitionEnumeration.masksTimed_complete
+
+#check Path2.CoalitionEnumeration.masksTimed_cost
+#print axioms Path2.CoalitionEnumeration.masksTimed_cost
+
+#check Path2.CoalitionEnumeration.movesTimed_value
+#print axioms Path2.CoalitionEnumeration.movesTimed_value
+
+#check Path2.CoalitionEnumeration.movesTimed_length
+#print axioms Path2.CoalitionEnumeration.movesTimed_length
+
+#check Path2.CoalitionEnumeration.movesTimed_nodup
+#print axioms Path2.CoalitionEnumeration.movesTimed_nodup
+
+#check Path2.CoalitionEnumeration.movesTimed_complete
+#print axioms Path2.CoalitionEnumeration.movesTimed_complete
+
+#check Path2.CoalitionEnumeration.movesTimed_cost
+#print axioms Path2.CoalitionEnumeration.movesTimed_cost
+
+#check Path2.CoalitionEnumeration.generateTimed_value
+#print axioms Path2.CoalitionEnumeration.generateTimed_value
+
+#check Path2.CoalitionEnumeration.generateTimed_masks
+#print axioms Path2.CoalitionEnumeration.generateTimed_masks
+
+#check Path2.CoalitionEnumeration.generateTimed_unit_bound
+#print axioms Path2.CoalitionEnumeration.generateTimed_unit_bound
+
+#check Path2.CoalitionEnumeration.allTimed_masks
+#print axioms Path2.CoalitionEnumeration.allTimed_masks
+
+#check Path2.CoalitionEnumeration.allTimed_mask_nodup
+#print axioms Path2.CoalitionEnumeration.allTimed_mask_nodup
+
+#check Path2.CoalitionEnumeration.allTimed_mask_complete
+#print axioms Path2.CoalitionEnumeration.allTimed_mask_complete
+
+#check Path2.CoalitionEnumeration.allTimed_rows
+#print axioms Path2.CoalitionEnumeration.allTimed_rows
+
+#check Path2.CoalitionEnumeration.allTimed_unit_bound
+#print axioms Path2.CoalitionEnumeration.allTimed_unit_bound
+
+#check Path2.CoalitionEnumeration.coalitionCodes_nodup
+#print axioms Path2.CoalitionEnumeration.coalitionCodes_nodup
+
+#check Path2.CoalitionEnumeration.coalitionCodes_complete
+#print axioms Path2.CoalitionEnumeration.coalitionCodes_complete
+
+#check Path2.CoalitionEnumeration.cgsMoves_nodup
+#print axioms Path2.CoalitionEnumeration.cgsMoves_nodup
+
+#check Path2.CoalitionEnumeration.cgsMoves_complete
+#print axioms Path2.CoalitionEnumeration.cgsMoves_complete
+
+#check Path2.CoalitionEnumeration.cgsMoves_length
+#print axioms Path2.CoalitionEnumeration.cgsMoves_length
+
+#check Path2.CoalitionEnumeration.cgs_allTimed_unit_bound
+#print axioms Path2.CoalitionEnumeration.cgs_allTimed_unit_bound

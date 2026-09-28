@@ -80,3 +80,6 @@ import Path2.JointProfile
 import Path2.TransitionRow
 import Path2.TransitionDirectory
 import Path2.TransitionDirectoryCGS
+import Path2.MixedRadixEnumeration
+import Path2.CoalitionProfile
+import Path2.CoalitionEnumeration
