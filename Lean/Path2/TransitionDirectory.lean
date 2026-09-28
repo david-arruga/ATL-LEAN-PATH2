@@ -184,17 +184,17 @@ one actual directory lookup; no raw-row list lookup is executed here. -/
 def queryTimed {raw : Raw X a n} (m : Prices) (c : IndexedProgram.ArrayPrices)
     (t : Table raw) (s : Fin n) (p : Profile (raw.row s).shape) : X × Nat :=
   let row := lookupTimed c t s
-  let digits := cast (congrArg Profile
-    (congrArg Row.shape (lookup_snapshot t s)).symm) p
+  let shape_eq : (lookup t s).shape = (raw.row s).shape :=
+    congrArg Row.shape (lookup_snapshot t s)
+  let digits := cast (congrArg Profile shape_eq.symm) p
   let answer := row.1.queryTimed m c digits
   (answer.1, row.2 + answer.2 + 1)
 
 theorem queryTimed_value {raw : Raw X a n} (m : Prices) (c : IndexedProgram.ArrayPrices)
     (t : Table raw) (s : Fin n) (p : Profile (raw.row s).shape) :
     (queryTimed m c t s p).1 = (raw.row s).read p := by
-  change ((lookup t s).queryTimed m c _).1 = _
-  rw [Entry.queryTimed_value]
-  exact read_cast (lookup_snapshot t s) p
+  exact (Entry.queryTimed_value m c (lookup t s) _).trans
+    (read_cast (lookup_snapshot t s) p)
 
 theorem queryTimed_cost {raw : Raw X a n} (m : Prices) (c : IndexedProgram.ArrayPrices)
     (t : Table raw) (s : Fin n) (p : Profile (raw.row s).shape) :
