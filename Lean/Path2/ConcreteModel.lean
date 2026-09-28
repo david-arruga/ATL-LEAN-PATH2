@@ -133,8 +133,12 @@ def referenceListing : Listing C where
   moves := fun A s => cast (congrArg List
     (congrArg (fun B => CoalitionMoveCode C B s) (maskCode_packMask A)))
       (CoalitionEnumeration.cgsMoves unitPrices C s (packMask A))
-  moves_nodup := fun A s => cast_nodup _ _ (CoalitionEnumeration.cgsMoves_nodup _ _ _ _)
-  moves_complete := fun A s => cast_complete _ _ (CoalitionEnumeration.cgsMoves_complete _ _ _ _)
+  moves_nodup := fun A s => cast_nodup
+    (congrArg (fun B => CoalitionMoveCode C B s) (maskCode_packMask A))
+    _ (CoalitionEnumeration.cgsMoves_nodup _ _ _ _)
+  moves_complete := fun A s => cast_complete
+    (congrArg (fun B => CoalitionMoveCode C B s) (maskCode_packMask A))
+    _ (CoalitionEnumeration.cgsMoves_complete _ _ _ _)
 
 theorem referenceListing_aligned : Aligned C (referenceListing C) := by
   intro s mask
