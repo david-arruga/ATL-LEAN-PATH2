@@ -73,3 +73,5 @@ import Path2.OriginDecision
 import Path2.OriginPipeline
 import Path2.InputCompiler
 import Path2.InputDecision
+import Path2.DenseInputTable
+import Path2.LabelInputDecision

@@ -2174,3 +2174,75 @@ import Path2
 
 #check Path2.InputDecision.unit_correct_cost
 #print axioms Path2.InputDecision.unit_correct_cost
+
+#check Path2.DenseInputTable.key_lt
+#print axioms Path2.DenseInputTable.key_lt
+
+#check Path2.DenseInputTable.fillTimed_toList
+#print axioms Path2.DenseInputTable.fillTimed_toList
+
+#check Path2.DenseInputTable.fillTimed_size
+#print axioms Path2.DenseInputTable.fillTimed_size
+
+#check Path2.DenseInputTable.fillTimed_cost
+#print axioms Path2.DenseInputTable.fillTimed_cost
+
+#check Path2.DenseInputTable.Table.size_eq
+#print axioms Path2.DenseInputTable.Table.size_eq
+
+#check Path2.DenseInputTable.prepareTimed_cells
+#print axioms Path2.DenseInputTable.prepareTimed_cells
+
+#check Path2.DenseInputTable.prepareTimed_cost
+#print axioms Path2.DenseInputTable.prepareTimed_cost
+
+#check Path2.DenseInputTable.read_eq
+#print axioms Path2.DenseInputTable.read_eq
+
+#check Path2.DenseInputTable.queryTimed_value
+#print axioms Path2.DenseInputTable.queryTimed_value
+
+#check Path2.DenseInputTable.queryTimed_cost
+#print axioms Path2.DenseInputTable.queryTimed_cost
+
+#check Path2.DenseInputTable.prepared_query_value
+#print axioms Path2.DenseInputTable.prepared_query_value
+
+#check Path2.LabelInputDecision.prices_letter
+#print axioms Path2.LabelInputDecision.prices_letter
+
+#check Path2.LabelInputDecision.query_price_paid
+#print axioms Path2.LabelInputDecision.query_price_paid
+
+#check Path2.LabelInputDecision.unit_constant
+#print axioms Path2.LabelInputDecision.unit_constant
+
+#check Path2.LabelInputDecision.unit_coefficient
+#print axioms Path2.LabelInputDecision.unit_coefficient
+
+#check Path2.LabelInputDecision.prepared_letter
+#print axioms Path2.LabelInputDecision.prepared_letter
+
+#check Path2.LabelInputDecision.runTimed_value
+#print axioms Path2.LabelInputDecision.runTimed_value
+
+#check Path2.LabelInputDecision.runTimed_cost
+#print axioms Path2.LabelInputDecision.runTimed_cost
+
+#check Path2.LabelInputDecision.runTimed_true_iff_models
+#print axioms Path2.LabelInputDecision.runTimed_true_iff_models
+
+#check Path2.LabelInputDecision.runTimed_false_iff_not_models
+#print axioms Path2.LabelInputDecision.runTimed_false_iff_not_models
+
+#check Path2.LabelInputDecision.runTimed_linear
+#print axioms Path2.LabelInputDecision.runTimed_linear
+
+#check Path2.LabelInputDecision.runTimed_unit_linear
+#print axioms Path2.LabelInputDecision.runTimed_unit_linear
+
+#check Path2.LabelInputDecision.correct_cost
+#print axioms Path2.LabelInputDecision.correct_cost
+
+#check Path2.LabelInputDecision.unit_correct_cost
+#print axioms Path2.LabelInputDecision.unit_correct_cost
