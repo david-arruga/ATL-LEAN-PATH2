@@ -1,6 +1,7 @@
 # Input representation boundary
 
-This note records the directed interface audit following checkpoint 0.0.28.
+This note began with checkpoint 0.0.28; the current interface table is updated
+through checkpoint 0.0.33. Dated component sections retain their historical scope.
 It does not replace the academic manuscript or claim complete input-cost closure.
 The historical generic `InputDecision` entry and its theorems are unchanged.
 
@@ -10,8 +11,8 @@ The historical generic `InputDecision` entry and its theorems are unchanged.
 | --- | --- | --- |
 | `Input P (CoalitionCode Agt)` | Normalize and compile the supplied syntax once | Parse/encode atoms and coalition payloads; justify their representation prices |
 | `Listing.states` | Complete no-duplicate list, with states already `Fin n` | Construct/load the list; account for any conversion from external identifiers |
-| `Listing.coalitions` | Complete list of Boolean masks in the inherited listing contract | Supply an executable finite-mask enumeration without silently treating an arbitrary function as constant-cost |
-| `Listing.moves A s` | Fetch a coalition move list during vertex construction and response generation | Generate/cache complete no-duplicate lists and justify lookup and code-access prices |
+| `Listing.coalitions` | Complete list of Boolean masks in the inherited listing contract | Concrete mask generation is checked in 0.0.32; constructing and pricing the inherited functional listing adapter remains open |
+| `Listing.moves A s` | Fetch a coalition move list during vertex construction and response generation | Concrete generation, global caching and lookup are checked through 0.0.33; the inherited functional code adapter/evaluation and consumer wiring remain open |
 | `letter s p` | Evaluate atoms during support construction | The new dense-label entry prepares a cell array and charges its actual arithmetic/read wrapper |
 | `C.tau s (combineCodes ... )` | Compute response destinations during indexed-edge generation | Global directory preparation and state/profile access are checked in 0.0.31; actual decision integration and concrete combination costs remain open |
 | Array and natural-number primitives | Prices passed through construction and solving | Realize the stated abstract prices in a specified backend/word model |
@@ -27,12 +28,14 @@ The input design uses finite coalition masks and mixed-radix joint-profile
 indexing. Checkpoint 0.0.30 now checks concrete indexing/decoding,
 complete no-duplicate joint enumeration (without an enumeration counter), and
 per-state transition-row preparation/lookup. Checkpoint 0.0.31 adds the global
-directory, aggregate cell mass and preparation/query counters. Coalition listings
-and input-to-decision integration still require implementation and proof. This
-note does not mark the complete candidate design as verified. The checked
+directory, aggregate cell mass and preparation/query counters. Checkpoint 0.0.32
+adds counted concrete mask/move generation; 0.0.33 adds global coalition caching
+and direct access. Functional adapters and input-to-decision integration still
+require implementation and proof. This note does not mark the complete candidate
+design as verified. The checked
 profile/row counters retain agent-count dependence explicitly.
 
-### Candidate sizing for the next move component (not Lean-checked here)
+### Historical coalition sizing argument (written at 0.0.28)
 
 For `a` agents and positive local move counts `d_i(s)`, let
 `D_s = product_i d_i(s)`. A complete enumeration for one coalition has
@@ -46,17 +49,18 @@ The equality follows by expanding the product and choosing either `1` or
 `d_i(s)` at each factor; positivity gives `1+d_i(s) <= 2*d_i(s)` for the
 inequality. Thus explicit lists for all coalitions have at most `2^a*T`
 entries across states. Materializing an `a`-coordinate code per entry also
-has an agent-count factor. This is a written cardinality calculation only,
-not yet a bound for an implemented enumerator. Fixed `a` would make these
-factors constants; a growing `a` would not.
+has an agent-count factor. The product-expansion equality above remains a written argument in this note.
+Checkpoint 0.0.32 subsequently checks a concrete per-state enumerator and its
+`2^a*D_s` move-list length bound; 0.0.33 checks global caching and construction
+costs. Fixed `a` makes the agent factors constants; a growing `a` does not.
 
 The transition input design stores one successor per full joint profile,
 with state offsets and mixed-radix profile addresses. Checkpoint 0.0.30 closes
 the profile bijection, valid row addresses, complete no-duplicate joint
 enumeration, semantic agreement with `combineCodes` and `C.tau`, and the
 per-row preparation/query counters. Checkpoint 0.0.31 adds an array of row descriptors with direct dense-state
-access and aggregate preparation costs. Coalition enumeration costs and actual
-pipeline integration remain open.
+access and aggregate preparation costs. Coalition enumeration, global caching and access costs are now checked through
+0.0.33. Functional adapters and actual pipeline integration remain open.
 Output size alone does not establish these remaining execution-cost claims.
 
 ## First concrete component: dense Boolean labels
@@ -109,8 +113,8 @@ executions; the new bound includes label preparation and the concrete reader.
 `L_labels` is not yet the full encoded input size `L`. This is a dense-input
 contract: converting sparse labels to the full matrix is not claimed linear
 in the sparse file size. Reading/parsing external bytes, checking malformed
-inputs, dense-state/proposition conversion, movement tables and transition
-preparation remain open. A subsequent complete representation must define
+inputs, dense-state/proposition conversion and full input-cost composition remain open.
+Concrete move/cache and transition preparation are checked components through 0.0.33. A subsequent complete representation must define
 its own size and prove how all supplied components contribute to it.
 
 ## Continuation
@@ -375,3 +379,127 @@ helpers only. `m1_complete`, `whole_execution_cost_certificate`,
 
 The current continuation point is
 [checkpoint 0.0.32](CHECKPOINT_2026_09_28_COALITION_GENERATION.md).
+
+## Global coalition directory (0.0.33)
+
+## Completed component
+
+`CoalitionIndex` proves the exact descending order of the counted mixed-radix
+enumerator. In a list of length `k`, position `j` has encoded value `k-1-j`.
+This applies to the actual generated binary mask list, not to a separately
+supplied enumeration. `maskKeyTimed` reads the nested binary digits directly
+and computes the usual least-significant-first key. It agrees with the previous
+mixed-radix encoding. It does not construct a binary radix tuple or evaluate an
+exponent at query time. `capacityTimed` computes and charges `2^a` separately
+when preparing each row cache.
+
+`CoalitionCache.prepareTimed` calls the checked concrete generator once for a
+supplied radix tuple, reserves an array using the actual computed capacity, and
+pushes every returned mask/list entry. The invariant preserves the entire list,
+including order and all generated move lists. Its size is exactly `2^a`.
+A query calculates the mask key, reverses it using the stored array size, and
+performs one bounded array read. The retrieved entry has exactly the requested
+mask and exactly its generated move list. It returns that stored list without
+search, regeneration, mapping, copying its elements or computing its length.
+The casts that reconcile dependent mask types are proof-only and erase.
+
+`CoalitionDirectory.prepareTimed` traverses the actual state-ordered raw input
+rows. Each descriptor retains the actual row shape and its returned coalition
+cache. The outer array has exactly `n` descriptors and preserves the input shape
+order. A query reads one descriptor by its dense state index and queries that
+actual descriptor's cache. It performs two array reads in total. There is no
+runtime use of `Raw.row`, semantic `C.num_moves`, a list search or the work-sum
+specification. Shape casts are erased. Binary mask generation/capacity is repeated
+once per state in this implementation, and all of that work is included.
+
+The global query returns exactly the complete duplicate-free concrete move list
+for that state and mask, with exact masked-volume length. The prepare/query
+wrapper prepares once and queries the actual returned table; its correctness
+and counter statements concern the same result.
+
+`CoalitionDirectoryCGS` uses the existing proof-only transition representation
+contract. It obtains positivity from the unchanged CGS, substitutes the already
+checked equality between raw cell mass and `moveVolume`, and proves the global
+preparation bound using `n<=T`. The concrete CGS-facing query has exactly
+`coalitionMoveCount C (maskCode mask) s` entries. Mapping its representation
+equivalence is exactly the inherited complete duplicate-free `cgsMoves` list.
+This map is a semantic theorem, not part of the counted runtime query.
+
+## Counters and scope
+
+Let `a` be agent count, `n` state count, `D_s` the full joint radix product of a
+state, and `T=sum_s D_s`. Under the representation contract, `T=moveVolume C E`
+for every complete no-duplicate supplied state `Listing E`.
+Write `K=multiply+add+4`, `B=2^a` and
+`C(a)=17+10*a+(21+20*a)*2^a`.
+Subtraction has an explicit price `subtract`; array reservation, push and read
+retain the existing prices. Fixed control/record units follow the source model.
+
+| Operation | Checked exact counter or bound |
+| --- | --- |
+| Compute one mask-array capacity | `1+(multiply+2)*a` |
+| Encode one concrete binary mask | `1+K*a` |
+| Prepare one state cache, arbitrary prices | previous actual `allTimed` counter `+4+(multiply+2)*a+(reserveCell+push+3)*B` |
+| Prepare one state cache, unit bound | `11+10*a+(21+20*a)*B*D_s` |
+| Read a stored list from one state cache | `4+K*a+2*subtract+read`; unit `7+6*a` |
+| Global preparation, arbitrary prices | `3+(reserveCell+push+4)*n+sum_s cachePreparationCost(s)` |
+| Global preparation, unit bound | `3+(17+10*a)*n+(21+20*a)*B*T <= 3+C(a)*T` |
+| Global state/mask query | `7+K*a+2*subtract+2*read`; unit `11+6*a` |
+| CGS-facing concrete query, including shape-cast wrapper | `8+K*a+2*subtract+2*read`; unit `12+6*a` |
+| Prepare and CGS query, actual same result, unit bound | `16+C(a)*T+6*a` |
+
+The sums in the cost statements are specifications, not additional runtime
+traversals. The implementation accumulates counters from its actual recursive
+calls. Query bounds do not depend on state count or stored-list length. The
+returned value is a retained immutable list; traversal by a later consumer is
+separate work. These are source counters with explicitly priced primitives,
+not native timings, bit-complexity, allocation or peak-memory certificates.
+`C(a)` is a constant only under the established fixed-agent contract.
+
+The generator receives the concrete radix tuples already present in input rows.
+The CGS is used for mathematical correspondence, not to supply an unpriced
+runtime `num_moves` callback. No cost of parsing or constructing these raw tuples
+from arbitrary external identifiers/functions is asserted.
+
+`queryTimed_semantic` maps concrete profiles to inherited functional coalition
+codes only in its statement. The runtime query returns concrete tuples. Creating
+and evaluating functional adapters, packing input masks, complement formation
+and combining coalition/complement profiles remain unpriced at the legacy
+consumer boundary. No such map is silently included in the constant lookup cost.
+The existing `Listing`, `InputDecision` and `LabelInputDecision` consumers are
+unchanged; their previously checked bounds retain their supplied-interface scope.
+
+## Next step and remaining obligations
+
+Implement counted runtime adapters for concrete masks and move tuples, including
+complement formation and coalition/complement combination. Prepare the inherited
+listing interface from the actual stored data, accounting for any maps and closure
+construction/evaluation. Then connect the actual coalition, transition and label
+directories to `InputDecision` and install the proved primitive prices. Retain
+actual returned values through that composition; do not just add preparation costs
+while leaving arbitrary unpriced runtime callbacks in place.
+
+Concrete continuation points: `PreparedOrigin.choiceTimed` consumes `E.moves`
+and its `moves`/`support.flip` prices; `OriginEdgeTargets.remainingTimed` consumes
+`E.moves`, `flipCoal`, `combineCodes` and `C.tau` with `moves`, `flip`, `combine`
+and `transition` prices. The corresponding nested fields are assembled in
+`OriginPipeline.Prices`. Payload membership/equality and support/atom equality
+prices, including `CanonicalConstruction.Prices.supportEq`/`atomEq`, must also
+match the chosen concrete mask representation. These consumers
+have not been rewritten by this checkpoint.
+
+Full input parsing/validation, external identifier conversion, backend price
+realization, runtime strategy extraction and manuscript reconciliation remain
+open. The final `O(L+NT)` execution certificate is not claimed (`L`: complete
+encoded input size; `N`: coded formula size). Existing selected semantic and
+solver results remain unchanged.
+
+PATH1, both main branches, Lean/mathlib pins, workflow/verifier gates, manuscript
+v0.02 and the Python model checker remain unchanged. The 12 Python tests exercise
+evidence helpers only. PR #1 remains draft/unmerged. `m1_complete`,
+`whole_execution_cost_certificate`, `efficient_origin_construction_cost_checked`,
+`transition_input_pipeline_integrated` and `coalition_input_pipeline_integrated`
+remain false.
+
+The current continuation point is
+[checkpoint 0.0.33](CHECKPOINT_2026_09_28_COALITION_DIRECTORY.md).

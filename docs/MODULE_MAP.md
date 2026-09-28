@@ -9,12 +9,14 @@ counted per-state successor rows. TransitionDirectory and TransitionDirectoryCGS
 add global preparation, direct state access, aggregate costs and CGS semantics;
 MixedRadixEnumeration, CoalitionProfile and CoalitionEnumeration add concrete
 mask/move generation, semantic equivalences and source/storage bounds. Global
-coalition caching and decision integration remain open.
+coalition caching and access are now supplied by CoalitionIndex, CoalitionCache,
+CoalitionDirectory and CoalitionDirectoryCGS. Functional adapters and decision
+integration remain open.
 
 Physical source root: `Lean/`. Logical library target: `Path2`.
-The aggregate `Lean/Path2.lean` imports all eighty-five proof modules below.
+The aggregate `Lean/Path2.lean` imports all eighty-nine proof modules below.
 `Lean/Verification/M1.lean` imports `Path2` and issues signatures and the
-912 selected axiom queries; it is an inspection entry, not a proof module.
+952 selected axiom queries; it is an inspection entry, not a proof module.
 
 | Module | Direct proof imports | Role |
 | --- | --- | --- |
@@ -107,6 +109,11 @@ The aggregate `Lean/Path2.lean` imports all eighty-five proof modules below.
 | `Path2.MixedRadixEnumeration` | `Path2.MixedRadix`, ring arithmetic | Counted actual descending profile generation; length, exact membership, nodup and completeness |
 | `Path2.CoalitionProfile` | `Path2.MixedRadixEnumeration`, `Path2.JointProfile` | Counted binary/masked radix construction; mask and coalition-code equivalences; positive-volume bounds |
 | `Path2.CoalitionEnumeration` | `Path2.CoalitionProfile` | Actual all-mask/all-move generation, stored-list invariants, exact counters and storage/generation bounds; inherited CGS semantic views |
+
+| `Path2.CoalitionIndex` | `Path2.CoalitionEnumeration` | Exact descending enumeration positions, separately counted capacity and direct binary mask encoding |
+| `Path2.CoalitionCache` | `Path2.CoalitionIndex` | Actual per-state mask/list arrays, complete preservation, direct reverse-index lookup and preparation/query counters |
+| `Path2.CoalitionDirectory` | `Path2.CoalitionCache`, `Path2.TransitionDirectory` | Actual state-ordered cache descriptors, direct state/mask queries and aggregate counters |
+| `Path2.CoalitionDirectoryCGS` | `Path2.CoalitionDirectory`, `Path2.TransitionDirectoryCGS` | CGS move-list correspondence, exact coalition counts, preparation bound against T and same-result prepare/query bound |
 
 PATH1 is imported at the fixed commit in `VERSION.json`; no local stub or
 second source copy is supplied. Source modules import the actual upstream
