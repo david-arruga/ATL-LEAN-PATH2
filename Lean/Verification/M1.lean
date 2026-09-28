@@ -2246,3 +2246,88 @@ import Path2
 
 #check Path2.LabelInputDecision.unit_correct_cost
 #print axioms Path2.LabelInputDecision.unit_correct_cost
+
+#check Path2.MixedRadix.volumeTimed_value
+#print axioms Path2.MixedRadix.volumeTimed_value
+
+#check Path2.MixedRadix.volumeTimed_cost
+#print axioms Path2.MixedRadix.volumeTimed_cost
+
+#check Path2.MixedRadix.encodeTimed_value
+#print axioms Path2.MixedRadix.encodeTimed_value
+
+#check Path2.MixedRadix.decodeTimed_value
+#print axioms Path2.MixedRadix.decodeTimed_value
+
+#check Path2.MixedRadix.encodeTimed_cost
+#print axioms Path2.MixedRadix.encodeTimed_cost
+
+#check Path2.MixedRadix.decodeTimed_cost
+#print axioms Path2.MixedRadix.decodeTimed_cost
+
+#check Path2.MixedRadix.decode_encode
+#print axioms Path2.MixedRadix.decode_encode
+
+#check Path2.MixedRadix.encode_decode
+#print axioms Path2.MixedRadix.encode_decode
+
+#check Path2.MixedRadix.encode_injective
+#print axioms Path2.MixedRadix.encode_injective
+
+#check Path2.MixedRadix.decode_injective
+#print axioms Path2.MixedRadix.decode_injective
+
+#check Path2.MixedRadix.enumerate_length
+#print axioms Path2.MixedRadix.enumerate_length
+
+#check Path2.MixedRadix.enumerate_nodup
+#print axioms Path2.MixedRadix.enumerate_nodup
+
+#check Path2.MixedRadix.enumerate_complete
+#print axioms Path2.MixedRadix.enumerate_complete
+
+#check Path2.JointProfile.unpack_pack
+#print axioms Path2.JointProfile.unpack_pack
+
+#check Path2.JointProfile.pack_unpack
+#print axioms Path2.JointProfile.pack_unpack
+
+#check Path2.JointProfile.toJoint_ofJoint
+#print axioms Path2.JointProfile.toJoint_ofJoint
+
+#check Path2.JointProfile.ofJoint_toJoint
+#print axioms Path2.JointProfile.ofJoint_toJoint
+
+#check Path2.JointProfile.decode_combine
+#print axioms Path2.JointProfile.decode_combine
+
+#check Path2.JointProfile.volume_eq_jointMoveCount
+#print axioms Path2.JointProfile.volume_eq_jointMoveCount
+
+#check Path2.TransitionRow.Table.size_eq
+#print axioms Path2.TransitionRow.Table.size_eq
+
+#check Path2.TransitionRow.prepareTimed_cells
+#print axioms Path2.TransitionRow.prepareTimed_cells
+
+#check Path2.TransitionRow.prepareTimed_cost
+#print axioms Path2.TransitionRow.prepareTimed_cost
+
+#check Path2.TransitionRow.queryTimed_value
+#print axioms Path2.TransitionRow.queryTimed_value
+
+#check Path2.TransitionRow.queryTimed_cost
+#print axioms Path2.TransitionRow.queryTimed_cost
+
+#check Path2.TransitionRow.prepareQueryTimed_correct_cost
+#print axioms Path2.TransitionRow.prepareQueryTimed_correct_cost
+
+#check Path2.TransitionRow.prepareQueryTimed_unit_correct_cost
+#print axioms Path2.TransitionRow.prepareQueryTimed_unit_correct_cost
+
+#check Path2.TransitionRow.query_eq_tau
+#print axioms Path2.TransitionRow.query_eq_tau
+
+#check Path2.TransitionRow.query_combine_eq_tau
+#print axioms Path2.TransitionRow.query_combine_eq_tau
+

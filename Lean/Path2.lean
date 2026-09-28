@@ -75,3 +75,6 @@ import Path2.InputCompiler
 import Path2.InputDecision
 import Path2.DenseInputTable
 import Path2.LabelInputDecision
+import Path2.MixedRadix
+import Path2.JointProfile
+import Path2.TransitionRow
