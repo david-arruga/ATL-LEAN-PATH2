@@ -65,7 +65,7 @@ theorem Table.size_eq {r : Raw X n k} (t : Table r) : t.data.size = n * k := by
 
 def prepareTimed (c : IndexedProgram.ArrayPrices) (r : Raw X n k) : Table r × Nat :=
   let result := fillTimed c r.cells (Array.mkEmpty (n * k))
-  (⟨result.1, by simpa using fillTimed_toList c r.cells (Array.mkEmpty (n * k))⟩,
+  (⟨result.1, by simpa [result] using fillTimed_toList c r.cells (Array.mkEmpty (n * k))⟩,
     result.2 + c.reserveCell * (n * k) + 2)
 
 theorem prepareTimed_cells (c : IndexedProgram.ArrayPrices) (r : Raw X n k) :
@@ -73,8 +73,8 @@ theorem prepareTimed_cells (c : IndexedProgram.ArrayPrices) (r : Raw X n k) :
 
 theorem prepareTimed_cost (c : IndexedProgram.ArrayPrices) (r : Raw X n k) :
     (prepareTimed c r).2 = 3 + (c.reserveCell + c.push + 3) * (n * k) := by
-  simp only [prepareTimed, fillTimed_cost, r.length_ok]
-  ring
+  simp only [prepareTimed, fillTimed_cost, r.length_ok, Nat.add_mul]
+  omega
 
 /-- One arithmetic key and one valid array access, without a default value. -/
 def read {r : Raw X n k} (t : Table r) (s : Fin n) (a : Fin k) : X :=
