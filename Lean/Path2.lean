@@ -83,3 +83,7 @@ import Path2.TransitionDirectoryCGS
 import Path2.MixedRadixEnumeration
 import Path2.CoalitionProfile
 import Path2.CoalitionEnumeration
+import Path2.CoalitionIndex
+import Path2.CoalitionCache
+import Path2.CoalitionDirectory
+import Path2.CoalitionDirectoryCGS

@@ -2572,3 +2572,123 @@ import Path2
 
 #check Path2.CoalitionEnumeration.cgs_allTimed_unit_bound
 #print axioms Path2.CoalitionEnumeration.cgs_allTimed_unit_bound
+
+#check Path2.CoalitionIndex.capacityTimed_value
+#print axioms Path2.CoalitionIndex.capacityTimed_value
+
+#check Path2.CoalitionIndex.capacityTimed_cost
+#print axioms Path2.CoalitionIndex.capacityTimed_cost
+
+#check Path2.CoalitionIndex.maskKeyTimed_value
+#print axioms Path2.CoalitionIndex.maskKeyTimed_value
+
+#check Path2.CoalitionIndex.maskKeyTimed_cost
+#print axioms Path2.CoalitionIndex.maskKeyTimed_cost
+
+#check Path2.CoalitionIndex.loop_encoded_at
+#print axioms Path2.CoalitionIndex.loop_encoded_at
+
+#check Path2.CoalitionIndex.enumerate_encoded_at
+#print axioms Path2.CoalitionIndex.enumerate_encoded_at
+
+#check Path2.CoalitionIndex.masks_encoded_at
+#print axioms Path2.CoalitionIndex.masks_encoded_at
+
+#check Path2.CoalitionCache.Table.size_eq
+#print axioms Path2.CoalitionCache.Table.size_eq
+
+#check Path2.CoalitionCache.prepareTimed_rows
+#print axioms Path2.CoalitionCache.prepareTimed_rows
+
+#check Path2.CoalitionCache.prepareTimed_cost
+#print axioms Path2.CoalitionCache.prepareTimed_cost
+
+#check Path2.CoalitionCache.prepareTimed_unit_bound
+#print axioms Path2.CoalitionCache.prepareTimed_unit_bound
+
+#check Path2.CoalitionCache.key_lt
+#print axioms Path2.CoalitionCache.key_lt
+
+#check Path2.CoalitionCache.lookup_mask
+#print axioms Path2.CoalitionCache.lookup_mask
+
+#check Path2.CoalitionCache.lookup_spec
+#print axioms Path2.CoalitionCache.lookup_spec
+
+#check Path2.CoalitionCache.lookupTimed_value
+#print axioms Path2.CoalitionCache.lookupTimed_value
+
+#check Path2.CoalitionCache.lookupTimed_cost
+#print axioms Path2.CoalitionCache.lookupTimed_cost
+
+#check Path2.CoalitionCache.queryTimed_value
+#print axioms Path2.CoalitionCache.queryTimed_value
+
+#check Path2.CoalitionCache.queryTimed_cost
+#print axioms Path2.CoalitionCache.queryTimed_cost
+
+#check Path2.CoalitionCache.queryTimed_rows
+#print axioms Path2.CoalitionCache.queryTimed_rows
+
+#check Path2.CoalitionDirectory.prepareEntryTimed_shape
+#print axioms Path2.CoalitionDirectory.prepareEntryTimed_shape
+
+#check Path2.CoalitionDirectory.fillTimed_shapes
+#print axioms Path2.CoalitionDirectory.fillTimed_shapes
+
+#check Path2.CoalitionDirectory.fillTimed_cost
+#print axioms Path2.CoalitionDirectory.fillTimed_cost
+
+#check Path2.CoalitionDirectory.Table.size_eq
+#print axioms Path2.CoalitionDirectory.Table.size_eq
+
+#check Path2.CoalitionDirectory.prepareTimed_shapes
+#print axioms Path2.CoalitionDirectory.prepareTimed_shapes
+
+#check Path2.CoalitionDirectory.prepareTimed_cost
+#print axioms Path2.CoalitionDirectory.prepareTimed_cost
+
+#check Path2.CoalitionDirectory.work_unit_bound
+#print axioms Path2.CoalitionDirectory.work_unit_bound
+
+#check Path2.CoalitionDirectory.prepareTimed_unit_bound
+#print axioms Path2.CoalitionDirectory.prepareTimed_unit_bound
+
+#check Path2.CoalitionDirectory.lookup_shape
+#print axioms Path2.CoalitionDirectory.lookup_shape
+
+#check Path2.CoalitionDirectory.lookupTimed_cost
+#print axioms Path2.CoalitionDirectory.lookupTimed_cost
+
+#check Path2.CoalitionDirectory.queryTimed_value
+#print axioms Path2.CoalitionDirectory.queryTimed_value
+
+#check Path2.CoalitionDirectory.queryTimed_cost
+#print axioms Path2.CoalitionDirectory.queryTimed_cost
+
+#check Path2.CoalitionDirectory.queryTimed_rows
+#print axioms Path2.CoalitionDirectory.queryTimed_rows
+
+#check Path2.CoalitionDirectory.prepareQueryTimed_unit_correct_bound
+#print axioms Path2.CoalitionDirectory.prepareQueryTimed_unit_correct_bound
+
+#check Path2.CoalitionDirectoryCGS.rows_positive
+#print axioms Path2.CoalitionDirectoryCGS.rows_positive
+
+#check Path2.CoalitionDirectoryCGS.prepareTimed_unit_linear
+#print axioms Path2.CoalitionDirectoryCGS.prepareTimed_unit_linear
+
+#check Path2.CoalitionDirectoryCGS.queryTimed_value
+#print axioms Path2.CoalitionDirectoryCGS.queryTimed_value
+
+#check Path2.CoalitionDirectoryCGS.queryTimed_semantic
+#print axioms Path2.CoalitionDirectoryCGS.queryTimed_semantic
+
+#check Path2.CoalitionDirectoryCGS.queryTimed_length
+#print axioms Path2.CoalitionDirectoryCGS.queryTimed_length
+
+#check Path2.CoalitionDirectoryCGS.queryTimed_cost
+#print axioms Path2.CoalitionDirectoryCGS.queryTimed_cost
+
+#check Path2.CoalitionDirectoryCGS.prepareQueryTimed_unit_correct_bound
+#print axioms Path2.CoalitionDirectoryCGS.prepareQueryTimed_unit_correct_bound
