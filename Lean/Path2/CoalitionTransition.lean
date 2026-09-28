@@ -50,7 +50,10 @@ theorem queryTimed_unit_correct_bound {raw : TransitionDirectory.Raw (Fin n) a n
       C.tau s (combineCodes C (maskCode mask) s
         (cgsMoveEquiv C s mask p) (complementMove C s mask q)) ∧
     (queryTimed C unitPrices ⟨1, 1, 1⟩ h t s mask p q).2 ≤ 12 + 21 * a + 7 * a * a := by
-  exact ⟨queryTimed_value C unitPrices ⟨1, 1, 1⟩ h t s mask p q,
-    queryTimed_cost_le C unitPrices ⟨1, 1, 1⟩ h t s mask p q⟩
+  constructor
+  · exact queryTimed_value C unitPrices ⟨1, 1, 1⟩ h t s mask p q
+  · have ht := queryTimed_cost_le C unitPrices ⟨1, 1, 1⟩ h t s mask p q
+    simp only [unitPrices] at ht
+    omega
 
 end Path2.CoalitionTransition

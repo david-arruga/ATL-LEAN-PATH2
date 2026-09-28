@@ -64,23 +64,31 @@ def mergeReadTimed {a : Nat} (d : Fin a → Nat) (m : Mask a)
     (y.1, x.2 + y.2 + 3)
   else
     let y := selectedTimed d (MaskAdapters.flip m) q
-      ⟨i, by rw [MaskAdapters.flip_code]; simp [flipCoal, ← MaskAdapters.readTimed_value m i, h]⟩
+      ⟨i, by
+        rw [MaskAdapters.flip_code]
+        change (!maskCode m i) = true
+        have hn : maskCode m i ≠ true := by
+          intro hi
+          apply h
+          exact (MaskAdapters.readTimed_value m i).trans hi
+        cases hm : maskCode m i <;> simp_all⟩
     (y.1, x.2 + y.2 + 3)
 
 theorem mergeReadTimed_value {a : Nat} (d : Fin a → Nat) (m : Mask a)
     (p : Profile (CoalitionProfile.shape (radices d) m))
     (q : Profile (CoalitionProfile.shape (radices d) (MaskAdapters.flip m))) (i : Fin a) :
     (mergeReadTimed d m p q i).1 = mergeValue d m p q i := by
-  unfold mergeReadTimed
-  simp only [MaskAdapters.readTimed_value]
-  split <;> simp_all only [mergeValue, dif_pos, dif_neg, selectedTimed_value]
+  by_cases h : maskCode m i = true
+  all_goals simp [mergeReadTimed, mergeValue, MaskAdapters.readTimed_value, selectedTimed_value, h]
 
 theorem mergeReadTimed_cost {a : Nat} (d : Fin a → Nat) (m : Mask a)
     (p : Profile (CoalitionProfile.shape (radices d) m))
     (q : Profile (CoalitionProfile.shape (radices d) (MaskAdapters.flip m))) (i : Fin a) :
     (mergeReadTimed d m p q i).2 = 10 + 6 * i.val := by
-  unfold mergeReadTimed
-  split <;> simp only [MaskAdapters.readTimed_cost, selectedTimed_cost] <;> omega
+  by_cases h : (MaskAdapters.readTimed m i).1 = true
+  all_goals
+    simp only [mergeReadTimed, h, dif_pos, dif_neg, selectedTimed_cost, MaskAdapters.readTimed_cost]
+    omega
 
 /-- Packs the returned coordinate values; no semantic merge is executed. -/
 def combineTimed {a : Nat} (d : Fin a → Nat) (m : Mask a)
