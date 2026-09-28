@@ -39,13 +39,13 @@ def volumeTimed (c : Prices) : {a : Nat} → Radices a → Nat × Nat
 
 theorem volumeTimed_value (c : Prices) {a : Nat} (r : Radices a) :
     (volumeTimed c r).1 = volume r := by
-  induction a generalizing r with
+  induction a with
   | zero => rfl
   | succ a ih => simp [volumeTimed, volume, ih]
 
 theorem volumeTimed_cost (c : Prices) {a : Nat} (r : Radices a) :
     (volumeTimed c r).2 = 1 + (c.multiply + 3) * a := by
-  induction a generalizing r with
+  induction a with
   | zero => rfl
   | succ a ih =>
       simp only [volumeTimed, ih, Nat.mul_add, Nat.mul_one]
@@ -53,7 +53,7 @@ theorem volumeTimed_cost (c : Prices) {a : Nat} (r : Radices a) :
 
 def encodeTimed (c : Prices) : {a : Nat} → (r : Radices a) →
     Profile r → Fin (volume r) × Nat
-  | 0, _, _ => (⟨0, by decide⟩, 1)
+  | 0, _, _ => (⟨0, by simp [volume]⟩, 1)
   | a + 1, r, p =>
       let t := encodeTimed c (a := a) r.2 p.2
       (finProdFinEquiv (t.1, p.1), t.2 + c.multiply + c.add + 4)
@@ -74,14 +74,16 @@ def decode {a : Nat} (r : Radices a) (i : Fin (volume r)) : Profile r :=
 
 theorem encodeTimed_value (c : Prices) {a : Nat} (r : Radices a) (p : Profile r) :
     (encodeTimed c r p).1 = encode r p := by
-  induction a generalizing r p with
+  induction a with
   | zero => rfl
-  | succ a ih => simpa [encodeTimed, encode] using
-      congrArg (fun x => finProdFinEquiv (x, p.1)) (ih r.2 p.2)
+  | succ a ih =>
+      change finProdFinEquiv ((encodeTimed c r.2 p.2).1, p.1) =
+        finProdFinEquiv (encode r.2 p.2, p.1)
+      exact congrArg (fun x => finProdFinEquiv (x, p.1)) (ih r.2 p.2)
 
 theorem decodeTimed_value (c : Prices) {a : Nat} (r : Radices a)
     (i : Fin (volume r)) : (decodeTimed c r i).1 = decode r i := by
-  induction a generalizing r i with
+  induction a with
   | zero => rfl
   | succ a ih =>
       simp only [decodeTimed, decode]
@@ -90,7 +92,7 @@ theorem decodeTimed_value (c : Prices) {a : Nat} (r : Radices a)
 
 theorem encodeTimed_cost (c : Prices) {a : Nat} (r : Radices a) (p : Profile r) :
     (encodeTimed c r p).2 = 1 + (c.multiply + c.add + 4) * a := by
-  induction a generalizing r p with
+  induction a with
   | zero => rfl
   | succ a ih =>
       simp only [encodeTimed, ih, Nat.mul_add, Nat.mul_one]
@@ -99,7 +101,7 @@ theorem encodeTimed_cost (c : Prices) {a : Nat} (r : Radices a) (p : Profile r) 
 theorem decodeTimed_cost (c : Prices) {a : Nat} (r : Radices a)
     (i : Fin (volume r)) :
     (decodeTimed c r i).2 = 1 + (c.divide + c.modulo + 4) * a := by
-  induction a generalizing r i with
+  induction a with
   | zero => rfl
   | succ a ih =>
       simp only [decodeTimed, ih, Nat.mul_add, Nat.mul_one]
@@ -107,18 +109,27 @@ theorem decodeTimed_cost (c : Prices) {a : Nat} (r : Radices a)
 
 @[simp] theorem decode_encode {a : Nat} (r : Radices a) (p : Profile r) :
     decode r (encode r p) = p := by
-  induction a generalizing r p with
-  | zero => exact Subsingleton.elim _ _
+  induction a with
+  | zero =>
+      change (PUnit.unit : PUnit) = p
+      cases p
+      rfl
   | succ a ih =>
       change ((finProdFinEquiv.symm (finProdFinEquiv (encode r.2 p.2, p.1))).2,
         decode r.2 (finProdFinEquiv.symm
           (finProdFinEquiv (encode r.2 p.2, p.1))).1) = p
       simp only [Equiv.symm_apply_apply, ih]
+      exact Prod.ext rfl rfl
 
 @[simp] theorem encode_decode {a : Nat} (r : Radices a) (i : Fin (volume r)) :
     encode r (decode r i) = i := by
-  induction a generalizing r i with
-  | zero => exact Subsingleton.elim _ _
+  induction a with
+  | zero =>
+      apply Fin.ext
+      have h := i.isLt
+      change i.val < 1 at h
+      change 0 = i.val
+      omega
   | succ a ih =>
       change finProdFinEquiv (encode r.2 (decode r.2 (finProdFinEquiv.symm i).1),
         (finProdFinEquiv.symm i).2) = i

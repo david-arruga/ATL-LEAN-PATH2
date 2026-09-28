@@ -26,7 +26,7 @@ def unpack : {a : Nat} → (d : Fin a → Nat) →
 
 @[simp] theorem unpack_pack {a : Nat} (d : Fin a → Nat) (p : ∀ i, Fin (d i)) :
     unpack d (pack d p) = p := by
-  induction a generalizing d p with
+  induction a with
   | zero => funext i; exact Fin.elim0 i
   | succ a ih =>
       funext i
@@ -36,12 +36,16 @@ def unpack : {a : Nat} → (d : Fin a → Nat) →
 
 @[simp] theorem pack_unpack {a : Nat} (d : Fin a → Nat) (p : Profile (radices d)) :
     pack d (unpack d p) = p := by
-  induction a generalizing d p with
-  | zero => exact Subsingleton.elim _ _
+  induction a with
+  | zero =>
+      change (PUnit.unit : PUnit) = p
+      cases p
+      rfl
   | succ a ih =>
       change (p.1, pack (fun i => d i.succ)
         (unpack (fun i => d i.succ) p.2)) = p
       rw [ih]
+      exact Prod.ext rfl rfl
 
 def functionEquiv {a : Nat} (d : Fin a → Nat) :
     (∀ i, Fin (d i)) ≃ Profile (radices d) where
