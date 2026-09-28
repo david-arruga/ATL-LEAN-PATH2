@@ -10,13 +10,15 @@ add global preparation, direct state access, aggregate costs and CGS semantics;
 MixedRadixEnumeration, CoalitionProfile and CoalitionEnumeration add concrete
 mask/move generation, semantic equivalences and source/storage bounds. Global
 coalition caching and access are now supplied by CoalitionIndex, CoalitionCache,
-CoalitionDirectory and CoalitionDirectoryCGS. Functional adapters and decision
-integration remain open.
+CoalitionDirectory and CoalitionDirectoryCGS. ProfileAdapters, MaskAdapters, CoalitionAdapters and CoalitionTransition add
+counted coordinate views, packing contracts, concrete mask operations and
+actual combination/transition composition. Full listing construction and
+decision integration remain open.
 
 Physical source root: `Lean/`. Logical library target: `Path2`.
-The aggregate `Lean/Path2.lean` imports all eighty-nine proof modules below.
+The aggregate `Lean/Path2.lean` imports all ninety-three proof modules below.
 `Lean/Verification/M1.lean` imports `Path2` and issues signatures and the
-952 selected axiom queries; it is an inspection entry, not a proof module.
+985 selected axiom queries; it is an inspection entry, not a proof module.
 
 | Module | Direct proof imports | Role |
 | --- | --- | --- |
@@ -114,6 +116,11 @@ The aggregate `Lean/Path2.lean` imports all eighty-nine proof modules below.
 | `Path2.CoalitionCache` | `Path2.CoalitionIndex` | Actual per-state mask/list arrays, complete preservation, direct reverse-index lookup and preparation/query counters |
 | `Path2.CoalitionDirectory` | `Path2.CoalitionCache`, `Path2.TransitionDirectory` | Actual state-ordered cache descriptors, direct state/mask queries and aggregate counters |
 | `Path2.CoalitionDirectoryCGS` | `Path2.CoalitionDirectory`, `Path2.TransitionDirectoryCGS` | CGS move-list correspondence, exact coalition counts, preparation bound against T and same-result prepare/query bound |
+
+| `Path2.ProfileAdapters` | `Path2.JointProfile`, Ring | Counted tuple access, timed view formation, packing with explicit reader costs and round trip |
+| `Path2.MaskAdapters` | `Path2.ProfileAdapters`, `Path2.CoalitionIndex` | Counted mask access/packing, concrete complement/involution and direct-key equality |
+| `Path2.CoalitionAdapters` | `Path2.MaskAdapters` | Selected-move timed views, actual coordinate merge/packing, explicit quadratic bound and CGS combination correspondence |
+| `Path2.CoalitionTransition` | `Path2.CoalitionAdapters`, `Path2.TransitionDirectoryCGS` | Actual combined tuple through prepared transition query; same-result semantic and source-counter bound |
 
 PATH1 is imported at the fixed commit in `VERSION.json`; no local stub or
 second source copy is supplied. Source modules import the actual upstream
