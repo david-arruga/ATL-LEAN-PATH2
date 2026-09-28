@@ -74,7 +74,7 @@ theorem rowsTimed_unit_bound {r : Radices a} (source : CoalitionCache.Table unit
   | nil => simp [rowsTimed]
   | cons mask masks ih =>
       have hv := Nat.mul_le_mul_left 4 (shape_volume_le r h mask)
-      simp only [rowsTimed, rowTimed_cost, unitPrices, List.length_cons]
+      simp only [rowsTimed, rowTimed_cost, unitPrices, List.length_cons] at *
       ring_nf at ih hv ⊢
       omega
 
