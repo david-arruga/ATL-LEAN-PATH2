@@ -2971,3 +2971,91 @@ import Path2
 
 #check Path2.MaskInput.unit_correct_cost
 #print axioms Path2.MaskInput.unit_correct_cost
+
+#check Path2.ConcreteModel.prepareTimed_bound
+#print axioms Path2.ConcreteModel.prepareTimed_bound
+
+#check Path2.ConcreteModel.movesTimed_value
+#print axioms Path2.ConcreteModel.movesTimed_value
+
+#check Path2.ConcreteModel.movesTimed_cost
+#print axioms Path2.ConcreteModel.movesTimed_cost
+
+#check Path2.ConcreteModel.movesTimed_rows
+#print axioms Path2.ConcreteModel.movesTimed_rows
+
+#check Path2.ConcreteModel.movesTimed_length_le
+#print axioms Path2.ConcreteModel.movesTimed_length_le
+
+#check Path2.ConcreteModel.transitionTimed_value
+#print axioms Path2.ConcreteModel.transitionTimed_value
+
+#check Path2.ConcreteModel.transitionTimed_bound
+#print axioms Path2.ConcreteModel.transitionTimed_bound
+
+#check Path2.ConcreteModel.referenceListing_aligned
+#print axioms Path2.ConcreteModel.referenceListing_aligned
+
+#check Path2.ConcreteModel.moves_cast_map
+#print axioms Path2.ConcreteModel.moves_cast_map
+
+#check Path2.ConcreteModel.aligned_complement
+#print axioms Path2.ConcreteModel.aligned_complement
+
+#check Path2.ConcreteModel.movesTimed_semantic
+#print axioms Path2.ConcreteModel.movesTimed_semantic
+
+#check Path2.ConcreteModel.movesTimed_complement
+#print axioms Path2.ConcreteModel.movesTimed_complement
+
+#check Path2.ConcreteChoices.choiceTimed_erase
+#print axioms Path2.ConcreteChoices.choiceTimed_erase
+
+#check Path2.ConcreteChoices.choiceTimed_refines
+#print axioms Path2.ConcreteChoices.choiceTimed_refines
+
+#check Path2.ConcreteChoices.choiceTimed_length_le
+#print axioms Path2.ConcreteChoices.choiceTimed_length_le
+
+#check Path2.ConcreteChoices.choiceTimed_box_cost
+#print axioms Path2.ConcreteChoices.choiceTimed_box_cost
+
+#check Path2.ConcreteChoices.choiceTimed_diamond_cost
+#print axioms Path2.ConcreteChoices.choiceTimed_diamond_cost
+
+#check Path2.ConcreteChoices.choiceTimed_bound
+#print axioms Path2.ConcreteChoices.choiceTimed_bound
+
+#check Path2.ConcreteChoices.choiceTimed_correct_cost
+#print axioms Path2.ConcreteChoices.choiceTimed_correct_cost
+
+#check Path2.ConcreteResponses.query_lookup
+#print axioms Path2.ConcreteResponses.query_lookup
+
+#check Path2.ConcreteResponses.responseTimed_decode
+#print axioms Path2.ConcreteResponses.responseTimed_decode
+
+#check Path2.ConcreteResponses.responseTimed_length
+#print axioms Path2.ConcreteResponses.responseTimed_length
+
+#check Path2.ConcreteResponses.responseTimed_bound
+#print axioms Path2.ConcreteResponses.responseTimed_bound
+
+#check Path2.ConcreteResponses.remainingTimed_decode
+#print axioms Path2.ConcreteResponses.remainingTimed_decode
+
+#check Path2.ConcreteResponses.remainingTimed_length
+#print axioms Path2.ConcreteResponses.remainingTimed_length
+
+#check Path2.ConcreteResponses.remainingTimed_bound
+#print axioms Path2.ConcreteResponses.remainingTimed_bound
+
+#check Path2.ConcreteResponses.remainingTimed_sound
+#print axioms Path2.ConcreteResponses.remainingTimed_sound
+
+#check Path2.ConcreteResponses.remainingTimed_complete
+#print axioms Path2.ConcreteResponses.remainingTimed_complete
+
+#check Path2.ConcreteResponses.remainingTimed_correct_cost
+#print axioms Path2.ConcreteResponses.remainingTimed_correct_cost
+
