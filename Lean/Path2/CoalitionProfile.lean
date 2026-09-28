@@ -54,6 +54,25 @@ theorem binary_volume (a : Nat) : volume (binary a) = 2 ^ a := by
       change volume (binary a) * 2 = 2 ^ (a + 1)
       rw [ih, pow_succ]
 
+/-- Construct the binary radix tuple, charging every pair cell. -/
+def binaryTimed : (a : Nat) → Radices a × Nat
+  | 0 => (PUnit.unit, 1)
+  | a + 1 =>
+      let t := binaryTimed a
+      ((2, t.1), t.2 + 3)
+
+theorem binaryTimed_value (a : Nat) : (binaryTimed a).1 = binary a := by
+  induction a with
+  | zero => rfl
+  | succ a ih =>
+      change (2, (binaryTimed a).1) = (2, binary a)
+      exact Prod.ext rfl ih
+
+theorem binaryTimed_cost (a : Nat) : (binaryTimed a).2 = 1 + 3 * a := by
+  induction a with
+  | zero => rfl
+  | succ a ih => simp only [binaryTimed, ih]; omega
+
 def shape : {a : Nat} → Radices a → Mask a → Radices a
   | 0, _, _ => PUnit.unit
   | a + 1, r, m =>
@@ -69,13 +88,17 @@ theorem shapeTimed_value {a : Nat} (r : Radices a) (m : Mask a) :
     (shapeTimed r m).1 = shape r m := by
   induction a with
   | zero => rfl
-  | succ a ih => simp [shapeTimed, shape, ih]
+  | succ a ih =>
+      exact Prod.ext rfl (ih r.2 m.2)
 
 theorem shapeTimed_cost {a : Nat} (r : Radices a) (m : Mask a) :
     (shapeTimed r m).2 = 1 + 4 * a := by
   induction a with
   | zero => rfl
-  | succ a ih => simp only [shapeTimed, ih]; omega
+  | succ a ih =>
+      have ht := ih r.2 m.2
+      change (shapeTimed r.2 m.2).2 + 4 = 1 + 4 * (a + 1)
+      omega
 
 /-- Every concrete coordinate is positive; this is an input contract. -/
 def Positive : {a : Nat} → Radices a → Prop
@@ -97,7 +120,9 @@ theorem shape_volume_le {a : Nat} (r : Radices a) (h : Positive r) (m : Mask a) 
       change volume (shape r.2 m.2) * (if digitBool m.1 then r.1 else 1) ≤
         volume r.2 * r.1
       apply Nat.mul_le_mul (ih r.2 h.2 m.2)
-      split <;> omega
+      split
+      · exact Nat.le_refl _
+      · exact h.1
 
 theorem shape_radices {a : Nat} (d : Fin a → Nat) (m : Mask a) :
     shape (radices d) m = radices (fun i => if maskCode m i then d i else 1) := by

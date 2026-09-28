@@ -9,22 +9,34 @@ open MixedRadix MixedRadixEnumeration CoalitionProfile
 open ATLExecutable ACGFiniteMoves ACGFiniteMoveVolume
 
 def masksTimed (c : Prices) (a : Nat) : List (Mask a) × Nat :=
-  enumerateTimed c (binary a)
+  let sh := binaryTimed a
+  let t := enumerateTimed c sh.1
+  (cast (congrArg (fun x => List (Profile x)) (binaryTimed_value a)) t.1,
+    sh.2 + t.2 + 1)
+
+theorem masksTimed_value (c : Prices) (a : Nat) :
+    (masksTimed c a).1 = (enumerateTimed c (binary a)).1 := by
+  simp [masksTimed, binaryTimed_value]
 
 theorem masksTimed_length (c : Prices) (a : Nat) :
     (masksTimed c a).1.length = 2 ^ a := by
-  rw [masksTimed, enumerateTimed_length, binary_volume]
+  rw [masksTimed_value, enumerateTimed_length, binary_volume]
 
 theorem masksTimed_nodup (c : Prices) (a : Nat) :
-    (masksTimed c a).1.Nodup := enumerateTimed_nodup c (binary a)
+    (masksTimed c a).1.Nodup := by
+  rw [masksTimed_value]
+  exact enumerateTimed_nodup c (binary a)
 
 theorem masksTimed_complete (c : Prices) {a : Nat} (m : Mask a) :
-    m ∈ (masksTimed c a).1 := enumerateTimed_complete c (binary a) m
+    m ∈ (masksTimed c a).1 := by
+  rw [masksTimed_value]
+  exact enumerateTimed_complete c (binary a) m
 
 theorem masksTimed_cost (c : Prices) (a : Nat) :
-    (masksTimed c a).2 = 3 + (c.multiply + 3) * a +
+    (masksTimed c a).2 = 5 + (c.multiply + 6) * a +
       (4 + (c.divide + c.modulo + 4) * a) * 2 ^ a := by
-  rw [masksTimed, enumerateTimed_cost, binary_volume]
+  simp only [masksTimed, enumerateTimed_cost, binaryTimed_value, binaryTimed_cost, binary_volume]
+  ring
 
 def movesTimed (c : Prices) {a : Nat} (r : Radices a) (m : Mask a) :
     List (Profile (shape r m)) × Nat :=
@@ -79,6 +91,17 @@ theorem generateTimed_masks (c : Prices) {a : Nat} (r : Radices a) (ms : List (M
   rw [generateTimed_value]
   simp [List.map_map]
 
+theorem generateTimed_size_bound (c : Prices) {a : Nat} (r : Radices a)
+    (h : Positive r) (ms : List (Mask a)) :
+    ((generateTimed c r ms).1.map (fun e => e.2.length)).sum ≤ ms.length * volume r := by
+  induction ms with
+  | nil => simp [generateTimed]
+  | cons m ms ih =>
+      have hv := shape_volume_le r h m
+      simp only [generateTimed, List.map_cons, List.sum_cons, movesTimed_length,
+        List.length_cons, Nat.add_mul, Nat.one_mul]
+      omega
+
 theorem generateTimed_unit_bound {a : Nat} (r : Radices a) (h : Positive r)
     (ms : List (Mask a)) :
     (generateTimed unitPrices r ms).2 ≤
@@ -100,6 +123,17 @@ theorem allTimed_masks (c : Prices) {a : Nat} (r : Radices a) :
     (allTimed c r).1.map Sigma.fst = (masksTimed c a).1 := by
   exact generateTimed_masks c r _
 
+theorem allTimed_length (c : Prices) {a : Nat} (r : Radices a) :
+    (allTimed c r).1.length = 2 ^ a := by
+  have h := congrArg List.length (allTimed_masks c r)
+  simpa only [List.length_map, masksTimed_length] using h
+
+theorem allTimed_size_bound (c : Prices) {a : Nat} (r : Radices a) (h : Positive r) :
+    ((allTimed c r).1.map (fun e => e.2.length)).sum ≤ 2 ^ a * volume r := by
+  have hs := generateTimed_size_bound c r h (masksTimed c a).1
+  rw [masksTimed_length] at hs
+  exact hs
+
 theorem allTimed_mask_nodup (c : Prices) {a : Nat} (r : Radices a) :
     ((allTimed c r).1.map Sigma.fst).Nodup := by
   rw [allTimed_masks]
@@ -120,7 +154,7 @@ theorem allTimed_rows (c : Prices) {a : Nat} (r : Radices a)
 
 theorem allTimed_unit_bound {a : Nat} (r : Radices a) (h : Positive r) :
     (allTimed unitPrices r).2 ≤
-      5 + 4 * a + (16 + 20 * a) * 2 ^ a * volume r := by
+      7 + 7 * a + (16 + 20 * a) * 2 ^ a * volume r := by
   have hg := generateTimed_unit_bound r h (masksTimed unitPrices a).1
   rw [masksTimed_length] at hg
   have hp := volume_pos r h
@@ -175,7 +209,7 @@ theorem cgsMoves_length (c : Prices) {P S : Type} {a : Nat} (C : CGS P (Fin a) S
 
 theorem cgs_allTimed_unit_bound {P S : Type} {a : Nat} (C : CGS P (Fin a) S) (s : S) :
     (allTimed unitPrices (JointProfile.shape C s)).2 ≤
-      5 + 4 * a + (16 + 20 * a) * 2 ^ a * jointMoveCount C s := by
+      7 + 7 * a + (16 + 20 * a) * 2 ^ a * jointMoveCount C s := by
   have h := allTimed_unit_bound (JointProfile.shape C s) (cgs_positive C s)
   rw [JointProfile.volume_eq_jointMoveCount] at h
   exact h

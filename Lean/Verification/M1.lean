@@ -2462,6 +2462,12 @@ import Path2
 #check Path2.CoalitionProfile.binary_volume
 #print axioms Path2.CoalitionProfile.binary_volume
 
+#check Path2.CoalitionProfile.binaryTimed_value
+#print axioms Path2.CoalitionProfile.binaryTimed_value
+
+#check Path2.CoalitionProfile.binaryTimed_cost
+#print axioms Path2.CoalitionProfile.binaryTimed_cost
+
 #check Path2.CoalitionProfile.shapeTimed_value
 #print axioms Path2.CoalitionProfile.shapeTimed_value
 
@@ -2485,6 +2491,9 @@ import Path2
 
 #check Path2.CoalitionProfile.cgs_positive
 #print axioms Path2.CoalitionProfile.cgs_positive
+
+#check Path2.CoalitionEnumeration.masksTimed_value
+#print axioms Path2.CoalitionEnumeration.masksTimed_value
 
 #check Path2.CoalitionEnumeration.masksTimed_length
 #print axioms Path2.CoalitionEnumeration.masksTimed_length
@@ -2519,11 +2528,20 @@ import Path2
 #check Path2.CoalitionEnumeration.generateTimed_masks
 #print axioms Path2.CoalitionEnumeration.generateTimed_masks
 
+#check Path2.CoalitionEnumeration.generateTimed_size_bound
+#print axioms Path2.CoalitionEnumeration.generateTimed_size_bound
+
 #check Path2.CoalitionEnumeration.generateTimed_unit_bound
 #print axioms Path2.CoalitionEnumeration.generateTimed_unit_bound
 
 #check Path2.CoalitionEnumeration.allTimed_masks
 #print axioms Path2.CoalitionEnumeration.allTimed_masks
+
+#check Path2.CoalitionEnumeration.allTimed_length
+#print axioms Path2.CoalitionEnumeration.allTimed_length
+
+#check Path2.CoalitionEnumeration.allTimed_size_bound
+#print axioms Path2.CoalitionEnumeration.allTimed_size_bound
 
 #check Path2.CoalitionEnumeration.allTimed_mask_nodup
 #print axioms Path2.CoalitionEnumeration.allTimed_mask_nodup
