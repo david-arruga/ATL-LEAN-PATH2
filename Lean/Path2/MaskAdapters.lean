@@ -12,11 +12,12 @@ def readTimed {a : Nat} (m : Mask a) (i : Fin a) : Bool × Nat :=
 
 theorem readTimed_value {a : Nat} (m : Mask a) (i : Fin a) :
     (readTimed m i).1 = maskCode m i := by
-  simp only [readTimed, ProfileAdapters.getTimed_value, maskCode]
+  exact congrArg digitBool (ProfileAdapters.getTimed_value (fun _ => 2) m i)
 
 theorem readTimed_cost {a : Nat} (m : Mask a) (i : Fin a) :
     (readTimed m i).2 = 3 + 3 * i.val := by
-  simp only [readTimed, ProfileAdapters.getTimed_cost]
+  have ht := ProfileAdapters.getTimed_cost (fun _ => 2) m i
+  change (ProfileAdapters.getTimed (fun _ => 2) m i).2 + 1 = _
   omega
 
 def viewTimed {a : Nat} (m : Mask a) : (Fin a → Bool × Nat) × Nat :=
@@ -45,6 +46,7 @@ theorem packTimed_cost_le {a : Nat} (read : Fin a → Bool × Nat)
     (fun i => let x := read i; (boolDigit x.1, x.2 + 2)) (b + 2)
     (fun i => Nat.add_le_add_right (hb i) 2)
   change _ + 1 ≤ _
+  ring_nf at ht ⊢
   omega
 
 def flipTimed : {a : Nat} → Mask a → Mask a × Nat
@@ -78,7 +80,7 @@ theorem flipTimed_cost {a : Nat} (m : Mask a) :
   | zero => rfl
   | succ a ih =>
       change (flipTimed m.2).2 + 5 = _
-      rw [ih]
+      have ht := ih m.2
       omega
 
 /-- Equality uses the actual direct mask keys, without any function equality. -/
