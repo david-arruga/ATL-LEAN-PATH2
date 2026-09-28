@@ -30,6 +30,7 @@ def maskKeyTimed (c : Prices) : {a : Nat} → Mask a → Fin (2 ^ a) × Nat
       let t := maskKeyTimed c (a := a) m.2
       (⟨m.1.val + 2 * t.1.val, by
         have hm := m.1.isLt
+        change m.1.val < 2 at hm
         have ht := t.1.isLt
         rw [pow_succ]
         omega⟩, t.2 + c.multiply + c.add + 4)
