@@ -108,13 +108,27 @@ theorem remainingTimed_decode {raw : TransitionDirectory.Raw (Fin n) a n}
       (OriginEdgeTargets.remaining C p E (erase C p q s H v)).map some := by
   cases v with
   | box target mask mu =>
-      simp only [remainingTimed, responseTimed_decode C p c b _ _ _ _ _ t.top_ok,
-        transitionTimed_value, erase, OriginEdgeTargets.remaining]
+      have hr := responseTimed_decode C p c b
+        (ConcreteModel.movesTimed C h model s (MaskAdapters.flip mask)).1 target
+        (fun nu => transitionTimed C h model s mask mu nu) t.top .top t.top_ok
+      change (responseTimed C p c b
+        (ConcreteModel.movesTimed C h model s (MaskAdapters.flip mask)).1 target
+        (fun nu => transitionTimed C h model s mask mu nu) t.top).1.map
+        (fun j => b.vertices[j]?) = _
+      rw [hr]
+      simp only [transitionTimed_value, erase, OriginEdgeTargets.remaining]
       rw [← movesTimed_complement C h model E he s mask, List.map_map]
       rfl
   | diamond target mask nu =>
-      simp only [remainingTimed, responseTimed_decode C p c b _ _ _ _ _ t.bot_ok,
-        transitionTimed_value, erase, OriginEdgeTargets.remaining]
+      have hr := responseTimed_decode C p c b
+        (ConcreteModel.movesTimed C h model s mask).1 target
+        (fun mu => transitionTimed C h model s mask mu nu) t.bot .bot t.bot_ok
+      change (responseTimed C p c b
+        (ConcreteModel.movesTimed C h model s mask).1 target
+        (fun mu => transitionTimed C h model s mask mu nu) t.bot).1.map
+        (fun j => b.vertices[j]?) = _
+      rw [hr]
+      simp only [transitionTimed_value, erase, OriginEdgeTargets.remaining]
       rw [← movesTimed_semantic C h model E he s mask, List.map_map]
       rfl
 
@@ -151,10 +165,17 @@ theorem remainingTimed_bound {raw : TransitionDirectory.Raw (Fin n) a n}
         (fun nu => transitionTimed C h model s mask mu nu) t.top
         (12 + 21 * a + 7 * a * a) (fun nu => transitionTimed_bound C h model s mask mu nu)
       have hs := step (ConcreteModel.movesTimed C h model s (MaskAdapters.flip mask)).1.length
-      simp only [remainingTimed, responseTimed_length, movesTimed_cost, MaskAdapters.flipTimed_cost]
-      change 1 + 5 * a + (12 + 6 * a) +
+      have hl := responseTimed_length C p c b
+        (ConcreteModel.movesTimed C h model s (MaskAdapters.flip mask)).1 target
+        (fun nu => transitionTimed C h model s mask mu nu) t.top
+      change (MaskAdapters.flipTimed mask).2 +
+        (ConcreteModel.movesTimed C h model s (MaskAdapters.flip mask)).2 +
         (responseTimed C p c b (ConcreteModel.movesTimed C h model s (MaskAdapters.flip mask)).1
-          target (fun nu => transitionTimed C h model s mask mu nu) t.top).2 + 3 ≤ _
+          target (fun nu => transitionTimed C h model s mask mu nu) t.top).2 + 3 ≤
+        rowBudget a c * (responseTimed C p c b
+          (ConcreteModel.movesTimed C h model s (MaskAdapters.flip mask)).1 target
+          (fun nu => transitionTimed C h model s mask mu nu) t.top).1.length
+      rw [hl, movesTimed_cost, MaskAdapters.flipTimed_cost]
       omega
   | diamond target mask nu =>
       have hr := responseTimed_bound C p c b
@@ -173,9 +194,9 @@ theorem remainingTimed_sound {raw : TransitionDirectory.Raw (Fin n) a n}
     (H : Finset (OriginArena.ExecAtom p)) (v : Choice C p s)
     (j : Nat) (hj : j ∈ (remainingTimed C p h model c b t s v).1) :
     ∃ w ∈ OriginEdgeTargets.remaining C p E (erase C p q s H v), b.vertices[j]? = some w := by
-  have hm := List.mem_map.mpr ⟨j, hj, rfl⟩
   have hm' : b.vertices[j]? ∈
-      (remainingTimed C p h model c b t s v).1.map (fun k => b.vertices[k]?) := hm
+      (remainingTimed C p h model c b t s v).1.map (fun k => b.vertices[k]?) :=
+    List.mem_map.mpr ⟨j, hj, rfl⟩
   rw [remainingTimed_decode C p h model c he b t q s H v] at hm'
   obtain ⟨w, hw, hh⟩ := List.mem_map.mp hm'
   exact ⟨w, hw, hh.symm⟩

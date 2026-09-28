@@ -59,9 +59,16 @@ theorem choiceTimed_erase {raw : TransitionDirectory.Raw (Fin n) a n}
       rfl
   | diamond target mask =>
       have hm := movesTimed_complement C h t E he s mask
-      simp only [choiceTimed, mapTimed_value, List.map_map, atomErase,
-        OriginEnumeration.choiceVertices]
-      rw [← hm, List.map_map]
+      have hv := mapTimed_value 1
+        (fun nu : Move C s (MaskAdapters.flip mask) =>
+          (Choice.diamond target mask nu : Choice C p s))
+        (ConcreteModel.movesTimed C h t s (MaskAdapters.flip mask)).1
+      change ((mapTimed 1 (fun nu : Move C s (MaskAdapters.flip mask) =>
+        (Choice.diamond target mask nu : Choice C p s))
+        (ConcreteModel.movesTimed C h t s (MaskAdapters.flip mask)).1).1.map (erase C p q s H)) =
+          (E.moves (flipCoal (maskCode mask)) s).map
+            (fun nu => OriginArena.Vertex.diaChoice q s H target (maskCode mask) nu)
+      rw [hv, List.map_map, ← hm, List.map_map]
       rfl
 
 theorem choiceTimed_refines {raw : TransitionDirectory.Raw (Fin n) a n}
@@ -83,8 +90,15 @@ theorem choiceTimed_length_le {raw : TransitionDirectory.Raw (Fin n) a n}
   | box target mask =>
       simpa only [choiceTimed, mapTimed_value, List.length_map] using movesTimed_length_le C h t s mask
   | diamond target mask =>
-      simpa only [choiceTimed, mapTimed_value, List.length_map] using
-        movesTimed_length_le C h t s (MaskAdapters.flip mask)
+      have hv := mapTimed_value 1
+        (fun nu : Move C s (MaskAdapters.flip mask) =>
+          (Choice.diamond target mask nu : Choice C p s))
+        (ConcreteModel.movesTimed C h t s (MaskAdapters.flip mask)).1
+      change (mapTimed 1 (fun nu : Move C s (MaskAdapters.flip mask) =>
+        (Choice.diamond target mask nu : Choice C p s))
+        (ConcreteModel.movesTimed C h t s (MaskAdapters.flip mask)).1).1.length ≤ _
+      rw [hv, List.length_map]
+      exact movesTimed_length_le C h t s (MaskAdapters.flip mask)
 
 theorem choiceTimed_box_cost {raw : TransitionDirectory.Raw (Fin n) a n}
     (h : TransitionDirectoryCGS.Represents C raw) (t : ConcreteModel.Table raw)
@@ -99,9 +113,16 @@ theorem choiceTimed_diamond_cost {raw : TransitionDirectory.Raw (Fin n) a n}
     (s : Fin n) (target : ProgramState p) (mask : Mask a) :
     (choiceTimed C p h t s (.diamond target mask)).2 =
       16 + 11 * a + 4 * (ConcreteModel.movesTimed C h t s (MaskAdapters.flip mask)).1.length := by
-  simp only [choiceTimed, mapTimed_cost, movesTimed_cost, MaskAdapters.flipTimed_cost]
-  change 1 + 5 * a + (12 + 6 * a) +
-    (1 + (1 + 3) * (ConcreteModel.movesTimed C h t s (MaskAdapters.flip mask)).1.length) + 2 = _
+  have hm := mapTimed_cost 1
+    (fun nu : Move C s (MaskAdapters.flip mask) =>
+      (Choice.diamond target mask nu : Choice C p s))
+    (ConcreteModel.movesTimed C h t s (MaskAdapters.flip mask)).1
+  change (MaskAdapters.flipTimed mask).2 +
+    (ConcreteModel.movesTimed C h t s (MaskAdapters.flip mask)).2 +
+    (mapTimed 1 (fun nu : Move C s (MaskAdapters.flip mask) =>
+      (Choice.diamond target mask nu : Choice C p s))
+      (ConcreteModel.movesTimed C h t s (MaskAdapters.flip mask)).1).2 + 2 = _
+  rw [hm, movesTimed_cost, MaskAdapters.flipTimed_cost]
   omega
 
 theorem choiceTimed_bound {raw : TransitionDirectory.Raw (Fin n) a n}
