@@ -140,9 +140,16 @@ def referenceListing : Listing C where
     (congrArg (fun B => CoalitionMoveCode C B s) (maskCode_packMask A))
     _ (CoalitionEnumeration.cgsMoves_complete _ _ _ _)
 
+private theorem cgsMoves_cast (s : Fin n) (mask other : Mask a) (h : mask = other) :
+    cast (congrArg (fun m => List (CoalitionMoveCode C (maskCode m) s)) h)
+      (CoalitionEnumeration.cgsMoves unitPrices C s mask) =
+      CoalitionEnumeration.cgsMoves unitPrices C s other := by
+  cases h
+  rfl
+
 theorem referenceListing_aligned : Aligned C (referenceListing C) := by
   intro s mask
-  simp only [referenceListing, packMask_maskCode, cast_eq]
+  exact cgsMoves_cast C s (packMask (maskCode mask)) mask (packMask_maskCode mask)
 
 def moveCast (s : Fin n) {A B : CoalitionCode (Fin a)} (h : A = B)
     (mu : CoalitionMoveCode C A s) : CoalitionMoveCode C B s :=
