@@ -2,14 +2,14 @@
 
 The sections below describe successive construction and solver layers. Later
 sections close obligations left open at earlier checkpoints. The latest
-component adds mixed-radix joint profiles and prepared transition-row queries;
-it is not yet connected to the coded-input decision. Its scope appears at the end.
+component adds the complete prepared transition directory and its aggregate
+cost/CGS correspondence. It is not yet connected to the coded-input decision.
 
-Checked source: `ed6d79439c86b8382b309b5d6916723fc4b4c6f9`.
-[CI run 36396054014](https://github.com/david-arruga/ATL-LEAN-PATH2/actions/runs/36396054014) succeeded with Lean 4.33.1 and PATH1 fixed at
+Checked source: `d5c8192f6341a8978208c00a14c78ed73471aa59`.
+[CI run 36399915575](https://github.com/david-arruga/ATL-LEAN-PATH2/actions/runs/36399915575) succeeded with Lean 4.33.1 and PATH1 fixed at
 `38522f90a0b2c1115db61d56809e2e57ec133aeb`.
 Both `lake build Path2` and `lake env lean Lean/Verification/M1.lean` exited 0.
-The verifier accepted exactly **832 selected declarations**, all within
+The verifier accepted exactly **862 selected declarations**, all within
 `propext`, `Classical.choice`, and `Quot.sound`. This is a selected audit, not
 an inventory of every theorem in the dependency closure.
 
@@ -38,6 +38,7 @@ an inventory of every theorem in the dependency closure.
 | Dense label input and decision | Actual prepared array reuse, ATL correctness and unit source counter `807+5*n*k+52111*N*T` |
 | Mixed-radix joint profiles | Inverse arithmetic indexing, exact jointMoveCount, complete no-duplicate enumeration and unchanged CGS semantics |
 | Prepared transition row | Actual array preparation/query, CGS correspondence and unit same-result counter `9+10*a+5*D` |
+| Global transition directory | Ordered row preservation, two indexed reads per query, exact moveVolume mass and preparation bound `3+(15+4*a)*T` |
 
 The existing `Path2.WeakAcceptance.atl_weak_initial_iff_models` and its
 coded-input/ACG-acceptance versions are unchanged. Their finite-CGS contract
@@ -1572,3 +1573,108 @@ stay fixed, and PR #1 stays draft/unmerged. No Python algorithm was changed
 or certified; the 12 helper tests only check evidence tooling.
 
 See [checkpoint 0.0.30](CHECKPOINT_2026_09_28_MOVE_PROFILES.md) for exact evidence.
+
+## Global prepared transition directory
+
+## Completed component
+
+`TransitionDirectory.Raw X a n` is an explicit list of exactly `n` rows, in
+state order `0,...,n-1`. Each row contains an `a`-coordinate radix tuple and a
+successor list of exactly its product length. For the CGS specialization the
+successors are already `Fin n`. The shape/count certificates are admissible
+input contracts, not a parser or runtime validator. No external identifier
+conversion is hidden in this input definition.
+
+Preparation reserves the descriptor array once. It traverses the raw row list
+once, uses the existing `TransitionRow.prepareTimed` for every row, and pushes
+a descriptor containing that row's concrete radix tuple and actual successor
+array. The aggregate counter includes the per-row radix products, both levels
+of array reservation, successor pushes, descriptor pushes and source wrappers.
+It does not sum or recompute semantic cardinalities at runtime.
+
+A prepared table's invariant preserves the entire ordered list of row
+snapshots. In particular it preserves every radix and every successor, including
+repeated successor values and their positions. The snapshot is a proof-only
+view used in the invariant. It is not called by the query implementation and
+does not reconstruct raw lists during execution.
+
+A query fetches one descriptor by the dense state index. It uses that actual
+returned descriptor's radix tuple to encode the supplied concrete joint profile,
+then reads that descriptor's actual successor array. The two array accesses
+are counted. Dependent-type casts reconcile stored/input profile types in
+proofs and erase at runtime. The raw list lookup `Raw.row` appears in types and
+specifications only after preparation. There is no fallback row or successor.
+`prepareQueryTimed` prepares once and queries that very returned table.
+
+`TransitionDirectoryCGS.Represents` relates the explicit row shapes and cells
+to an unchanged `CGS P (Fin a) (Fin n)`. The CGS-facing query returns exactly
+`C.tau` of the decoded profile, also for coalition/complement combinations.
+The latter is a semantic theorem: the separate cost of forming a tuple with
+`JointProfile.combine` is not included in the query's counter.
+
+The total raw cell mass equals `moveVolume C E` for every supplied complete,
+duplicate-free `Listing C`, regardless of its state order. This proof uses
+state-list permutation and the previously checked equality between a radix
+product and `jointMoveCount`. Positive CGS move counts also imply `n<=T`.
+No cost for constructing the supplied `Listing` is claimed by these equalities.
+
+## Counters and scope
+
+Let `a` be the agent count, `n` the dense state count and `T` the total number
+of supplied successor cells. Under `Represents`, `T=moveVolume C E` exactly.
+Write `A=(multiply+3)`, `B=(reserveCell+push+3)` and
+`K=(multiply+add+4)` for the existing explicit primitive prices.
+
+| Operation | Exact source counter or bound | Unit prices |
+| --- | --- | --- |
+| Complete directory preparation | `3+(reserveCell+push+8+A*a)*n+B*T` | `3+(10+4*a)*n+5*T` |
+| Descriptor lookup | `read+2` | `3` |
+| Directory profile query, including lookup | `6+K*a+2*read` | `8+6*a` |
+| CGS-facing query, including its wrapper | `7+K*a+2*read` | `9+6*a` |
+| Prepare and directory query, same result | Sum of preparation and directory query plus `1` | `12+(10+4*a)*n+5*T+6*a` |
+| Prepare and CGS-facing query, same result | Sum of preparation and CGS query plus `1` | `13+(10+4*a)*n+5*T+6*a` |
+| CGS preparation using `n<=T` | Unit bound | `3+(15+4*a)*T` |
+| Prepare and CGS query using `n<=T` | Unit bound with same-result correctness | `13+(15+4*a)*T+6*a` |
+
+The two preparation/query functions return actual computed results and counters;
+their correctness and cost statements refer to the same returned pair. Agent
+count is retained explicitly. Fixed `a` makes the preparation bound linear in
+`T` and each query bounded independently of the state count and row lengths.
+The arithmetic/array prices are still abstract source prices, not certified
+native time, allocation behavior or bit complexity.
+
+These are transition-input component results. `InputDecision` and
+`LabelInputDecision` are unchanged; their existing transition callback has not
+yet been replaced with the prepared directory. The previous dense-label
+`807+5*n*k+52111*N*T` bound retains its original scope and supplied interfaces.
+The complete encoded input size `L` and the final `O(L+NT)` execution theorem
+remain open.
+
+## Next step and remaining obligations
+
+Implement explicit finite coalition masks and complete no-duplicate coalition
+move lists from the concrete radix tuples. Charge their enumeration, storage
+and access, retaining any `a` or `2^a` factors until the fixed-agent contract is
+applied. The existing joint-profile enumeration is executable but has no
+checked construction counter. Functional packing/unpacking/combination are
+semantic adapters so far; their use at a runtime boundary must be counted.
+
+Then connect the actual prepared directory, coalition data and labels to the
+actual `InputDecision` consumer and install justified move/transition prices.
+Reuse the checked directory and solver; avoid charging unrelated preparation
+while retaining an arbitrary unpriced runtime callback. The directory has an
+explicit dense state order, but generating the full inherited `Listing` contract
+and translating external names remain separate obligations.
+
+Parsing/validation, backend array/word realization, runtime strategy extraction
+and manuscript reconciliation remain open. The written `2^a*T` coalition-size
+calculation is still not a checked enumerator counter. No Python algorithm or
+academic manuscript was modified in this block; the 12 tests exercise evidence
+tooling only. `m1_complete`, `whole_execution_cost_certificate`,
+`efficient_origin_construction_cost_checked` and
+`transition_input_pipeline_integrated` remain false.
+
+Continue on `development/m1-verification`. PATH1, both main branches and
+manuscript v0.02 stay fixed; PR #1 stays draft/unmerged.
+
+See [checkpoint 0.0.31](CHECKPOINT_2026_09_28_TRANSITION_DIRECTORY.md) for exact evidence.

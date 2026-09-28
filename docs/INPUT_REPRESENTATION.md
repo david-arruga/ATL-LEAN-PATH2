@@ -13,7 +13,7 @@ The historical generic `InputDecision` entry and its theorems are unchanged.
 | `Listing.coalitions` | Complete list of Boolean masks in the inherited listing contract | Supply an executable finite-mask enumeration without silently treating an arbitrary function as constant-cost |
 | `Listing.moves A s` | Fetch a coalition move list during vertex construction and response generation | Generate/cache complete no-duplicate lists and justify lookup and code-access prices |
 | `letter s p` | Evaluate atoms during support construction | The new dense-label entry prepares a cell array and charges its actual arithmetic/read wrapper |
-| `C.tau s (combineCodes ... )` | Compute response destinations during indexed-edge generation | Per-state joint-profile indexing and prepared row access are checked in 0.0.30; global row access and actual decision integration remain open |
+| `C.tau s (combineCodes ... )` | Compute response destinations during indexed-edge generation | Global directory preparation and state/profile access are checked in 0.0.31; actual decision integration and concrete combination costs remain open |
 | Array and natural-number primitives | Prices passed through construction and solving | Realize the stated abstract prices in a specified backend/word model |
 
 `CoalitionCode Agt` is a Boolean-valued function. `CoalitionMoveCode C A s`
@@ -26,8 +26,9 @@ their types.
 The input design uses finite coalition masks and mixed-radix joint-profile
 indexing. Checkpoint 0.0.30 now checks concrete indexing/decoding,
 complete no-duplicate joint enumeration (without an enumeration counter), and
-per-state transition-row preparation/lookup. Coalition listings and the global
-input-to-decision integration still require implementation and proof. This
+per-state transition-row preparation/lookup. Checkpoint 0.0.31 adds the global
+directory, aggregate cell mass and preparation/query counters. Coalition listings
+and input-to-decision integration still require implementation and proof. This
 note does not mark the complete candidate design as verified. The checked
 profile/row counters retain agent-count dependence explicitly.
 
@@ -53,8 +54,9 @@ The transition input design stores one successor per full joint profile,
 with state offsets and mixed-radix profile addresses. Checkpoint 0.0.30 closes
 the profile bijection, valid row addresses, complete no-duplicate joint
 enumeration, semantic agreement with `combineCodes` and `C.tau`, and the
-per-row preparation/query counters. State offsets, aggregate row preparation,
-coalition enumeration costs and actual pipeline integration remain open.
+per-row preparation/query counters. Checkpoint 0.0.31 adds an array of row descriptors with direct dense-state
+access and aggregate preparation costs. Coalition enumeration costs and actual
+pipeline integration remain open.
 Output size alone does not establish these remaining execution-cost claims.
 
 ## First concrete component: dense Boolean labels
@@ -188,5 +190,85 @@ bit-complexity certificates. The old dense-label decision and its
 supplied transition callback, and this row layer has not replaced it yet.
 
 
-The next global-directory/listing obligations are in the
-[latest checkpoint](CHECKPOINT_2026_09_28_MOVE_PROFILES.md).
+The historical row-level checkpoint is
+[0.0.30](CHECKPOINT_2026_09_28_MOVE_PROFILES.md); the global directory is recorded below.
+
+## Global prepared directory (0.0.31)
+
+## Completed component
+
+`TransitionDirectory.Raw X a n` is an explicit list of exactly `n` rows, in
+state order `0,...,n-1`. Each row contains an `a`-coordinate radix tuple and a
+successor list of exactly its product length. For the CGS specialization the
+successors are already `Fin n`. The shape/count certificates are admissible
+input contracts, not a parser or runtime validator. No external identifier
+conversion is hidden in this input definition.
+
+Preparation reserves the descriptor array once. It traverses the raw row list
+once, uses the existing `TransitionRow.prepareTimed` for every row, and pushes
+a descriptor containing that row's concrete radix tuple and actual successor
+array. The aggregate counter includes the per-row radix products, both levels
+of array reservation, successor pushes, descriptor pushes and source wrappers.
+It does not sum or recompute semantic cardinalities at runtime.
+
+A prepared table's invariant preserves the entire ordered list of row
+snapshots. In particular it preserves every radix and every successor, including
+repeated successor values and their positions. The snapshot is a proof-only
+view used in the invariant. It is not called by the query implementation and
+does not reconstruct raw lists during execution.
+
+A query fetches one descriptor by the dense state index. It uses that actual
+returned descriptor's radix tuple to encode the supplied concrete joint profile,
+then reads that descriptor's actual successor array. The two array accesses
+are counted. Dependent-type casts reconcile stored/input profile types in
+proofs and erase at runtime. The raw list lookup `Raw.row` appears in types and
+specifications only after preparation. There is no fallback row or successor.
+`prepareQueryTimed` prepares once and queries that very returned table.
+
+`TransitionDirectoryCGS.Represents` relates the explicit row shapes and cells
+to an unchanged `CGS P (Fin a) (Fin n)`. The CGS-facing query returns exactly
+`C.tau` of the decoded profile, also for coalition/complement combinations.
+The latter is a semantic theorem: the separate cost of forming a tuple with
+`JointProfile.combine` is not included in the query's counter.
+
+The total raw cell mass equals `moveVolume C E` for every supplied complete,
+duplicate-free `Listing C`, regardless of its state order. This proof uses
+state-list permutation and the previously checked equality between a radix
+product and `jointMoveCount`. Positive CGS move counts also imply `n<=T`.
+No cost for constructing the supplied `Listing` is claimed by these equalities.
+
+## Counters and scope
+
+Let `a` be the agent count, `n` the dense state count and `T` the total number
+of supplied successor cells. Under `Represents`, `T=moveVolume C E` exactly.
+Write `A=(multiply+3)`, `B=(reserveCell+push+3)` and
+`K=(multiply+add+4)` for the existing explicit primitive prices.
+
+| Operation | Exact source counter or bound | Unit prices |
+| --- | --- | --- |
+| Complete directory preparation | `3+(reserveCell+push+8+A*a)*n+B*T` | `3+(10+4*a)*n+5*T` |
+| Descriptor lookup | `read+2` | `3` |
+| Directory profile query, including lookup | `6+K*a+2*read` | `8+6*a` |
+| CGS-facing query, including its wrapper | `7+K*a+2*read` | `9+6*a` |
+| Prepare and directory query, same result | Sum of preparation and directory query plus `1` | `12+(10+4*a)*n+5*T+6*a` |
+| Prepare and CGS-facing query, same result | Sum of preparation and CGS query plus `1` | `13+(10+4*a)*n+5*T+6*a` |
+| CGS preparation using `n<=T` | Unit bound | `3+(15+4*a)*T` |
+| Prepare and CGS query using `n<=T` | Unit bound with same-result correctness | `13+(15+4*a)*T+6*a` |
+
+The two preparation/query functions return actual computed results and counters;
+their correctness and cost statements refer to the same returned pair. Agent
+count is retained explicitly. Fixed `a` makes the preparation bound linear in
+`T` and each query bounded independently of the state count and row lengths.
+The arithmetic/array prices are still abstract source prices, not certified
+native time, allocation behavior or bit complexity.
+
+These are transition-input component results. `InputDecision` and
+`LabelInputDecision` are unchanged; their existing transition callback has not
+yet been replaced with the prepared directory. The previous dense-label
+`807+5*n*k+52111*N*T` bound retains its original scope and supplied interfaces.
+The complete encoded input size `L` and the final `O(L+NT)` execution theorem
+remain open.
+
+
+The next coalition/input-integration obligations are in the
+[latest checkpoint](CHECKPOINT_2026_09_28_TRANSITION_DIRECTORY.md).

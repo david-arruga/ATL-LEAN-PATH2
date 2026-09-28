@@ -5,12 +5,14 @@ classification/decision; OriginPipeline adds their combined construction counter
 InputCompiler and InputDecision include actual coded-input compilation.
 DenseInputTable and LabelInputDecision add prepared finite label input and its cost.
 MixedRadix, JointProfile and TransitionRow add concrete joint profiles and
-counted per-state successor rows; global input integration remains open.
+counted per-state successor rows. TransitionDirectory and TransitionDirectoryCGS
+add global preparation, direct state access, aggregate costs and CGS semantics;
+decision integration remains open.
 
 Physical source root: `Lean/`. Logical library target: `Path2`.
-The aggregate `Lean/Path2.lean` imports all eighty proof modules below.
+The aggregate `Lean/Path2.lean` imports all eighty-two proof modules below.
 `Lean/Verification/M1.lean` imports `Path2` and issues signatures and the
-832 selected axiom queries; it is an inspection entry, not a proof module.
+862 selected axiom queries; it is an inspection entry, not a proof module.
 
 | Module | Direct proof imports | Role |
 | --- | --- | --- |
@@ -96,6 +98,9 @@ The aggregate `Lean/Path2.lean` imports all eighty proof modules below.
 | `Path2.MixedRadix` | `Path2.DenseInputTable`, finite equivalence/list lemmas | Concrete radix/digit tuples; inverse arithmetic indexing, exact source counters, complete no-duplicate joint enumeration (uncounted) |
 | `Path2.JointProfile` | `Path2.MixedRadix`, `ACGFiniteMoveVolume` | Functional-code equivalence, unchanged CGS/combineCodes semantics, exact jointMoveCount cardinality |
 | `Path2.TransitionRow` | `Path2.JointProfile` | Actual per-state successor-array preparation and query with computed index, semantic correspondence and same-result source cost |
+
+| `Path2.TransitionDirectory` | `Path2.TransitionRow`, ring arithmetic | Actual global descriptor/successor arrays, ordered row preservation, direct state/profile queries and exact aggregate source counters |
+| `Path2.TransitionDirectoryCGS` | `Path2.TransitionDirectory` | Exact moveVolume mass, unchanged CGS/combineCodes semantics, same-result prepare/query correctness and aggregate bounds |
 
 PATH1 is imported at the fixed commit in `VERSION.json`; no local stub or
 second source copy is supplied. Source modules import the actual upstream
