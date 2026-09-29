@@ -85,9 +85,12 @@ theorem subsetTimed_correct [DecidableEq β] (eq : α → α → Bool × Nat)
 theorem subsetTimed_bound (eq : α → α → Bool × Nat) (b : Nat)
     (hb : ∀ x y, (eq x y).2 ≤ b) (xs ys : List α) :
     (subsetTimed eq xs ys).2 ≤ 1 + (4 + (b + 3) * ys.length) * xs.length := by
-  simpa only [subsetTimed, Nat.add_assoc, Nat.add_left_comm, Nat.add_comm] using
-    allWithTimed_bound (fun x => memberTimed eq x ys)
-      (1 + (b + 3) * ys.length) xs (fun x _ => memberTimed_bound eq b hb x ys)
+  calc
+    (subsetTimed eq xs ys).2 ≤
+        1 + (1 + (b + 3) * ys.length + 3) * xs.length :=
+      allWithTimed_bound (fun x => memberTimed eq x ys)
+        (1 + (b + 3) * ys.length) xs (fun x _ => memberTimed_bound eq b hb x ys)
+    _ = 1 + (4 + (b + 3) * ys.length) * xs.length := by ring
 
 theorem subsetTimed_small_bound (eq : α → α → Bool × Nat) (b : Nat)
     (hb : ∀ x y, (eq x y).2 ≤ b) (xs ys : List α)
@@ -144,21 +147,31 @@ theorem pruneTimed_erasure [DecidableEq β] (eq : α → α → Bool × Nat)
   have hp : ∀ H ∈ xs, (minimalTestTimed eq xs H).1 =
       decide (erase e H ∈ prune (xs.map (erase e)).toFinset) := by
     intro H hH
+    have hmem : erase e H ∈ (xs.map (erase e)).toFinset :=
+      List.mem_toFinset.mpr (List.mem_map.mpr ⟨H, hH, rfl⟩)
+    have hspec : (minimalTestTimed eq xs H).1 = true ↔
+        erase e H ∈ prune (xs.map (erase e)).toFinset := by
+      rw [minimalTestTimed_correct eq e he]
+      constructor
+      · intro h
+        apply Finset.mem_filter.mpr
+        refine ⟨hmem, ?_⟩
+        intro K hK
+        obtain ⟨k, hk, rfl⟩ := List.mem_map.mp (List.mem_toFinset.mp hK)
+        exact h k hk
+      · intro h K hK
+        have hk : erase e K ∈ (xs.map (erase e)).toFinset :=
+          List.mem_toFinset.mpr (List.mem_map.mpr ⟨K, hK, rfl⟩)
+        exact (Finset.mem_filter.mp h).2 (erase e K) hk
+    have hd : (decide (erase e H ∈ prune (xs.map (erase e)).toFinset) = true) ↔
+        erase e H ∈ prune (xs.map (erase e)).toFinset := decide_eq_true_eq
     apply Bool.eq_iff_iff.mpr
-    simp only [minimalTestTimed_correct eq e he, decide_eq_true_eq,
-      prune, Finset.mem_filter, List.mem_toFinset, List.mem_map]
-    constructor
-    · intro h
-      refine ⟨⟨H, hH, rfl⟩, ?_⟩
-      intro K hK
-      obtain ⟨k, hk, rfl⟩ := hK
-      exact h k hk
-    · intro h K hK
-      exact h.2 (erase e K) ⟨K, hK, rfl⟩
+    exact hspec.trans hd.symm
   rw [pruneTimed, filterWithTimed_value]
   have hf := List.filter_congr hp
   rw [hf]
-  exact map_filter _ _ _
+  exact map_filter (erase e)
+    (fun H : Finset β => decide (H ∈ prune (xs.map (erase e)).toFinset)) xs
 
 theorem pruneTimed_length (eq : α → α → Bool × Nat) (xs : List (List α)) :
     (pruneTimed eq xs).1.length ≤ xs.length := by

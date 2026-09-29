@@ -83,6 +83,10 @@ theorem equalTimed_erasure (c : MixedRadix.Prices) (equal : Nat)
     (equalTimed c equal x y).1 = true ↔
       PayloadMap.atom maskCode x = PayloadMap.atom maskCode y := by
   rw [equalTimed_correct]
-  exact ⟨congrArg _, erase_injective⟩
+  constructor
+  · intro h
+    exact congrArg (PayloadMap.atom maskCode) h
+  · intro h
+    exact erase_injective (a := a) (n := n) h
 
 end Path2.MaskAtom

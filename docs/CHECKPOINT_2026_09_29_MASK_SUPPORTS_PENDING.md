@@ -17,12 +17,22 @@ This is a pending continuation, not a checked checkpoint 0.0.38.
 - PATH2 main baseline: `d1410a13cf0c526f17ba6ae473b1139273747010`.
 - Toolchain, mathlib and transitive dependency pins, verifier and workflow unchanged.
 
-Candidate source: `137db7ee584f5b219846168c0f35fd13496a439e`; tree:
-`0529e3ee8665df1895564278ee675035a8d97e6f`.
-[CI 36553354430](https://github.com/david-arruga/ATL-LEAN-PATH2/actions/runs/36553354430) is **in progress** at handoff.
-No result is assumed. One workflow was launched; no repeated polling was done.
-The following documentation-only commit records this source and run and does
-not start another workflow under the unchanged path filters.
+The first candidate source was `137db7ee584f5b219846168c0f35fd13496a439e`,
+tree `0529e3ee8665df1895564278ee675035a8d97e6f`.
+[CI 36553354430](https://github.com/david-arruga/ATL-LEAN-PATH2/actions/runs/36553354430)
+completed with **Lean compilation failure** (job `109356559687`). Access,
+dependency setup, static checks and evidence-helper tests succeeded.
+
+A proof-only correction is prepared on documentation head
+`dc7de4c16d65b3859ce709cfb7bb00ecbeb53f40`. It explicitly applies the mask atom
+injectivity theorem, normalizes the subset bound with a ring equality, separates
+finite-set membership from Boolean decision reflection, and supplies the explicit
+map/filter functions. No algorithm, counter, public statement, selected inventory,
+previous proof module or verification gate changes. `MaskSupports` was blocked by
+its failed dependencies and still awaits its first compilation.
+
+The commit introducing this correction starts one new workflow. Its subsequent
+documentation-only handoff records the exact corrected source and run link.
 Package version and checked fields still describe 0.0.37. The preceding audit
 and checkpoint remain unchanged. No new result is marked Lean checked.
 
@@ -100,3 +110,14 @@ edge generation. Complete constructor/decision installation and its aggregate
 counter remain open. Neither the full `O(L+N*T)` certificate nor M1 completion
 is claimed. PATH1, both main branches, inherited decision proofs, manuscript
 v0.02 and Python checker remain unchanged. PR #1 stays draft and unmerged.
+
+## Compilation history
+
+- Source `137db7ee584f5b219846168c0f35fd13496a439e`, CI `36553354430`,
+  attempt 1: `ListSupports.subsetTimed_bound` needs arithmetic normalization;
+  `ListSupports.pruneTimed_erasure` needs explicit decision reflection and
+  map/filter instantiation; `MaskAtom.equalTimed_erasure` needs explicit application
+  of injectivity. The 103 preceding modules compiled; the third new module was
+  blocked. This attempt did not reach the selected-report inspection command.
+- The next correction is proof-only and retains all 30 candidate statements,
+  all runtime definitions and all proposed bounds. The new CI result is pending.
