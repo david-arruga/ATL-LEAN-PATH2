@@ -45,6 +45,7 @@ theorem parent_scan_map {X Y : Type} (tagPrice : Nat) (f : X → Y)
       change Entry.mk base (f x) ((parent ctx (tx x)).map (mapRef f)) ::
         ((scanTimed tagPrice tx (enter ctx (tx x) (base, x)) (base + 1) xs).1.map (mapEntry f)) = _
       rw [ih, enter_map, parent_map]
+      rfl
 
 variable {P : Type} {a n : Nat} (C : CGS P (Fin a) (Fin n))
 variable (p : Program P (Mask a))
@@ -103,7 +104,7 @@ theorem directory_lookup_spec (c : PositionDirectory.Prices) (letter : Fin n →
   intro q s
   obtain ⟨i, hi, hl, hv⟩ := OriginStateDirectory.directory_lookup_spec C (MaskProgram.erased p)
     c (ConcreteModel.referenceListing C) letter (xs.map (erase C p)) hx q s
-  rw [← directory_erasure C p c xs] at hi
+  erw [← directory_erasure C p c xs] at hi
   refine ⟨i, hi, by simpa only [List.length_map] using hl, ?_⟩
   cases he : xs[i]? with
   | none => simp [List.getElem?_map, he] at hv
