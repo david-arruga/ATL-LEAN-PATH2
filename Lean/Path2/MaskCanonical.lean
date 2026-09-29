@@ -101,8 +101,7 @@ theorem atomsTimed_erasure (keyPrices : MixedRadix.Prices) (equal : Nat)
   apply congrArg (fun test : OriginArena.ExecAtom (MaskProgram.erased p) → Bool =>
     LocalUnique.unique ((ats.map (atomErase p)).filter test))
   funext x
-  apply Bool.eq_iff_iff.mpr
-  simp only [decide_eq_true_eq]
+  exact congrArg (@decide (x ∈ MaskSupports.supportErase p H)) (Subsingleton.elim _ _)
 
 theorem atomsTimed_reference (keyPrices : MixedRadix.Prices) (equal : Nat)
     (q : ProgramState p) (ats H : List (Atom (Mask a) (ProgramState p)))
