@@ -5,6 +5,8 @@
 Private development branch: `development/m1-verification`. PATH1 and both
 original `main` branches remain fixed.
 
+**Pending candidate:** 0.0.40 adds actual global concrete vertex traversal and consecutive identifiers. It is not yet Lean checked; the checked result below remains 0.0.39.
+
 PATH2 retains the ATL-to-ACG compilation of PATH1 and connects it to an
 explicit constructed weak game and a persistent solver. The target is a
 correct complete execution with an accounted `O(L+NT)` cost under the finite,

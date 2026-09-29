@@ -107,3 +107,4 @@ import Path2.MaskSupports
 import Path2.CountedUnique
 import Path2.MaskCanonical
 import Path2.ConcreteCanonical
+import Path2.ConcreteVertices

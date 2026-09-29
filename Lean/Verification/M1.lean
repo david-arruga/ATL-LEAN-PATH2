@@ -3410,3 +3410,96 @@ import Path2
 
 #check Path2.ConcreteCanonical.stateBlockTimed_correct_cost
 #print axioms Path2.ConcreteCanonical.stateBlockTimed_correct_cost
+
+#check Path2.ConcreteVertices.erase_sourceTag
+#print axioms Path2.ConcreteVertices.erase_sourceTag
+
+#check Path2.ConcreteVertices.programStatesTimed_value
+#print axioms Path2.ConcreteVertices.programStatesTimed_value
+
+#check Path2.ConcreteVertices.programStatesTimed_erasure
+#print axioms Path2.ConcreteVertices.programStatesTimed_erasure
+
+#check Path2.ConcreteVertices.programStatesTimed_length
+#print axioms Path2.ConcreteVertices.programStatesTimed_length
+
+#check Path2.ConcreteVertices.programStatesTimed_bound
+#print axioms Path2.ConcreteVertices.programStatesTimed_bound
+
+#check Path2.ConcreteVertices.volume_eq
+#print axioms Path2.ConcreteVertices.volume_eq
+
+#check Path2.ConcreteVertices.states_le_volume
+#print axioms Path2.ConcreteVertices.states_le_volume
+
+#check Path2.ConcreteVertices.one_le_volume
+#print axioms Path2.ConcreteVertices.one_le_volume
+
+#check Path2.ConcreteVertices.stateBlockTimed_erasure
+#print axioms Path2.ConcreteVertices.stateBlockTimed_erasure
+
+#check Path2.ConcreteVertices.stateBlockTimed_length
+#print axioms Path2.ConcreteVertices.stateBlockTimed_length
+
+#check Path2.ConcreteVertices.stateBlockTimed_bound
+#print axioms Path2.ConcreteVertices.stateBlockTimed_bound
+
+#check Path2.ConcreteVertices.familyTimed_erasure
+#print axioms Path2.ConcreteVertices.familyTimed_erasure
+
+#check Path2.ConcreteVertices.familyTimed_length
+#print axioms Path2.ConcreteVertices.familyTimed_length
+
+#check Path2.ConcreteVertices.familyTimed_bound
+#print axioms Path2.ConcreteVertices.familyTimed_bound
+
+#check Path2.ConcreteVertices.familiesTimed_erasure
+#print axioms Path2.ConcreteVertices.familiesTimed_erasure
+
+#check Path2.ConcreteVertices.familiesTimed_length
+#print axioms Path2.ConcreteVertices.familiesTimed_length
+
+#check Path2.ConcreteVertices.familiesTimed_bound
+#print axioms Path2.ConcreteVertices.familiesTimed_bound
+
+#check Path2.ConcreteVertices.verticesTimed_erasure
+#print axioms Path2.ConcreteVertices.verticesTimed_erasure
+
+#check Path2.ConcreteVertices.verticesTimed_erased_nodup
+#print axioms Path2.ConcreteVertices.verticesTimed_erased_nodup
+
+#check Path2.ConcreteVertices.nodup_of_map
+#print axioms Path2.ConcreteVertices.nodup_of_map
+
+#check Path2.ConcreteVertices.verticesTimed_nodup
+#print axioms Path2.ConcreteVertices.verticesTimed_nodup
+
+#check Path2.ConcreteVertices.verticesTimed_complete
+#print axioms Path2.ConcreteVertices.verticesTimed_complete
+
+#check Path2.ConcreteVertices.verticesTimed_length
+#print axioms Path2.ConcreteVertices.verticesTimed_length
+
+#check Path2.ConcreteVertices.verticesTimed_bound
+#print axioms Path2.ConcreteVertices.verticesTimed_bound
+
+#check Path2.ConcreteVertices.verticesTimed_correct_cost
+#print axioms Path2.ConcreteVertices.verticesTimed_correct_cost
+
+#check Path2.ConcreteVertices.numberedTimed_erase
+#print axioms Path2.ConcreteVertices.numberedTimed_erase
+
+#check Path2.ConcreteVertices.numberedTimed_at
+#print axioms Path2.ConcreteVertices.numberedTimed_at
+
+#check Path2.ConcreteVertices.numberedTimed_length
+#print axioms Path2.ConcreteVertices.numberedTimed_length
+
+#check Path2.ConcreteVertices.numberedTimed_bound
+#print axioms Path2.ConcreteVertices.numberedTimed_bound
+
+#check Path2.ConcreteVertices.compiled_verticesTimed_length
+#print axioms Path2.ConcreteVertices.compiled_verticesTimed_length
+
+#check Path2.ConcreteVertices.compiled_numberedTimed_bound
+#print axioms Path2.ConcreteVertices.compiled_numberedTimed_bound

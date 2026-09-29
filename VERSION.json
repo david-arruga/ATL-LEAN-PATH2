@@ -199,5 +199,10 @@
   "concrete_local_canonical_erasure_checked": true,
   "concrete_local_canonical_counter_checked": true,
   "concrete_local_canonical_scope": "Actual counted first-occurrence support deduplication, schema-ordered atom filtering/deduplication and local state/support/atom/choice construction retaining raw masks and tuple choices. Exact ordered OriginCanonical.stateBlock erasure, duplicate-free semantic result and length <=23*D. Supplied prepared indexed Program/model and actual counted label reader. Global numbering, edges and complete concrete decision installation remain open.",
-  "concrete_local_canonical_counter_scope": "E=12+2*(multiply+add+4)*a+equal; canonical supports <=read+498+5*a+k+64*E; canonical atoms <=283+35*E; rows B=2*read+1156+10*a+k+134*E; atom block <=(27+11*a)*D; support block <=(188+55*a)*D; local state block <=(B+453+110*a)*D. Actual callback costs in inherited unit Nat/record model with explicit prices; not backend/bit/heap or whole-input cost."
+  "concrete_local_canonical_counter_scope": "E=12+2*(multiply+add+4)*a+equal; canonical supports <=read+498+5*a+k+64*E; canonical atoms <=283+35*E; rows B=2*read+1156+10*a+k+134*E; atom block <=(27+11*a)*D; support block <=(188+55*a)*D; local state block <=(B+453+110*a)*D. Actual callback costs in inherited unit Nat/record model with explicit prices; not backend/bit/heap or whole-input cost.",
+  "pending_candidate": "0.0.40",
+  "pending_stage": "concrete-global-vertices-and-numbering",
+  "pending_status": "UNCOMPILED",
+  "pending_proof_modules": 110,
+  "pending_selected_declarations": 1221
 }
