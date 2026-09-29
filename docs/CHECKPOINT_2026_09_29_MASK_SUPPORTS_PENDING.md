@@ -31,12 +31,18 @@ map/filter functions. No algorithm, counter, public statement, selected inventor
 previous proof module or verification gate changes. `MaskSupports` was blocked by
 its failed dependencies and still awaits its first compilation.
 
-Corrected source: `3364dc832bc007942727168460dac3a6c88454f6`; tree:
-`3e99924fabdbc168cd21ada4363ab83d39df9f83`.
-[CI 36555433849](https://github.com/david-arruga/ATL-LEAN-PATH2/actions/runs/36555433849) is **in progress** at this handoff.
-One corrected-source workflow was started, with no repeated polling. This
-documentation-only handoff does not start another workflow under the unchanged
-path filters. The correction passed the unchanged local static gate only.
+The first correction, source `3364dc832bc007942727168460dac3a6c88454f6`,
+[CI 36555433849](https://github.com/david-arruga/ATL-LEAN-PATH2/actions/runs/36555433849),
+compiled `MaskAtom` and left one `ListSupports` error: `decide_eq_true_eq` is
+an equality of propositions and must be used by rewriting the equivalence goal.
+The present correction changes only that proof step. `MaskSupports` remains
+blocked until `ListSupports` builds. Its algorithm and all proposed claims remain
+unchanged and unverified.
+
+On 29 September at 12:42 Europe/Madrid the user explicitly restored continuous
+supervision: monitor compilation during the active session, inspect failures,
+correct them and rerun without requiring another user message. This supersedes
+the earlier one-run-and-stop cadence. No concurrent redundant runs are launched.
 Package version and checked fields still describe 0.0.37. The preceding audit
 and checkpoint remain unchanged. No new result is marked Lean checked.
 
@@ -99,9 +105,9 @@ The local static gate passed with 1154 selected declarations. All 103 preceding
 proof modules were compared by Git blob SHA-1 against the base tree and are
 unchanged. No other code, workflow, verifier or dependency file differs.
 
-Launch one CI run, report its source/link and end the turn. Inspect when the
-user requests it, normally after about 10 minutes; do not repeatedly poll.
-If Lean fails, read the first concrete errors and prepare one correction batch.
+Monitor the current CI during the active session at reasonable intervals.
+If Lean fails, read its concrete errors, prepare a correction batch and run it
+again without waiting for another user message. Report meaningful progress.
 If it succeeds, inspect both Lean commands and every selected axiom report,
 compare the preceding 1124 reports and 103 modules, then retain the new audit
 and promote the checkpoint. The only permitted selected dependencies remain
@@ -124,5 +130,6 @@ v0.02 and Python checker remain unchanged. PR #1 stays draft and unmerged.
   of injectivity. The 103 preceding modules compiled; the third new module was
   blocked. This attempt did not reach the selected-report inspection command.
 - Corrected source `3364dc832bc007942727168460dac3a6c88454f6`, CI `36555433849`,
-  attempt 1: in progress at handoff. The correction is proof-only and retains
-  all 30 candidate statements, runtime definitions and proposed bounds.
+  attempt 1: Lean compilation failure. MaskAtom now builds. The remaining
+  ListSupports error is decision reflection using a proposition equality where
+  an equivalence is expected. The next proof-only correction uses rewriting.

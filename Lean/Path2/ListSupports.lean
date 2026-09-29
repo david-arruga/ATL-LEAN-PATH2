@@ -164,7 +164,8 @@ theorem pruneTimed_erasure [DecidableEq β] (eq : α → α → Bool × Nat)
           List.mem_toFinset.mpr (List.mem_map.mpr ⟨K, hK, rfl⟩)
         exact (Finset.mem_filter.mp h).2 (erase e K) hk
     have hd : (decide (erase e H ∈ prune (xs.map (erase e)).toFinset) = true) ↔
-        erase e H ∈ prune (xs.map (erase e)).toFinset := decide_eq_true_eq
+        erase e H ∈ prune (xs.map (erase e)).toFinset := by
+      rw [decide_eq_true_eq]
     apply Bool.eq_iff_iff.mpr
     exact hspec.trans hd.symm
   rw [pruneTimed, filterWithTimed_value]
