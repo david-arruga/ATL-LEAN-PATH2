@@ -81,11 +81,30 @@ theorem rebase_map {a b : Nat} (h : a ≤ b) (x : Built P C b) :
 theorem auxiliary_map {lower : Nat} (x : Built P C lower) (b : Bool) (A : C) :
     addAuxiliary (built g x) b (g A) = built g (addAuxiliary x b A) := rfl
 
+private theorem store_data_ext (x y : Store P C)
+    (hn : x.next = y.next) (hr : x.rows = y.rows) : x = y := by
+  cases x
+  cases y
+  cases hn
+  cases hr
+  rfl
+
+private theorem built_data_ext {lower : Nat} (x y : Built P C lower)
+    (hn : x.store.next = y.store.next) (hr : x.store.rows = y.store.rows)
+    (hq : x.root = y.root) : x = y := by
+  have hs := store_data_ext x.store y.store hn hr
+  cases x
+  cases y
+  cases hs
+  cases hq
+  rfl
+
 theorem build_map (f : Syntax P C) (s : Store P C) :
     build (syntaxMap g f) (store g s) = built g (build f s) := by
   induction f generalizing s <;>
-    simp_all only [syntaxMap, build, built_store, built_root]
-  all_goals rfl
+    apply built_data_ext <;>
+    simp_all [syntaxMap, build, rebase, pushNode, addAuxiliary,
+      built, store, node]
 
 theorem rowsWellFormed_map (rows : List (Node P C Ref)) :
     RowsWellFormed (rows.map (node g)) ↔ RowsWellFormed rows := by
