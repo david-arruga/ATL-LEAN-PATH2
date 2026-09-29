@@ -192,5 +192,10 @@
   "concrete_mask_support_erasure_checked": true,
   "concrete_mask_support_counter_checked": true,
   "concrete_mask_support_scope": "Actual indexed schema, concrete reference/label candidate generation and counted equality/subset/minimality filtering. Exact ordered programSupportList erasure; outer and raw support lengths <=2. Internal atom duplicates are permitted; canonical deduplication/choice/edge/decision integration remains open.",
-  "concrete_mask_support_counter_scope": "E=12+2*(multiply+add+4)*a+equal; member <=1+(E+3)*|ys|; subset <=1+(4+(E+3)*|ys|)*|xs|; local prune <=199+32*E; emitted candidates <=60+k; complete indexed supports <=read+280+5*a+k+32*E (unit primitive prices <=697+389*a+k). Supplied actual counted label reader, unit Nat/record model and explicit prices; not backend/bit/heap/whole-input cost."
+  "concrete_mask_support_counter_scope": "E=12+2*(multiply+add+4)*a+equal; member <=1+(E+3)*|ys|; subset <=1+(4+(E+3)*|ys|)*|xs|; local prune <=199+32*E; emitted candidates <=60+k; complete indexed supports <=read+280+5*a+k+32*E (unit primitive prices <=697+389*a+k). Supplied actual counted label reader, unit Nat/record model and explicit prices; not backend/bit/heap/whole-input cost.",
+  "pending_candidate": "0.0.39",
+  "pending_stage": "concrete-local-canonical-blocks",
+  "pending_status": "UNCOMPILED",
+  "pending_proof_modules": 109,
+  "pending_selected_declarations": 1190
 }

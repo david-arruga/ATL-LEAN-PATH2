@@ -3302,3 +3302,111 @@ import Path2
 #check Path2.MaskSupports.supportsTimed_correct_cost
 #print axioms Path2.MaskSupports.supportsTimed_correct_cost
 
+
+#check Path2.CountedUnique.differentTimed_value
+#print axioms Path2.CountedUnique.differentTimed_value
+
+#check Path2.CountedUnique.uniqueTimed_mem
+#print axioms Path2.CountedUnique.uniqueTimed_mem
+
+#check Path2.CountedUnique.uniqueTimed_length
+#print axioms Path2.CountedUnique.uniqueTimed_length
+
+#check Path2.CountedUnique.uniqueTimed_erasure
+#print axioms Path2.CountedUnique.uniqueTimed_erasure
+
+#check Path2.CountedUnique.uniqueTimed_erased_nodup
+#print axioms Path2.CountedUnique.uniqueTimed_erased_nodup
+
+#check Path2.CountedUnique.uniqueTimed_bound
+#print axioms Path2.CountedUnique.uniqueTimed_bound
+
+#check Path2.CountedUnique.uniqueTimed_bounded_length
+#print axioms Path2.CountedUnique.uniqueTimed_bounded_length
+
+#check Path2.CountedUnique.supportEqualTimed_correct
+#print axioms Path2.CountedUnique.supportEqualTimed_correct
+
+#check Path2.CountedUnique.supportEqualTimed_small_bound
+#print axioms Path2.CountedUnique.supportEqualTimed_small_bound
+
+#check Path2.CountedUnique.traverseTimed_uniform_bound
+#print axioms Path2.CountedUnique.traverseTimed_uniform_bound
+
+#check Path2.CountedUnique.flatMap_length_bound
+#print axioms Path2.CountedUnique.flatMap_length_bound
+
+#check Path2.MaskCanonical.atomErase_eq_choice
+#print axioms Path2.MaskCanonical.atomErase_eq_choice
+
+#check Path2.MaskCanonical.supportsTimed_erasure
+#print axioms Path2.MaskCanonical.supportsTimed_erasure
+
+#check Path2.MaskCanonical.supportsTimed_shape
+#print axioms Path2.MaskCanonical.supportsTimed_shape
+
+#check Path2.MaskCanonical.supportsTimed_bound
+#print axioms Path2.MaskCanonical.supportsTimed_bound
+
+#check Path2.MaskCanonical.atomsTimed_erasure
+#print axioms Path2.MaskCanonical.atomsTimed_erasure
+
+#check Path2.MaskCanonical.atomsTimed_reference
+#print axioms Path2.MaskCanonical.atomsTimed_reference
+
+#check Path2.MaskCanonical.atomsTimed_length
+#print axioms Path2.MaskCanonical.atomsTimed_length
+
+#check Path2.MaskCanonical.atomsTimed_erased_nodup
+#print axioms Path2.MaskCanonical.atomsTimed_erased_nodup
+
+#check Path2.MaskCanonical.atomsTimed_bound
+#print axioms Path2.MaskCanonical.atomsTimed_bound
+
+#check Path2.MaskCanonical.rowsTimed_value
+#print axioms Path2.MaskCanonical.rowsTimed_value
+
+#check Path2.MaskCanonical.rowsTimed_erasure
+#print axioms Path2.MaskCanonical.rowsTimed_erasure
+
+#check Path2.MaskCanonical.rowsTimed_shape
+#print axioms Path2.MaskCanonical.rowsTimed_shape
+
+#check Path2.MaskCanonical.rowsTimed_bound
+#print axioms Path2.MaskCanonical.rowsTimed_bound
+
+#check Path2.MaskCanonical.rowsTimed_correct_cost
+#print axioms Path2.MaskCanonical.rowsTimed_correct_cost
+
+#check Path2.ConcreteCanonical.atomBlockTimed_erasure
+#print axioms Path2.ConcreteCanonical.atomBlockTimed_erasure
+
+#check Path2.ConcreteCanonical.atomBlockTimed_length
+#print axioms Path2.ConcreteCanonical.atomBlockTimed_length
+
+#check Path2.ConcreteCanonical.atomBlockTimed_bound
+#print axioms Path2.ConcreteCanonical.atomBlockTimed_bound
+
+#check Path2.ConcreteCanonical.supportBlockTimed_erasure
+#print axioms Path2.ConcreteCanonical.supportBlockTimed_erasure
+
+#check Path2.ConcreteCanonical.supportBlockTimed_length
+#print axioms Path2.ConcreteCanonical.supportBlockTimed_length
+
+#check Path2.ConcreteCanonical.supportBlockTimed_bound
+#print axioms Path2.ConcreteCanonical.supportBlockTimed_bound
+
+#check Path2.ConcreteCanonical.stateBlockTimed_erasure
+#print axioms Path2.ConcreteCanonical.stateBlockTimed_erasure
+
+#check Path2.ConcreteCanonical.stateBlockTimed_length
+#print axioms Path2.ConcreteCanonical.stateBlockTimed_length
+
+#check Path2.ConcreteCanonical.stateBlockTimed_bound
+#print axioms Path2.ConcreteCanonical.stateBlockTimed_bound
+
+#check Path2.ConcreteCanonical.stateBlockTimed_erased_nodup
+#print axioms Path2.ConcreteCanonical.stateBlockTimed_erased_nodup
+
+#check Path2.ConcreteCanonical.stateBlockTimed_correct_cost
+#print axioms Path2.ConcreteCanonical.stateBlockTimed_correct_cost
