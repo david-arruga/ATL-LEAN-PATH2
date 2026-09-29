@@ -1,7 +1,7 @@
 # Input representation boundary
 
 This note began with checkpoint 0.0.28; the current interface table is updated
-through checkpoint 0.0.40. Dated component sections retain their historical scope.
+through checkpoint 0.0.41. Dated component sections retain their historical scope.
 It does not replace the academic manuscript or claim complete input-cost closure.
 The historical generic `InputDecision` entry and its theorems are unchanged.
 
@@ -12,7 +12,7 @@ The historical generic `InputDecision` entry and its theorems are unchanged.
 | `Input P (CoalitionCode Agt)` | Normalize and compile the supplied syntax once | MaskProgram now retains concrete masks through actual compilation/table preparation; MaskEmission preserves them through counted atom generation. 0.0.38 adds actual concrete support/equality work. Parsing/encoding and complete canonical/decision integration remain open |
 | `Listing.states` | Complete no-duplicate list, with states already `Fin n` | Construct/load the list; account for any conversion from external identifiers |
 | `Listing.coalitions` | Complete list of Boolean masks in the inherited listing contract | 0.0.35 prepares complete retained ordinary coalition-code lists and direct retrieval; installation in a full runtime Listing remains open |
-| `Listing.moves A s` | Fetch a coalition move list during vertex construction and response generation | 0.0.36 adds concrete local choice/response consumers using retained tuple caches; 0.0.37 carries masks through compilation and atom emission; 0.0.38 adds concrete supports; 0.0.39 adds canonical local vertex blocks; 0.0.40 adds complete concrete traversal/numbering; directories, concrete indexed edges and full-path installation remain open |
+| `Listing.moves A s` | Fetch a coalition move list during vertex construction and response generation | 0.0.36 adds concrete local choice/response consumers using retained tuple caches; 0.0.37 carries masks through compilation and atom emission; 0.0.38 adds concrete supports; 0.0.39 adds canonical local vertex blocks; 0.0.40 adds complete concrete traversal/numbering; 0.0.41 adds concrete state and parent directories; concrete indexed edges and full-path installation remain open |
 | `letter s p` | Evaluate atoms during support construction | The new dense-label entry prepares a cell array and charges its actual arithmetic/read wrapper |
 | `C.tau s (combineCodes ... )` | Compute response destinations during indexed-edge generation | 0.0.36 executes the actual concrete combination/transition in new local response rows; installation throughout indexed-edge generation remains open |
 | Array and natural-number primitives | Prices passed through construction and solving | Realize the stated abstract prices in a specified backend/word model |
@@ -1104,3 +1104,61 @@ The user requested continuous active-session CI monitoring and autonomous correc
 Build the state-position and parent-offset directories from these actual tagged concrete vertices, with erasure correspondence to the existing indexed construction. Install ConcreteResponses in indexed edge generation while retaining actual tuple choices. Compose model/formula/label preparation with global construction and the final decision entry; preserve the preceding semantic and supplied-interface theorems.
 
 Current continuation point: [checkpoint 0.0.40](CHECKPOINT_2026_09_29_CONCRETE_VERTICES.md).
+
+## Concrete state and parent directories (0.0.41)
+
+## Actual construction
+
+`ConcreteDirectories.stateTimed` calls the actual concrete vertex constructor
+once and fills a state-position array with a single scan of its returned list.
+Arithmetic slots use the concrete Program allocation count and dense model state.
+Only state vertices receive a state key. Query performs one arithmetic key and
+one array read; its returned position indexes the actual concrete state vertex.
+
+`prepareTimed` retains that bundle and scans the same list for structural parent
+references. Its three optional context references retain actual concrete payloads
+and their earlier addresses. No semantic erasure, reference scan, payload search,
+or list-length computation is performed by either scan or by the state query.
+The semantic reference Listing, erasure and list-index expressions are proof-only.
+
+Exact transport proofs equate the state directory with the reference directory
+and the entire ordered parent-entry list with the reference parent scan. Every
+record's address indexes its actual payload; every parent address is earlier and
+indexes its actual parent payload. Erased parent references equal the canonical
+structural-parent function and give valid semantic parent edges. Every valid
+semantic vertex is represented by an actual returned entry.
+
+## Lean-checked source bounds
+
+Let `r=p.store.next`, `T=ConcreteVertices.volume C`, `N=inputNodeCount f`,
+`K=ConcreteVertices.blockBudget c keyPrices equal a k`,
+`U=PositionDirectory.scanUnit d`, `V=ParentOffsets.scanUnit tagPrice`, and
+`B=K+211+d.initCell+23*(U+V)`. The label reader must cost at most `k` per call.
+
+- State directory cells: `n*(2*r)`.
+- State query: exactly `d.key+d.read+8` abstract source operations.
+- Parent entries: at most `46*r*T+2`.
+- Combined vertices, state directory and parent records:
+  `21+2*(U+V)+(c.reserveCell+c.push+19)*r+(10+B*(2*r))*T`.
+- Supplied compiled Program specialization:
+  `21+2*(U+V)+(2*(c.reserveCell+c.push+19)+10+4*B)*N*T`.
+
+The combined constructor does not run the earlier separate numbering pass:
+parent records assign addresses during their own traversal. It charges actual
+vertex construction, array initialization, both scans and result assembly once.
+These abstract source bounds are not backend, bit or heap bounds.
+
+## Remaining scope
+
+Prepared concrete model tables and a counted label reader remain supplied.
+The compiled-Program specialization does not run or charge formula compilation.
+Concrete response installation in indexed edge generation, complete prepared-input
+decision integration and the full `O(L+NT)` execution certificate remain open.
+The preceding 110 modules, PATH1, both main branches, dependency pins,
+verifier/workflow, Python model checker and manuscript remain unchanged.
+
+## Continuation
+
+Install ConcreteResponses in indexed edge generation using the actual ConcreteDirectories bundle and tuple-choice parent records. Retain exact edge multiplicities and source bounds. Then compose model/formula/label preparation with the full concrete construction and decision entry. Preserve the preceding semantic and supplied-interface theorems.
+
+Current continuation point: [checkpoint 0.0.41](CHECKPOINT_2026_09_29_CONCRETE_DIRECTORIES.md).

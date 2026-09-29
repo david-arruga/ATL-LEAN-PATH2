@@ -5,8 +5,6 @@
 Private development branch: `development/m1-verification`. PATH1 and both
 original `main` branches remain fixed.
 
-**Pending candidate:** concrete state-position and parent-offset directories (0.0.41), not yet Lean-checked. The checked result below remains checkpoint 0.0.40.
-
 PATH2 retains the ATL-to-ACG compilation of PATH1 and connects it to an
 explicit constructed weak game and a persistent solver. The target is a
 correct complete execution with an accounted `O(L+NT)` cost under the finite,
@@ -32,20 +30,20 @@ Neither entry needs a supplied arena, rank table, winning strategy or winner
 certificate. Full inherited listing construction and integration of the actual prepared
 input directories into these decision entries remain open.
 
-The latest component adds **complete concrete vertex traversal and numbering**.
-`ConcreteVertices` prepares the indexed Program, signed Program states and dense
-model states once. It combines the actual concrete local blocks, retains their
-source tags, masks and tuple choices, appends terminals and assigns consecutive
-identifiers. Its proof erasure is exactly the ordered canonical semantic list;
-both concrete and erased lists are duplicate-free, with exact valid-vertex coverage.
+The latest component adds **concrete state-position and parent-offset directories**.
+`ConcreteDirectories` builds the complete concrete vertex list once, fills an
+array of state positions and scans the same list for structural parent records.
+Direct queries return positions of actual concrete state vertices. Parent
+references retain the actual masks and tuple choices, have earlier valid
+addresses and erase to the canonical parents and their semantic edges.
 
-The same returned construction and numbering have a checked source counter
-linear in `N*T` for a supplied compiled Program, fixed agent count and fixed
-primitive/callback prices; vertex length is at most `92*N*T+2`. Formula compilation
-is not charged by that specialization. The prepared concrete model and counted
-label reader remain supplied. State directories, concrete indexed edges, complete
-prepared-input decision installation and the full `O(L+NT)` certificate remain open.
-Earlier decision theorems are unchanged; exact constants are in the checkpoint.
+The state array and entire ordered parent-entry list agree exactly with the
+reference construction. The combined returned preparation has a checked source
+counter linear in `N*T` for a supplied compiled Program, fixed agent count and
+fixed primitive/callback prices. Formula compilation is excluded from that
+specialization. The prepared model and counted label reader remain supplied.
+Concrete indexed edges, complete prepared-input decision installation and the
+full `O(L+NT)` execution certificate remain open. Exact constants are in the checkpoint.
 
 The checked semantic chain includes the ATL compiler and operational ACG
 acceptance, the semantic origin game, Büchi/weak objective equivalence,
@@ -127,11 +125,11 @@ outside this source counter.
 
 ## Verification and limits
 
-The selected layer is Lean-checked on commit `12d3a9805f8dbdae4f3a800e1f7c13eac6c044ca`.
-[CI run 36576118296](https://github.com/david-arruga/ATL-LEAN-PATH2/actions/runs/36576118296) built `Path2` with Lean 4.33.1 and inspected
-**1221 selected declarations**, including **31 new theorems**. All reports stay
-within `propext`, `Classical.choice` and `Quot.sound`. All 109 previous proof
-modules are unchanged; there are now 110 proof modules.
+The selected layer is Lean-checked on commit `a70e7d06fb454e80df3aeb1025240fe8e315126e`.
+[CI run 36587457628](https://github.com/david-arruga/ATL-LEAN-PATH2/actions/runs/36587457628) built `Path2` with Lean 4.33.1 and inspected
+**1246 selected declarations**, including **25 new theorems**. All reports stay
+within `propext`, `Classical.choice` and `Quot.sound`. All 110 previous proof
+modules are unchanged; there are now 111 proof modules.
 
 Dense label preparation, its actual indexed queries and their composition with
 the correct ATL Boolean are checked. Joint-profile indexing and global
@@ -139,16 +137,16 @@ transition-directory preparation/query are also checked, as are concrete
 coalition generation and global cache queries. Counted coordinate adapters,
 concrete complement/equality and actual combination/transition composition are
 checked. Parsing/encoding, sparse-to-dense and external-name conversion, full
-inherited Listing consumer wiring, concrete state-directory/edge integration, prepared-model integration,
+inherited Listing consumer wiring, concrete indexed-edge integration, prepared-model integration,
 backend primitive realization and the complete `O(L+NT)` contract remain open.
 Runtime strategy extraction and manuscript reconciliation are separate.
 Manuscript v0.02 and its numerical claims are unchanged.
 
 See the [statement inventory](docs/RESULTS.md),
-[current checkpoint](docs/CHECKPOINT_2026_09_29_CONCRETE_VERTICES.md),
+[current checkpoint](docs/CHECKPOINT_2026_09_29_CONCRETE_DIRECTORIES.md),
 [input representation audit](docs/INPUT_REPRESENTATION.md),
 [module map](docs/MODULE_MAP.md), and
-[retained audit](docs/evidence/concrete-vertices-ci/audit.json).
+[retained audit](docs/evidence/concrete-directories-ci/audit.json).
 Earlier dated checkpoints describe historical states.
 
 ## Fixed dependencies
@@ -180,10 +178,10 @@ Static checks and evidence-helper tests are distinct from Lean theorem checking.
 
 ## Layout
 
-`Lean/Path2/` contains 110 proof modules; `Lean/Verification/M1.lean` is the
+`Lean/Path2/` contains 111 proof modules; `Lean/Verification/M1.lean` is the
 inspection entry. `scripts/` contains the evidence helper, `docs/` records
 statements and evidence, and `provenance/` records fixed source identities.
 The workflow is `.github/workflows/m1-verification.yml`.
 
-Package checkpoint: 0.0.40. The academic LaTeX/PDF remains manuscript v0.02;
+Package checkpoint: 0.0.41. The academic LaTeX/PDF remains manuscript v0.02;
 this Lean checkpoint is not a manuscript revision.

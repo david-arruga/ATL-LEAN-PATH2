@@ -1,4 +1,6 @@
-# Concrete state and parent directories — pending 0.0.41
+# Concrete state and parent directories — historical pending record
+
+Superseded by [checked checkpoint 0.0.41](CHECKPOINT_2026_09_29_CONCRETE_DIRECTORIES.md), source `a70e7d06fb454e80df3aeb1025240fe8e315126e`, [CI 36587457628](https://github.com/david-arruga/ATL-LEAN-PATH2/actions/runs/36587457628). Earlier pending statements below are historical.
 
 Source candidate only. Last checked checkpoint is 0.0.40, source
 `12d3a9805f8dbdae4f3a800e1f7c13eac6c044ca`, CI `36576118296`.
