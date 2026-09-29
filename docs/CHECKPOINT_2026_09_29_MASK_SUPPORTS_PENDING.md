@@ -31,8 +31,12 @@ map/filter functions. No algorithm, counter, public statement, selected inventor
 previous proof module or verification gate changes. `MaskSupports` was blocked by
 its failed dependencies and still awaits its first compilation.
 
-The commit introducing this correction starts one new workflow. Its subsequent
-documentation-only handoff records the exact corrected source and run link.
+Corrected source: `3364dc832bc007942727168460dac3a6c88454f6`; tree:
+`3e99924fabdbc168cd21ada4363ab83d39df9f83`.
+[CI 36555433849](https://github.com/david-arruga/ATL-LEAN-PATH2/actions/runs/36555433849) is **in progress** at this handoff.
+One corrected-source workflow was started, with no repeated polling. This
+documentation-only handoff does not start another workflow under the unchanged
+path filters. The correction passed the unchanged local static gate only.
 Package version and checked fields still describe 0.0.37. The preceding audit
 and checkpoint remain unchanged. No new result is marked Lean checked.
 
@@ -119,5 +123,6 @@ v0.02 and Python checker remain unchanged. PR #1 stays draft and unmerged.
   map/filter instantiation; `MaskAtom.equalTimed_erasure` needs explicit application
   of injectivity. The 103 preceding modules compiled; the third new module was
   blocked. This attempt did not reach the selected-report inspection command.
-- The next correction is proof-only and retains all 30 candidate statements,
-  all runtime definitions and all proposed bounds. The new CI result is pending.
+- Corrected source `3364dc832bc007942727168460dac3a6c88454f6`, CI `36555433849`,
+  attempt 1: in progress at handoff. The correction is proof-only and retains
+  all 30 candidate statements, runtime definitions and proposed bounds.

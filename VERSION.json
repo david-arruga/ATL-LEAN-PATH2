@@ -185,7 +185,7 @@
   "concrete_mask_program_scope": "Concrete masks survive actual InputCompiler compilation and IndexedProgram preparation once. Proof-only payload erasure preserves roots, rows, references, acceptance and ATL semantics. Actual indexed schema/atom emission executes concrete complement, reference comparisons and list collection; exact ordered erasure and <=5 atoms. Concrete supports/pruning/equality and full canonical vertex/edge/decision wiring remain open.",
   "concrete_mask_program_counter_scope": "Preparation <=4+(4+2*(reserveCell+push+3))*N; local emission <=13+5*a; schema <=read+19+5*a; reference resolution =4; collection <=60; atoms <=read+80+5*a. Unit preparation <=4+14*N and atoms <=81+5*a. Inherited unit Nat/record model and explicit array prices, not backend/bit/heap or whole-input cost.",
   "pending_checkpoint": "0.0.38",
-  "pending_status": "PROOF_CORRECTION_AWAITING_LEAN_CI",
+  "pending_status": "PROOF_CORRECTION_LEAN_CI_IN_PROGRESS",
   "pending_base_commit": "dcbc700d22ccaf9571406f514033b9c0a7665aa0",
   "pending_proof_modules": 106,
   "pending_selected_declarations": 1154,
@@ -196,5 +196,10 @@
   "pending_last_failed_ci_run": 36553354430,
   "pending_last_failed_ci_job": 109356559687,
   "pending_correction_base_commit": "dc7de4c16d65b3859ce709cfb7bb00ecbeb53f40",
-  "pending_correction_note": "Proof-only fixes: explicitly apply MaskAtom injectivity; normalize subset arithmetic; separate finite-set membership from decision reflection; explicitly instantiate map/filter. Algorithms, counters, all 30 candidate statements, selected inventory, all 103 preceding proof modules, pins and gates unchanged. MaskSupports has not yet compiled because its dependencies failed."
+  "pending_correction_note": "Proof-only fixes: explicitly apply MaskAtom injectivity; normalize subset arithmetic; separate finite-set membership from decision reflection; explicitly instantiate map/filter. Algorithms, counters, all 30 candidate statements, selected inventory, all 103 preceding proof modules, pins and gates unchanged. MaskSupports has not yet compiled because its dependencies failed.",
+  "pending_source_commit": "3364dc832bc007942727168460dac3a6c88454f6",
+  "pending_source_tree": "3e99924fabdbc168cd21ada4363ab83d39df9f83",
+  "pending_ci_run": 36555433849,
+  "pending_ci_url": "https://github.com/david-arruga/ATL-LEAN-PATH2/actions/runs/36555433849",
+  "pending_ci_status_at_handoff": "in_progress"
 }
