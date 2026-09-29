@@ -17,7 +17,7 @@ def node : Node P C R → Node P D R
   | .globally b A f => .globally b (g A) f
   | .until b A f h => .until b (g A) f h
 
-def schema : Schema P C R → Schema P D R
+def schema (g : C → D) : Schema P C R → Schema P D R
   | .truth b => .truth b
   | .test b p => .test b p
   | .silent r => .silent r
@@ -26,7 +26,7 @@ def schema : Schema P C R → Schema P D R
   | .conj f h => .conj (schema g f) (schema g h)
   | .disj f h => .disj (schema g f) (schema g h)
 
-def syntaxMap : Syntax P C → Syntax P D
+def syntaxMap (g : C → D) : Syntax P C → Syntax P D
   | .truth b => .truth b
   | .lit b p => .lit b p
   | .conj f h => .conj (syntaxMap g f) (syntaxMap g h)
@@ -35,7 +35,7 @@ def syntaxMap : Syntax P C → Syntax P D
   | .globally b A f => .globally b (g A) (syntaxMap g f)
   | .until b A f h => .until b (g A) (syntaxMap g f) (syntaxMap g h)
 
-def input : Input P C → Input P D
+def input (g : C → D) : Input P C → Input P D
   | .top => .top
   | .bot => .bot
   | .prop p => .prop p
@@ -102,8 +102,8 @@ def program (p : Program P C) : Program P D where
 
 theorem compileProgram_map (f : Syntax P C) :
     compileProgram (syntaxMap g f) = program g (compileProgram f) := by
-  have hb := build_map g f (emptyStore P C)
-  rw [store_empty] at hb
+  have hb : build (syntaxMap g f) (emptyStore P D) =
+      built g (build f (emptyStore P C)) := build_map g f (emptyStore P C)
   simp only [compileProgram, hb, built, program]
 
 theorem normalize_map (f : Input P C) (b : Bool) :
