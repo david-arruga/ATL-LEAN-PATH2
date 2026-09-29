@@ -83,7 +83,6 @@ theorem atomsTimed_erasure (keyPrices : MixedRadix.Prices) (equal : Nat)
     (atomsTimed p keyPrices equal ats H).1.map (atomErase p) =
       LocalUnique.unique ((ats.map (atomErase p)).filter
         (fun x => decide (x ∈ MaskSupports.supportErase p H))) := by
-  classical
   have hm : ∀ x, (ListSupports.memberTimed (MaskAtom.equalTimed keyPrices equal) x H).1 =
       decide (atomErase p x ∈ MaskSupports.supportErase p H) := by
     intro x
