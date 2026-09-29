@@ -98,6 +98,7 @@ theorem atomsTimed_erasure (keyPrices : MixedRadix.Prices) (equal : Nat)
   simp only [hm]
   rw [ListSupports.map_filter (atomErase p)
     (fun x => decide (x ∈ MaskSupports.supportErase p H)) ats]
+  rfl
 
 theorem atomsTimed_reference (keyPrices : MixedRadix.Prices) (equal : Nat)
     (q : ProgramState p) (ats H : List (Atom (Mask a) (ProgramState p)))
@@ -183,11 +184,27 @@ theorem rowsTimed_erasure (c : IndexedProgram.ArrayPrices) (t : IndexedProgram.T
         (programSchema flipCoal (MaskProgram.erased p) q) := by
     rw [atomErase_eq_choice]
     exact MaskEmission.atomsTimed_erasure p c t q
-  rw [rowsTimed_value, List.map_map, ← supportsTimed_erasure p c t keyPrices equal read q,
-    List.map_map]
-  apply List.map_congr_left
-  intro H _
-  simp only [Function.comp_def, rowErase, atomsTimed_reference p keyPrices equal q _ H ha]
+  have hv := congrArg (fun xs : List (Row p) => xs.map (rowErase p))
+    (rowsTimed_value p c t keyPrices equal read q)
+  have hs := congrArg
+    (fun xs : List (Finset (OriginArena.ExecAtom (MaskProgram.erased p))) =>
+      xs.map (fun H => (H, OriginCanonical.atoms (MaskProgram.erased p) q H)))
+    (supportsTimed_erasure p c t keyPrices equal read q)
+  have hl : ∀ xs : List (List (Atom (Mask a) (ProgramState p))),
+      (xs.map (fun H =>
+        (H, (atomsTimed p keyPrices equal (MaskEmission.atomsTimed p c t q).1 H).1))).map
+          (rowErase p) =
+      (xs.map (MaskSupports.supportErase p)).map
+        (fun H => (H, OriginCanonical.atoms (MaskProgram.erased p) q H)) := by
+    intro xs
+    induction xs with
+    | nil => rfl
+    | cons H xs ih =>
+        exact congrArg₂ List.cons
+          (congrArg (fun ts : List (OriginArena.ExecAtom (MaskProgram.erased p)) =>
+            (MaskSupports.supportErase p H, ts))
+            (atomsTimed_reference p keyPrices equal q _ H ha)) ih
+  exact hv.trans ((hl _).trans hs)
 
 theorem rowsTimed_shape (c : IndexedProgram.ArrayPrices) (t : IndexedProgram.Table p)
     (keyPrices : MixedRadix.Prices) (equal : Nat) (read : P → Bool × Nat)
