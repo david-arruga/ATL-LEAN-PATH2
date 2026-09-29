@@ -101,10 +101,33 @@ private theorem built_data_ext {lower : Nat} (x y : Built P C lower)
 
 theorem build_map (f : Syntax P C) (s : Store P C) :
     build (syntaxMap g f) (store g s) = built g (build f s) := by
-  induction f generalizing s <;>
-    apply built_data_ext <;>
-    simp_all [syntaxMap, build, rebase, pushNode, addAuxiliary,
-      built, store, node]
+  induction f generalizing s with
+  | truth b => rfl
+  | lit b p => rfl
+  | conj f h ihf ihh =>
+      have hs : (build (syntaxMap g f) (store g s)).store =
+          store g (build f s).store := congrArg (fun x => x.store) (ihf s)
+      apply built_data_ext <;>
+        simp [syntaxMap, build, rebase, pushNode, addAuxiliary, built, store, node,
+          hs, ihf, ihh]
+  | disj f h ihf ihh =>
+      have hs : (build (syntaxMap g f) (store g s)).store =
+          store g (build f s).store := congrArg (fun x => x.store) (ihf s)
+      apply built_data_ext <;>
+        simp [syntaxMap, build, rebase, pushNode, addAuxiliary, built, store, node,
+          hs, ihf, ihh]
+  | next b A f ihf =>
+      apply built_data_ext <;>
+        simp_all [syntaxMap, build, rebase, pushNode, addAuxiliary, built, store, node]
+  | globally b A f ihf =>
+      apply built_data_ext <;>
+        simp_all [syntaxMap, build, rebase, pushNode, addAuxiliary, built, store, node]
+  | «until» b A f h ihf ihh =>
+      have hs : (build (syntaxMap g f) (store g s)).store =
+          store g (build f s).store := congrArg (fun x => x.store) (ihf s)
+      apply built_data_ext <;>
+        simp [syntaxMap, build, rebase, pushNode, addAuxiliary, built, store, node,
+          hs, ihf, ihh]
 
 theorem rowsWellFormed_map (rows : List (Node P C Ref)) :
     RowsWellFormed (rows.map (node g)) ↔ RowsWellFormed rows := by
