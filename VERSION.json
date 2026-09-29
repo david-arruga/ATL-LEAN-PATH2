@@ -183,5 +183,13 @@
   "concrete_mask_atom_emission_checked": true,
   "concrete_mask_atom_emission_counter_checked": true,
   "concrete_mask_program_scope": "Concrete masks survive actual InputCompiler compilation and IndexedProgram preparation once. Proof-only payload erasure preserves roots, rows, references, acceptance and ATL semantics. Actual indexed schema/atom emission executes concrete complement, reference comparisons and list collection; exact ordered erasure and <=5 atoms. Concrete supports/pruning/equality and full canonical vertex/edge/decision wiring remain open.",
-  "concrete_mask_program_counter_scope": "Preparation <=4+(4+2*(reserveCell+push+3))*N; local emission <=13+5*a; schema <=read+19+5*a; reference resolution =4; collection <=60; atoms <=read+80+5*a. Unit preparation <=4+14*N and atoms <=81+5*a. Inherited unit Nat/record model and explicit array prices, not backend/bit/heap or whole-input cost."
+  "concrete_mask_program_counter_scope": "Preparation <=4+(4+2*(reserveCell+push+3))*N; local emission <=13+5*a; schema <=read+19+5*a; reference resolution =4; collection <=60; atoms <=read+80+5*a. Unit preparation <=4+14*N and atoms <=81+5*a. Inherited unit Nat/record model and explicit array prices, not backend/bit/heap or whole-input cost.",
+  "pending_checkpoint": "0.0.38",
+  "pending_status": "CONCRETE_MASK_SUPPORTS_AWAITING_LEAN_CI",
+  "pending_base_commit": "dcbc700d22ccaf9571406f514033b9c0a7665aa0",
+  "pending_proof_modules": 106,
+  "pending_selected_declarations": 1154,
+  "pending_new_selected_declarations": 30,
+  "pending_checkpoint_document": "docs/CHECKPOINT_2026_09_29_MASK_SUPPORTS_PENDING.md",
+  "pending_note": "MaskAtom, ListSupports and MaskSupports implement actual atom equality, list membership/subset/pruning and indexed concrete candidate/support preparation. Candidate theorems state exact ordered erasure and source counter bounds; NOT Lean checked yet. Package version, checked fields, checked counts, source/run and evidence continue to describe 0.0.37. Full canonical construction/decision integration and whole O(L+NT) remain open. Launch one CI run and inspect only when requested."
 }

@@ -5,6 +5,12 @@
 Private development branch: `development/m1-verification`. PATH1 and both
 original `main` branches remain fixed.
 
+**Pending candidate:** concrete atom equality and counted support generation,
+membership/subset and ordered pruning are prepared for the next Lean CI run.
+See the [pending handoff](docs/CHECKPOINT_2026_09_29_MASK_SUPPORTS_PENDING.md).
+The checked results below still describe checkpoint 0.0.37; the candidate adds
+three modules whose proofs and counters are not yet Lean checked.
+
 PATH2 retains the ATL-to-ACG compilation of PATH1 and connects it to an
 explicit constructed weak game and a persistent solver. The target is a
 correct complete execution with an accounted `O(L+NT)` cost under the finite,

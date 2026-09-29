@@ -130,6 +130,9 @@ The aggregate `Lean/Path2.lean` imports all 103 proof modules below.
 | `Path2.PayloadMap` | `Path2.PreparedOrigin` | Proof-only payload maps preserving compiler allocation, references, acceptance and ordered atom emission |
 | `Path2.MaskProgram` | `Path2.PayloadMap`, `Path2.MaskInput` | Actual concrete-mask Program compilation and indexed table preparation, erasure, semantics and counters |
 | `Path2.MaskEmission` | `Path2.MaskProgram`, `Path2.ConcreteChoices` | Actual counted indexed schema/atom emission, complement and reference resolution with exact erasure |
+| `Path2.MaskAtom` (pending CI) | `Path2.MaskEmission` | Concrete state/mask atom equality, erasure injectivity and actual comparison counter |
+| `Path2.ListSupports` (pending CI) | `ACGFiniteSupportPreparationCost` | Counted callback membership/subset/minimality scans, ordered pruning and proof-only finite-set erasure |
+| `Path2.MaskSupports` (pending CI) | `Path2.MaskAtom`, `Path2.ListSupports` | Actual indexed candidate/support preparation, exact ordered erasure and same-result local counter |
 
 PATH1 is imported at the fixed commit in `VERSION.json`; no local stub or
 second source copy is supplied. Source modules import the actual upstream

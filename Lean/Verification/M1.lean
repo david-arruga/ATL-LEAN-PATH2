@@ -3209,3 +3209,96 @@ import Path2
 
 #check Path2.MaskEmission.atomsTimed_correct_cost
 #print axioms Path2.MaskEmission.atomsTimed_correct_cost
+
+-- Concrete support candidate; CI is required before promotion.
+
+#check Path2.MaskAtom.stateEqualTimed_correct
+#print axioms Path2.MaskAtom.stateEqualTimed_correct
+
+#check Path2.MaskAtom.equalTimed_correct
+#print axioms Path2.MaskAtom.equalTimed_correct
+
+#check Path2.MaskAtom.equalTimed_bound
+#print axioms Path2.MaskAtom.equalTimed_bound
+
+#check Path2.MaskAtom.erase_injective
+#print axioms Path2.MaskAtom.erase_injective
+
+#check Path2.MaskAtom.equalTimed_erasure
+#print axioms Path2.MaskAtom.equalTimed_erasure
+
+#check Path2.ListSupports.mem_erase
+#print axioms Path2.ListSupports.mem_erase
+
+#check Path2.ListSupports.erase_append
+#print axioms Path2.ListSupports.erase_append
+
+#check Path2.ListSupports.allWithTimed_value
+#print axioms Path2.ListSupports.allWithTimed_value
+
+#check Path2.ListSupports.allWithTimed_bound
+#print axioms Path2.ListSupports.allWithTimed_bound
+
+#check Path2.ListSupports.memberTimed_correct
+#print axioms Path2.ListSupports.memberTimed_correct
+
+#check Path2.ListSupports.memberTimed_bound
+#print axioms Path2.ListSupports.memberTimed_bound
+
+#check Path2.ListSupports.subsetTimed_correct
+#print axioms Path2.ListSupports.subsetTimed_correct
+
+#check Path2.ListSupports.subsetTimed_bound
+#print axioms Path2.ListSupports.subsetTimed_bound
+
+#check Path2.ListSupports.subsetTimed_small_bound
+#print axioms Path2.ListSupports.subsetTimed_small_bound
+
+#check Path2.ListSupports.implicationTimed_correct
+#print axioms Path2.ListSupports.implicationTimed_correct
+
+#check Path2.ListSupports.minimalTestTimed_correct
+#print axioms Path2.ListSupports.minimalTestTimed_correct
+
+#check Path2.ListSupports.map_filter
+#print axioms Path2.ListSupports.map_filter
+
+#check Path2.ListSupports.pruneTimed_erasure
+#print axioms Path2.ListSupports.pruneTimed_erasure
+
+#check Path2.ListSupports.pruneTimed_length
+#print axioms Path2.ListSupports.pruneTimed_length
+
+#check Path2.ListSupports.pruneTimed_support_length
+#print axioms Path2.ListSupports.pruneTimed_support_length
+
+#check Path2.ListSupports.pruneTimed_small_bound
+#print axioms Path2.ListSupports.pruneTimed_small_bound
+
+#check Path2.MaskSupports.crossTimed_value
+#print axioms Path2.MaskSupports.crossTimed_value
+
+#check Path2.MaskSupports.crossTimed_erasure
+#print axioms Path2.MaskSupports.crossTimed_erasure
+
+#check Path2.MaskSupports.candidateTimed_erasure
+#print axioms Path2.MaskSupports.candidateTimed_erasure
+
+#check Path2.MaskSupports.candidateTimed_emit_shape
+#print axioms Path2.MaskSupports.candidateTimed_emit_shape
+
+#check Path2.MaskSupports.candidateTimed_emit_bound
+#print axioms Path2.MaskSupports.candidateTimed_emit_bound
+
+#check Path2.MaskSupports.supportsTimed_erasure
+#print axioms Path2.MaskSupports.supportsTimed_erasure
+
+#check Path2.MaskSupports.supportsTimed_shape
+#print axioms Path2.MaskSupports.supportsTimed_shape
+
+#check Path2.MaskSupports.supportsTimed_bound
+#print axioms Path2.MaskSupports.supportsTimed_bound
+
+#check Path2.MaskSupports.supportsTimed_correct_cost
+#print axioms Path2.MaskSupports.supportsTimed_correct_cost
+

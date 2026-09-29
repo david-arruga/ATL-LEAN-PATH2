@@ -2353,3 +2353,14 @@ open. The complete `O(L+N*T)` execution certificate is not claimed. Runtime
 strategy extraction and manuscript/Python reconciliation are separate work.
 
 See [checkpoint 0.0.37](CHECKPOINT_2026_09_29_MASK_PROGRAM.md) for exact evidence.
+
+## Pending concrete support candidate
+
+`MaskAtom`, `ListSupports` and `MaskSupports` add candidate proofs for actual
+concrete atom comparisons, membership/subset scans, ordered pruning and indexed
+support generation. Their stated output erases exactly to `programSupportList`;
+the source bound is `read+280+5*a+k+32*E`, with
+`E=12+2*(multiply+add+4)*a+equal`. These statements are **not yet Lean checked**.
+The previous checked statements and audit remain unchanged. See the
+[pending handoff](CHECKPOINT_2026_09_29_MASK_SUPPORTS_PENDING.md) for runtime
+representation, limits, verification cadence and next steps.
