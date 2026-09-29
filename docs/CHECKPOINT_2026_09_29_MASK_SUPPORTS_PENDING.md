@@ -17,9 +17,12 @@ This is a pending continuation, not a checked checkpoint 0.0.38.
 - PATH2 main baseline: `d1410a13cf0c526f17ba6ae473b1139273747010`.
 - Toolchain, mathlib and transitive dependency pins, verifier and workflow unchanged.
 
-The commit introducing this document is the candidate source. Its push starts
-one existing verification workflow. Locate it by the source commit in Actions;
-the subsequent documentation-only handoff records the exact source/run link.
+Candidate source: `137db7ee584f5b219846168c0f35fd13496a439e`; tree:
+`0529e3ee8665df1895564278ee675035a8d97e6f`.
+[CI 36553354430](https://github.com/david-arruga/ATL-LEAN-PATH2/actions/runs/36553354430) is **in progress** at handoff.
+No result is assumed. One workflow was launched; no repeated polling was done.
+The following documentation-only commit records this source and run and does
+not start another workflow under the unchanged path filters.
 Package version and checked fields still describe 0.0.37. The preceding audit
 and checkpoint remain unchanged. No new result is marked Lean checked.
 

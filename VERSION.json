@@ -191,5 +191,10 @@
   "pending_selected_declarations": 1154,
   "pending_new_selected_declarations": 30,
   "pending_checkpoint_document": "docs/CHECKPOINT_2026_09_29_MASK_SUPPORTS_PENDING.md",
-  "pending_note": "MaskAtom, ListSupports and MaskSupports implement actual atom equality, list membership/subset/pruning and indexed concrete candidate/support preparation. Candidate theorems state exact ordered erasure and source counter bounds; NOT Lean checked yet. Package version, checked fields, checked counts, source/run and evidence continue to describe 0.0.37. Full canonical construction/decision integration and whole O(L+NT) remain open. Launch one CI run and inspect only when requested."
+  "pending_note": "MaskAtom, ListSupports and MaskSupports implement actual atom equality, list membership/subset/pruning and indexed concrete candidate/support preparation. Candidate theorems state exact ordered erasure and source counter bounds; NOT Lean checked yet. Package version, checked fields, checked counts, source/run and evidence continue to describe 0.0.37. Full canonical construction/decision integration and whole O(L+NT) remain open. Launch one CI run and inspect only when requested.",
+  "pending_source_commit": "137db7ee584f5b219846168c0f35fd13496a439e",
+  "pending_source_tree": "0529e3ee8665df1895564278ee675035a8d97e6f",
+  "pending_ci_run": 36553354430,
+  "pending_ci_url": "https://github.com/david-arruga/ATL-LEAN-PATH2/actions/runs/36553354430",
+  "pending_ci_status_at_handoff": "in_progress"
 }
