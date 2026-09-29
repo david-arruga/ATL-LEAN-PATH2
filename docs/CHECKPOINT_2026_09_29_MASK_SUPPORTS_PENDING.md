@@ -133,3 +133,10 @@ v0.02 and Python checker remain unchanged. PR #1 stays draft and unmerged.
   attempt 1: Lean compilation failure. MaskAtom now builds. The remaining
   ListSupports error is decision reflection using a proposition equality where
   an equivalence is expected. The next proof-only correction uses rewriting.
+
+- Source `52add5e158deca4a3b6c2947e7a46c22b8d7b8ba`, CI `36557423500`,
+  attempt 1: MaskAtom and ListSupports compile. MaskSupports has one shape-proof
+  mismatch: rewriting the conjunction goal exposed only one occurrence of the
+  schema. Transport the candidate shape hypothesis to the indexed schema instead.
+  The correction changes only that proof step; all algorithms, public statements
+  and counters remain unchanged. Continue autonomous active-session supervision.

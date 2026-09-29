@@ -173,7 +173,7 @@ theorem supportsTimed_shape (p : Program P (Mask a)) (c : IndexedProgram.ArrayPr
     emit MaskAdapters.flip negRef (stateRef q) (programNode p q) at hv
   change ((ListSupports.pruneTimed (MaskAtom.equalTimed keyPrices equal)
       (candidateTimed p read (MaskEmission.schemaTimed p c t q).1).1).1).length ≤ 2 ∧ _
-  rw [hv]
+  rw [← hv] at hs
   exact ⟨(ListSupports.pruneTimed_length _ _).trans hs.1,
     ListSupports.pruneTimed_support_length _ _ 2 hs.2⟩
 
