@@ -47,7 +47,7 @@ theorem atomBlockTimed_erasure (E : Listing C) (he : ConcreteModel.Aligned C E)
   change OriginArena.Vertex.atom q s (MaskSupports.supportErase p H) (MaskCanonical.atomErase p x) ::
     (ConcreteChoices.choiceTimed C (MaskProgram.erased p) h model s x).1.map
       (ConcreteChoices.erase C (MaskProgram.erased p) q s (MaskSupports.supportErase p H)) = _
-  rw [hc, MaskCanonical.atomErase_eq_choice]
+  erw [hc, MaskCanonical.atomErase_eq_choice]
 
 theorem atomBlockTimed_length (s : Fin n) (H : List (Atom (Mask a) (ProgramState p)))
     (x : Atom (Mask a) (ProgramState p)) :
@@ -123,12 +123,32 @@ theorem stateBlockTimed_erasure (c : IndexedProgram.ArrayPrices) (t : IndexedPro
     fun r => .support q s r.1 :: r.2.flatMap
       (OriginEnumeration.atomBlock C (MaskProgram.erased p) E q s r.1)
   have hf := congrArg (fun xs => xs.flatMap f) hr
-  simp only [List.flatMap_map] at hf
-  simp only [stateBlockTimed, List.map_cons, flatMapTimed_value, List.map_flatMap,
-    supportBlockTimed_erasure C p h model E he q s, erase,
-    OriginCanonical.stateBlock]
-  congr 1
-  exact hf
+  have hc : ∀ xs : List (MaskCanonical.Row p),
+      (xs.flatMap (fun r => (supportBlockTimed C p h model s r).1)).map (erase C p q s) =
+        (xs.map (MaskCanonical.rowErase p)).flatMap f := by
+    intro xs
+    induction xs with
+    | nil => rfl
+    | cons r xs ih =>
+        simp only [List.flatMap_cons, List.map_append, List.map_cons]
+        exact congrArg₂ List.append (supportBlockTimed_erasure C p h model E he q s r) ih
+  have href : ∀ xs : List (Finset (OriginArena.ExecAtom (MaskProgram.erased p))),
+      (xs.map (fun H => (H, OriginCanonical.atoms (MaskProgram.erased p) q H))).flatMap f =
+        xs.flatMap (OriginCanonical.supportBlock C (MaskProgram.erased p) E q s) := by
+    intro xs
+    induction xs with
+    | nil => rfl
+    | cons H xs ih =>
+        simp only [List.map_cons, List.flatMap_cons]
+        exact congrArg₂ List.append rfl ih
+  change OriginArena.Vertex.state q s ::
+      (flatMapTimed (supportBlockTimed C p h model s)
+        (MaskCanonical.rowsTimed p c t keyPrices equal read q).1).1.map (erase C p q s) =
+    OriginArena.Vertex.state q s ::
+      (OriginCanonical.supports (MaskProgram.erased p) q (fun x => (read x).1)).flatMap
+        (OriginCanonical.supportBlock C (MaskProgram.erased p) E q s)
+  erw [flatMapTimed_value]
+  exact congrArg (List.cons (OriginArena.Vertex.state q s)) ((hc _).trans (hf.trans (href _)))
 
 theorem stateBlockTimed_length (c : IndexedProgram.ArrayPrices) (t : IndexedProgram.Table p)
     (keyPrices : MixedRadix.Prices) (equal : Nat) (read : P → Bool × Nat)

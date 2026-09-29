@@ -83,6 +83,7 @@ theorem atomsTimed_erasure (keyPrices : MixedRadix.Prices) (equal : Nat)
     (atomsTimed p keyPrices equal ats H).1.map (atomErase p) =
       LocalUnique.unique ((ats.map (atomErase p)).filter
         (fun x => decide (x ∈ MaskSupports.supportErase p H))) := by
+  classical
   have hm : ∀ x, (ListSupports.memberTimed (MaskAtom.equalTimed keyPrices equal) x H).1 =
       decide (atomErase p x ∈ MaskSupports.supportErase p H) := by
     intro x
@@ -97,7 +98,11 @@ theorem atomsTimed_erasure (keyPrices : MixedRadix.Prices) (equal : Nat)
   simp only [hm]
   rw [ListSupports.map_filter (atomErase p)
     (fun x => decide (x ∈ MaskSupports.supportErase p H)) ats]
-  rfl
+  apply congrArg (fun test : OriginArena.ExecAtom (MaskProgram.erased p) → Bool =>
+    LocalUnique.unique ((ats.map (atomErase p)).filter test))
+  funext x
+  apply Bool.eq_iff_iff.mpr
+  simp only [decide_eq_true_eq]
 
 theorem atomsTimed_reference (keyPrices : MixedRadix.Prices) (equal : Nat)
     (q : ProgramState p) (ats H : List (Atom (Mask a) (ProgramState p)))
