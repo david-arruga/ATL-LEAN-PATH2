@@ -108,14 +108,16 @@ theorem build_map (f : Syntax P C) (s : Store P C) :
       have hs : (build (syntaxMap g f) (store g s)).store =
           store g (build f s).store := congrArg (fun x => x.store) (ihf s)
       apply built_data_ext <;>
-        simp [syntaxMap, build, rebase, pushNode, addAuxiliary, built, store, node,
-          hs, ihf, ihh]
+        simp only [syntaxMap, build, rebase, pushNode, addAuxiliary] <;>
+        simp only [hs, ihf, ihh, built_store, built_root] <;>
+        rfl
   | disj f h ihf ihh =>
       have hs : (build (syntaxMap g f) (store g s)).store =
           store g (build f s).store := congrArg (fun x => x.store) (ihf s)
       apply built_data_ext <;>
-        simp [syntaxMap, build, rebase, pushNode, addAuxiliary, built, store, node,
-          hs, ihf, ihh]
+        simp only [syntaxMap, build, rebase, pushNode, addAuxiliary] <;>
+        simp only [hs, ihf, ihh, built_store, built_root] <;>
+        rfl
   | next b A f ihf =>
       apply built_data_ext <;>
         simp_all [syntaxMap, build, rebase, pushNode, addAuxiliary, built, store, node]
@@ -126,8 +128,9 @@ theorem build_map (f : Syntax P C) (s : Store P C) :
       have hs : (build (syntaxMap g f) (store g s)).store =
           store g (build f s).store := congrArg (fun x => x.store) (ihf s)
       apply built_data_ext <;>
-        simp [syntaxMap, build, rebase, pushNode, addAuxiliary, built, store, node,
-          hs, ihf, ihh]
+        simp only [syntaxMap, build, rebase, pushNode, addAuxiliary] <;>
+        simp only [hs, ihf, ihh, built_store, built_root] <;>
+        rfl
 
 theorem rowsWellFormed_map (rows : List (Node P C Ref)) :
     RowsWellFormed (rows.map (node g)) ↔ RowsWellFormed rows := by
