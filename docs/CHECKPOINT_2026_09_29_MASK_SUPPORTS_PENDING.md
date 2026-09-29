@@ -1,6 +1,7 @@
-# Concrete mask supports — candidate awaiting Lean CI
+# Concrete mask supports — historical pending record
 
-This is a pending continuation, not a checked checkpoint 0.0.38.
+This historical pending record is superseded by checked [checkpoint 0.0.38](CHECKPOINT_2026_09_29_MASK_SUPPORTS.md).
+The pending states and failures below describe earlier attempts.
 
 ## Reproducible baseline
 
@@ -140,3 +141,9 @@ v0.02 and Python checker remain unchanged. PR #1 stays draft and unmerged.
   schema. Transport the candidate shape hypothesis to the indexed schema instead.
   The correction changes only that proof step; all algorithms, public statements
   and counters remain unchanged. Continue autonomous active-session supervision.
+
+## Subsequent resolution
+
+This historical candidate was corrected and superseded by checked
+[checkpoint 0.0.38](CHECKPOINT_2026_09_29_MASK_SUPPORTS.md), source `46229daac43234021bb17b7aa2a84e682f155ede`, [CI 36558566739](https://github.com/david-arruga/ATL-LEAN-PATH2/actions/runs/36558566739).
+The earlier failures and pending states above are retained as history.

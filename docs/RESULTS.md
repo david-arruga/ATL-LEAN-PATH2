@@ -2,15 +2,15 @@
 
 The sections below describe successive construction and solver layers. Later
 sections close obligations left open at earlier checkpoints. The latest
-component retains concrete masks through actual compilation, indexed preparation
-and counted ordered atom emission, with exact semantic erasure. Concrete support
-generation and installation in the full constructor/decision remain open.
+component generates and prunes concrete-mask supports from the actual indexed
+Program, with exact ordered erasure and counted equality/membership/subset scans.
+Canonical construction and complete decision installation remain open.
 
-Checked source: `23dc91cc10dce5679e46d4c5b37f388bb241f473`.
-[CI run 36548873077](https://github.com/david-arruga/ATL-LEAN-PATH2/actions/runs/36548873077) succeeded with Lean 4.33.1 and PATH1 fixed at
+Checked source: `46229daac43234021bb17b7aa2a84e682f155ede`.
+[CI run 36558566739](https://github.com/david-arruga/ATL-LEAN-PATH2/actions/runs/36558566739) succeeded with Lean 4.33.1 and PATH1 fixed at
 `38522f90a0b2c1115db61d56809e2e57ec133aeb`.
 Both `lake build Path2` and `lake env lean Lean/Verification/M1.lean` exited 0.
-The verifier accepted exactly **1124 selected declarations**, all within
+The verifier accepted exactly **1154 selected declarations**, all within
 `propext`, `Classical.choice`, and `Quot.sound`. This is a selected audit, not
 an inventory of every theorem in the dependency closure.
 
@@ -2354,13 +2354,81 @@ strategy extraction and manuscript/Python reconciliation are separate work.
 
 See [checkpoint 0.0.37](CHECKPOINT_2026_09_29_MASK_PROGRAM.md) for exact evidence.
 
-## Pending concrete support candidate
+## Concrete-mask support preparation (0.0.38)
 
-`MaskAtom`, `ListSupports` and `MaskSupports` add candidate proofs for actual
-concrete atom comparisons, membership/subset scans, ordered pruning and indexed
-support generation. Their stated output erases exactly to `programSupportList`;
-the source bound is `read+280+5*a+k+32*E`, with
-`E=12+2*(multiply+add+4)*a+equal`. These statements are **not yet Lean checked**.
-The previous checked statements and audit remain unchanged. See the
-[pending handoff](CHECKPOINT_2026_09_29_MASK_SUPPORTS_PENDING.md) for runtime
-representation, limits, verification cadence and next steps.
+## Checked component scope
+
+`MaskAtom` compares state indices, Boolean polarity, constructor tags and actual
+concrete mask keys. The erasure to functional coalition atoms is injective and
+the timed comparison returns true exactly when those erased atoms agree.
+Functional coalition equality is not executed by this comparison.
+
+`ListSupports` represents each support as a raw atom list. Actual timed equality
+callbacks feed membership, subset and minimality scans. The ordered pruning
+filter includes every callback's returned charge. Proof-only finite-set erasure
+agrees with the inherited pruning semantics and preserves outer list order and
+multiplicity, including equivalent candidate supports.
+
+`MaskSupports.supportsTimed` reads the indexed concrete Program through the
+existing counted schema emitter, generates its actual raw candidates and prunes
+that actual list with `MaskAtom.equalTimed`. Reference resolution, the supplied
+counted label reader and all support/candidate list appends are included.
+Conjunction computes each child list once and shares it during the cross-product.
+The erased result equals the exact inherited `programSupportList` for the erased
+Program and the label reader's actual Boolean outputs.
+
+At most two candidates and two atoms per raw support are produced by each
+emitted node. Pruning preserves these bounds. Internal atom duplicates are
+intentional and disappear only in proof erasure. No executable Finset union,
+subset test or function equality is substituted for the counted concrete scans.
+
+Let `a` be the number of agents, `c.read` the indexed array read price, `k` a
+uniform bound on the actual label callback, and `m` the mixed-radix price record.
+Set `E = 12 + 2*(m.multiply+m.add+4)*a + equal`.
+
+| Actual computation | Source counter bound |
+| --- | --- |
+| Concrete atom equality | `E` |
+| Membership in raw support `ys` | `1+(E+3)*length(ys)` |
+| Subset of `xs` in `ys` | `1+(4+(E+3)*length(ys))*length(xs)` |
+| Subset when both raw lengths are at most two | `21+4*E` |
+| Prune at most two candidates of raw length at most two | `199+32*E` |
+| Generate candidates of one emitted node | `60+k` |
+| Indexed schema, candidate generation and pruning together | `c.read+280+5*a+k+32*E` |
+
+`supportsTimed_correct_cost` proves exact ordered erasure, both raw-list shape
+bounds and the counter bound for the same returned computation. Under unit
+array/key primitive prices the last bound simplifies to `697+389*a+k`.
+Agent-dependent factors are constant only under the fixed-agent contract.
+This is the inherited unit Nat/record source model with explicit array/key
+prices, not a native, bit-complexity, heap or whole-input runtime certificate.
+
+## Remaining integration
+
+Bridge these raw supports into canonical atom and choice construction, including
+the required actual local deduplication and ordering. Raw internal atom lists
+must not be silently treated as the reference's unique atom enumeration. Retain
+concrete tuple choices through vertex numbering, install the prepared concrete
+response consumers in edge generation, and compose the counters for that full
+execution. The existing supplied-callback `InputDecision` theorem is unchanged.
+
+The next local bridge is precisely `OriginCanonical.supports` and
+`OriginCanonical.atoms`, as used by `CanonicalConstruction.stateBlockTimed` and
+`supportBlockTimed`. The reference first deduplicates the ordered support list.
+For each support it filters the full ordered schema atom list by membership,
+then applies `LocalUnique.unique`. Preserve that sequence and its first-occurrence
+convention with actual timed concrete support equality, filtering and atom
+equality. Do not use the raw support's internal atom order as the canonical
+reference. The existing `MaskEmission.atomsTimed` supplies the necessary ordered
+concrete schema atoms, with at most five entries; this checkpoint supplies the
+at-most-two-support list. Then feed the retained concrete atoms directly to
+`ConcreteChoices.choiceTimed`, preserving concrete masks/tuples in the output.
+
+Full concrete constructor/decision installation, external input parsing and
+validation, dense identifier preparation and backend primitive realization remain
+open. The complete `O(L+N*T)` execution certificate and M1 completion are not
+claimed. Runtime strategy extraction, Python reconciliation and manuscript v0.02
+are separate work. PATH1, both main branches, dependency pins and the verification
+workflow/gates remain unchanged.
+
+See [checkpoint 0.0.38](CHECKPOINT_2026_09_29_MASK_SUPPORTS.md) for exact evidence.

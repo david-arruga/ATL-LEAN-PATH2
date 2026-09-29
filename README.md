@@ -5,12 +5,6 @@
 Private development branch: `development/m1-verification`. PATH1 and both
 original `main` branches remain fixed.
 
-**Pending candidate:** concrete atom equality and counted support generation,
-membership/subset and ordered pruning are prepared for the next Lean CI run.
-See the [pending handoff](docs/CHECKPOINT_2026_09_29_MASK_SUPPORTS_PENDING.md).
-The checked results below still describe checkpoint 0.0.37; the candidate adds
-three modules whose proofs and counters are not yet Lean checked.
-
 PATH2 retains the ATL-to-ACG compilation of PATH1 and connects it to an
 explicit constructed weak game and a persistent solver. The target is a
 correct complete execution with an accounted `O(L+NT)` cost under the finite,
@@ -36,19 +30,19 @@ Neither entry needs a supplied arena, rank table, winning strategy or winner
 certificate. Full inherited listing construction and integration of the actual prepared
 input directories into these decision entries remain open.
 
-The latest component retains **concrete masks through compilation and atom emission**.
-`MaskProgram` reuses the actual counted compiler result and prepares its indexed
-table once, with unit source bound `4+14*N`. Proof-only payload erasure preserves
-the original compiler's roots, row order, references and acceptance semantics.
-`MaskEmission` executes actual indexed reads, concrete complements, reference
-resolution and list collection; its ordered atoms erase exactly to the original
-list, with at most five entries and unit source bound `81+5*a`.
+The latest component adds **concrete-mask support generation and pruning**.
+`MaskAtom` executes state/mask comparisons; `ListSupports` charges actual equality,
+membership, subset and minimality scans. `MaskSupports` reads the actual indexed
+schema, resolves references, calls the counted label reader, constructs raw
+candidates and prunes them. Its result erases to the exact inherited ordered
+support list, with at most two supports and two raw atoms per support.
 
-ConcreteModel, ConcreteChoices and ConcreteResponses from 0.0.36 are unchanged.
-Concrete support generation/pruning/equality and full canonical vertex/edge/
-decision installation remain open. These new local operations have not replaced
-the supplied callbacks throughout InputDecision. The full `O(L+NT)` certificate
-remains open, as do input preparation and primitive backend realization.
+The same-result counter is `read+280+5*a+k+32*E`, where
+`E=12+2*(multiply+add+4)*a+equal` and `k` bounds the actual label callback.
+Internal atom duplicates are permitted. Canonical atom deduplication/order,
+choice/edge construction and complete concrete decision installation remain open.
+The full `O(L+NT)` certificate, input preparation and backend realization are
+still open. The earlier supplied-callback decision theorems are unchanged.
 
 The checked semantic chain includes the ATL compiler and operational ACG
 acceptance, the semantic origin game, Büchi/weak objective equivalence,
@@ -130,11 +124,11 @@ outside this source counter.
 
 ## Verification and limits
 
-The selected layer is Lean-checked on commit `23dc91cc10dce5679e46d4c5b37f388bb241f473`.
-[CI run 36548873077](https://github.com/david-arruga/ATL-LEAN-PATH2/actions/runs/36548873077) built `Path2` with Lean 4.33.1 and inspected
-**1124 selected declarations**, including **50 new theorems**. All reports stay
-within `propext`, `Classical.choice` and `Quot.sound`. All 100 previous proof
-modules are unchanged; there are now 103 proof modules.
+The selected layer is Lean-checked on commit `46229daac43234021bb17b7aa2a84e682f155ede`.
+[CI run 36558566739](https://github.com/david-arruga/ATL-LEAN-PATH2/actions/runs/36558566739) built `Path2` with Lean 4.33.1 and inspected
+**1154 selected declarations**, including **30 new theorems**. All reports stay
+within `propext`, `Classical.choice` and `Quot.sound`. All 103 previous proof
+modules are unchanged; there are now 106 proof modules.
 
 Dense label preparation, its actual indexed queries and their composition with
 the correct ATL Boolean are checked. Joint-profile indexing and global
@@ -142,16 +136,16 @@ transition-directory preparation/query are also checked, as are concrete
 coalition generation and global cache queries. Counted coordinate adapters,
 concrete complement/equality and actual combination/transition composition are
 checked. Parsing/encoding, sparse-to-dense and external-name conversion, full
-inherited Listing consumer wiring, concrete support/choice provenance, equality/membership, prepared-model integration,
+inherited Listing consumer wiring, canonical atom/choice ordering and deduplication, prepared-model integration,
 backend primitive realization and the complete `O(L+NT)` contract remain open.
 Runtime strategy extraction and manuscript reconciliation are separate.
 Manuscript v0.02 and its numerical claims are unchanged.
 
 See the [statement inventory](docs/RESULTS.md),
-[current checkpoint](docs/CHECKPOINT_2026_09_29_MASK_PROGRAM.md),
+[current checkpoint](docs/CHECKPOINT_2026_09_29_MASK_SUPPORTS.md),
 [input representation audit](docs/INPUT_REPRESENTATION.md),
 [module map](docs/MODULE_MAP.md), and
-[retained audit](docs/evidence/mask-program-ci/audit.json).
+[retained audit](docs/evidence/mask-supports-ci/audit.json).
 Earlier dated checkpoints describe historical states.
 
 ## Fixed dependencies
@@ -183,10 +177,10 @@ Static checks and evidence-helper tests are distinct from Lean theorem checking.
 
 ## Layout
 
-`Lean/Path2/` contains 103 proof modules; `Lean/Verification/M1.lean` is the
+`Lean/Path2/` contains 106 proof modules; `Lean/Verification/M1.lean` is the
 inspection entry. `scripts/` contains the evidence helper, `docs/` records
 statements and evidence, and `provenance/` records fixed source identities.
 The workflow is `.github/workflows/m1-verification.yml`.
 
-Package checkpoint: 0.0.37. The academic LaTeX/PDF remains manuscript v0.02;
+Package checkpoint: 0.0.38. The academic LaTeX/PDF remains manuscript v0.02;
 this Lean checkpoint is not a manuscript revision.

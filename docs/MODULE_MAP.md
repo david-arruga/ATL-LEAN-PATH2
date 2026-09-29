@@ -18,12 +18,14 @@ converts concrete-mask syntax and feeds InputDecision. ConcreteModel,
 ConcreteChoices and ConcreteResponses execute prepared operations in new local
 consumers and prove exact semantic refinements and source bounds. Concrete
 compilation and atom emission are now supplied by PayloadMap, MaskProgram and
-MaskEmission; concrete support provenance and full pipeline installation remain open.
+MaskEmission. MaskAtom, ListSupports and MaskSupports add actual counted concrete
+support generation/pruning with exact erasure. Canonical atom/choice integration
+and full pipeline installation remain open.
 
 Physical source root: `Lean/`. Logical library target: `Path2`.
-The aggregate `Lean/Path2.lean` imports all 103 proof modules below.
+The aggregate `Lean/Path2.lean` imports all 106 proof modules below.
 `Lean/Verification/M1.lean` imports `Path2` and issues signatures and the
-1124 selected axiom queries; it is an inspection entry, not a proof module.
+1154 selected axiom queries; it is an inspection entry, not a proof module.
 
 | Module | Direct proof imports | Role |
 | --- | --- | --- |
@@ -130,9 +132,9 @@ The aggregate `Lean/Path2.lean` imports all 103 proof modules below.
 | `Path2.PayloadMap` | `Path2.PreparedOrigin` | Proof-only payload maps preserving compiler allocation, references, acceptance and ordered atom emission |
 | `Path2.MaskProgram` | `Path2.PayloadMap`, `Path2.MaskInput` | Actual concrete-mask Program compilation and indexed table preparation, erasure, semantics and counters |
 | `Path2.MaskEmission` | `Path2.MaskProgram`, `Path2.ConcreteChoices` | Actual counted indexed schema/atom emission, complement and reference resolution with exact erasure |
-| `Path2.MaskAtom` (pending CI) | `Path2.MaskEmission` | Concrete state/mask atom equality, erasure injectivity and actual comparison counter |
-| `Path2.ListSupports` (pending CI) | `ACGFiniteSupportPreparationCost` | Counted callback membership/subset/minimality scans, ordered pruning and proof-only finite-set erasure |
-| `Path2.MaskSupports` (pending CI) | `Path2.MaskAtom`, `Path2.ListSupports` | Actual indexed candidate/support preparation, exact ordered erasure and same-result local counter |
+| `Path2.MaskAtom` | `Path2.MaskEmission` | Concrete state/mask atom equality, erasure injectivity and actual comparison counter |
+| `Path2.ListSupports` | `ACGFiniteSupportPreparationCost` | Counted callback membership/subset/minimality scans, ordered pruning and proof-only finite-set erasure |
+| `Path2.MaskSupports` | `Path2.MaskAtom`, `Path2.ListSupports` | Actual indexed candidate/support preparation, exact ordered erasure and same-result local counter |
 
 PATH1 is imported at the fixed commit in `VERSION.json`; no local stub or
 second source copy is supplied. Source modules import the actual upstream

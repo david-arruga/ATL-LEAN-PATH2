@@ -1,7 +1,7 @@
 # Input representation boundary
 
 This note began with checkpoint 0.0.28; the current interface table is updated
-through checkpoint 0.0.37. Dated component sections retain their historical scope.
+through checkpoint 0.0.38. Dated component sections retain their historical scope.
 It does not replace the academic manuscript or claim complete input-cost closure.
 The historical generic `InputDecision` entry and its theorems are unchanged.
 
@@ -9,10 +9,10 @@ The historical generic `InputDecision` entry and its theorems are unchanged.
 
 | Interface | Current executable use | Remaining representation obligation |
 | --- | --- | --- |
-| `Input P (CoalitionCode Agt)` | Normalize and compile the supplied syntax once | MaskProgram now retains concrete masks through actual compilation/table preparation; MaskEmission preserves them through counted atom generation. Parsing/encoding and concrete support/equality work remain open |
+| `Input P (CoalitionCode Agt)` | Normalize and compile the supplied syntax once | MaskProgram now retains concrete masks through actual compilation/table preparation; MaskEmission preserves them through counted atom generation. 0.0.38 adds actual concrete support/equality work. Parsing/encoding and complete canonical/decision integration remain open |
 | `Listing.states` | Complete no-duplicate list, with states already `Fin n` | Construct/load the list; account for any conversion from external identifiers |
 | `Listing.coalitions` | Complete list of Boolean masks in the inherited listing contract | 0.0.35 prepares complete retained ordinary coalition-code lists and direct retrieval; installation in a full runtime Listing remains open |
-| `Listing.moves A s` | Fetch a coalition move list during vertex construction and response generation | 0.0.36 adds concrete local choice/response consumers using retained tuple caches; 0.0.37 carries masks through compilation and atom emission; concrete supports and full-path installation remain open |
+| `Listing.moves A s` | Fetch a coalition move list during vertex construction and response generation | 0.0.36 adds concrete local choice/response consumers using retained tuple caches; 0.0.37 carries masks through compilation and atom emission; 0.0.38 adds concrete supports; canonical atom/choice ordering and full-path installation remain open |
 | `letter s p` | Evaluate atoms during support construction | The new dense-label entry prepares a cell array and charges its actual arithmetic/read wrapper |
 | `C.tau s (combineCodes ... )` | Compute response destinations during indexed-edge generation | 0.0.36 executes the actual concrete combination/transition in new local response rows; installation throughout indexed-edge generation remains open |
 | Array and natural-number primitives | Prices passed through construction and solving | Realize the stated abstract prices in a specified backend/word model |
@@ -959,3 +959,82 @@ open. The complete `O(L+N*T)` execution certificate is not claimed. Runtime
 strategy extraction and manuscript/Python reconciliation are separate work.
 
 Current continuation point: [checkpoint 0.0.37](CHECKPOINT_2026_09_29_MASK_PROGRAM.md).
+
+## Concrete-mask support preparation (0.0.38)
+
+## Checked component scope
+
+`MaskAtom` compares state indices, Boolean polarity, constructor tags and actual
+concrete mask keys. The erasure to functional coalition atoms is injective and
+the timed comparison returns true exactly when those erased atoms agree.
+Functional coalition equality is not executed by this comparison.
+
+`ListSupports` represents each support as a raw atom list. Actual timed equality
+callbacks feed membership, subset and minimality scans. The ordered pruning
+filter includes every callback's returned charge. Proof-only finite-set erasure
+agrees with the inherited pruning semantics and preserves outer list order and
+multiplicity, including equivalent candidate supports.
+
+`MaskSupports.supportsTimed` reads the indexed concrete Program through the
+existing counted schema emitter, generates its actual raw candidates and prunes
+that actual list with `MaskAtom.equalTimed`. Reference resolution, the supplied
+counted label reader and all support/candidate list appends are included.
+Conjunction computes each child list once and shares it during the cross-product.
+The erased result equals the exact inherited `programSupportList` for the erased
+Program and the label reader's actual Boolean outputs.
+
+At most two candidates and two atoms per raw support are produced by each
+emitted node. Pruning preserves these bounds. Internal atom duplicates are
+intentional and disappear only in proof erasure. No executable Finset union,
+subset test or function equality is substituted for the counted concrete scans.
+
+Let `a` be the number of agents, `c.read` the indexed array read price, `k` a
+uniform bound on the actual label callback, and `m` the mixed-radix price record.
+Set `E = 12 + 2*(m.multiply+m.add+4)*a + equal`.
+
+| Actual computation | Source counter bound |
+| --- | --- |
+| Concrete atom equality | `E` |
+| Membership in raw support `ys` | `1+(E+3)*length(ys)` |
+| Subset of `xs` in `ys` | `1+(4+(E+3)*length(ys))*length(xs)` |
+| Subset when both raw lengths are at most two | `21+4*E` |
+| Prune at most two candidates of raw length at most two | `199+32*E` |
+| Generate candidates of one emitted node | `60+k` |
+| Indexed schema, candidate generation and pruning together | `c.read+280+5*a+k+32*E` |
+
+`supportsTimed_correct_cost` proves exact ordered erasure, both raw-list shape
+bounds and the counter bound for the same returned computation. Under unit
+array/key primitive prices the last bound simplifies to `697+389*a+k`.
+Agent-dependent factors are constant only under the fixed-agent contract.
+This is the inherited unit Nat/record source model with explicit array/key
+prices, not a native, bit-complexity, heap or whole-input runtime certificate.
+
+## Remaining integration
+
+Bridge these raw supports into canonical atom and choice construction, including
+the required actual local deduplication and ordering. Raw internal atom lists
+must not be silently treated as the reference's unique atom enumeration. Retain
+concrete tuple choices through vertex numbering, install the prepared concrete
+response consumers in edge generation, and compose the counters for that full
+execution. The existing supplied-callback `InputDecision` theorem is unchanged.
+
+The next local bridge is precisely `OriginCanonical.supports` and
+`OriginCanonical.atoms`, as used by `CanonicalConstruction.stateBlockTimed` and
+`supportBlockTimed`. The reference first deduplicates the ordered support list.
+For each support it filters the full ordered schema atom list by membership,
+then applies `LocalUnique.unique`. Preserve that sequence and its first-occurrence
+convention with actual timed concrete support equality, filtering and atom
+equality. Do not use the raw support's internal atom order as the canonical
+reference. The existing `MaskEmission.atomsTimed` supplies the necessary ordered
+concrete schema atoms, with at most five entries; this checkpoint supplies the
+at-most-two-support list. Then feed the retained concrete atoms directly to
+`ConcreteChoices.choiceTimed`, preserving concrete masks/tuples in the output.
+
+Full concrete constructor/decision installation, external input parsing and
+validation, dense identifier preparation and backend primitive realization remain
+open. The complete `O(L+N*T)` execution certificate and M1 completion are not
+claimed. Runtime strategy extraction, Python reconciliation and manuscript v0.02
+are separate work. PATH1, both main branches, dependency pins and the verification
+workflow/gates remain unchanged.
+
+Current continuation point: [checkpoint 0.0.38](CHECKPOINT_2026_09_29_MASK_SUPPORTS.md).
