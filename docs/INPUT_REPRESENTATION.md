@@ -1,7 +1,7 @@
 # Input representation boundary
 
 This note began with checkpoint 0.0.28; the current interface table is updated
-through checkpoint 0.0.39. Dated component sections retain their historical scope.
+through checkpoint 0.0.40. Dated component sections retain their historical scope.
 It does not replace the academic manuscript or claim complete input-cost closure.
 The historical generic `InputDecision` entry and its theorems are unchanged.
 
@@ -12,7 +12,7 @@ The historical generic `InputDecision` entry and its theorems are unchanged.
 | `Input P (CoalitionCode Agt)` | Normalize and compile the supplied syntax once | MaskProgram now retains concrete masks through actual compilation/table preparation; MaskEmission preserves them through counted atom generation. 0.0.38 adds actual concrete support/equality work. Parsing/encoding and complete canonical/decision integration remain open |
 | `Listing.states` | Complete no-duplicate list, with states already `Fin n` | Construct/load the list; account for any conversion from external identifiers |
 | `Listing.coalitions` | Complete list of Boolean masks in the inherited listing contract | 0.0.35 prepares complete retained ordinary coalition-code lists and direct retrieval; installation in a full runtime Listing remains open |
-| `Listing.moves A s` | Fetch a coalition move list during vertex construction and response generation | 0.0.36 adds concrete local choice/response consumers using retained tuple caches; 0.0.37 carries masks through compilation and atom emission; 0.0.38 adds concrete supports; 0.0.39 adds canonical local vertex blocks; global concrete numbering/edges and full-path installation remain open |
+| `Listing.moves A s` | Fetch a coalition move list during vertex construction and response generation | 0.0.36 adds concrete local choice/response consumers using retained tuple caches; 0.0.37 carries masks through compilation and atom emission; 0.0.38 adds concrete supports; 0.0.39 adds canonical local vertex blocks; 0.0.40 adds complete concrete traversal/numbering; directories, concrete indexed edges and full-path installation remain open |
 | `letter s p` | Evaluate atoms during support construction | The new dense-label entry prepares a cell array and charges its actual arithmetic/read wrapper |
 | `C.tau s (combineCodes ... )` | Compute response destinations during indexed-edge generation | 0.0.36 executes the actual concrete combination/transition in new local response rows; installation throughout indexed-edge generation remains open |
 | Array and natural-number primitives | Prices passed through construction and solving | Realize the stated abstract prices in a specified backend/word model |
@@ -1068,3 +1068,39 @@ Continuous active-session CI monitoring and autonomous correction were explicitl
 Lift these local concrete blocks over the actual state/Program-state traversal, retain source tags and tuple-bearing choices, and prove exact global vertex erasure. Then install concrete response consumers into indexed edge construction, compose prepared input costs and connect the complete concrete decision entry. Existing semantic and supplied-callback decision theorems remain unchanged.
 
 Current continuation point: [checkpoint 0.0.39](CHECKPOINT_2026_09_29_CONCRETE_CANONICAL.md).
+
+## Concrete global vertices and numbering (0.0.40)
+
+## Actual construction
+
+ConcreteVertices prepares the indexed concrete Program, signed Program states and dense CGS states once. It visits CGS states in ascending dense order and Program states in allocation/polarity order, invokes the actual concrete local constructor and tags each returned vertex with its source state pair. Payloads retain raw supports, mask atoms and actual cached tuple choices. Two terminal vertices are appended once. All map/flatMap/append, preparation, actual callback and local construction work is counted.
+
+Exact ordered erasure is OriginCanonical.vertices for ConcreteModel.referenceListing. That Listing is proof-only and is not passed to the runtime algorithm. The result is proved duplicate-free both before and after erasure, and its semantic membership is exactly valid origin-game membership. Source tags are retained and agree with semantic origin tags.
+
+numberedTimed then executes numberFromTimed once. Every valid output position i contains the identifier i and its actual concrete vertex. Dropping identifiers and erasing payloads returns the exact canonical semantic list. List indexing here is a proof specification, not a runtime constant-time lookup implementation or an inverse search.
+
+## Lean-checked source bounds
+
+Let r=p.store.next, D_s=jointMoveCount C s, T=sum_s D_s over the actual dense state traversal, and k bound the actual counted label reader. Let E=12+2*(multiply+add+4)*a+equal, B=2*read+1156+10*a+k+134*E, and K=B+547+110*a.
+
+| Component | Bound |
+| --- | --- |
+| Signed Program states | length 2*r; cost <=3+16*r |
+| Tagged local block | length <=23*D_s; cost <=K*D_s |
+| All concrete vertices | length <=46*r*T+2 |
+| Complete vertex construction | 13+(reserveCell+push+19)*r+(10+(K+211)*(2*r))*T |
+| Construction plus consecutive identifiers | 25+(reserveCell+push+19)*r+(10+(K+326)*(2*r))*T |
+| Numbered compiled-Program specialization, N=inputNodeCount f | 25+(2*(reserveCell+push+19)+10+4*(K+326))*N*T |
+| Compiled-Program vertex length | <=92*N*T+2 |
+
+The compiled specialization is a bound for a supplied compiled Program; it does not charge or execute formula compilation. The prepared concrete model and counted label reader are supplied. Source-operation prices use the inherited unit Nat/record convention and explicit array/key prices. The coefficient depends on a and callback prices; this is not a backend/bit/heap claim.
+
+State directories, concrete indexed edges, model/input preparation composition, complete concrete decision installation and the full O(L+NT) execution certificate remain open. Existing supplied-interface decision results, PATH1, main, Python and manuscript v0.02 remain unchanged.
+
+The user requested continuous active-session CI monitoring and autonomous correction. Clearly distinguish writing proofs, waiting for dependency setup, compiling and auditing. PR #1 stays draft/open/unmerged.
+
+## Continuation
+
+Build the state-position and parent-offset directories from these actual tagged concrete vertices, with erasure correspondence to the existing indexed construction. Install ConcreteResponses in indexed edge generation while retaining actual tuple choices. Compose model/formula/label preparation with global construction and the final decision entry; preserve the preceding semantic and supplied-interface theorems.
+
+Current continuation point: [checkpoint 0.0.40](CHECKPOINT_2026_09_29_CONCRETE_VERTICES.md).

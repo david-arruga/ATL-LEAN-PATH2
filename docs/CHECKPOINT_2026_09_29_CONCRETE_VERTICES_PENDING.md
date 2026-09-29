@@ -1,4 +1,6 @@
-# Concrete global vertices and numbering — pending 0.0.40
+# Concrete global vertices and numbering — historical pending record
+
+Superseded by [checked checkpoint 0.0.40](CHECKPOINT_2026_09_29_CONCRETE_VERTICES.md), source `12d3a9805f8dbdae4f3a800e1f7c13eac6c044ca`, [CI 36576118296](https://github.com/david-arruga/ATL-LEAN-PATH2/actions/runs/36576118296). Earlier pending statements below are historical.
 
 Baseline documentation head: `be70637d5e2f9b63e1fc74e5f3ef8f7f7e463344`; checked source `cf32feacb61162e3235f2d1fbedddaf2215c35af`, successful CI 36572636363. Candidate inventory: 110 proof modules and 1221 selected declarations, with 31 new selections in ConcreteVertices. All prior 109 modules, verifier, workflow, pins and both main branches remain unchanged.
 

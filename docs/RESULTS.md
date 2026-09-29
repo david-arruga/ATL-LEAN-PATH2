@@ -2,15 +2,15 @@
 
 The sections below describe successive construction and solver layers. Later
 sections close obligations left open at earlier checkpoints. The latest
-component constructs concrete canonical local vertex blocks, retaining actual
-masks and tuple choices with exact ordered erasure and a same-result source bound.
-Global concrete numbering, edges and complete decision installation remain open.
+component constructs and numbers the complete concrete vertex list, retaining
+source tags, masks and tuple choices with exact ordered erasure and source bounds.
+Directories, concrete indexed edges and complete prepared-input decision installation remain open.
 
-Checked source: `cf32feacb61162e3235f2d1fbedddaf2215c35af`.
-[CI run 36572636363](https://github.com/david-arruga/ATL-LEAN-PATH2/actions/runs/36572636363) succeeded with Lean 4.33.1 and PATH1 fixed at
+Checked source: `12d3a9805f8dbdae4f3a800e1f7c13eac6c044ca`.
+[CI run 36576118296](https://github.com/david-arruga/ATL-LEAN-PATH2/actions/runs/36576118296) succeeded with Lean 4.33.1 and PATH1 fixed at
 `38522f90a0b2c1115db61d56809e2e57ec133aeb`.
 Both `lake build Path2` and `lake env lean Lean/Verification/M1.lean` exited 0.
-The verifier accepted exactly **1190 selected declarations**, all within
+The verifier accepted exactly **1221 selected declarations**, all within
 `propext`, `Classical.choice`, and `Quot.sound`. This is a selected audit, not
 an inventory of every theorem in the dependency closure.
 
@@ -2462,3 +2462,39 @@ Continuous active-session CI monitoring and autonomous correction were explicitl
 Lift these local concrete blocks over the actual state/Program-state traversal, retain source tags and tuple-bearing choices, and prove exact global vertex erasure. Then install concrete response consumers into indexed edge construction, compose prepared input costs and connect the complete concrete decision entry. Existing semantic and supplied-callback decision theorems remain unchanged.
 
 See [checkpoint 0.0.39](CHECKPOINT_2026_09_29_CONCRETE_CANONICAL.md) for exact evidence.
+
+## Concrete global vertices and numbering (0.0.40)
+
+## Actual construction
+
+ConcreteVertices prepares the indexed concrete Program, signed Program states and dense CGS states once. It visits CGS states in ascending dense order and Program states in allocation/polarity order, invokes the actual concrete local constructor and tags each returned vertex with its source state pair. Payloads retain raw supports, mask atoms and actual cached tuple choices. Two terminal vertices are appended once. All map/flatMap/append, preparation, actual callback and local construction work is counted.
+
+Exact ordered erasure is OriginCanonical.vertices for ConcreteModel.referenceListing. That Listing is proof-only and is not passed to the runtime algorithm. The result is proved duplicate-free both before and after erasure, and its semantic membership is exactly valid origin-game membership. Source tags are retained and agree with semantic origin tags.
+
+numberedTimed then executes numberFromTimed once. Every valid output position i contains the identifier i and its actual concrete vertex. Dropping identifiers and erasing payloads returns the exact canonical semantic list. List indexing here is a proof specification, not a runtime constant-time lookup implementation or an inverse search.
+
+## Lean-checked source bounds
+
+Let r=p.store.next, D_s=jointMoveCount C s, T=sum_s D_s over the actual dense state traversal, and k bound the actual counted label reader. Let E=12+2*(multiply+add+4)*a+equal, B=2*read+1156+10*a+k+134*E, and K=B+547+110*a.
+
+| Component | Bound |
+| --- | --- |
+| Signed Program states | length 2*r; cost <=3+16*r |
+| Tagged local block | length <=23*D_s; cost <=K*D_s |
+| All concrete vertices | length <=46*r*T+2 |
+| Complete vertex construction | 13+(reserveCell+push+19)*r+(10+(K+211)*(2*r))*T |
+| Construction plus consecutive identifiers | 25+(reserveCell+push+19)*r+(10+(K+326)*(2*r))*T |
+| Numbered compiled-Program specialization, N=inputNodeCount f | 25+(2*(reserveCell+push+19)+10+4*(K+326))*N*T |
+| Compiled-Program vertex length | <=92*N*T+2 |
+
+The compiled specialization is a bound for a supplied compiled Program; it does not charge or execute formula compilation. The prepared concrete model and counted label reader are supplied. Source-operation prices use the inherited unit Nat/record convention and explicit array/key prices. The coefficient depends on a and callback prices; this is not a backend/bit/heap claim.
+
+State directories, concrete indexed edges, model/input preparation composition, complete concrete decision installation and the full O(L+NT) execution certificate remain open. Existing supplied-interface decision results, PATH1, main, Python and manuscript v0.02 remain unchanged.
+
+The user requested continuous active-session CI monitoring and autonomous correction. Clearly distinguish writing proofs, waiting for dependency setup, compiling and auditing. PR #1 stays draft/open/unmerged.
+
+## Continuation
+
+Build the state-position and parent-offset directories from these actual tagged concrete vertices, with erasure correspondence to the existing indexed construction. Install ConcreteResponses in indexed edge generation while retaining actual tuple choices. Compose model/formula/label preparation with global construction and the final decision entry; preserve the preceding semantic and supplied-interface theorems.
+
+See [checkpoint 0.0.40](CHECKPOINT_2026_09_29_CONCRETE_VERTICES.md) for exact evidence.
