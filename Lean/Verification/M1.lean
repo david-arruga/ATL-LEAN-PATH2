@@ -3503,3 +3503,80 @@ import Path2
 
 #check Path2.ConcreteVertices.compiled_numberedTimed_bound
 #print axioms Path2.ConcreteVertices.compiled_numberedTimed_bound
+
+/-! Concrete state and parent directories. -/
+
+#check Path2.ConcreteDirectories.position_scan_map
+#print axioms Path2.ConcreteDirectories.position_scan_map
+
+#check Path2.ConcreteDirectories.position_prepare_map
+#print axioms Path2.ConcreteDirectories.position_prepare_map
+
+#check Path2.ConcreteDirectories.parent_scan_map
+#print axioms Path2.ConcreteDirectories.parent_scan_map
+
+#check Path2.ConcreteDirectories.slot_erasure
+#print axioms Path2.ConcreteDirectories.slot_erasure
+
+#check Path2.ConcreteDirectories.vertexKey_erasure
+#print axioms Path2.ConcreteDirectories.vertexKey_erasure
+
+#check Path2.ConcreteDirectories.erase_state_eq
+#print axioms Path2.ConcreteDirectories.erase_state_eq
+
+#check Path2.ConcreteDirectories.directory_erasure
+#print axioms Path2.ConcreteDirectories.directory_erasure
+
+#check Path2.ConcreteDirectories.directory_lookup_spec
+#print axioms Path2.ConcreteDirectories.directory_lookup_spec
+
+#check Path2.ConcreteDirectories.stateOffset_spec
+#print axioms Path2.ConcreteDirectories.stateOffset_spec
+
+#check Path2.ConcreteDirectories.queryTimed_value
+#print axioms Path2.ConcreteDirectories.queryTimed_value
+
+#check Path2.ConcreteDirectories.queryTimed_cost
+#print axioms Path2.ConcreteDirectories.queryTimed_cost
+
+#check Path2.ConcreteDirectories.kind_erasure
+#print axioms Path2.ConcreteDirectories.kind_erasure
+
+#check Path2.ConcreteDirectories.parents_erasure
+#print axioms Path2.ConcreteDirectories.parents_erasure
+
+#check Path2.ConcreteDirectories.parents_sound
+#print axioms Path2.ConcreteDirectories.parents_sound
+
+#check Path2.ConcreteDirectories.parents_semantic_spec
+#print axioms Path2.ConcreteDirectories.parents_semantic_spec
+
+#check Path2.ConcreteDirectories.stateTimed_vertices
+#print axioms Path2.ConcreteDirectories.stateTimed_vertices
+
+#check Path2.ConcreteDirectories.stateTimed_directory_size
+#print axioms Path2.ConcreteDirectories.stateTimed_directory_size
+
+#check Path2.ConcreteDirectories.prepareTimed_vertices
+#print axioms Path2.ConcreteDirectories.prepareTimed_vertices
+
+#check Path2.ConcreteDirectories.prepareTimed_erase
+#print axioms Path2.ConcreteDirectories.prepareTimed_erase
+
+#check Path2.ConcreteDirectories.prepareTimed_entries_erasure
+#print axioms Path2.ConcreteDirectories.prepareTimed_entries_erasure
+
+#check Path2.ConcreteDirectories.prepareTimed_parent_spec
+#print axioms Path2.ConcreteDirectories.prepareTimed_parent_spec
+
+#check Path2.ConcreteDirectories.prepareTimed_covers
+#print axioms Path2.ConcreteDirectories.prepareTimed_covers
+
+#check Path2.ConcreteDirectories.prepareTimed_length
+#print axioms Path2.ConcreteDirectories.prepareTimed_length
+
+#check Path2.ConcreteDirectories.prepareTimed_bound
+#print axioms Path2.ConcreteDirectories.prepareTimed_bound
+
+#check Path2.ConcreteDirectories.compiled_prepareTimed_bound
+#print axioms Path2.ConcreteDirectories.compiled_prepareTimed_bound

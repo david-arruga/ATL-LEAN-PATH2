@@ -205,5 +205,9 @@
   "concrete_global_vertex_erasure_checked": true,
   "concrete_global_vertex_counter_checked": true,
   "concrete_global_vertex_scope": "Actual indexed Program, signed states and dense CGS states prepared once. Complete tagged concrete vertices retain supports, masks and tuple choices; terminals appended once; exact canonical ordered erasure, raw/semantic no-duplicates and exact valid-vertex coverage. Consecutive identifiers are actually generated, with correct payload at every output position. Reference Listing and list indexing are specifications only. Prepared model and counted label reader supplied; directories, concrete indexed edges and complete prepared-input decision installation remain open.",
-  "concrete_global_vertex_counter_scope": "r=p.store.next; T=sum of joint-move counts over actual dense states. E=12+2*(multiply+add+4)*a+equal; B=2*read+1156+10*a+k+134*E; K=B+547+110*a. Vertices length <=46*r*T+2; construction <=13+(reserveCell+push+19)*r+(10+(K+211)*(2*r))*T; numbered construction <=25+(reserveCell+push+19)*r+(10+(K+326)*(2*r))*T. Compiled-Program specialization: length <=92*N*T+2 and numbered cost <=25+(2*(reserveCell+push+19)+10+4*(K+326))*N*T. Supplied compiled Program: this specialization excludes formula compilation. Abstract source prices, not backend/bit/heap/full-input execution."
+  "concrete_global_vertex_counter_scope": "r=p.store.next; T=sum of joint-move counts over actual dense states. E=12+2*(multiply+add+4)*a+equal; B=2*read+1156+10*a+k+134*E; K=B+547+110*a. Vertices length <=46*r*T+2; construction <=13+(reserveCell+push+19)*r+(10+(K+211)*(2*r))*T; numbered construction <=25+(reserveCell+push+19)*r+(10+(K+326)*(2*r))*T. Compiled-Program specialization: length <=92*N*T+2 and numbered cost <=25+(2*(reserveCell+push+19)+10+4*(K+326))*N*T. Supplied compiled Program: this specialization excludes formula compilation. Abstract source prices, not backend/bit/heap/full-input execution.",
+  "pending_candidate": "0.0.41",
+  "pending_module": "ConcreteDirectories",
+  "pending_selected_declarations": 1246,
+  "pending_status": "SOURCE_CANDIDATE_NOT_LEAN_CHECKED"
 }
