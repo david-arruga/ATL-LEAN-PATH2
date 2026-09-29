@@ -2,15 +2,15 @@
 
 The sections below describe successive construction and solver layers. Later
 sections close obligations left open at earlier checkpoints. The latest
-component generates and prunes concrete-mask supports from the actual indexed
-Program, with exact ordered erasure and counted equality/membership/subset scans.
-Canonical construction and complete decision installation remain open.
+component constructs concrete canonical local vertex blocks, retaining actual
+masks and tuple choices with exact ordered erasure and a same-result source bound.
+Global concrete numbering, edges and complete decision installation remain open.
 
-Checked source: `46229daac43234021bb17b7aa2a84e682f155ede`.
-[CI run 36558566739](https://github.com/david-arruga/ATL-LEAN-PATH2/actions/runs/36558566739) succeeded with Lean 4.33.1 and PATH1 fixed at
+Checked source: `cf32feacb61162e3235f2d1fbedddaf2215c35af`.
+[CI run 36572636363](https://github.com/david-arruga/ATL-LEAN-PATH2/actions/runs/36572636363) succeeded with Lean 4.33.1 and PATH1 fixed at
 `38522f90a0b2c1115db61d56809e2e57ec133aeb`.
 Both `lake build Path2` and `lake env lean Lean/Verification/M1.lean` exited 0.
-The verifier accepted exactly **1154 selected declarations**, all within
+The verifier accepted exactly **1190 selected declarations**, all within
 `propext`, `Classical.choice`, and `Quot.sound`. This is a selected audit, not
 an inventory of every theorem in the dependency closure.
 
@@ -2432,3 +2432,33 @@ are separate work. PATH1, both main branches, dependency pins and the verificati
 workflow/gates remain unchanged.
 
 See [checkpoint 0.0.38](CHECKPOINT_2026_09_29_MASK_SUPPORTS.md) for exact evidence.
+
+## Concrete local canonical blocks (0.0.39)
+
+CountedUnique implements first-occurrence deduplication with actual timed equality. The erasure may identify different raw representations. Support equality is two actual subset scans. The generic quadratic bound is applied only to local bounded lists.
+
+MaskCanonical deduplicates supports, filters the complete ordered emitted schema atom list for each support, then deduplicates the filtered list. It prepares rows containing raw supports and their canonical concrete atoms. Exact ordered erasure is the existing OriginCanonical supports and atoms. At most two rows; raw support length at most two; each atom list length at most five.
+
+ConcreteCanonical constructs local state/support/atom/choice vertices carrying actual mask data and cached concrete tuple choices. Its proof erasure is exactly the existing ordered canonical state block. The same result has duplicate-free semantic erasure, length at most 23*D, and the stated source-operation bound. Here D=jointMoveCount C s >=1.
+
+Lean-checked source-operation bounds:
+
+| Component | Bound |
+| --- | --- |
+| Atom equality E | 12+2*(multiply+add+4)*a+equal |
+| Canonical supports | read+498+5*a+k+64*E |
+| Canonical atoms from <=5 schema atoms and raw support <=2 | 283+35*E |
+| Complete canonical rows B | 2*read+1156+10*a+k+134*E |
+| Concrete atom block | (27+11*a)*D |
+| Concrete support block | (188+55*a)*D |
+| Complete local state block | (B+453+110*a)*D |
+
+Actual counted label reader, prepared indexed program and prepared concrete model are supplied. Unit Nat/record source model with explicit primitive prices; not backend/bit/heap cost. Semantic finite sets/functions are proof erasures only. Global vertex numbering, concrete edge wiring, complete decision integration and the full O(L+NT) execution certificate remain open. No preceding claim or verifier gate is changed.
+
+Continuous active-session CI monitoring and autonomous correction were explicitly requested by the user on 29 September at 12:42 Europe/Madrid. PR #1 remains draft/open/unmerged; main, PATH1, Python and manuscript v0.02 remain unchanged.
+
+## Continuation
+
+Lift these local concrete blocks over the actual state/Program-state traversal, retain source tags and tuple-bearing choices, and prove exact global vertex erasure. Then install concrete response consumers into indexed edge construction, compose prepared input costs and connect the complete concrete decision entry. Existing semantic and supplied-callback decision theorems remain unchanged.
+
+See [checkpoint 0.0.39](CHECKPOINT_2026_09_29_CONCRETE_CANONICAL.md) for exact evidence.

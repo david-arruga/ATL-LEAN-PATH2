@@ -19,13 +19,14 @@ ConcreteChoices and ConcreteResponses execute prepared operations in new local
 consumers and prove exact semantic refinements and source bounds. Concrete
 compilation and atom emission are now supplied by PayloadMap, MaskProgram and
 MaskEmission. MaskAtom, ListSupports and MaskSupports add actual counted concrete
-support generation/pruning with exact erasure. Canonical atom/choice integration
-and full pipeline installation remain open.
+support generation/pruning with exact erasure. CountedUnique, MaskCanonical and ConcreteCanonical add actual local canonical
+blocks retaining concrete masks and tuple choices. Global concrete numbering,
+edges and full pipeline installation remain open.
 
 Physical source root: `Lean/`. Logical library target: `Path2`.
-The aggregate `Lean/Path2.lean` imports all 106 proof modules below.
+The aggregate `Lean/Path2.lean` imports all 109 proof modules below.
 `Lean/Verification/M1.lean` imports `Path2` and issues signatures and the
-1154 selected axiom queries; it is an inspection entry, not a proof module.
+1190 selected axiom queries; it is an inspection entry, not a proof module.
 
 | Module | Direct proof imports | Role |
 | --- | --- | --- |
@@ -135,6 +136,9 @@ The aggregate `Lean/Path2.lean` imports all 106 proof modules below.
 | `Path2.MaskAtom` | `Path2.MaskEmission` | Concrete state/mask atom equality, erasure injectivity and actual comparison counter |
 | `Path2.ListSupports` | `ACGFiniteSupportPreparationCost` | Counted callback membership/subset/minimality scans, ordered pruning and proof-only finite-set erasure |
 | `Path2.MaskSupports` | `Path2.MaskAtom`, `Path2.ListSupports` | Actual indexed candidate/support preparation, exact ordered erasure and same-result local counter |
+| `Path2.CountedUnique` | `Path2.LocalUnique`, `Path2.ListSupports` | Counted first-occurrence deduplication and concrete support equality |
+| `Path2.MaskCanonical` | `Path2.CountedUnique`, `Path2.MaskSupports`, `Path2.OriginCanonical` | Actual canonical concrete support/atom rows and exact ordered erasure |
+| `Path2.ConcreteCanonical` | `Path2.MaskCanonical` | Concrete local vertex blocks with tuple choices, exact canonical erasure and source bound |
 
 PATH1 is imported at the fixed commit in `VERSION.json`; no local stub or
 second source copy is supplied. Source modules import the actual upstream

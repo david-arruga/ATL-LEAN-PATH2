@@ -1,4 +1,6 @@
-# Concrete local canonical blocks — pending 0.0.39
+# Concrete local canonical blocks — historical pending record
+
+This historical pending record is superseded by [checked checkpoint 0.0.39](CHECKPOINT_2026_09_29_CONCRETE_CANONICAL.md). The pending states below describe the initial candidate.
 
 Baseline: documentation head `6350030a06e6ab492ff78eec999609975b901864`, checked source `46229daac43234021bb17b7aa2a84e682f155ede`, successful CI 36558566739. New candidate: 109 proof modules, 1190 selected declarations. All prior 106 modules, pins, verifier and workflow remain unchanged.
 
@@ -23,3 +25,5 @@ Proposed source-operation bounds, pending Lean:
 Actual counted label reader, prepared indexed program and prepared concrete model are supplied. Unit Nat/record source model with explicit primitive prices; not backend/bit/heap cost. Semantic finite sets/functions are proof erasures only. Global vertex numbering, concrete edge wiring, complete decision integration and the full O(L+NT) execution certificate remain open. No preceding claim or verifier gate is changed.
 
 Continuous active-session CI monitoring and autonomous correction were explicitly requested by the user on 29 September at 12:42 Europe/Madrid. PR #1 remains draft/open/unmerged; main, PATH1, Python and manuscript v0.02 remain unchanged.
+
+Superseded by checked [checkpoint 0.0.39](CHECKPOINT_2026_09_29_CONCRETE_CANONICAL.md), source `cf32feacb61162e3235f2d1fbedddaf2215c35af`, [CI 36572636363](https://github.com/david-arruga/ATL-LEAN-PATH2/actions/runs/36572636363). Earlier pending statements are historical.
