@@ -107,16 +107,32 @@ theorem build_map (f : Syntax P C) (s : Store P C) :
   | conj f h ihf ihh =>
       have hs : (build (syntaxMap g f) (store g s)).store =
           store g (build f s).store := congrArg (fun x => x.store) (ihf s)
+      have ht : (build (syntaxMap g h) (build (syntaxMap g f) (store g s)).store).store =
+          store g (build h (build f s).store).store :=
+        (congrArg (fun t : Store P D => (build (syntaxMap g h) t).store) hs).trans
+          (congrArg (fun x => x.store) (ihh (build f s).store))
+      have hq : (build (syntaxMap g h) (build (syntaxMap g f) (store g s)).store).root =
+          (build h (build f s).store).root :=
+        (congrArg (fun t : Store P D => (build (syntaxMap g h) t).root) hs).trans
+          (congrArg (fun x => x.root) (ihh (build f s).store))
       apply built_data_ext <;>
         simp only [syntaxMap, build, rebase, pushNode, addAuxiliary] <;>
-        simp only [hs, ihf, ihh, built_store, built_root] <;>
+        simp only [ihf, ht, hq, built_store, built_root] <;>
         rfl
   | disj f h ihf ihh =>
       have hs : (build (syntaxMap g f) (store g s)).store =
           store g (build f s).store := congrArg (fun x => x.store) (ihf s)
+      have ht : (build (syntaxMap g h) (build (syntaxMap g f) (store g s)).store).store =
+          store g (build h (build f s).store).store :=
+        (congrArg (fun t : Store P D => (build (syntaxMap g h) t).store) hs).trans
+          (congrArg (fun x => x.store) (ihh (build f s).store))
+      have hq : (build (syntaxMap g h) (build (syntaxMap g f) (store g s)).store).root =
+          (build h (build f s).store).root :=
+        (congrArg (fun t : Store P D => (build (syntaxMap g h) t).root) hs).trans
+          (congrArg (fun x => x.root) (ihh (build f s).store))
       apply built_data_ext <;>
         simp only [syntaxMap, build, rebase, pushNode, addAuxiliary] <;>
-        simp only [hs, ihf, ihh, built_store, built_root] <;>
+        simp only [ihf, ht, hq, built_store, built_root] <;>
         rfl
   | next b A f ihf =>
       apply built_data_ext <;>
@@ -127,9 +143,17 @@ theorem build_map (f : Syntax P C) (s : Store P C) :
   | «until» b A f h ihf ihh =>
       have hs : (build (syntaxMap g f) (store g s)).store =
           store g (build f s).store := congrArg (fun x => x.store) (ihf s)
+      have ht : (build (syntaxMap g h) (build (syntaxMap g f) (store g s)).store).store =
+          store g (build h (build f s).store).store :=
+        (congrArg (fun t : Store P D => (build (syntaxMap g h) t).store) hs).trans
+          (congrArg (fun x => x.store) (ihh (build f s).store))
+      have hq : (build (syntaxMap g h) (build (syntaxMap g f) (store g s)).store).root =
+          (build h (build f s).store).root :=
+        (congrArg (fun t : Store P D => (build (syntaxMap g h) t).root) hs).trans
+          (congrArg (fun x => x.root) (ihh (build f s).store))
       apply built_data_ext <;>
         simp only [syntaxMap, build, rebase, pushNode, addAuxiliary] <;>
-        simp only [hs, ihf, ihh, built_store, built_root] <;>
+        simp only [ihf, ht, hq, built_store, built_root] <;>
         rfl
 
 theorem rowsWellFormed_map (rows : List (Node P C Ref)) :
