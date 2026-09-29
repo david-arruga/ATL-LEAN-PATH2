@@ -17,12 +17,13 @@ and CoalitionViewDirectory retain ordinary views and query them directly. MaskIn
 converts concrete-mask syntax and feeds InputDecision. ConcreteModel,
 ConcreteChoices and ConcreteResponses execute prepared operations in new local
 consumers and prove exact semantic refinements and source bounds. Concrete
-compilation/support provenance and full pipeline installation remain open.
+compilation and atom emission are now supplied by PayloadMap, MaskProgram and
+MaskEmission; concrete support provenance and full pipeline installation remain open.
 
 Physical source root: `Lean/`. Logical library target: `Path2`.
-The aggregate `Lean/Path2.lean` imports all one hundred proof modules below.
+The aggregate `Lean/Path2.lean` imports all 103 proof modules below.
 `Lean/Verification/M1.lean` imports `Path2` and issues signatures and the
-1074 selected axiom queries; it is an inspection entry, not a proof module.
+1124 selected axiom queries; it is an inspection entry, not a proof module.
 
 | Module | Direct proof imports | Role |
 | --- | --- | --- |
@@ -101,39 +102,34 @@ The aggregate `Lean/Path2.lean` imports all one hundred proof modules below.
 | `Path2.OriginPipeline` | `Path2.OriginDecision` | Shared construction and Boolean decision, exact summed counter, symbolic and unit bounds, correctness and cost of one result |
 | `Path2.InputCompiler` | PATH1 `ATLExecutable` | Counted normalization and build returning the actual Program; exact value/cost and linear compiler bound |
 | `Path2.InputDecision` | `Path2.InputCompiler`, `Path2.OriginPipeline` | Compile once and reuse the result in counted construction/decision; both Boolean outcomes and accumulated source cost |
-
 | `Path2.DenseInputTable` | `Path2.IndexedProgram` | Row-major input list to actual array; complete cell preservation, valid queries and exact preparation/access counters |
 | `Path2.LabelInputDecision` | `Path2.DenseInputTable`, `Path2.InputDecision` | Reuse the actual prepared Boolean label reader, install its query price, and prove both Boolean outcomes and same-result total counter |
-
 | `Path2.MixedRadix` | `Path2.DenseInputTable`, finite equivalence/list lemmas | Concrete radix/digit tuples; inverse arithmetic indexing, exact source counters, complete no-duplicate joint enumeration (uncounted) |
 | `Path2.JointProfile` | `Path2.MixedRadix`, `ACGFiniteMoveVolume` | Functional-code equivalence, unchanged CGS/combineCodes semantics, exact jointMoveCount cardinality |
 | `Path2.TransitionRow` | `Path2.JointProfile` | Actual per-state successor-array preparation and query with computed index, semantic correspondence and same-result source cost |
-
 | `Path2.TransitionDirectory` | `Path2.TransitionRow`, ring arithmetic | Actual global descriptor/successor arrays, ordered row preservation, direct state/profile queries and exact aggregate source counters |
 | `Path2.TransitionDirectoryCGS` | `Path2.TransitionDirectory` | Exact moveVolume mass, unchanged CGS/combineCodes semantics, same-result prepare/query correctness and aggregate bounds |
-
 | `Path2.MixedRadixEnumeration` | `Path2.MixedRadix`, ring arithmetic | Counted actual descending profile generation; length, exact membership, nodup and completeness |
 | `Path2.CoalitionProfile` | `Path2.MixedRadixEnumeration`, `Path2.JointProfile` | Counted binary/masked radix construction; mask and coalition-code equivalences; positive-volume bounds |
 | `Path2.CoalitionEnumeration` | `Path2.CoalitionProfile` | Actual all-mask/all-move generation, stored-list invariants, exact counters and storage/generation bounds; inherited CGS semantic views |
-
 | `Path2.CoalitionIndex` | `Path2.CoalitionEnumeration` | Exact descending enumeration positions, separately counted capacity and direct binary mask encoding |
 | `Path2.CoalitionCache` | `Path2.CoalitionIndex` | Actual per-state mask/list arrays, complete preservation, direct reverse-index lookup and preparation/query counters |
 | `Path2.CoalitionDirectory` | `Path2.CoalitionCache`, `Path2.TransitionDirectory` | Actual state-ordered cache descriptors, direct state/mask queries and aggregate counters |
 | `Path2.CoalitionDirectoryCGS` | `Path2.CoalitionDirectory`, `Path2.TransitionDirectoryCGS` | CGS move-list correspondence, exact coalition counts, preparation bound against T and same-result prepare/query bound |
-
 | `Path2.ProfileAdapters` | `Path2.JointProfile`, Ring | Counted tuple access, timed view formation, packing with explicit reader costs and round trip |
 | `Path2.MaskAdapters` | `Path2.ProfileAdapters`, `Path2.CoalitionIndex` | Counted mask access/packing, concrete complement/involution and direct-key equality |
 | `Path2.CoalitionAdapters` | `Path2.MaskAdapters` | Selected-move timed views, actual coordinate merge/packing, explicit quadratic bound and CGS combination correspondence |
 | `Path2.CoalitionTransition` | `Path2.CoalitionAdapters`, `Path2.TransitionDirectoryCGS` | Actual combined tuple through prepared transition query; same-result semantic and source-counter bound |
-
 | `Path2.CoalitionListViews` | `Path2.CoalitionAdapters` | Ordinary retained view creation/evaluation, actual list mapping and dependent CGS cast correspondence |
 | `Path2.CoalitionViewCache` | `Path2.CoalitionListViews`, `Path2.CoalitionCache` | Build and retain ordinary coalition/move lists from actual source-cache queries; direct stored-list access |
 | `Path2.CoalitionViewDirectory` | `Path2.CoalitionViewCache`, `Path2.CoalitionDirectoryCGS` | Global concrete/view cache preparation, direct state/mask access, actual inherited CGS move lists and aggregate costs |
 | `Path2.MaskInput` | `Path2.CoalitionListViews`, `Path2.InputDecision` | Counted concrete-mask formula conversion, preserved meaning/size and actual supplied-interface decision composition |
-
 | `Path2.ConcreteModel` | `Path2.CoalitionViewDirectory`, `Path2.CoalitionTransition` | Joint prepared model, retained tuple backing queries, actual transitions and explicit reference-list alignment |
 | `Path2.ConcreteChoices` | `Path2.ConcreteModel`, `Path2.PreparedOrigin` | Actual concrete-mask atom choices retaining tuples, ordered legacy refinement and local counters |
 | `Path2.ConcreteResponses` | `Path2.ConcreteChoices`, `Path2.OriginEdgeTargets` | Actual tuple responses, timed transition/state-index composition, exact decoded rows and local costs |
+| `Path2.PayloadMap` | `Path2.PreparedOrigin` | Proof-only payload maps preserving compiler allocation, references, acceptance and ordered atom emission |
+| `Path2.MaskProgram` | `Path2.PayloadMap`, `Path2.MaskInput` | Actual concrete-mask Program compilation and indexed table preparation, erasure, semantics and counters |
+| `Path2.MaskEmission` | `Path2.MaskProgram`, `Path2.ConcreteChoices` | Actual counted indexed schema/atom emission, complement and reference resolution with exact erasure |
 
 PATH1 is imported at the fixed commit in `VERSION.json`; no local stub or
 second source copy is supplied. Source modules import the actual upstream

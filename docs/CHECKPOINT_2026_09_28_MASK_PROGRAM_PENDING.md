@@ -150,3 +150,9 @@ pins, workflow and verifier remain unchanged.
 Working cadence: launch one verification run, report its source and link, and
 end the turn while GitHub executes. Inspect the result when the user returns;
 do not keep polling and sending periodic waiting messages.
+
+## Subsequent resolution — 29 September 2026
+
+This historical candidate was corrected and superseded by checked
+[checkpoint 0.0.37](CHECKPOINT_2026_09_29_MASK_PROGRAM.md), source `23dc91cc10dce5679e46d4c5b37f388bb241f473`, [CI 36548873077](https://github.com/david-arruga/ATL-LEAN-PATH2/actions/runs/36548873077).
+The preceding observations describe historical pending states on 28 and 29 September.

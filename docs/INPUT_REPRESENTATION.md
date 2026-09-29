@@ -1,7 +1,7 @@
 # Input representation boundary
 
 This note began with checkpoint 0.0.28; the current interface table is updated
-through checkpoint 0.0.36. Dated component sections retain their historical scope.
+through checkpoint 0.0.37. Dated component sections retain their historical scope.
 It does not replace the academic manuscript or claim complete input-cost closure.
 The historical generic `InputDecision` entry and its theorems are unchanged.
 
@@ -9,10 +9,10 @@ The historical generic `InputDecision` entry and its theorems are unchanged.
 
 | Interface | Current executable use | Remaining representation obligation |
 | --- | --- | --- |
-| `Input P (CoalitionCode Agt)` | Normalize and compile the supplied syntax once | MaskInput adds counted concrete-mask payload conversion; parsing/encoding and downstream support/equality representation prices remain open |
+| `Input P (CoalitionCode Agt)` | Normalize and compile the supplied syntax once | MaskProgram now retains concrete masks through actual compilation/table preparation; MaskEmission preserves them through counted atom generation. Parsing/encoding and concrete support/equality work remain open |
 | `Listing.states` | Complete no-duplicate list, with states already `Fin n` | Construct/load the list; account for any conversion from external identifiers |
 | `Listing.coalitions` | Complete list of Boolean masks in the inherited listing contract | 0.0.35 prepares complete retained ordinary coalition-code lists and direct retrieval; installation in a full runtime Listing remains open |
-| `Listing.moves A s` | Fetch a coalition move list during vertex construction and response generation | 0.0.36 adds concrete local choice/response consumers using retained tuple caches; carrying masks through compilation/supports and installing the full path remain open |
+| `Listing.moves A s` | Fetch a coalition move list during vertex construction and response generation | 0.0.36 adds concrete local choice/response consumers using retained tuple caches; 0.0.37 carries masks through compilation and atom emission; concrete supports and full-path installation remain open |
 | `letter s p` | Evaluate atoms during support construction | The new dense-label entry prepares a cell array and charges its actual arithmetic/read wrapper |
 | `C.tau s (combineCodes ... )` | Compute response destinations during indexed-edge generation | 0.0.36 executes the actual concrete combination/transition in new local response rows; installation throughout indexed-edge generation remains open |
 | Array and natural-number primitives | Prices passed through construction and solving | Realize the stated abstract prices in a specified backend/word model |
@@ -894,3 +894,68 @@ model checker and manuscript v0.02 remain unchanged. PR #1 stays draft/unmerged.
 
 The current continuation point is
 [checkpoint 0.0.36](CHECKPOINT_2026_09_28_CONCRETE_CONSUMERS.md).
+
+## Concrete-mask Program and counted atom emission (0.0.37)
+
+## Component and runtime scope
+
+`PayloadMap` proves that changing only coalition payloads commutes with the
+occurrence compiler and normalization. Allocation identifiers, root, row order,
+reference resolution, node lookup, acceptance bits and ordered atom emission
+are preserved. These maps are specifications, not additional runtime traversals.
+
+`MaskProgram.prepareTimed` calls the existing counted input compiler with actual
+concrete masks as its coalition payload. It then prepares the indexed table of
+the exact returned Program once and retains both results. Functional erasure
+agrees with the earlier compiled functional input. The concrete-mask ACG has
+the same ATL acceptance semantics. No reconstruction of a mask from a supplied
+coalition function and no second executable compilation are used.
+
+`MaskEmission` reads the actual indexed node and executes the concrete counted
+complement on the negative strategic branches. Its reference resolver actually
+compares the index with the retained store bound, including the fallback branch.
+The collector recursively traverses the returned schema, performs those
+resolutions and counted list appends, and returns the actual ordered atom list.
+Its proof-only erasure is exactly the old atom list, including order and
+multiplicity, with at most five entries. The output retains masks and can be
+passed to the concrete choice interface from 0.0.36.
+
+Let `N=inputNodeCount`, `a` be agent count and `c` the existing explicit array
+price record. The counter bounds belong to the computations returning these
+values, not to independent semantic specifications.
+
+| Operation | Bound |
+| --- | --- |
+| Concrete-mask compilation and indexed-table preparation | `4+(4+2*(c.reserveCell+c.push+3))*N` |
+| Local emission, including actual complement when required | `13+5*a` |
+| Indexed schema emission | `c.read+19+5*a` |
+| Actual reference resolution | `4` |
+| Atom collection on an emitted node | `60` |
+| Indexed ordered atom emission | `c.read+80+5*a` |
+| Unit array prices: compilation plus table | `4+14*N` |
+| Unit array prices: ordered atom emission | `81+5*a` |
+
+The source model charges Nat comparisons and fixed-size records as inherited
+unit operations; arrays retain explicit prices. This is not a bit-complexity,
+native runtime, heap, Python or whole-input execution certificate. The new
+local bounds introduce no additional multiplicative `N` or `T`; agent-dependent
+factors are constant only under the fixed-agent contract. The prior `2^a`
+model-cache factor remains unchanged.
+
+## Next step
+
+Implement counted concrete support generation and atom equality/membership,
+including support pruning, on these actual concrete-mask schemas. Prove exact
+erased support/list correspondence before feeding the results into the local
+concrete choice consumers. Preserve tuple-bearing choices through canonical
+vertex numbering and use the prepared concrete response consumers in edge
+generation, then compose the costs of that actual complete execution.
+
+The inherited `InputDecision` remains unchanged. Its supplied-callback theorem
+does not imply that these new operations are installed in the complete pipeline.
+Full concrete vertex/edge/decision integration, input parsing/validation and
+dense identifier preparation, and primitive backend price realization remain
+open. The complete `O(L+N*T)` execution certificate is not claimed. Runtime
+strategy extraction and manuscript/Python reconciliation are separate work.
+
+Current continuation point: [checkpoint 0.0.37](CHECKPOINT_2026_09_29_MASK_PROGRAM.md).
