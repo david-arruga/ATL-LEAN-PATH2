@@ -138,20 +138,31 @@ theorem atomsTimed_erasure (c : IndexedProgram.ArrayPrices) (t : IndexedProgram.
     (atomsTimed p c t q).1.map (ConcreteChoices.atomErase (MaskProgram.erased p)) =
       schemaAtomList (resolveRef (MaskProgram.erased p))
         (programSchema flipCoal (MaskProgram.erased p) q) := by
-  change (atomsTimed p c t q).1.map
-      (PayloadMap.atom (Q := ProgramState p) maskCode) =
-    schemaAtomList (resolveRef p)
-      (programSchema flipCoal (PayloadMap.program maskCode p) q)
+  have he : ConcreteChoices.atomErase (MaskProgram.erased p) =
+      PayloadMap.atom (Q := ProgramState p) maskCode := by
+    funext x
+    cases x <;> rfl
+  have hr : resolveRef p = resolveRef (MaskProgram.erased p) := by
+    funext r
+    exact (PayloadMap.resolve_map maskCode p r).symm
   have hv := congrArg
     (fun xs : List (Atom (Mask a) (ProgramState p)) =>
-      xs.map (PayloadMap.atom maskCode)) (atomsTimed_value p c t q)
+      xs.map (ConcreteChoices.atomErase (MaskProgram.erased p)))
+    (atomsTimed_value p c t q)
+  have hemap := congrArg
+    (fun f : Atom (Mask a) (ProgramState p) →
+        Atom (CoalitionCode (Fin a)) (ProgramState p) =>
+      (schemaAtomList (resolveRef p) (programSchema MaskAdapters.flip p q)).map f) he
   have hm := PayloadMap.atoms_map (Q := ProgramState p) maskCode
     (resolveRef p) (programSchema MaskAdapters.flip p q)
   have hs := congrArg
     (fun d : Schema P (CoalitionCode (Fin a)) Ref => schemaAtomList (resolveRef p) d)
     (PayloadMap.programSchema_map maskCode MaskAdapters.flip flipCoal
       MaskAdapters.flip_code p q)
-  exact hv.trans (hm.trans hs)
+  have hrmap := congrArg
+    (fun resolve : Ref → ProgramState p =>
+      schemaAtomList resolve (programSchema flipCoal (MaskProgram.erased p) q)) hr
+  exact hv.trans (hemap.trans (hm.trans (hs.trans hrmap)))
 
 theorem atomsTimed_length (c : IndexedProgram.ArrayPrices) (t : IndexedProgram.Table p)
     (q : ProgramState p) : (atomsTimed p c t q).1.length ≤ 5 := by

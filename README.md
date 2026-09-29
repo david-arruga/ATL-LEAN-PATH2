@@ -5,11 +5,11 @@
 Private development branch: `development/m1-verification`. PATH1 and both
 original `main` branches remain fixed.
 
-**Pending candidate:** the branch now also contains three unverified modules
-for retaining concrete masks through compilation and counted atom emission.
-GitHub Actions failed before allocating a runner or executing any step, on two
-source commits and one retry. The last Lean-checked state remains **0.0.36**;
-the 50 new selected declarations have not been checked. See the
+**Pending candidate:** three modules retain concrete masks through compilation
+and counted atom emission. Actions billing is operational. PayloadMap and
+MaskProgram compiled in the latest completed attempt; the remaining
+MaskEmission atom-erasure proof has been corrected and awaits a new Lean run.
+The last fully checked checkpoint remains **0.0.36**. See the updated
 [pending handoff](docs/CHECKPOINT_2026_09_28_MASK_PROGRAM_PENDING.md).
 All checked results below refer to their explicitly identified checked source.
 

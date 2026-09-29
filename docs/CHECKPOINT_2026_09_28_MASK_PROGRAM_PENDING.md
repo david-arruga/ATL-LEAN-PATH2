@@ -116,3 +116,37 @@ PATH2 main: `d1410a13cf0c526f17ba6ae473b1139273747010`.
 Lean/mathlib 4.33.1, workflow, verifier and pins unchanged. Repository private;
 PR #1 open, draft and unmerged. Manuscript v0.02 and Python checker unchanged.
 No new full-execution, native, bit, heap or manuscript certificate is claimed.
+
+
+## Continuation — 29 September 2026, explicit atom-erasure bridges
+
+Actions billing is operational again. This revision contains a further proof
+correction and is **pending Lean verification**. Static checks pass; the last
+fully checked checkpoint remains 0.0.36 (100 proof modules, 1074 selections),
+source `65ab70a57632644c594563a1cf74bef8c9a4b5d5`.
+
+The preceding source `36d9a0956a5d5a9a33d87651858e8dd998e7c496`,
+[run 36545831946](https://github.com/david-arruga/ATL-LEAN-PATH2/actions/runs/36545831946),
+compiled PayloadMap and MaskProgram. Its only reported remaining error was in
+`MaskEmission.atomsTimed_erasure`: `change` could not identify the concrete
+atom-erasure/resolve functions with the payload-map specification by definitional
+equality. The arithmetic emission bounds passed in that revision.
+
+The correction in this revision proves both function equalities explicitly,
+lifts them through `List.map` and `schemaAtomList` with `congrArg`, and composes
+them with the existing value and schema-mapping theorems. All 50 selected public
+statements and all runtime operations/counters are retained. The preceding
+compilation history is saved in
+[evidence](evidence/mask-program-pending/correction-history.json).
+
+Resume by checking this revision's Actions run. If it succeeds, reparse all
+1124 selected axiom reports, compare the preceding 1074 reports and preserve
+the source/run/artifact metadata before promoting checkpoint 0.0.37. If it
+fails, inspect its exact diagnostic before changing another proof. The full
+concrete support/constructor/decision installation and O(L+NT) certificate
+remain open. Branch: `development/m1-verification`; both main branches, PATH1,
+pins, workflow and verifier remain unchanged.
+
+Working cadence: launch one verification run, report its source and link, and
+end the turn while GitHub executes. Inspect the result when the user returns;
+do not keep polling and sending periodic waiting messages.
