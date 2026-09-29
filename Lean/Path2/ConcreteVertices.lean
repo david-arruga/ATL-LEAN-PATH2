@@ -262,7 +262,8 @@ theorem verticesTimed_length (c : IndexedProgram.ArrayPrices) (keyPrices : Mixed
     keyPrices equal read (programStatesTimed p).1 (finRangeTimed n).1
   rw [programStatesTimed_length, finRangeTimed_value] at hl
   change _ ≤ 23 * (2 * p.store.next) * volume C at hl
-  simp only [verticesTimed, appendTimed_value, List.length_append, List.length_cons, List.length_nil]
+  simp only [verticesTimed, appendTimed_value, List.length_append, List.length_cons, List.length_nil,
+    finRangeTimed_value]
   nlinarith
 
 theorem verticesTimed_bound (c : IndexedProgram.ArrayPrices) (keyPrices : MixedRadix.Prices)
@@ -280,7 +281,7 @@ theorem verticesTimed_bound (c : IndexedProgram.ArrayPrices) (keyPrices : MixedR
   have hn := states_le_volume C
   change _ ≤ 1 + (5 + (blockBudget c keyPrices equal a k + 142) * (2 * p.store.next)) * volume C at hc
   change _ ≤ 23 * (2 * p.store.next) * volume C at hl
-  simp only [verticesTimed, appendTimed_cost, finRangeTimed_cost]
+  simp only [verticesTimed, appendTimed_cost, finRangeTimed_cost, finRangeTimed_value]
   nlinarith
 
 theorem verticesTimed_correct_cost (c : IndexedProgram.ArrayPrices) (keyPrices : MixedRadix.Prices)
