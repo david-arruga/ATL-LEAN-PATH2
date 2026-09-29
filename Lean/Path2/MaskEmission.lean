@@ -45,10 +45,10 @@ theorem emitTimed_value (self : Ref) (n : Node P (Mask a) Ref) :
 theorem emitTimed_bound (self : Ref) (n : Node P (Mask a) Ref) :
     (emitTimed self n).2 ≤ 13 + 5 * a := by
   cases n with
-  | truth b => simp [emitTimed]
-  | lit b p => simp [emitTimed]
-  | conj f g => simp [emitTimed]
-  | disj f g => simp [emitTimed]
+  | truth b => simp [emitTimed] <;> omega
+  | lit b p => simp [emitTimed] <;> omega
+  | conj f g => simp [emitTimed] <;> omega
+  | disj f g => simp [emitTimed] <;> omega
   | next b m f => cases b <;> simp [emitTimed, MaskAdapters.flipTimed_cost] <;> omega
   | globally b m f => cases b <;> simp [emitTimed, MaskAdapters.flipTimed_cost] <;> omega
   | «until» b m f g => cases b <;> simp [emitTimed, MaskAdapters.flipTimed_cost] <;> omega
@@ -138,13 +138,20 @@ theorem atomsTimed_erasure (c : IndexedProgram.ArrayPrices) (t : IndexedProgram.
     (atomsTimed p c t q).1.map (ConcreteChoices.atomErase (MaskProgram.erased p)) =
       schemaAtomList (resolveRef (MaskProgram.erased p))
         (programSchema flipCoal (MaskProgram.erased p) q) := by
-  have he : ConcreteChoices.atomErase (MaskProgram.erased p) =
-      PayloadMap.atom (Q := ProgramState p) maskCode := by
-    funext x
-    cases x <;> rfl
-  rw [he, atomsTimed_value, PayloadMap.atoms_map,
-    PayloadMap.programSchema_map maskCode MaskAdapters.flip flipCoal MaskAdapters.flip_code]
-  rfl
+  change (atomsTimed p c t q).1.map
+      (PayloadMap.atom (Q := ProgramState p) maskCode) =
+    schemaAtomList (resolveRef p)
+      (programSchema flipCoal (PayloadMap.program maskCode p) q)
+  have hv := congrArg
+    (fun xs : List (Atom (Mask a) (ProgramState p)) =>
+      xs.map (PayloadMap.atom maskCode)) (atomsTimed_value p c t q)
+  have hm := PayloadMap.atoms_map (Q := ProgramState p) maskCode
+    (resolveRef p) (programSchema MaskAdapters.flip p q)
+  have hs := congrArg
+    (fun d : Schema P (CoalitionCode (Fin a)) Ref => schemaAtomList (resolveRef p) d)
+    (PayloadMap.programSchema_map maskCode MaskAdapters.flip flipCoal
+      MaskAdapters.flip_code p q)
+  exact hv.trans (hm.trans hs)
 
 theorem atomsTimed_length (c : IndexedProgram.ArrayPrices) (t : IndexedProgram.Table p)
     (q : ProgramState p) : (atomsTimed p c t q).1.length ≤ 5 := by
