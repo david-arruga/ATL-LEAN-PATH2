@@ -114,3 +114,7 @@ import Path2.ConcreteDirectories
 import Path2.ConcreteEdgeTargets
 
 import Path2.ConcreteEdges
+
+import Path2.ConcreteAdjacency
+
+import Path2.ConcreteMetadata

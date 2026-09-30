@@ -218,5 +218,12 @@
   "concrete_indexed_edge_order_multiplicity_checked": true,
   "concrete_indexed_edge_counter_checked": true,
   "concrete_indexed_edge_scope": "Actual tuple-cache responses use concrete state-position array; exact ConcreteResponses value/counter refinement. Terminal offsets computed by one counted traversal. Complete ordered edge list emitted from concrete parent records, concrete masks and tuple choices, with exact equality to reference edge builder, full semantic correspondence and bounded endpoints. Vertices/directories constructed once and retained; no runtime erased bundle, reference builder, semantic transition/move callback, vertex search or edge deduplication. Prepared model and counted label reader supplied. Concrete adjacency/metadata/solver installation and complete prepared-input decision integration remain open.",
-  "concrete_indexed_edge_counter_scope": "r=p.store.next; T=ConcreteVertices.volume C; N=inputNodeCount f; U=PositionDirectory.scanUnit d; V=ParentOffsets.scanUnit tagPrice; R=41+32*a+7*a*a+d.key+d.read+8; E=R+20; D=ConcreteDirectories.blockBudget c kp equal a k d tagPrice; B=D+69+55*E; A=reserveCell+push+19. Terminals=4+3*vertices.length; reference successor mass<=110*r*T+2. Edge occurrences<=220*r*T+4; combined preparation<=35+2*(U+V)+2*E+A*r+(10+B*(2*r))*T. Supplied compiled-Program: occurrences<=440*N*T+4; preparation<=35+2*(U+V)+2*E+(2*A+10+4*B)*N*T. Formula compilation excluded; abstract source-operation counters, not backend/bit/heap/full-input execution."
+  "concrete_indexed_edge_counter_scope": "r=p.store.next; T=ConcreteVertices.volume C; N=inputNodeCount f; U=PositionDirectory.scanUnit d; V=ParentOffsets.scanUnit tagPrice; R=41+32*a+7*a*a+d.key+d.read+8; E=R+20; D=ConcreteDirectories.blockBudget c kp equal a k d tagPrice; B=D+69+55*E; A=reserveCell+push+19. Terminals=4+3*vertices.length; reference successor mass<=110*r*T+2. Edge occurrences<=220*r*T+4; combined preparation<=35+2*(U+V)+2*E+A*r+(10+B*(2*r))*T. Supplied compiled-Program: occurrences<=440*N*T+4; preparation<=35+2*(U+V)+2*E+(2*A+10+4*B)*N*T. Formula compilation excluded; abstract source-operation counters, not backend/bit/heap/full-input execution.",
+  "pending_candidate": "0.0.43",
+  "pending_modules": [
+    "ConcreteAdjacency",
+    "ConcreteMetadata"
+  ],
+  "pending_selected_declarations": 1308,
+  "pending_status": "SOURCE_CANDIDATE_NOT_LEAN_CHECKED"
 }

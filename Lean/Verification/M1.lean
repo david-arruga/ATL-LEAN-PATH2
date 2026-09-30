@@ -3672,3 +3672,101 @@ import Path2
 
 #check Path2.ConcreteEdges.compiled_prepareTimed_bound
 #print axioms Path2.ConcreteEdges.compiled_prepareTimed_bound
+
+/-! Concrete adjacency and native owner/priority metadata. -/
+
+#check Path2.ConcreteAdjacency.prepared_edges_fit
+#print axioms Path2.ConcreteAdjacency.prepared_edges_fit
+
+#check Path2.ConcreteAdjacency.prepareTimed_vertices
+#print axioms Path2.ConcreteAdjacency.prepareTimed_vertices
+
+#check Path2.ConcreteAdjacency.prepareTimed_erasure
+#print axioms Path2.ConcreteAdjacency.prepareTimed_erasure
+
+#check Path2.ConcreteAdjacency.prepareTimed_vertexCount
+#print axioms Path2.ConcreteAdjacency.prepareTimed_vertexCount
+
+#check Path2.ConcreteAdjacency.prepareTimed_vertexCount_bound
+#print axioms Path2.ConcreteAdjacency.prepareTimed_vertexCount_bound
+
+#check Path2.ConcreteAdjacency.prepareTimed_rows_size
+#print axioms Path2.ConcreteAdjacency.prepareTimed_rows_size
+
+#check Path2.ConcreteAdjacency.prepareTimed_correspondence
+#print axioms Path2.ConcreteAdjacency.prepareTimed_correspondence
+
+#check Path2.ConcreteAdjacency.prepareTimed_targets_bounded
+#print axioms Path2.ConcreteAdjacency.prepareTimed_targets_bounded
+
+#check Path2.ConcreteAdjacency.prepareTimed_total
+#print axioms Path2.ConcreteAdjacency.prepareTimed_total
+
+#check Path2.ConcreteAdjacency.prepareTimed_query_correspondence
+#print axioms Path2.ConcreteAdjacency.prepareTimed_query_correspondence
+
+#check Path2.ConcreteAdjacency.prepareTimed_bound
+#print axioms Path2.ConcreteAdjacency.prepareTimed_bound
+
+#check Path2.ConcreteAdjacency.compiled_prepareTimed_bound
+#print axioms Path2.ConcreteAdjacency.compiled_prepareTimed_bound
+
+#check Path2.ConcreteMetadata.evalCell_map
+#print axioms Path2.ConcreteMetadata.evalCell_map
+
+#check Path2.ConcreteMetadata.packTimed_map
+#print axioms Path2.ConcreteMetadata.packTimed_map
+
+#check Path2.ConcreteMetadata.rankTimed_refines
+#print axioms Path2.ConcreteMetadata.rankTimed_refines
+
+#check Path2.ConcreteMetadata.rankTimed_cost
+#print axioms Path2.ConcreteMetadata.rankTimed_cost
+
+#check Path2.ConcreteMetadata.owner_erasure
+#print axioms Path2.ConcreteMetadata.owner_erasure
+
+#check Path2.ConcreteMetadata.record_refines
+#print axioms Path2.ConcreteMetadata.record_refines
+
+#check Path2.ConcreteMetadata.record_spec
+#print axioms Path2.ConcreteMetadata.record_spec
+
+#check Path2.ConcreteMetadata.assembleTimed_cost
+#print axioms Path2.ConcreteMetadata.assembleTimed_cost
+
+#check Path2.ConcreteMetadata.read_spec
+#print axioms Path2.ConcreteMetadata.read_spec
+
+#check Path2.ConcreteMetadata.read_erased
+#print axioms Path2.ConcreteMetadata.read_erased
+
+#check Path2.ConcreteMetadata.queryTimed_value
+#print axioms Path2.ConcreteMetadata.queryTimed_value
+
+#check Path2.ConcreteMetadata.queryTimed_cost
+#print axioms Path2.ConcreteMetadata.queryTimed_cost
+
+#check Path2.ConcreteMetadata.read_owner
+#print axioms Path2.ConcreteMetadata.read_owner
+
+#check Path2.ConcreteMetadata.read_priority_bound
+#print axioms Path2.ConcreteMetadata.read_priority_bound
+
+#check Path2.ConcreteMetadata.prepareTimed_graph
+#print axioms Path2.ConcreteMetadata.prepareTimed_graph
+
+#check Path2.ConcreteMetadata.prepareTimed_metadata_size
+#print axioms Path2.ConcreteMetadata.prepareTimed_metadata_size
+
+#check Path2.ConcreteMetadata.prepareTimed_nondecreasing
+#print axioms Path2.ConcreteMetadata.prepareTimed_nondecreasing
+
+#check Path2.ConcreteMetadata.prepareTimed_cost
+#print axioms Path2.ConcreteMetadata.prepareTimed_cost
+
+#check Path2.ConcreteMetadata.compiled_prepareTimed_additional
+#print axioms Path2.ConcreteMetadata.compiled_prepareTimed_additional
+
+#check Path2.ConcreteMetadata.compiled_prepareTimed_bound
+#print axioms Path2.ConcreteMetadata.compiled_prepareTimed_bound
