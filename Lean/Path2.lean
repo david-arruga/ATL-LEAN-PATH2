@@ -110,3 +110,7 @@ import Path2.ConcreteCanonical
 import Path2.ConcreteVertices
 
 import Path2.ConcreteDirectories
+
+import Path2.ConcreteEdgeTargets
+
+import Path2.ConcreteEdges

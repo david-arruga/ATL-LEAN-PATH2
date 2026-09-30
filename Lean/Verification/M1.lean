@@ -3580,3 +3580,95 @@ import Path2
 
 #check Path2.ConcreteDirectories.compiled_prepareTimed_bound
 #print axioms Path2.ConcreteDirectories.compiled_prepareTimed_bound
+
+/-! Concrete destinations and complete indexed edge emission. -/
+
+#check Path2.ConcreteEdgeTargets.query_refines
+#print axioms Path2.ConcreteEdgeTargets.query_refines
+
+#check Path2.ConcreteEdgeTargets.query_lookup
+#print axioms Path2.ConcreteEdgeTargets.query_lookup
+
+#check Path2.ConcreteEdgeTargets.countTimed_map
+#print axioms Path2.ConcreteEdgeTargets.countTimed_map
+
+#check Path2.ConcreteEdgeTargets.terminalsTimed_refines
+#print axioms Path2.ConcreteEdgeTargets.terminalsTimed_refines
+
+#check Path2.ConcreteEdgeTargets.terminalsTimed_cost
+#print axioms Path2.ConcreteEdgeTargets.terminalsTimed_cost
+
+#check Path2.ConcreteEdgeTargets.responseTimed_refines
+#print axioms Path2.ConcreteEdgeTargets.responseTimed_refines
+
+#check Path2.ConcreteEdgeTargets.choiceTimed_refines
+#print axioms Path2.ConcreteEdgeTargets.choiceTimed_refines
+
+#check Path2.ConcreteEdgeTargets.remainingTimed_decode
+#print axioms Path2.ConcreteEdgeTargets.remainingTimed_decode
+
+#check Path2.ConcreteEdgeTargets.remainingTimed_length
+#print axioms Path2.ConcreteEdgeTargets.remainingTimed_length
+
+#check Path2.ConcreteEdgeTargets.remainingTimed_bound
+#print axioms Path2.ConcreteEdgeTargets.remainingTimed_bound
+
+#check Path2.ConcreteEdgeTargets.indices_eq_of_decode
+#print axioms Path2.ConcreteEdgeTargets.indices_eq_of_decode
+
+#check Path2.ConcreteEdgeTargets.remainingTimed_refines
+#print axioms Path2.ConcreteEdgeTargets.remainingTimed_refines
+
+#check Path2.ConcreteEdges.bundle_mass
+#print axioms Path2.ConcreteEdges.bundle_mass
+
+#check Path2.ConcreteEdges.entries_mass
+#print axioms Path2.ConcreteEdges.entries_mass
+
+#check Path2.ConcreteEdges.recordTimed_value
+#print axioms Path2.ConcreteEdges.recordTimed_value
+
+#check Path2.ConcreteEdges.recordTimed_refines
+#print axioms Path2.ConcreteEdges.recordTimed_refines
+
+#check Path2.ConcreteEdges.recordTimed_length
+#print axioms Path2.ConcreteEdges.recordTimed_length
+
+#check Path2.ConcreteEdges.recordTimed_bound
+#print axioms Path2.ConcreteEdges.recordTimed_bound
+
+#check Path2.ConcreteEdges.buildTimed_refines
+#print axioms Path2.ConcreteEdges.buildTimed_refines
+
+#check Path2.ConcreteEdges.buildTimed_correspondence
+#print axioms Path2.ConcreteEdges.buildTimed_correspondence
+
+#check Path2.ConcreteEdges.buildTimed_length
+#print axioms Path2.ConcreteEdges.buildTimed_length
+
+#check Path2.ConcreteEdges.buildTimed_bound
+#print axioms Path2.ConcreteEdges.buildTimed_bound
+
+#check Path2.ConcreteEdges.prepared_good
+#print axioms Path2.ConcreteEdges.prepared_good
+
+#check Path2.ConcreteEdges.prepareTimed_vertices
+#print axioms Path2.ConcreteEdges.prepareTimed_vertices
+
+#check Path2.ConcreteEdges.prepareTimed_correspondence
+#print axioms Path2.ConcreteEdges.prepareTimed_correspondence
+
+#check Path2.ConcreteEdges.prepareTimed_endpoints
+#print axioms Path2.ConcreteEdges.prepareTimed_endpoints
+
+#check Path2.ConcreteEdges.prepareTimed_length
+#print axioms Path2.ConcreteEdges.prepareTimed_length
+
+#check Path2.ConcreteEdges.prepareTimed_bound
+#print axioms Path2.ConcreteEdges.prepareTimed_bound
+
+#check Path2.ConcreteEdges.compiled_prepareTimed_length
+#print axioms Path2.ConcreteEdges.compiled_prepareTimed_length
+
+#check Path2.ConcreteEdges.compiled_prepareTimed_bound
+#print axioms Path2.ConcreteEdges.compiled_prepareTimed_bound

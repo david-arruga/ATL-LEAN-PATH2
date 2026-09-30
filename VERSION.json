@@ -211,5 +211,12 @@
   "concrete_parent_offsets_checked": true,
   "concrete_directory_counter_checked": true,
   "concrete_directory_scope": "Actual concrete vertices generated once. Arithmetic state slots and state-only keys fill a real offset array; direct query returns an in-bounds position of the actual concrete state. Parent scan of the same list retains concrete payloads and earlier parent addresses. Exact state-array and ordered parent-entry erasure to canonical reference scans, actual endpoint soundness, semantic parent edges and complete valid-vertex coverage. Prepared model and counted label reader supplied. Concrete response installation in indexed edges and complete prepared-input decision integration remain open.",
-  "concrete_directory_counter_scope": "r=p.store.next; T=ConcreteVertices.volume C; N=inputNodeCount f; K=ConcreteVertices.blockBudget c keyPrices equal a k; U=PositionDirectory.scanUnit d; V=ParentOffsets.scanUnit tagPrice; B=K+211+d.initCell+23*(U+V). State cells=n*(2*r); query=d.key+d.read+8; entries<=46*r*T+2. Combined preparation<=21+2*(U+V)+(reserveCell+push+19)*r+(10+B*(2*r))*T. Supplied compiled-Program specialization<=21+2*(U+V)+(2*(reserveCell+push+19)+10+4*B)*N*T. Formula compilation excluded; abstract source-operation prices, not backend/bit/heap/full-input execution."
+  "concrete_directory_counter_scope": "r=p.store.next; T=ConcreteVertices.volume C; N=inputNodeCount f; K=ConcreteVertices.blockBudget c keyPrices equal a k; U=PositionDirectory.scanUnit d; V=ParentOffsets.scanUnit tagPrice; B=K+211+d.initCell+23*(U+V). State cells=n*(2*r); query=d.key+d.read+8; entries<=46*r*T+2. Combined preparation<=21+2*(U+V)+(reserveCell+push+19)*r+(10+B*(2*r))*T. Supplied compiled-Program specialization<=21+2*(U+V)+(2*(reserveCell+push+19)+10+4*B)*N*T. Formula compilation excluded; abstract source-operation prices, not backend/bit/heap/full-input execution.",
+  "pending_candidate": "0.0.42",
+  "pending_modules": [
+    "ConcreteEdgeTargets",
+    "ConcreteEdges"
+  ],
+  "pending_selected_declarations": 1276,
+  "pending_status": "SOURCE_CANDIDATE_NOT_LEAN_CHECKED"
 }
