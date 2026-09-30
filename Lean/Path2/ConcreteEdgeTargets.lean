@@ -61,14 +61,14 @@ def terminalsTimed {letter : Fin n → P → Bool} (b : Bundle C p letter) : Ter
       rw [OriginEdgeTargets.countTimed_value]
       have ht := OriginEdgeTargets.canonical_terminals C (MaskProgram.erased p)
         (ConcreteModel.referenceListing C) letter
-      rw [← b.vertices_ok, List.length_map] at ht
-      exact ht.1,
+      rw [← b.vertices_ok] at ht
+      simpa only [erasedBundle, List.length_map] using ht.1,
     by
       rw [OriginEdgeTargets.countTimed_value]
       have ht := OriginEdgeTargets.canonical_terminals C (MaskProgram.erased p)
         (ConcreteModel.referenceListing C) letter
-      rw [← b.vertices_ok, List.length_map] at ht
-      exact ht.2⟩, r.2 + 3)
+      rw [← b.vertices_ok] at ht
+      simpa only [erasedBundle, List.length_map] using ht.2⟩, r.2 + 3)
 
 theorem terminalsTimed_refines {letter : Fin n → P → Bool} (b : Bundle C p letter) :
     (erasedTerminals C p (terminalsTimed C p b).1, (terminalsTimed C p b).2) =
@@ -154,6 +154,7 @@ theorem remainingTimed_decode (d : PositionDirectory.Prices) {letter : Fin n →
             MaskCanonical.atomErase, PayloadMap.atom, OriginEdgeTargets.remaining, List.map_cons, List.map_nil,
             query_lookup, t.top_ok, t.bot_ok]
       | choice H v =>
+          simp only [remainingTimed, erase, ConcreteCanonical.erase, choiceTimed_refines]
           exact ConcreteResponses.remainingTimed_decode C (MaskProgram.erased p) h model d
             (ConcreteModel.referenceListing_aligned C) (erasedBundle C p b)
             (erasedTerminals C p t) q s (MaskSupports.supportErase p H) v
@@ -175,6 +176,7 @@ theorem remainingTimed_bound (d : PositionDirectory.Prices) {letter : Fin n → 
   | atOrigin q s v =>
       cases v with
       | choice H v =>
+          simp only [remainingTimed, erase, ConcreteCanonical.erase, choiceTimed_refines]
           exact (ConcreteResponses.remainingTimed_correct_cost C (MaskProgram.erased p) h model d
             (ConcreteModel.referenceListing_aligned C) (erasedBundle C p b)
             (erasedTerminals C p t) q s (MaskSupports.supportErase p H) v).2
