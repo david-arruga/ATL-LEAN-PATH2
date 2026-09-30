@@ -2,16 +2,17 @@
 
 The sections below describe successive construction and solver layers. Later
 sections close obligations left open at earlier checkpoints. The latest
-component constructs the concrete capped game and solver data, executes the
-counted solver on native fields and returns the correct original mask ATL Boolean.
-The same-result construction/decision source bound is linear in N*T for supplied
-compiled Program. Complete prepared-input integration remains open.
+component composes actual native-mask formula compilation, concrete model/cache
+preparation and dense-label preparation with concrete construction and final ATL
+decision. The same returned result satisfies ATL correctness and an explicit
+uniform O(L+N*T) source counter at fixed agents/prices for typed dense explicit
+inputs. Backend/encoding and manuscript/Python scopes remain separate.
 
-Checked source: `637d5a472452790cef54428144535aeba287debb`.
-[CI run 36698164027](https://github.com/david-arruga/ATL-LEAN-PATH2/actions/runs/36698164027) succeeded with Lean 4.33.1 and PATH1 fixed at
+Checked source: `5ef6a401c92819ed90774bbdc88d3a544fa123cb`.
+[CI run 36702728618](https://github.com/david-arruga/ATL-LEAN-PATH2/actions/runs/36702728618) succeeded with Lean 4.33.1 and PATH1 fixed at
 `38522f90a0b2c1115db61d56809e2e57ec133aeb`.
 Both `lake build Path2` and `lake env lean Lean/Verification/M1.lean` exited 0.
-The verifier accepted exactly **1338 selected declarations**, all within
+The verifier accepted exactly **1356 selected declarations**, all within
 `propext`, `Classical.choice`, and `Quot.sound`. This is a selected audit, not
 an inventory of every theorem in the dependency closure.
 
@@ -2768,3 +2769,80 @@ PATH1, both main branches, pins, verifier/workflow, Python and manuscript are fi
 Compose actual mask formula compilation, concrete model/transition/cache preparation and dense label preparation with ConcreteDecision.prepareAndRunTimed. Prove original-input satisfaction and the aggregate same-result O(L+NT) source bound under the explicit finite fixed-agent contract. Preserve the old supplied-interface results and distinguish backend/encoding obligations.
 
 See [checkpoint 0.0.44](CHECKPOINT_2026_09_30_CONCRETE_DECISION.md) for exact evidence.
+
+## Complete concrete coded-input decision (0.0.45)
+
+## Complete concrete execution
+
+`ConcreteInputDecision.runTimed` compiles the supplied native-mask formula,
+prepares the supplied transition rows and coalition caches, prepares the supplied
+dense Boolean label cells, then calls concrete graph construction and decision.
+Each stage executes once, passes its actual returned value forward and contributes
+its counter. The final wrapper adds four units. There is no supplied runtime
+Listing, label callback, compiled Program, prepared model, arena, rank, cap,
+predecessor graph, strategy or winner. The prepared label reader is charged
+`inputLabels.read+3`, rather than an assumed unit callback price.
+
+True is equivalent to satisfaction of the original concrete-mask ATL input;
+false is equivalent to its negation. `correct_cost` certifies semantics and cost
+of the same returned Boolean/counter pair. The semantic CGS, representation
+agreement and label agreement are part of the theorem's typed input contract.
+
+## Explicit source bounds
+
+Let a be agent count, N coded formula node count, L the actual supplied Boolean
+cell-list length and T the actual supplied transition cell mass. The theorem
+`volume_eq_input_mass` identifies T with the CGS joint-profile volume. The source
+bound is C0(a,c)+Cl(c)*L+C1(a,c)*N*T. The coefficient definitions are in
+ConcreteInputPrices; model primitives retain ConcreteModel's unit convention,
+while all remaining source primitive prices are explicit.
+
+At the established unit convention (including metadata wrapper costs):
+
+```
+C0(a) = 851 + 64*a + 14*a*a
+Cl = 5
+C1(a) = 64539 + 13973*a + 1540*a*a + (51+32*a)*2^a
+cost <= C0(a) + 5*L + C1(a)*N*T
+```
+
+The more precise separated bound keeps formula work 4*N and model preparation
+(43+21*a+(51+32*a)*2^a)*T outside the construction/decision term
+(64492+13952*a+1540*a*a)*N*T, with the same constant and label contributions.
+Thus preprocessing is linear in T before absorption into N*T.
+
+`runTimed_uniform` proves cost <= K(a,c)*(1+L+N*T), where
+K(a,c)=C0(a,c)+Cl(c)+C1(a,c) is independent of input dimensions, formula and model.
+This closes the concrete typed-input O(L+NT) source-counter composition for fixed
+a and prices. It is an explicit uniform inequality, not a separate asymptotic
+filter theorem. L here means dense label cells, not input bytes or bit length.
+The exponential agent dependence is explicit; agents are not a free variable
+hidden in the O constant. T is explicit joint-transition mass, not state count.
+
+## Scope and remaining work
+
+This result starts from typed concrete-mask syntax, finite dense identifiers,
+state-ordered radix/successor lists and dense Boolean cells, with valid shape and
+semantic agreement certificates. User-facing parsing, external-name conversion,
+validation of untrusted bytes, backend allocation/copy-on-write and bit-cost
+realization are outside this source model. Runtime strategy extraction, Python
+reconciliation and manuscript revision are separate. No native wall-time or
+byte-space certificate follows from these source counters.
+
+The old supplied-interface pipeline and its 52111 coefficient are unchanged;
+that coefficient must not replace the new concrete coefficient C1(a). Legacy
+unqualified full-execution/M1 flags remain false; new explicitly scoped concrete
+coded-input source flags record this closed composition. Both transition and
+coalition preparation now feed the actual final concrete decision.
+
+## Continuation
+
+The preparation/composition step requested after 0.0.44 is complete. Next, audit
+and consolidate the theorem inventory and manuscript-facing statement around
+this exact finite explicit fixed-agent input contract, including parameter
+comparisons and representation assumptions. A backend cost refinement or runtime
+strategy extraction would be a distinct extension; do not repeat the now-closed
+model/formula/label integration task. Keep PR draft and preserve PATH1/main,
+pins, workflow, verifier, Python and manuscript unless separately authorized.
+
+See [checked checkpoint 0.0.45](CHECKPOINT_2026_09_30_CONCRETE_INPUT.md).

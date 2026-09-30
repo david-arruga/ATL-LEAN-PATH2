@@ -1,3 +1,7 @@
+# Concrete coded-input decision — historical pending record
+
+Superseded by [checked checkpoint 0.0.45](CHECKPOINT_2026_09_30_CONCRETE_INPUT.md), source `5ef6a401c92819ed90774bbdc88d3a544fa123cb`, [CI 36702728618](https://github.com/david-arruga/ATL-LEAN-PATH2/actions/runs/36702728618).
+
 # Concrete coded-input decision — candidate 0.0.45
 
 Not yet Lean-checked. Baseline checked checkpoint 0.0.44, source

@@ -26,12 +26,13 @@ ConcreteEdgeTargets and ConcreteEdges add concrete response installation and com
 indexed edge emission. ConcreteAdjacency and ConcreteMetadata add actual outgoing
 arrays and native owner/priority metadata. ConcreteCapped, ConcreteSolverData and
 ConcreteDecision add native cap/solver preparation and the final correct Boolean.
-Complete prepared-input pipeline integration remains open.
+ConcreteInputPrices and ConcreteInputDecision close typed concrete input preparation,
+final decision and aggregate source cost. Backend/encoding scopes remain separate.
 
 Physical source root: `Lean/`. Logical library target: `Path2`.
-The aggregate `Lean/Path2.lean` imports all 118 proof modules below.
+The aggregate `Lean/Path2.lean` imports all 120 proof modules below.
 `Lean/Verification/M1.lean` imports `Path2` and issues signatures and the
-1338 selected axiom queries; it is an inspection entry, not a proof module.
+1356 selected axiom queries; it is an inspection entry, not a proof module.
 
 | Module | Direct proof imports | Role |
 | --- | --- | --- |
@@ -153,6 +154,8 @@ The aggregate `Lean/Path2.lean` imports all 118 proof modules below.
 | `Path2.ConcreteCapped` | `Path2.ConcreteMetadata`, `Path2.CappedOrigin` | Native cap computation shared with metadata, capped graph and bounds |
 | `Path2.ConcreteSolverData` | `Path2.ConcreteCapped`, `Path2.OriginSolverData`, `Path2.PredecessorMass` | Concrete predecessor and degree arrays, exact multiplicities/mass and aggregate source bounds |
 | `Path2.ConcreteDecision` | `Path2.ConcreteSolverData`, `Path2.OriginDecision` | Native solver/initial lookup, exact reference result/counter, ATL Boolean correctness and construction-plus-decision bound |
+| `Path2.ConcreteInputPrices` | `Path2.ConcreteDecision`, `Path2.OriginPipeline` | Explicit price bundle, preparation/decision coefficients and unit polynomial identities |
+| `Path2.ConcreteInputDecision` | `Path2.ConcreteInputPrices`, `Path2.DenseInputTable`, `Path2.InputCompiler` | Actual formula/model/label preparation, same-result original ATL correctness and uniform aggregate source counter |
 
 PATH1 is imported at the fixed commit in `VERSION.json`; no local stub or
 second source copy is supplied. Source modules import the actual upstream

@@ -1,42 +1,28 @@
 # Input representation boundary
 
-This note began with checkpoint 0.0.28; the current interface table is updated
-through checkpoint 0.0.44. Dated component sections retain their historical scope.
-It does not replace the academic manuscript or claim complete input-cost closure.
-The historical generic `InputDecision` entry and its theorems are unchanged.
+Current contract: checkpoint 0.0.45. The sections after the current interface table
+are historical component records; their old open integration items are closed
+where stated here. The academic manuscript and old supplied-interface entry are
+unchanged. The concrete typed-input source composition is now checked.
 
-## Interfaces actually consumed
+## Interfaces actually consumed by ConcreteInputDecision
 
-| Interface | Current executable use | Remaining representation obligation |
+| Input/interface | Actual execution | Remaining external obligation |
 | --- | --- | --- |
-| `Input P (CoalitionCode Agt)` | Normalize and compile the supplied syntax once | MaskProgram now retains concrete masks through actual compilation/table preparation; MaskEmission preserves them through counted atom generation. 0.0.38 adds actual concrete support/equality work. Parsing/encoding and complete canonical/decision integration remain open |
-| `Listing.states` | Complete no-duplicate list, with states already `Fin n` | Construct/load the list; account for any conversion from external identifiers |
-| `Listing.coalitions` | Complete list of Boolean masks in the inherited listing contract | 0.0.35 prepares complete retained ordinary coalition-code lists and direct retrieval; installation in a full runtime Listing remains open |
-| `Listing.moves A s` | Fetch a coalition move list during vertex construction and response generation | 0.0.36 adds concrete local choice/response consumers using retained tuple caches; 0.0.37 carries masks through compilation and atom emission; 0.0.38 adds concrete supports; 0.0.39 adds canonical local vertex blocks; 0.0.40 adds complete concrete traversal/numbering; 0.0.41 adds concrete state and parent directories; 0.0.42 adds complete concrete indexed edges; 0.0.43 adds actual adjacency/metadata; 0.0.44 installs native cap/solver preparation and the final Boolean; full prepared-input integration remains open |
-| `letter s p` | Evaluate atoms during support construction | The new dense-label entry prepares a cell array and charges its actual arithmetic/read wrapper |
-| `C.tau s (combineCodes ... )` | Compute response destinations during indexed-edge generation | 0.0.36 executes the actual concrete combination/transition in new local response rows; 0.0.42 installs these actual operations throughout concrete indexed-edge generation; 0.0.44 adds the concrete final decision; full prepared-input integration remains open |
-| Array and natural-number primitives | Prices passed through construction and solving | Realize the stated abstract prices in a specified backend/word model |
+| `Input (Fin k) (Mask a)` | Normalize and compile once; retain masks throughout construction | Parsing and external symbol/coalition encoding |
+| State-ordered concrete transition rows | Build arrays and retained coalition caches once; use actual tuple combination and indexed transition queries | Supply dense identifiers and valid row shapes with semantic agreement |
+| Dense Boolean cell list | Build one array; actual query price is `inputLabels.read+3` | Supply dense state/proposition indices and labeling agreement |
+| `referenceListing` and payload erasure | Proof specifications only; never supplied runtime callbacks | No runtime Listing integration remains necessary for this concrete entry |
+| Concrete constructor/solver | Produce graph, rank/cap, metadata, predecessors, labels and initial answer internally | No external arena, strategy or winner supplied |
+| Primitive arrays and Nat operations | Explicit source prices, with unit convention for model preparation | Backend allocation/COW and word/bit-cost realization |
 
-`CoalitionCode Agt` is a Boolean-valued function. `CoalitionMoveCode C A s`
-is a dependent function returning a legal local move for each selected agent.
-The existing semantic finiteness proofs do not by themselves specify the cost
-of obtaining these functions or evaluating them. Likewise `Listing.moves` and
-`C.tau` are not implementation-cost certificates merely because Lean accepts
-their types.
+N counts coded formula nodes, T counts all supplied explicit joint-transition
+cells and L counts the supplied dense Boolean cells. The checked source bound is
+C0(a,c)+Cl(c)*L+C1(a,c)*N*T, uniformly O(L+N*T) for fixed agents/prices. It is not
+a byte/bit-encoding bound, a compact-transition-model bound or a measured runtime.
 
-The input design uses finite coalition masks and mixed-radix joint-profile
-indexing. Checkpoint 0.0.30 now checks concrete indexing/decoding,
-complete no-duplicate joint enumeration (without an enumeration counter), and
-per-state transition-row preparation/lookup. Checkpoint 0.0.31 adds the global
-directory, aggregate cell mass and preparation/query counters. Checkpoint 0.0.32
-adds counted concrete mask/move generation; 0.0.33 adds global coalition caching
-and direct access. Checkpoint 0.0.34 adds timed coordinate views/packing, concrete
-mask complement/equality and actual combination/transition composition.
-Checkpoint 0.0.35 adds retained ordinary function lists and a concrete-mask
-formula entry into InputDecision. Full inherited Listing wiring and prepared
-model-operation replacement inside the decision still require proof. This note does not mark the complete candidate
-design as verified. The checked
-profile/row counters retain agent-count dependence explicitly.
+The historical supplied-interface pipeline keeps its original contract. The new
+concrete input entry builds the data consumed by its own constructor and solver.
 
 ### Historical coalition sizing argument (written at 0.0.28)
 
@@ -1373,3 +1359,80 @@ PATH1, both main branches, pins, verifier/workflow, Python and manuscript are fi
 Compose actual mask formula compilation, concrete model/transition/cache preparation and dense label preparation with ConcreteDecision.prepareAndRunTimed. Prove original-input satisfaction and the aggregate same-result O(L+NT) source bound under the explicit finite fixed-agent contract. Preserve the old supplied-interface results and distinguish backend/encoding obligations.
 
 Current continuation point: [checkpoint 0.0.44](CHECKPOINT_2026_09_30_CONCRETE_DECISION.md).
+
+## Complete concrete coded-input decision (0.0.45)
+
+## Complete concrete execution
+
+`ConcreteInputDecision.runTimed` compiles the supplied native-mask formula,
+prepares the supplied transition rows and coalition caches, prepares the supplied
+dense Boolean label cells, then calls concrete graph construction and decision.
+Each stage executes once, passes its actual returned value forward and contributes
+its counter. The final wrapper adds four units. There is no supplied runtime
+Listing, label callback, compiled Program, prepared model, arena, rank, cap,
+predecessor graph, strategy or winner. The prepared label reader is charged
+`inputLabels.read+3`, rather than an assumed unit callback price.
+
+True is equivalent to satisfaction of the original concrete-mask ATL input;
+false is equivalent to its negation. `correct_cost` certifies semantics and cost
+of the same returned Boolean/counter pair. The semantic CGS, representation
+agreement and label agreement are part of the theorem's typed input contract.
+
+## Explicit source bounds
+
+Let a be agent count, N coded formula node count, L the actual supplied Boolean
+cell-list length and T the actual supplied transition cell mass. The theorem
+`volume_eq_input_mass` identifies T with the CGS joint-profile volume. The source
+bound is C0(a,c)+Cl(c)*L+C1(a,c)*N*T. The coefficient definitions are in
+ConcreteInputPrices; model primitives retain ConcreteModel's unit convention,
+while all remaining source primitive prices are explicit.
+
+At the established unit convention (including metadata wrapper costs):
+
+```
+C0(a) = 851 + 64*a + 14*a*a
+Cl = 5
+C1(a) = 64539 + 13973*a + 1540*a*a + (51+32*a)*2^a
+cost <= C0(a) + 5*L + C1(a)*N*T
+```
+
+The more precise separated bound keeps formula work 4*N and model preparation
+(43+21*a+(51+32*a)*2^a)*T outside the construction/decision term
+(64492+13952*a+1540*a*a)*N*T, with the same constant and label contributions.
+Thus preprocessing is linear in T before absorption into N*T.
+
+`runTimed_uniform` proves cost <= K(a,c)*(1+L+N*T), where
+K(a,c)=C0(a,c)+Cl(c)+C1(a,c) is independent of input dimensions, formula and model.
+This closes the concrete typed-input O(L+NT) source-counter composition for fixed
+a and prices. It is an explicit uniform inequality, not a separate asymptotic
+filter theorem. L here means dense label cells, not input bytes or bit length.
+The exponential agent dependence is explicit; agents are not a free variable
+hidden in the O constant. T is explicit joint-transition mass, not state count.
+
+## Scope and remaining work
+
+This result starts from typed concrete-mask syntax, finite dense identifiers,
+state-ordered radix/successor lists and dense Boolean cells, with valid shape and
+semantic agreement certificates. User-facing parsing, external-name conversion,
+validation of untrusted bytes, backend allocation/copy-on-write and bit-cost
+realization are outside this source model. Runtime strategy extraction, Python
+reconciliation and manuscript revision are separate. No native wall-time or
+byte-space certificate follows from these source counters.
+
+The old supplied-interface pipeline and its 52111 coefficient are unchanged;
+that coefficient must not replace the new concrete coefficient C1(a). Legacy
+unqualified full-execution/M1 flags remain false; new explicitly scoped concrete
+coded-input source flags record this closed composition. Both transition and
+coalition preparation now feed the actual final concrete decision.
+
+## Continuation
+
+The preparation/composition step requested after 0.0.44 is complete. Next, audit
+and consolidate the theorem inventory and manuscript-facing statement around
+this exact finite explicit fixed-agent input contract, including parameter
+comparisons and representation assumptions. A backend cost refinement or runtime
+strategy extraction would be a distinct extension; do not repeat the now-closed
+model/formula/label integration task. Keep PR draft and preserve PATH1/main,
+pins, workflow, verifier, Python and manuscript unless separately authorized.
+
+Current continuation point: [checkpoint 0.0.45](CHECKPOINT_2026_09_30_CONCRETE_INPUT.md).
