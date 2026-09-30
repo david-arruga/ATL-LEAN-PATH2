@@ -124,3 +124,7 @@ import Path2.ConcreteCapped
 import Path2.ConcreteSolverData
 
 import Path2.ConcreteDecision
+
+import Path2.ConcreteInputPrices
+
+import Path2.ConcreteInputDecision

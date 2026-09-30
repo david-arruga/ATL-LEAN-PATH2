@@ -233,5 +233,12 @@
   "concrete_final_decision_checked": true,
   "concrete_construct_solve_counter_checked": true,
   "concrete_decision_scope": "Concrete adjacency, native rank preparation and sufficient cap computation share one returned graph/rank table. Actual predecessor and degree arrays preserve multiplicity. Native solver wrappers use actual metadata/directory/solver arrays and generic queue/schedule primitives; exact result/counter refinement to old solver is proved via proof-only semantic views. Correct true/false ATL answer for supplied compiled mask Program, model and counted labels. No supplied cap, rank table, graph, inverse graph, winner or strategy. Formula/model/label preparation through full-input entry remains open.",
-  "concrete_decision_counter_scope": "N=inputNodeCount f;T=ConcreteVertices.volume C;U=PositionDirectory.scanUnit d;V=ParentOffsets.scanUnit tagPrice;E=ConcreteEdges.edgeBudget a d;J=IndexedAdjacency.edgeUnit adj;A=c.reserveCell+c.push+19;G=ConcreteAdjacency.blockBudget c kp equal a k d tag adj;MC/MQ=OriginMetadata.extraConstant/extraCoefficient m copyCell;R=RankCap.scanUnit m;SC/SQ=OriginSolverData.extraConstant/extraCoefficient pred deg;DC=ConcreteDecision.decisionConstant g propagation labels initial;DQ=ConcreteDecision.decisionCoefficient g propagation labels. Full construction plus decision<=52+2*(U+V)+2*E+2*adj.initCell+4*J+MC+SC+DC+(2*A+10+4*G+MQ+2*R+SQ+DQ)*N*T. Program,prepared model,counted label reader supplied. Formula compilation excluded; source prices only."
+  "concrete_decision_counter_scope": "N=inputNodeCount f;T=ConcreteVertices.volume C;U=PositionDirectory.scanUnit d;V=ParentOffsets.scanUnit tagPrice;E=ConcreteEdges.edgeBudget a d;J=IndexedAdjacency.edgeUnit adj;A=c.reserveCell+c.push+19;G=ConcreteAdjacency.blockBudget c kp equal a k d tag adj;MC/MQ=OriginMetadata.extraConstant/extraCoefficient m copyCell;R=RankCap.scanUnit m;SC/SQ=OriginSolverData.extraConstant/extraCoefficient pred deg;DC=ConcreteDecision.decisionConstant g propagation labels initial;DQ=ConcreteDecision.decisionCoefficient g propagation labels. Full construction plus decision<=52+2*(U+V)+2*E+2*adj.initCell+4*J+MC+SC+DC+(2*A+10+4*G+MQ+2*R+SQ+DQ)*N*T. Program,prepared model,counted label reader supplied. Formula compilation excluded; source prices only.",
+  "pending_candidate": "0.0.45",
+  "pending_modules": [
+    "ConcreteInputPrices",
+    "ConcreteInputDecision"
+  ],
+  "pending_selected_declarations": 1356,
+  "pending_status": "SOURCE_CANDIDATE_NOT_LEAN_CHECKED"
 }

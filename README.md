@@ -5,6 +5,8 @@
 Private development branch: `development/m1-verification`. PATH1 and both
 original `main` branches remain fixed.
 
+**Pending candidate:** complete concrete coded-input decision and aggregate source bound (0.0.45), not yet Lean-checked. The checked result below remains checkpoint 0.0.44.
+
 PATH2 retains the ATL-to-ACG compilation of PATH1 and connects it to an
 explicit constructed weak game and a persistent solver. The target is a
 correct complete execution with an accounted `O(L+NT)` cost under the finite,

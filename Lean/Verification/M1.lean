@@ -3862,3 +3862,59 @@ import Path2
 
 #check Path2.ConcreteDecision.prepared_bound
 #print axioms Path2.ConcreteDecision.prepared_bound
+
+/-! Complete concrete coded-input correctness and aggregate source counter. -/
+
+#check Path2.ConcreteInputPrices.unit_labelCoefficient
+#print axioms Path2.ConcreteInputPrices.unit_labelCoefficient
+
+#check Path2.ConcreteInputPrices.unit_preparedConstant
+#print axioms Path2.ConcreteInputPrices.unit_preparedConstant
+
+#check Path2.ConcreteInputPrices.unit_preparedCoefficient
+#print axioms Path2.ConcreteInputPrices.unit_preparedCoefficient
+
+#check Path2.ConcreteInputPrices.unit_constant
+#print axioms Path2.ConcreteInputPrices.unit_constant
+
+#check Path2.ConcreteInputPrices.unit_coefficient
+#print axioms Path2.ConcreteInputPrices.unit_coefficient
+
+#check Path2.ConcreteInputDecision.prepared_true_iff_models
+#print axioms Path2.ConcreteInputDecision.prepared_true_iff_models
+
+#check Path2.ConcreteInputDecision.prepared_bound
+#print axioms Path2.ConcreteInputDecision.prepared_bound
+
+#check Path2.ConcreteInputDecision.runTimed_value
+#print axioms Path2.ConcreteInputDecision.runTimed_value
+
+#check Path2.ConcreteInputDecision.runTimed_cost
+#print axioms Path2.ConcreteInputDecision.runTimed_cost
+
+#check Path2.ConcreteInputDecision.runTimed_true_iff_models
+#print axioms Path2.ConcreteInputDecision.runTimed_true_iff_models
+
+#check Path2.ConcreteInputDecision.runTimed_false_iff_not_models
+#print axioms Path2.ConcreteInputDecision.runTimed_false_iff_not_models
+
+#check Path2.ConcreteInputDecision.runTimed_cost_separated
+#print axioms Path2.ConcreteInputDecision.runTimed_cost_separated
+
+#check Path2.ConcreteInputDecision.runTimed_linear
+#print axioms Path2.ConcreteInputDecision.runTimed_linear
+
+#check Path2.ConcreteInputDecision.volume_eq_input_mass
+#print axioms Path2.ConcreteInputDecision.volume_eq_input_mass
+
+#check Path2.ConcreteInputDecision.runTimed_input_linear
+#print axioms Path2.ConcreteInputDecision.runTimed_input_linear
+
+#check Path2.ConcreteInputDecision.runTimed_uniform
+#print axioms Path2.ConcreteInputDecision.runTimed_uniform
+
+#check Path2.ConcreteInputDecision.correct_cost
+#print axioms Path2.ConcreteInputDecision.correct_cost
+
+#check Path2.ConcreteInputDecision.unit_correct_cost
+#print axioms Path2.ConcreteInputDecision.unit_correct_cost
