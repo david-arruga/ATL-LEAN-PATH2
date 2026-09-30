@@ -3770,3 +3770,95 @@ import Path2
 
 #check Path2.ConcreteMetadata.compiled_prepareTimed_bound
 #print axioms Path2.ConcreteMetadata.compiled_prepareTimed_bound
+
+/-! Native capped construction, solver data and concrete decision. -/
+
+#check Path2.ConcreteCapped.compiled_rank_bound
+#print axioms Path2.ConcreteCapped.compiled_rank_bound
+
+#check Path2.ConcreteCapped.prepareTimed_values
+#print axioms Path2.ConcreteCapped.prepareTimed_values
+
+#check Path2.ConcreteCapped.prepareTimed_graph
+#print axioms Path2.ConcreteCapped.prepareTimed_graph
+
+#check Path2.ConcreteCapped.prepareTimed_cap
+#print axioms Path2.ConcreteCapped.prepareTimed_cap
+
+#check Path2.ConcreteCapped.prepareTimed_cost
+#print axioms Path2.ConcreteCapped.prepareTimed_cost
+
+#check Path2.ConcreteCapped.compiled_cap_bound
+#print axioms Path2.ConcreteCapped.compiled_cap_bound
+
+#check Path2.ConcreteCapped.compiled_vertexCount_bound
+#print axioms Path2.ConcreteCapped.compiled_vertexCount_bound
+
+#check Path2.ConcreteCapped.compiled_prepareTimed_bound
+#print axioms Path2.ConcreteCapped.compiled_prepareTimed_bound
+
+#check Path2.ConcreteSolverData.rows_bounded
+#print axioms Path2.ConcreteSolverData.rows_bounded
+
+#check Path2.ConcreteSolverData.predecessor_iff
+#print axioms Path2.ConcreteSolverData.predecessor_iff
+
+#check Path2.ConcreteSolverData.degree_pos
+#print axioms Path2.ConcreteSolverData.degree_pos
+
+#check Path2.ConcreteSolverData.prepareTimed_game
+#print axioms Path2.ConcreteSolverData.prepareTimed_game
+
+#check Path2.ConcreteSolverData.constructed_mass
+#print axioms Path2.ConcreteSolverData.constructed_mass
+
+#check Path2.ConcreteSolverData.prepared_pred_mass
+#print axioms Path2.ConcreteSolverData.prepared_pred_mass
+
+#check Path2.ConcreteSolverData.prepareTimed_cost
+#print axioms Path2.ConcreteSolverData.prepareTimed_cost
+
+#check Path2.ConcreteSolverData.compiled_prepareTimed_additional
+#print axioms Path2.ConcreteSolverData.compiled_prepareTimed_additional
+
+#check Path2.ConcreteSolverData.compiled_prepareTimed_bound
+#print axioms Path2.ConcreteSolverData.compiled_prepareTimed_bound
+
+#check Path2.ConcreteDecision.scheduleTimed_refines
+#print axioms Path2.ConcreteDecision.scheduleTimed_refines
+
+#check Path2.ConcreteDecision.labelledTimed_refines
+#print axioms Path2.ConcreteDecision.labelledTimed_refines
+
+#check Path2.ConcreteDecision.labelledTimed_all_assigned
+#print axioms Path2.ConcreteDecision.labelledTimed_all_assigned
+
+#check Path2.ConcreteDecision.label_true_iff_wins
+#print axioms Path2.ConcreteDecision.label_true_iff_wins
+
+#check Path2.ConcreteDecision.label_false_iff_wins
+#print axioms Path2.ConcreteDecision.label_false_iff_wins
+
+#check Path2.ConcreteDecision.initial_refines
+#print axioms Path2.ConcreteDecision.initial_refines
+
+#check Path2.ConcreteDecision.runTimed_refines
+#print axioms Path2.ConcreteDecision.runTimed_refines
+
+#check Path2.ConcreteDecision.compiled_runTimed_true_iff_models
+#print axioms Path2.ConcreteDecision.compiled_runTimed_true_iff_models
+
+#check Path2.ConcreteDecision.compiled_runTimed_false_iff_not_models
+#print axioms Path2.ConcreteDecision.compiled_runTimed_false_iff_not_models
+
+#check Path2.ConcreteDecision.runTimed_cost
+#print axioms Path2.ConcreteDecision.runTimed_cost
+
+#check Path2.ConcreteDecision.compiled_runTimed_bound
+#print axioms Path2.ConcreteDecision.compiled_runTimed_bound
+
+#check Path2.ConcreteDecision.prepared_true_iff_models
+#print axioms Path2.ConcreteDecision.prepared_true_iff_models
+
+#check Path2.ConcreteDecision.prepared_bound
+#print axioms Path2.ConcreteDecision.prepared_bound

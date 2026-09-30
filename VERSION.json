@@ -226,5 +226,13 @@
   "concrete_metadata_nondecreasing_checked": true,
   "concrete_adjacency_metadata_counter_checked": true,
   "concrete_metadata_scope": "Actual concrete edges consumed once into outgoing arrays. Original mask-Program rows produce rank cells without runtime payload erasure. Native constructor owners and direct rank-array priorities are stored in actual metadata array. Proof-only semantic views share directory, rows and metadata. Semantic correspondence, bounded endpoints, total rows, bounded priorities and nondecreasing priorities under supplied cap checked. Program/cap/prepared model/counted labels supplied; concrete solver and full prepared-input decision remain open.",
-  "concrete_metadata_counter_scope": "r=p.store.next;N=inputNodeCount f;T=ConcreteVertices.volume C;U=PositionDirectory.scanUnit d;V=ParentOffsets.scanUnit tagPrice;E=ConcreteEdges.edgeBudget a d;J=IndexedAdjacency.edgeUnit adj;A=c.reserveCell+c.push+19;B=ConcreteEdges.blockBudget c kp equal a k d tagPrice;G=B+23*(adj.initCell+3)+110*J;Q=OriginMetadata.rankUnit m;M=m.read+28+copyCell. Adjacency<=48+2*(U+V)+2*E+2*adj.initCell+4*J+A*r+(10+G*(2*r))*T. Metadata=adjacencyCost+7+Q*r+M*vertexCount. Compiled adjacency<=48+2*(U+V)+2*E+2*adj.initCell+4*J+(2*A+10+4*G)*N*T; metadata adds<=(7+2*M)+(2*Q+92*M)*N*T. Formula compilation and cap production excluded. Abstract source-operation prices."
+  "concrete_metadata_counter_scope": "r=p.store.next;N=inputNodeCount f;T=ConcreteVertices.volume C;U=PositionDirectory.scanUnit d;V=ParentOffsets.scanUnit tagPrice;E=ConcreteEdges.edgeBudget a d;J=IndexedAdjacency.edgeUnit adj;A=c.reserveCell+c.push+19;B=ConcreteEdges.blockBudget c kp equal a k d tagPrice;G=B+23*(adj.initCell+3)+110*J;Q=OriginMetadata.rankUnit m;M=m.read+28+copyCell. Adjacency<=48+2*(U+V)+2*E+2*adj.initCell+4*J+A*r+(10+G*(2*r))*T. Metadata=adjacencyCost+7+Q*r+M*vertexCount. Compiled adjacency<=48+2*(U+V)+2*E+2*adj.initCell+4*J+(2*A+10+4*G)*N*T; metadata adds<=(7+2*M)+(2*Q+92*M)*N*T. Formula compilation and cap production excluded. Abstract source-operation prices.",
+  "pending_candidate": "0.0.44",
+  "pending_modules": [
+    "ConcreteCapped",
+    "ConcreteSolverData",
+    "ConcreteDecision"
+  ],
+  "pending_selected_declarations": 1338,
+  "pending_status": "SOURCE_CANDIDATE_NOT_LEAN_CHECKED"
 }
