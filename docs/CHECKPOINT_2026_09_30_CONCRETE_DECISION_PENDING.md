@@ -1,4 +1,6 @@
-# Concrete capped game, solver data and decision — pending 0.0.44
+# Concrete construction and decision — historical pending record
+
+Superseded by [checked checkpoint 0.0.44](CHECKPOINT_2026_09_30_CONCRETE_DECISION.md), source `637d5a472452790cef54428144535aeba287debb`, [CI 36698164027](https://github.com/david-arruga/ATL-LEAN-PATH2/actions/runs/36698164027). Earlier pending statements below are historical.
 
 Source candidate only. Last checked checkpoint is 0.0.43, source
 `22d5f1fb4794237d1c5d22528a97c773fb312fa6`, CI `36693075885`.

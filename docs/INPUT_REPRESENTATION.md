@@ -1,7 +1,7 @@
 # Input representation boundary
 
 This note began with checkpoint 0.0.28; the current interface table is updated
-through checkpoint 0.0.43. Dated component sections retain their historical scope.
+through checkpoint 0.0.44. Dated component sections retain their historical scope.
 It does not replace the academic manuscript or claim complete input-cost closure.
 The historical generic `InputDecision` entry and its theorems are unchanged.
 
@@ -12,9 +12,9 @@ The historical generic `InputDecision` entry and its theorems are unchanged.
 | `Input P (CoalitionCode Agt)` | Normalize and compile the supplied syntax once | MaskProgram now retains concrete masks through actual compilation/table preparation; MaskEmission preserves them through counted atom generation. 0.0.38 adds actual concrete support/equality work. Parsing/encoding and complete canonical/decision integration remain open |
 | `Listing.states` | Complete no-duplicate list, with states already `Fin n` | Construct/load the list; account for any conversion from external identifiers |
 | `Listing.coalitions` | Complete list of Boolean masks in the inherited listing contract | 0.0.35 prepares complete retained ordinary coalition-code lists and direct retrieval; installation in a full runtime Listing remains open |
-| `Listing.moves A s` | Fetch a coalition move list during vertex construction and response generation | 0.0.36 adds concrete local choice/response consumers using retained tuple caches; 0.0.37 carries masks through compilation and atom emission; 0.0.38 adds concrete supports; 0.0.39 adds canonical local vertex blocks; 0.0.40 adds complete concrete traversal/numbering; 0.0.41 adds concrete state and parent directories; 0.0.42 adds complete concrete indexed edges; 0.0.43 adds actual adjacency and native owner/priority arrays; concrete solver and full-path installation remain open |
+| `Listing.moves A s` | Fetch a coalition move list during vertex construction and response generation | 0.0.36 adds concrete local choice/response consumers using retained tuple caches; 0.0.37 carries masks through compilation and atom emission; 0.0.38 adds concrete supports; 0.0.39 adds canonical local vertex blocks; 0.0.40 adds complete concrete traversal/numbering; 0.0.41 adds concrete state and parent directories; 0.0.42 adds complete concrete indexed edges; 0.0.43 adds actual adjacency/metadata; 0.0.44 installs native cap/solver preparation and the final Boolean; full prepared-input integration remains open |
 | `letter s p` | Evaluate atoms during support construction | The new dense-label entry prepares a cell array and charges its actual arithmetic/read wrapper |
-| `C.tau s (combineCodes ... )` | Compute response destinations during indexed-edge generation | 0.0.36 executes the actual concrete combination/transition in new local response rows; 0.0.42 installs these actual operations throughout concrete indexed-edge generation; full decision integration remains open |
+| `C.tau s (combineCodes ... )` | Compute response destinations during indexed-edge generation | 0.0.36 executes the actual concrete combination/transition in new local response rows; 0.0.42 installs these actual operations throughout concrete indexed-edge generation; 0.0.44 adds the concrete final decision; full prepared-input integration remains open |
 | Array and natural-number primitives | Prices passed through construction and solving | Realize the stated abstract prices in a specified backend/word model |
 
 `CoalitionCode Agt` is a Boolean-valued function. `CoalitionMoveCode C A s`
@@ -1297,3 +1297,79 @@ verifier/workflow, Python model checker and manuscript remain unchanged.
 Install the actual concrete metadata bundle into predecessor construction and the existing solver through proof-only semantic views, preserving same-result counters. Then compose actual model/formula/label preparation and sufficient cap production through the final concrete decision. Preserve all preceding semantic and supplied-interface results.
 
 Current continuation point: [checkpoint 0.0.43](CHECKPOINT_2026_09_30_CONCRETE_METADATA.md).
+
+## Concrete construction and decision (0.0.44)
+
+## Actual construction and decision
+
+ConcreteCapped constructs the actual concrete adjacency once, prepares the native
+rank table once, scans those cells to compute a sufficient maximum, and reuses
+the same table for metadata assembly. It retains the cap and concrete metadata
+with exact edge correspondence and totality. A supplied compiled mask Program
+has computed cap at most N+1 and at most 92*N*T+2 vertices. Neither a cap nor a
+rank table nor a completed graph is supplied to this constructor.
+
+ConcreteSolverData transposes the actual outgoing rows and stores their lengths
+in degree arrays. Every occurrence is preserved, including duplicate edges.
+Predecessor membership is equivalent to the actual semantic edge relation;
+multiplicities agree exactly, all predecessor indices are bounded and every
+initial outdegree is positive. The predecessor mass equals the exact original
+concrete edge occurrence count. No supplied inverse graph is used.
+
+ConcreteDecision directly uses those native fields with the existing generic
+counted schedule, queue, residual-counter and labelled-attractor primitives.
+Owners and colours are direct metadata-array reads. The initial position comes
+from the actual concrete state directory. No executable definition calls a
+semantic bundle view, erases the concrete vertex list, or executes the reference
+constructor. Proof-only views share actual directory, metadata and solver arrays.
+
+The generated schedule, labelled solver and final Boolean/counter pair refine
+the checked reference solver exactly. Every vertex is labelled; true/false labels
+characterize the corresponding winning regions. With the compiled Program and
+the actual label-reader agreement, the Boolean is true exactly when the CGS
+satisfies the original concrete-mask ATL formula, and false exactly when it does
+not. prepareAndRunTimed performs one full graph/solver-data construction followed
+by one solve-and-answer call and charges both returned counters plus its wrapper.
+
+## Lean-checked source bounds
+
+Let r=p.store.next, N=inputNodeCount f, T=ConcreteVertices.volume C,
+U=PositionDirectory.scanUnit d, V=ParentOffsets.scanUnit tagPrice,
+E=ConcreteEdges.edgeBudget a d, J=IndexedAdjacency.edgeUnit adj,
+A=c.reserveCell+c.push+19, G=ConcreteAdjacency.blockBudget c kp equal a k d tag adj,
+MC=OriginMetadata.extraConstant m copyCell, MQ=OriginMetadata.extraCoefficient m copyCell,
+R=RankCap.scanUnit m, SC=OriginSolverData.extraConstant pred deg,
+SQ=OriginSolverData.extraCoefficient pred deg. Label queries cost at most k.
+
+- Cap construction adds exactly 3+R*r to the metadata constructor at that cap.
+- Capped construction costs at most
+  51+2*(U+V)+2*E+2*adj.initCell+4*J+MC+(2*A+10+4*G+MQ+2*R)*N*T.
+- Solver-data preparation adds at most SC+SQ*N*T.
+- Let W=OriginLabelledSchedule.vertexUnit g propagation labels,
+  F=CounterPropagation.arcUnit propagation and
+  H=OriginPrioritySchedule.bucketUnit g propagation.
+  For initial-position prices i and label-array prices l,
+  DC=28+i.key+i.read+l.read+2*W+4*F+6*H and DQ=92*W+440*F+2*H.
+- Solve-and-answer on the prepared concrete bundle costs at most DC+DQ*N*T.
+- Full concrete preparation plus decision costs at most
+  52+2*(U+V)+2*E+2*adj.initCell+4*J+MC+SC+DC+
+  (2*A+10+4*G+MQ+2*R+SQ+DQ)*N*T.
+
+All bounds concern the same returned executable result with explicit abstract
+source-operation prices. Metadata access prices retain the existing wrapper
+convention. Backend allocation, copy-on-write, bit and heap costs are separate.
+
+## Remaining scope
+
+The Program, prepared concrete model tables and counted label reader remain
+supplied. The compiled-Program specialization does not run or charge formula
+compilation. Complete model/formula/label input preparation through this concrete
+decision and its full O(L+NT) execution certificate remain open. The old
+supplied-interface entries and all 115 prior proof modules remain unchanged.
+PATH1, both main branches, pins, verifier/workflow, Python and manuscript are fixed.
+
+## Continuation
+
+Compose actual mask formula compilation, concrete model/transition/cache preparation and dense label preparation with ConcreteDecision.prepareAndRunTimed. Prove original-input satisfaction and the aggregate same-result O(L+NT) source bound under the explicit finite fixed-agent contract. Preserve the old supplied-interface results and distinguish backend/encoding obligations.
+
+Current continuation point: [checkpoint 0.0.44](CHECKPOINT_2026_09_30_CONCRETE_DECISION.md).

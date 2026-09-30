@@ -24,13 +24,14 @@ blocks retaining concrete masks and tuple choices. ConcreteVertices now adds com
 ConcreteDirectories adds actual state-position arrays and structural parent records.
 ConcreteEdgeTargets and ConcreteEdges add concrete response installation and complete
 indexed edge emission. ConcreteAdjacency and ConcreteMetadata add actual outgoing
-arrays and native owner/priority metadata. Concrete solver and full prepared-input
-pipeline installation remain open.
+arrays and native owner/priority metadata. ConcreteCapped, ConcreteSolverData and
+ConcreteDecision add native cap/solver preparation and the final correct Boolean.
+Complete prepared-input pipeline integration remains open.
 
 Physical source root: `Lean/`. Logical library target: `Path2`.
-The aggregate `Lean/Path2.lean` imports all 115 proof modules below.
+The aggregate `Lean/Path2.lean` imports all 118 proof modules below.
 `Lean/Verification/M1.lean` imports `Path2` and issues signatures and the
-1308 selected axiom queries; it is an inspection entry, not a proof module.
+1338 selected axiom queries; it is an inspection entry, not a proof module.
 
 | Module | Direct proof imports | Role |
 | --- | --- | --- |
@@ -149,6 +150,9 @@ The aggregate `Lean/Path2.lean` imports all 115 proof modules below.
 | `Path2.ConcreteEdges` | `Path2.ConcreteEdgeTargets`, `Path2.OriginIndexedEdges` | Complete concrete indexed edge emission, exact reference list/multiplicities, semantic correspondence, endpoint and source bounds |
 | `Path2.ConcreteAdjacency` | `Path2.ConcreteEdges`, `Path2.OriginAdjacency` | Actual outgoing arrays, semantic membership, bounded/total rows and source bounds |
 | `Path2.ConcreteMetadata` | `Path2.ConcreteAdjacency`, `Path2.OriginMetadata` | Native rank preparation and owner/priority arrays, semantic reads, nondecreasing priorities and combined source bounds |
+| `Path2.ConcreteCapped` | `Path2.ConcreteMetadata`, `Path2.CappedOrigin` | Native cap computation shared with metadata, capped graph and bounds |
+| `Path2.ConcreteSolverData` | `Path2.ConcreteCapped`, `Path2.OriginSolverData`, `Path2.PredecessorMass` | Concrete predecessor and degree arrays, exact multiplicities/mass and aggregate source bounds |
+| `Path2.ConcreteDecision` | `Path2.ConcreteSolverData`, `Path2.OriginDecision` | Native solver/initial lookup, exact reference result/counter, ATL Boolean correctness and construction-plus-decision bound |
 
 PATH1 is imported at the fixed commit in `VERSION.json`; no local stub or
 second source copy is supplied. Source modules import the actual upstream

@@ -5,8 +5,6 @@
 Private development branch: `development/m1-verification`. PATH1 and both
 original `main` branches remain fixed.
 
-**Pending candidate:** concrete capped construction, solver data and decision (0.0.44), not yet Lean-checked. The checked result below remains checkpoint 0.0.43.
-
 PATH2 retains the ATL-to-ACG compilation of PATH1 and connects it to an
 explicit constructed weak game and a persistent solver. The target is a
 correct complete execution with an accounted `O(L+NT)` cost under the finite,
@@ -29,23 +27,26 @@ interface and agreement of the input cells with CGS labeling are still supplied.
 The earlier generic `InputDecision.unit_correct_cost` and its bound
 `803+52051*N*T` remain unchanged for their supplied-callback price convention.
 Neither entry needs a supplied arena, rank table, winning strategy or winner
-certificate. Full inherited listing construction and integration of the actual prepared
-input directories into these decision entries remain open.
+certificate. These earlier entries retain their supplied-interface contracts;
+the concrete path below now constructs and solves from prepared model tables.
 
-The latest component adds **concrete adjacency and owner/priority arrays**.
-ConcreteAdjacency consumes the concrete edges once and constructs actual outgoing
-rows with exact semantic correspondence, bounded targets and a successor in every
-row. ConcreteMetadata computes ranks from the original mask-Program rows, then
-stores native owners and priorities from direct rank-array queries.
+The latest component adds **concrete construction through the final ATL decision**.
+ConcreteCapped computes a sufficient priority cap from native rank cells and
+reuses the table for metadata. ConcreteSolverData builds actual predecessor and
+degree arrays. ConcreteDecision feeds these native fields to the counted solver
+and reads the initial vertex through the concrete state directory.
 
-Metadata reads agree with the semantic owner/priority specification. Priorities
-are bounded and nondecreasing along actual edges under the supplied rank cap.
-The combined construction has a checked source counter linear in N*T for a
-supplied compiled Program at fixed agent count and prices. Formula compilation
-and cap production are excluded; prepared model tables and a counted label reader
-remain supplied. Concrete solver installation, complete prepared-input decision
-integration and the full O(L+NT) execution certificate remain open. Exact
-constants are in the checkpoint.
+The schedule, labelled solution and Boolean/counter pair agree exactly with the
+checked solver through proof-only semantic views. The actual Boolean is true
+exactly when the CGS satisfies the original mask ATL formula. Construction and
+solving are each executed once, with a combined source counter linear in N*T
+for supplied compiled Program at fixed agent count and prices.
+
+Program, prepared model tables and counted labels remain supplied. Formula
+compilation is excluded from that specialization. Complete model/formula/label
+preparation through this concrete decision and the full O(L+NT) execution
+certificate remain open. No supplied cap, rank table, graph or winning certificate
+is required by the concrete constructor. Exact constants are in the checkpoint.
 
 The checked semantic chain includes the ATL compiler and operational ACG
 acceptance, the semantic origin game, Büchi/weak objective equivalence,
@@ -127,28 +128,28 @@ outside this source counter.
 
 ## Verification and limits
 
-The selected layer is Lean-checked on commit `22d5f1fb4794237d1c5d22528a97c773fb312fa6`.
-[CI run 36693075885](https://github.com/david-arruga/ATL-LEAN-PATH2/actions/runs/36693075885) built `Path2` with Lean 4.33.1 and inspected
-**1308 selected declarations**, including **32 new theorems**. All reports stay
-within `propext`, `Classical.choice` and `Quot.sound`. All 113 previous proof
-modules are unchanged; there are now 115 proof modules.
+The selected layer is Lean-checked on commit `637d5a472452790cef54428144535aeba287debb`.
+[CI run 36698164027](https://github.com/david-arruga/ATL-LEAN-PATH2/actions/runs/36698164027) built `Path2` with Lean 4.33.1 and inspected
+**1338 selected declarations**, including **30 new theorems**. All reports stay
+within `propext`, `Classical.choice` and `Quot.sound`. All 115 previous proof
+modules are unchanged; there are now 118 proof modules.
 
 Dense label preparation, its actual indexed queries and their composition with
 the correct ATL Boolean are checked. Joint-profile indexing and global
 transition-directory preparation/query are also checked, as are concrete
 coalition generation and global cache queries. Counted coordinate adapters,
 concrete complement/equality and actual combination/transition composition are
-checked. Parsing/encoding, sparse-to-dense and external-name conversion, full
-inherited Listing consumer wiring, concrete solver integration, prepared-model integration,
+checked. Parsing/encoding, sparse-to-dense and external-name conversion,
+complete prepared-model/input integration,
 backend primitive realization and the complete `O(L+NT)` contract remain open.
 Runtime strategy extraction and manuscript reconciliation are separate.
 Manuscript v0.02 and its numerical claims are unchanged.
 
 See the [statement inventory](docs/RESULTS.md),
-[current checkpoint](docs/CHECKPOINT_2026_09_30_CONCRETE_METADATA.md),
+[current checkpoint](docs/CHECKPOINT_2026_09_30_CONCRETE_DECISION.md),
 [input representation audit](docs/INPUT_REPRESENTATION.md),
 [module map](docs/MODULE_MAP.md), and
-[retained audit](docs/evidence/concrete-metadata-ci/audit.json).
+[retained audit](docs/evidence/concrete-decision-ci/audit.json).
 Earlier dated checkpoints describe historical states.
 
 ## Fixed dependencies
@@ -180,10 +181,10 @@ Static checks and evidence-helper tests are distinct from Lean theorem checking.
 
 ## Layout
 
-`Lean/Path2/` contains 115 proof modules; `Lean/Verification/M1.lean` is the
+`Lean/Path2/` contains 118 proof modules; `Lean/Verification/M1.lean` is the
 inspection entry. `scripts/` contains the evidence helper, `docs/` records
 statements and evidence, and `provenance/` records fixed source identities.
 The workflow is `.github/workflows/m1-verification.yml`.
 
-Package checkpoint: 0.0.43. The academic LaTeX/PDF remains manuscript v0.02;
+Package checkpoint: 0.0.44. The academic LaTeX/PDF remains manuscript v0.02;
 this Lean checkpoint is not a manuscript revision.
