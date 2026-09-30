@@ -13,7 +13,11 @@ open ConcreteVertices ProgramRank CompilerColouring
 theorem evalCell_map {P X Y : Type} (g : X → Y) (cells : Array IndexedRank.Cell)
     (node : Node P X Ref) :
     IndexedRank.evalCell cells (PayloadMap.node g node) = IndexedRank.evalCell cells node := by
-  cases node <;> rfl
+  cases node <;> try rfl
+  · rename_i b A f
+    cases b <;> rfl
+  · rename_i b A f h
+    cases b <;> rfl
 
 theorem packTimed_map {P X Y : Type} (g : X → Y) (m : IndexedProgram.ArrayPrices)
     (capacity : Nat) (rows : List (Node P X Ref)) :
