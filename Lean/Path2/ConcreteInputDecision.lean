@@ -109,6 +109,7 @@ theorem runTimed_linear (f : Input (Fin k) (Mask a)) :
   unfold coefficient
   nlinarith
 
+include h in
 theorem volume_eq_input_mass : ConcreteVertices.volume C = TransitionDirectory.mass raw.rows := by
   exact (TransitionDirectoryCGS.mass_eq_dense_sum C h).symm
 
