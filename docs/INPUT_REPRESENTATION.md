@@ -1,6 +1,8 @@
 # Input representation boundary
 
-Current contract: checkpoint 0.0.45. The sections after the current interface table
+Current checked implementation: checkpoint 0.0.45; contract audit: 0.0.46.
+See [the consolidated main result](MAIN_RESULT.md) for the compiler/decision
+quantifiers and the source-cost boundary. The sections after the current interface table
 are historical component records; their old open integration items are closed
 where stated here. The academic manuscript and old supplied-interface entry are
 unchanged. The concrete typed-input source composition is now checked.

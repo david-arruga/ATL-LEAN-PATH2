@@ -1,5 +1,9 @@
 # PATH2 selected Lean layer — checked status
 
+Current paper-facing contract: [MAIN_RESULT.md](MAIN_RESULT.md); exact supporting
+declarations: [MAIN_RESULT_CLAIMS.json](MAIN_RESULT_CLAIMS.json). Documentation
+checkpoint 0.0.46 adds no Lean result and preserves the checked 0.0.45 source.
+
 The sections below describe successive construction and solver layers. Later
 sections close obligations left open at earlier checkpoints. The latest
 component composes actual native-mask formula compilation, concrete model/cache

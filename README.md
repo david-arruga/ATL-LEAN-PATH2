@@ -12,6 +12,10 @@ model/cache preparation, dense-label preparation, construction and solving.
 
 ## Current checked result
 
+The [consolidated main statement](docs/MAIN_RESULT.md) records the exact
+compiler/decision contracts and their [Lean declaration map](docs/MAIN_RESULT_CLAIMS.json).
+Documentation checkpoint 0.0.46 preserves the checked implementation 0.0.45.
+
 **ConcreteInputDecision.unit_correct_cost certifies correctness and the source
 counter of the same complete concrete coded-input execution.**
 
@@ -142,7 +146,7 @@ runtime strategy extraction and manuscript/Python reconciliation.
 Manuscript v0.02 and its numerical claims are unchanged.
 
 See the [statement inventory](docs/RESULTS.md),
-[current checkpoint](docs/CHECKPOINT_2026_09_30_CONCRETE_INPUT.md),
+[current documentation checkpoint](docs/CHECKPOINT_2026_09_30_MAIN_RESULT.md),
 [input representation audit](docs/INPUT_REPRESENTATION.md),
 [module map](docs/MODULE_MAP.md), and
 [retained audit](docs/evidence/concrete-input-ci/audit.json).
@@ -182,5 +186,5 @@ inspection entry. `scripts/` contains the evidence helper, `docs/` records
 statements and evidence, and `provenance/` records fixed source identities.
 The workflow is `.github/workflows/m1-verification.yml`.
 
-Package checkpoint: 0.0.45. The academic LaTeX/PDF remains manuscript v0.02;
+Package checkpoint: 0.0.46. The academic LaTeX/PDF remains manuscript v0.02;
 this Lean checkpoint is not a manuscript revision.
