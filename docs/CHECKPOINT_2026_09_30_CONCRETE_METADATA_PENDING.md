@@ -1,4 +1,6 @@
-# Concrete adjacency and metadata — pending 0.0.43
+# Concrete adjacency and metadata — historical pending record
+
+Superseded by [checked checkpoint 0.0.43](CHECKPOINT_2026_09_30_CONCRETE_METADATA.md), source `22d5f1fb4794237d1c5d22528a97c773fb312fa6`, [CI 36693075885](https://github.com/david-arruga/ATL-LEAN-PATH2/actions/runs/36693075885). Earlier pending statements below are historical.
 
 Source candidate only. Last checked checkpoint is 0.0.42, source
 `c32cce4dfc413bb93197c5687997448b81d9781d`, CI `36688689259`.

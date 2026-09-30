@@ -23,13 +23,14 @@ support generation/pruning with exact erasure. CountedUnique, MaskCanonical and 
 blocks retaining concrete masks and tuple choices. ConcreteVertices now adds complete concrete traversal and consecutive identifiers.
 ConcreteDirectories adds actual state-position arrays and structural parent records.
 ConcreteEdgeTargets and ConcreteEdges add concrete response installation and complete
-indexed edge emission. Concrete adjacency/metadata/solver and full prepared-input
+indexed edge emission. ConcreteAdjacency and ConcreteMetadata add actual outgoing
+arrays and native owner/priority metadata. Concrete solver and full prepared-input
 pipeline installation remain open.
 
 Physical source root: `Lean/`. Logical library target: `Path2`.
-The aggregate `Lean/Path2.lean` imports all 113 proof modules below.
+The aggregate `Lean/Path2.lean` imports all 115 proof modules below.
 `Lean/Verification/M1.lean` imports `Path2` and issues signatures and the
-1276 selected axiom queries; it is an inspection entry, not a proof module.
+1308 selected axiom queries; it is an inspection entry, not a proof module.
 
 | Module | Direct proof imports | Role |
 | --- | --- | --- |
@@ -146,6 +147,8 @@ The aggregate `Lean/Path2.lean` imports all 113 proof modules below.
 | `Path2.ConcreteDirectories` | `Path2.ConcreteVertices`, `Path2.OriginParentOffsets` | Actual state-position array and concrete parent records, exact reference erasure, sound queries/parent edges and aggregate source bounds |
 | `Path2.ConcreteEdgeTargets` | `Path2.ConcreteDirectories`, `Path2.ConcreteResponses` | Actual concrete-directory response traversal and terminal offsets, exact ordered destinations and counted refinement |
 | `Path2.ConcreteEdges` | `Path2.ConcreteEdgeTargets`, `Path2.OriginIndexedEdges` | Complete concrete indexed edge emission, exact reference list/multiplicities, semantic correspondence, endpoint and source bounds |
+| `Path2.ConcreteAdjacency` | `Path2.ConcreteEdges`, `Path2.OriginAdjacency` | Actual outgoing arrays, semantic membership, bounded/total rows and source bounds |
+| `Path2.ConcreteMetadata` | `Path2.ConcreteAdjacency`, `Path2.OriginMetadata` | Native rank preparation and owner/priority arrays, semantic reads, nondecreasing priorities and combined source bounds |
 
 PATH1 is imported at the fixed commit in `VERSION.json`; no local stub or
 second source copy is supplied. Source modules import the actual upstream

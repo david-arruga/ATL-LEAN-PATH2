@@ -1,7 +1,7 @@
 # Input representation boundary
 
 This note began with checkpoint 0.0.28; the current interface table is updated
-through checkpoint 0.0.42. Dated component sections retain their historical scope.
+through checkpoint 0.0.43. Dated component sections retain their historical scope.
 It does not replace the academic manuscript or claim complete input-cost closure.
 The historical generic `InputDecision` entry and its theorems are unchanged.
 
@@ -12,7 +12,7 @@ The historical generic `InputDecision` entry and its theorems are unchanged.
 | `Input P (CoalitionCode Agt)` | Normalize and compile the supplied syntax once | MaskProgram now retains concrete masks through actual compilation/table preparation; MaskEmission preserves them through counted atom generation. 0.0.38 adds actual concrete support/equality work. Parsing/encoding and complete canonical/decision integration remain open |
 | `Listing.states` | Complete no-duplicate list, with states already `Fin n` | Construct/load the list; account for any conversion from external identifiers |
 | `Listing.coalitions` | Complete list of Boolean masks in the inherited listing contract | 0.0.35 prepares complete retained ordinary coalition-code lists and direct retrieval; installation in a full runtime Listing remains open |
-| `Listing.moves A s` | Fetch a coalition move list during vertex construction and response generation | 0.0.36 adds concrete local choice/response consumers using retained tuple caches; 0.0.37 carries masks through compilation and atom emission; 0.0.38 adds concrete supports; 0.0.39 adds canonical local vertex blocks; 0.0.40 adds complete concrete traversal/numbering; 0.0.41 adds concrete state and parent directories; 0.0.42 adds complete concrete indexed edge construction; concrete adjacency/metadata/solver and full-path installation remain open |
+| `Listing.moves A s` | Fetch a coalition move list during vertex construction and response generation | 0.0.36 adds concrete local choice/response consumers using retained tuple caches; 0.0.37 carries masks through compilation and atom emission; 0.0.38 adds concrete supports; 0.0.39 adds canonical local vertex blocks; 0.0.40 adds complete concrete traversal/numbering; 0.0.41 adds concrete state and parent directories; 0.0.42 adds complete concrete indexed edges; 0.0.43 adds actual adjacency and native owner/priority arrays; concrete solver and full-path installation remain open |
 | `letter s p` | Evaluate atoms during support construction | The new dense-label entry prepares a cell array and charges its actual arithmetic/read wrapper |
 | `C.tau s (combineCodes ... )` | Compute response destinations during indexed-edge generation | 0.0.36 executes the actual concrete combination/transition in new local response rows; 0.0.42 installs these actual operations throughout concrete indexed-edge generation; full decision integration remains open |
 | Array and natural-number primitives | Prices passed through construction and solving | Realize the stated abstract prices in a specified backend/word model |
@@ -1231,3 +1231,69 @@ pins, verifier/workflow, Python model checker and manuscript remain unchanged.
 Build concrete adjacency arrays from these exact indexed edge occurrences, retain concrete vertex metadata for owner/priority queries, and connect the existing solver through a proof-only semantic view. Then compose actual model/formula/label preparation and the final concrete decision entry, with the same-result full source counter. Preserve all preceding semantic and supplied-interface theorems.
 
 Current continuation point: [checkpoint 0.0.42](CHECKPOINT_2026_09_30_CONCRETE_EDGES.md).
+
+## Concrete adjacency and metadata (0.0.43)
+
+## Actual construction
+
+ConcreteAdjacency consumes ConcreteEdges.prepareTimed exactly once. A counted
+pass computes the actual vertex count; IndexedAdjacency allocates the outgoing
+array and inserts each actual edge occurrence. The returned bundle retains the
+concrete vertices, state-position directory, cached count and actual rows.
+Rows keep reverse insertion order and multiplicities. Membership agrees exactly
+with the semantic origin edge relation, all destinations are bounded, and every
+row has a successor. Array query cost is the supplied read price plus one.
+
+ConcreteMetadata computes ranks and both acceptance bits directly from the
+original mask-Program rows. Changing coalition payloads preserves the complete
+rank preparation result and counter; the semantic Program is used only in the
+table's erased specification. Owners come from concrete constructor tests;
+priorities use direct rank-table queries and the supplied cap. A counted map and
+explicitly charged List.toArray conversion produce the actual metadata array.
+The graph, rank table and metadata are each constructed once. Every read agrees
+with the semantic owner/priority specification. Priorities are at most 2*cap+3
+and nondecreasing along actual edges when the supplied cap bounds Program ranks.
+
+Both modules provide proof-only semantic bundle views which share the actual
+state directory, adjacency rows and metadata array. Runtime constructors do not
+call these views, erase vertices/supports, build a semantic move Listing or run
+a semantic graph builder. The old 113 proof modules remain byte-identical.
+
+## Lean-checked source bounds
+
+Let r=p.store.next, N=inputNodeCount f, T=ConcreteVertices.volume C,
+U=PositionDirectory.scanUnit d, V=ParentOffsets.scanUnit tagPrice,
+E=ConcreteEdges.edgeBudget a d, J=IndexedAdjacency.edgeUnit adj,
+A=c.reserveCell+c.push+19, B=ConcreteEdges.blockBudget c kp equal a k d tagPrice,
+G=B+23*(adj.initCell+3)+110*J, Q=OriginMetadata.rankUnit m,
+M=OriginMetadata.mapUnit m copyCell=m.read+28+copyCell.
+The actual label reader costs at most k per call.
+
+- Cached vertex count is at most 46*r*T+2.
+- Adjacency preparation costs at most
+  48+2*(U+V)+2*E+2*adj.initCell+4*J+A*r+(10+G*(2*r))*T.
+- Metadata preparation costs exactly adjacencyCost+7+Q*r+M*vertexCount.
+- For a supplied compiled Program, adjacency costs at most
+  48+2*(U+V)+2*E+2*adj.initCell+4*J+(2*A+10+4*G)*N*T.
+- Metadata adds at most (7+2*M)+(2*Q+92*M)*N*T.
+- The combined compiled-Program bound adds those two constants and coefficients.
+
+These are counters for the actual returned result under explicit source-operation
+prices. Backend allocation, copy-on-write, bit and heap bounds are not asserted.
+Rank preparation includes array allocation and pushes; metadata copying has an
+explicit per-cell price and uses the cached vertex count, not an uncounted scan.
+
+## Remaining scope
+
+Program, sufficient rank cap, prepared concrete model and counted label reader
+remain supplied. The compiled-Program specialization does not execute or charge
+formula compilation. Installation of the concrete metadata bundle in the solver,
+complete model/formula/label preparation through final decision, and the full
+O(L+NT) execution certificate remain open. PATH1, main branches, pins,
+verifier/workflow, Python model checker and manuscript remain unchanged.
+
+## Continuation
+
+Install the actual concrete metadata bundle into predecessor construction and the existing solver through proof-only semantic views, preserving same-result counters. Then compose actual model/formula/label preparation and sufficient cap production through the final concrete decision. Preserve all preceding semantic and supplied-interface results.
+
+Current continuation point: [checkpoint 0.0.43](CHECKPOINT_2026_09_30_CONCRETE_METADATA.md).
