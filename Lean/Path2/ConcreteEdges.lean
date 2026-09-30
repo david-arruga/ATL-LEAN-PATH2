@@ -115,7 +115,9 @@ theorem buildTimed_refines (d : PositionDirectory.Prices) (c : OriginEdgeTargets
     (buildTimed C p h model d b es).1 =
       (OriginIndexedEdges.buildTimed C (MaskProgram.erased p) c (erasedBundle C p b)
         (es.map (mapEntry (erase C p)))).1 := by
-  have ht := congrArg Prod.fst (terminalsTimed_refines C p b)
+  have ht : erasedTerminals C p (terminalsTimed C p b).1 =
+      (OriginEdgeTargets.terminalsTimed C (MaskProgram.erased p) (erasedBundle C p b)).1 :=
+    congrArg Prod.fst (terminalsTimed_refines C p b)
   simp only [buildTimed, OriginIndexedEdges.buildTimed, flatMapTimed_value, List.flatMap_map]
   apply congrArg (fun f : Entry (Vertex C p) → List (Nat × Nat) => es.flatMap f)
   funext e
@@ -188,7 +190,8 @@ theorem prepared_good (c : IndexedProgram.ArrayPrices) (keyPrices : MixedRadix.P
     obtain ⟨v, hv, rfl⟩ := List.mem_map.mp he
     have hs := ConcreteDirectories.prepareTimed_parent_spec C p h model c keyPrices equal d tagPrice read v hv
     refine ⟨?_, ?_, ?_⟩
-    · simpa only [erasedBundle, mapEntry, List.getElem?_map, hs.1, Option.map_some]
+    · simpa only [erasedBundle, mapEntry, List.getElem?_map, Option.map_some] using
+        congrArg (Option.map (erase C p)) hs.1
     · simpa only [mapEntry, Option.map_map, mapRef, Function.comp_def] using hs.2.1
     · intro i w hw
       cases hr : v.parentRef with
@@ -201,7 +204,8 @@ theorem prepared_good (c : IndexedProgram.ArrayPrices) (keyPrices : MixedRadix.P
           subst i
           subst w
           have hu := (hs.2.2 j u hr).2.1
-          simp only [erasedBundle, List.getElem?_map, hu, Option.map_some]
+          simpa only [erasedBundle, List.getElem?_map, Option.map_some] using
+            congrArg (Option.map (erase C p)) hu
 
 def prepareTimed (c : IndexedProgram.ArrayPrices) (keyPrices : MixedRadix.Prices)
     (equal : Nat) (d : PositionDirectory.Prices) (tagPrice : Nat) (read : Fin n → P → Bool × Nat) :
