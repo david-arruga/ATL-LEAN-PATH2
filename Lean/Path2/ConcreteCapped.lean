@@ -78,7 +78,8 @@ theorem prepareTimed_cost :
       (ConcreteMetadata.prepareTimed C p h model c keyPrices equal d tagPrice adj m copyCell labels
         (prepareTimed C p h model c keyPrices equal d tagPrice adj m copyCell labels).1.cap).2 +
         3 + RankCap.scanUnit m * p.store.next := by
-  simp only [prepareTimed, ConcreteMetadata.prepareTimed, RankCap.capTimed_cost]
+  have hn : (MaskProgram.erased p).store.next = p.store.next := rfl
+  simp only [prepareTimed, ConcreteMetadata.prepareTimed, RankCap.capTimed_cost, hn]
   omega
 
 theorem compiled_cap_bound (f : Input P (Mask a)) :
