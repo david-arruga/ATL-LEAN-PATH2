@@ -1,7 +1,7 @@
 # Input representation boundary
 
 This note began with checkpoint 0.0.28; the current interface table is updated
-through checkpoint 0.0.41. Dated component sections retain their historical scope.
+through checkpoint 0.0.42. Dated component sections retain their historical scope.
 It does not replace the academic manuscript or claim complete input-cost closure.
 The historical generic `InputDecision` entry and its theorems are unchanged.
 
@@ -12,9 +12,9 @@ The historical generic `InputDecision` entry and its theorems are unchanged.
 | `Input P (CoalitionCode Agt)` | Normalize and compile the supplied syntax once | MaskProgram now retains concrete masks through actual compilation/table preparation; MaskEmission preserves them through counted atom generation. 0.0.38 adds actual concrete support/equality work. Parsing/encoding and complete canonical/decision integration remain open |
 | `Listing.states` | Complete no-duplicate list, with states already `Fin n` | Construct/load the list; account for any conversion from external identifiers |
 | `Listing.coalitions` | Complete list of Boolean masks in the inherited listing contract | 0.0.35 prepares complete retained ordinary coalition-code lists and direct retrieval; installation in a full runtime Listing remains open |
-| `Listing.moves A s` | Fetch a coalition move list during vertex construction and response generation | 0.0.36 adds concrete local choice/response consumers using retained tuple caches; 0.0.37 carries masks through compilation and atom emission; 0.0.38 adds concrete supports; 0.0.39 adds canonical local vertex blocks; 0.0.40 adds complete concrete traversal/numbering; 0.0.41 adds concrete state and parent directories; concrete indexed edges and full-path installation remain open |
+| `Listing.moves A s` | Fetch a coalition move list during vertex construction and response generation | 0.0.36 adds concrete local choice/response consumers using retained tuple caches; 0.0.37 carries masks through compilation and atom emission; 0.0.38 adds concrete supports; 0.0.39 adds canonical local vertex blocks; 0.0.40 adds complete concrete traversal/numbering; 0.0.41 adds concrete state and parent directories; 0.0.42 adds complete concrete indexed edge construction; concrete adjacency/metadata/solver and full-path installation remain open |
 | `letter s p` | Evaluate atoms during support construction | The new dense-label entry prepares a cell array and charges its actual arithmetic/read wrapper |
-| `C.tau s (combineCodes ... )` | Compute response destinations during indexed-edge generation | 0.0.36 executes the actual concrete combination/transition in new local response rows; installation throughout indexed-edge generation remains open |
+| `C.tau s (combineCodes ... )` | Compute response destinations during indexed-edge generation | 0.0.36 executes the actual concrete combination/transition in new local response rows; 0.0.42 installs these actual operations throughout concrete indexed-edge generation; full decision integration remains open |
 | Array and natural-number primitives | Prices passed through construction and solving | Realize the stated abstract prices in a specified backend/word model |
 
 `CoalitionCode Agt` is a Boolean-valued function. `CoalitionMoveCode C A s`
@@ -1162,3 +1162,72 @@ verifier/workflow, Python model checker and manuscript remain unchanged.
 Install ConcreteResponses in indexed edge generation using the actual ConcreteDirectories bundle and tuple-choice parent records. Retain exact edge multiplicities and source bounds. Then compose model/formula/label preparation with the full concrete construction and decision entry. Preserve the preceding semantic and supplied-interface theorems.
 
 Current continuation point: [checkpoint 0.0.41](CHECKPOINT_2026_09_29_CONCRETE_DIRECTORIES.md).
+
+## Concrete indexed edge construction (0.0.42)
+
+## Actual construction
+
+`ConcreteEdgeTargets` installs counted tuple-cache response traversal on the
+actual concrete state-position bundle. Its response/choice calls refine the
+existing ConcreteResponses calls in both returned indices and counter. The
+runtime uses concrete masks and tuples, prepared model move/transition queries,
+and the concrete arithmetic/array state lookup. The erased bundle, reference
+Listing and reference evaluator occur only in specifications and proofs.
+
+Terminal offsets are computed by one counted traversal of the actual vertex
+list. Remaining destinations cover ordinary states, supports, silent and modal
+atoms, concrete choice records and the two terminals. Ordered index lists agree
+exactly with the old semantic destination evaluator, independently of that
+evaluator's abstract price parameters; equality preserves repeated destinations.
+
+`ConcreteEdges` combines each actual parent reference with its remaining
+destinations. It maps those destinations to address pairs and concatenates
+the rows with the counted traversal. The complete ordered edge list equals
+the old indexed-edge builder on the proof-erased bundle and parent records.
+Membership is exactly the semantic origin edge relation at those addresses;
+both endpoints of every returned occurrence are in bounds.
+
+`prepareTimed` constructs concrete vertices and both directories once, computes
+terminal offsets once, emits every edge occurrence, and returns the retained
+concrete bundle together with the edge list. Its counter charges all these
+operations on the same returned result. It does not execute the proof-erased
+reference builder or a vertex search, and does not deduplicate edges.
+
+## Lean-checked source bounds
+
+Let `r=p.store.next`, `T=ConcreteVertices.volume C`, `N=inputNodeCount f`,
+`U=PositionDirectory.scanUnit d`, `V=ParentOffsets.scanUnit tagPrice`,
+`R=ConcreteResponses.rowBudget a d=41+32*a+7*a*a+d.key+d.read+8`,
+`E=R+20`, `D=ConcreteDirectories.blockBudget c keyPrices equal a k d tagPrice`,
+`B=D+69+55*E`, and `A=c.reserveCell+c.push+19`.
+The actual label reader must cost at most `k` per call.
+
+- Terminal preparation: exactly `4+3*|vertices|`.
+- Remaining destination row: at most `R*|remaining semantic row|`.
+- Reference successor mass: at most `110*r*T+2`.
+- Edge emission from supplied concrete vertices/records:
+  at most `7+3*|vertices|+E*successorMass`.
+- Complete edge occurrence count: at most `220*r*T+4`.
+- Combined vertices/directories/edge construction:
+  at most `35+2*(U+V)+2*E+A*r+(10+B*(2*r))*T`.
+- Supplied compiled Program specialization: at most `440*N*T+4` occurrences
+  and cost `35+2*(U+V)+2*E+(2*A+10+4*B)*N*T`.
+
+Successor mass is a proof-only aggregate using the existing move-pair identity.
+The bound does not multiply all vertices by a maximum outdegree. These are
+abstract source counters, not backend, bit or heap bounds.
+
+## Remaining scope
+
+Prepared concrete model tables and a counted label reader remain supplied.
+The compiled-Program specialization does not run or charge formula compilation.
+Concrete adjacency/metadata/solver installation, complete model/formula/label
+preparation through final decision and the full `O(L+NT)` execution certificate
+remain open. All 111 previous modules, PATH1, both main branches, dependency
+pins, verifier/workflow, Python model checker and manuscript remain unchanged.
+
+## Continuation
+
+Build concrete adjacency arrays from these exact indexed edge occurrences, retain concrete vertex metadata for owner/priority queries, and connect the existing solver through a proof-only semantic view. Then compose actual model/formula/label preparation and the final concrete decision entry, with the same-result full source counter. Preserve all preceding semantic and supplied-interface theorems.
+
+Current continuation point: [checkpoint 0.0.42](CHECKPOINT_2026_09_30_CONCRETE_EDGES.md).

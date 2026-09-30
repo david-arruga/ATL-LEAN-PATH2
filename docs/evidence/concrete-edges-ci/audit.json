@@ -1,0 +1,5782 @@
+{
+  "source_commit": "c32cce4dfc413bb93197c5687997448b81d9781d",
+  "source_tree": "3911c378cc1db31fd4a1ccf951a3ad67e4036787",
+  "starting_documentation_head": "1f54d073bad2be38a1c29f6d8f798c1683d550ff",
+  "repository": "david-arruga/ATL-LEAN-PATH2",
+  "branch": "development/m1-verification",
+  "run": 36688689259,
+  "run_url": "https://github.com/david-arruga/ATL-LEAN-PATH2/actions/runs/36688689259",
+  "run_conclusion": "success",
+  "run_attempt": 1,
+  "job": 109800465174,
+  "job_conclusion": "success",
+  "artifact": {
+    "id": 11084952958,
+    "name": "path2-m1-l0-36688689259-1",
+    "size_in_bytes": 842085,
+    "url": "https://api.github.com/repos/david-arruga/ATL-LEAN-PATH2/actions/artifacts/11084952958",
+    "archive_download_url": "https://api.github.com/repos/david-arruga/ATL-LEAN-PATH2/actions/artifacts/11084952958/zip",
+    "expired": false,
+    "created_at": "2026-09-30T08:24:32Z",
+    "expires_at": "2026-10-14T08:24:31Z",
+    "updated_at": "2026-09-30T08:24:32Z",
+    "digest": "sha256:d2afae38e5b9127b6d53f945ead5cb779f6e6aea393f7dc06b2f6ea862cebdf9",
+    "workflow_run": {
+      "id": 36688689259,
+      "repository_id": 1381411800,
+      "head_repository_id": 1381411800,
+      "head_branch": "development/m1-verification",
+      "head_sha": "c32cce4dfc413bb93197c5687997448b81d9781d"
+    }
+  },
+  "artifact_digest_status": "GitHub metadata; not independently recomputed",
+  "path1_pin": "38522f90a0b2c1115db61d56809e2e57ec133aeb",
+  "path2_main": "d1410a13cf0c526f17ba6ae473b1139273747010",
+  "lean_version": "4.33.1",
+  "correction_history": [
+    {
+      "source": "9230ba5482cea79ad5b37ec12b56d58a57d99b4f",
+      "run": 36686487043,
+      "attempt": 1,
+      "job": 109793432231,
+      "result": "Four proof failures in ConcreteEdgeTargets; ConcreteEdges not reached",
+      "fix": "Normalize mapped-list length after projecting terminal specification, and explicitly apply the already-proved choiceTimed refinement in decode and cost proofs. Only proof bodies and erased terminal proof fields changed."
+    },
+    {
+      "source": "5a8f773fe00cf9d5a30352a76ef4c61ee6ac961e",
+      "run": 36687631798,
+      "attempt": 1,
+      "job": 109797034706,
+      "result": "ConcreteEdgeTargets compiles; three transport-proof failures in ConcreteEdges, with no other new declaration errors reported",
+      "fix": "Type the projected terminal equality explicitly and map the actual lookup equalities by congruence, avoiding rewriting through a local bundle alias. Proof-only changes; algorithms, counters and statements retained."
+    },
+    {
+      "source": "c32cce4dfc413bb93197c5687997448b81d9781d",
+      "run": 36688689259,
+      "attempt": 1,
+      "job": 109800465174,
+      "result": "Success: all 113 modules compile, both Lean commands exit zero and all 1276 selected reports accepted",
+      "fix": "All 30 initial statements and runtime calculations retained; only theorem bodies and two erased terminal proof fields corrected."
+    }
+  ],
+  "verification_cadence": "Continuous active-session CI monitoring and autonomous correction. Distinguish proof writing, setup, compilation and audit.",
+  "status": "LEAN_CHECKED_SELECTED_LAYER",
+  "selected_declarations": 1276,
+  "new_selected_declarations": 30,
+  "previous_selected_declarations": 1246,
+  "proof_modules": 113,
+  "previous_unchanged_proof_modules": 111,
+  "exact_local_remote_source_match": true,
+  "pins_verifier_workflow_unchanged": true,
+  "new_selected_statements_preserved": 30,
+  "candidate_runtime_definitions_preserved": true,
+  "erased_proof_fields_corrected": [
+    "ConcreteEdgeTargets.terminalsTimed.top_ok",
+    "ConcreteEdgeTargets.terminalsTimed.bot_ok"
+  ],
+  "allowed_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "evidence_note": "All 1276 selected reports reparsed from successful CI; all 1246 preceding reports and 111 preceding modules unchanged. All 30 initial new statements and runtime definitions retained. ConcreteEdgeTargets installs actual tuple-cache responses on the concrete state directory, with exact returned-value/counter refinement to ConcreteResponses. ConcreteEdges builds vertices/directories once, computes terminal offsets once and emits the complete ordered indexed edge list. Exact reference-list equality preserves multiplicities; semantic edge correspondence and endpoint bounds checked. Same-result aggregate source bound is linear in N*T for supplied compiled Program at fixed agents/prices; prepared model and counted label reader supplied, formula compilation excluded. Concrete adjacency/metadata/solver installation, complete prepared-input/decision integration and full O(L+NT) remain open. No backend/bit/heap, Python or manuscript certificate. Artifact digest is GitHub metadata, not independently recomputed.",
+  "axiom_reports": {
+    "Path2.rejectionBit_le_one": [],
+    "Path2.priority_bound": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.priority_even_iff_mark": [
+      "propext"
+    ],
+    "Path2.priority_nondecreasing": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.priority_cap_shift": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.playwise_recolouring": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CompilerColouring.acceptingFlag_spec": [
+      "propext"
+    ],
+    "Path2.CompilerColouring.indexedFlag_spec": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CompilerColouring.finite_rankedStep": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CompilerColouring.compiled_priority_bound": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CompilerColouring.compiled_target_priority_nondecreasing": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CompilerColouring.compiled_configuration_even": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CompilerRank.rank_negate": [
+      "propext"
+    ],
+    "Path2.CompilerRank.rank_le_nodeCount": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CompilerRank.delta_descent": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CompilerRank.silent_strict": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CompilerRank.candidate_rank_bound": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CompilerRank.compiled_candidate_rank_bound": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CompilerRank.occurs_map": [],
+    "Path2.CompilerRank.atomTarget_map": [],
+    "Path2.CompilerRank.strategic_map": [],
+    "Path2.CompilerRank.finite_target_descent": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.le_of_successive": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.eventually_constant_of_bounded_monotone": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.eventuallyEven_iff_infinitelyOften_even": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.infinitelyOften_iff_of_bounded_past": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.ProgramRank.occurs_iff_mem_atoms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.ProgramRank.programFlag_spec": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.ProgramRank.support_atom_occurs": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.ProgramRank.support_atom_occurs_programACG": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.ProgramRank.support_atom_label_descent": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.ProgramRank.program_ranked_step_of_support": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.ProgramRank.program_silent_strict": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.ProgramRank.compiled_program_rank_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginArena.edge_source_valid": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginArena.edge_target_valid": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginArena.valid_has_successor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginArena.edge_ranked": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginArena.original_lifted": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginArena.edge_into_support": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginArena.edge_into_atom": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginArena.edge_into_boxChoice": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginArena.edge_into_diaChoice": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginArena.marked_has_bounded_past": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginArena.playwise_recolouring_origin": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginArena.compiled_playwise_recolouring": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginArena.Projection.owner_erase": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginArena.Projection.originalMark_erase_buchi": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginArena.Projection.edge_erase": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginArena.Projection.successor_lift": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginGame.eraseValid_owner": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginGame.eraseValid_rej": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginGame.eraseValid_edge": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginGame.eraseValid_buchi": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginGame.lift_shared_edge": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginGame.liftSharedStrategyOf_spec": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginGame.liftSharedStrategyOf_valid": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginGame.erase_play_valid": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginGame.erase_play_buchi_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginGame.shared_win_implies_origin_win": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginGame.shared_finitely_branching": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginGame.projectChoose_eq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginGame.projectChoose_legal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginGame.projectStep_acc": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginGame.projectStep_rej_spec": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginGame.projectHistoryStrategy_valid": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginGame.projected_memory_relation": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginGame.projected_trace_consistent": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginGame.origin_win_implies_shared_history": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginGame.origin_win_implies_shared_win": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginGame.origin_shared_win_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginWeakGame.origin_priority_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginWeakGame.origin_priority_nondecreasing": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginWeakGame.legal_play_priority_stabilizes": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginWeakGame.origin_objective_iff_weak": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginWeakGame.winningStrategyAcc_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginWeakGame.winningStrategyRej_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginWeakGame.historyWinningStrategyAcc_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginWeakGame.historyWinningStrategyRej_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginWeakGame.origin_buchi_win_iff_weak_win": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginWeakGame.origin_buchi_rej_iff_weak_rej": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginWeakGame.compiled_origin_buchi_win_iff_weak_win": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginWeakGame.compiled_origin_buchi_rej_iff_weak_rej": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginWeakGame.compiled_priority_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginWeakGame.compiled_priority_nondecreasing": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginWeakGame.compiled_shared_buchi_win_iff_weak_win": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.SharedIndexedGame.vertexAt_indexOf": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.SharedIndexedGame.indexOf_vertexAt": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.SharedIndexedGame.indexed_owner_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.SharedIndexedGame.indexed_edge_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.SharedIndexedGame.indexed_buchi_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.SharedIndexedGame.indexed_play_buchi_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.SharedIndexedGame.restrictStrategy_spec": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.SharedIndexedGame.restrictStrategy_valid": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.SharedIndexedGame.shared_win_implies_indexed_win": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.SharedIndexedGame.extendStrategy_valid": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.SharedIndexedGame.shared_play_mem": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.SharedIndexedGame.indexed_win_implies_shared_win": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.SharedIndexedGame.indexed_shared_win_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.SharedIndexedGame.indexed_win_iff_semantic": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.SharedIndexedGame.shared_initial_win_iff_accepts": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.WeakAcceptance.erase_initialOrigin": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.WeakAcceptance.compiled_weak_initial_iff_accepts": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.WeakAcceptance.compiled_weak_initial_iff_models": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.WeakAcceptance.atl_weak_initial_iff_models": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginEnumeration.mem_supportAtoms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginEnumeration.stateBlock_mem_vertices": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginEnumeration.supportBlock_mem_vertices": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginEnumeration.atomBlock_mem_vertices": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginEnumeration.mem_vertices_of_valid": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginEnumeration.choiceVertices_valid": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginEnumeration.valid_of_mem_vertices": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginEnumeration.mem_vertices_iff_valid": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginEnumeration.valid_vertices_finite": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginEnumeration.edge_mem_successorList": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginEnumeration.successorList_edge": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginEnumeration.mem_successorList_iff_edge": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginEnumeration.successors_closed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginEnumeration.mem_edges_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginEnumeration.successorList_total": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginSize.listWeight_one": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginSize.listWeight_append": [
+      "propext"
+    ],
+    "Path2.OriginSize.sum_map_mul": [
+      "propext"
+    ],
+    "Path2.OriginSize.listWeight_flatMap_le": [
+      "propext"
+    ],
+    "Path2.OriginSize.listWeight_flatMap_const_le": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginSize.flatMap_length_le": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginSize.supportAtoms_length_le": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginSize.moves_length_le_joint": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginSize.choiceVertices_length_le": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginSize.atomBlock_length_le": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginSize.supportBlock_length_le": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginSize.stateBlock_length_le": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginSize.vertices_weight_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginSize.vertices_length_le": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginSize.rowMass_cons": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginSize.atomBlock_mass_le": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginSize.supportBlock_mass_le": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginSize.stateBlock_mass_le": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginSize.edges_length_eq_mass": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginSize.edges_length_le": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginSize.compiled_vertices_length_le": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginSize.compiled_edges_length_le": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.IndexedProgram.packRowsTimed_size": [
+      "propext"
+    ],
+    "Path2.IndexedProgram.packRowsTimed_lookup": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.IndexedProgram.packRowsTimed_cost": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.IndexedProgram.packRowsTimed_size_le_capacity": [
+      "propext"
+    ],
+    "Path2.IndexedProgram.prepareTimed_cost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.IndexedProgram.prepareTimed_compiled_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.IndexedProgram.base_eq": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.IndexedProgram.node_eq": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.IndexedProgram.schema_eq": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.IndexedProgram.accepting_eq": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.IndexedProgram.nodeTimed_value": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.IndexedProgram.nodeTimed_cost": [],
+    "Path2.IndexedProgram.schemaTimed_value": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.IndexedProgram.schemaTimed_cost": [
+      "propext"
+    ],
+    "Path2.IndexedSupports.supportTimed_value": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.IndexedSupports.supportTimed_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.IndexedSupports.supportTimed_mem_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.IndexedSupports.queryRowsTimed_value": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.IndexedSupports.queryRowsTimed_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.IndexedSupports.prepareAndQueryTimed_value": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.IndexedSupports.prepareAndQueryTimed_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.IndexedSupports.compiled_prepareAndQueryTimed_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.PreparedOrigin.absorb_constant": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.PreparedOrigin.flatMap_weighted_cost": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.PreparedOrigin.flatMap_weighted_length": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.PreparedOrigin.schemaAtomsTimed_value": [
+      "propext"
+    ],
+    "Path2.PreparedOrigin.schemaAtomsTimed_emit_bound": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.PreparedOrigin.atomsTimed_value": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.PreparedOrigin.atomsTimed_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.PreparedOrigin.atomsTimed_length": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.PreparedOrigin.choiceTimed_value": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.PreparedOrigin.choiceTimed_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.PreparedOrigin.atomBlockTimed_value": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.PreparedOrigin.atomBlockTimed_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.PreparedOrigin.supportBlockTimed_value": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.PreparedOrigin.supportBlockTimed_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.PreparedOrigin.stateBlockTimed_value": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.PreparedOrigin.stateBlockTimed_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.PreparedOrigin.stateFamilyTimed_length": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.PreparedOrigin.stateFamilyTimed_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.PreparedOrigin.familiesTimed_length": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.PreparedOrigin.familiesTimed_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.PreparedOrigin.verticesTimed_value": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.PreparedOrigin.verticesTimed_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.PreparedOrigin.compiled_verticesTimed_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.PreparedOrigin.mem_verticesTimed_iff_valid": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.PreparedOrigin.successorPrepared_value": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.PreparedOrigin.mem_successorPrepared_iff_edge": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginOccurrenceIndex.numberFromTimed_erase": [
+      "propext"
+    ],
+    "Path2.OriginOccurrenceIndex.numberFromTimed_length": [
+      "propext"
+    ],
+    "Path2.OriginOccurrenceIndex.numberFromTimed_cost": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginOccurrenceIndex.numberFromTimed_getElem": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginOccurrenceIndex.address_bounds": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginOccurrenceIndex.address_injective": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginOccurrenceIndex.address_disjoint": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginOccurrenceIndex.numberFromTimed_at": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginOccurrenceIndex.numberedVerticesTimed_erase": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginOccurrenceIndex.numberedVerticesTimed_at": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginOccurrenceIndex.numberedVerticesTimed_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginOccurrenceIndex.compiled_numberedVerticesTimed_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginOccurrenceIndex.one_le_moveVolume": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginOccurrenceIndex.compiled_numberedVerticesTimed_linear": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.LocalUnique.mem_unique": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.LocalUnique.unique_nodup": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.LocalUnique.unique_length_le": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.LocalUnique.uniqueTimed_value": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.LocalUnique.uniqueTimed_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.LocalUnique.uniqueTimed_bounded_length": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.LocalUnique.nodup_map_of_injective": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.LocalUnique.nodup_flatMap_of_tag": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginCanonical.supports_length_le": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginCanonical.atoms_length_le": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginCanonical.mem_supportBlock": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginCanonical.mem_stateBlock": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginCanonical.mem_vertices": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginCanonical.mem_vertices_iff_valid": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginCanonical.choice_tags": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginCanonical.atomBlock_tags": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginCanonical.supportBlock_tags": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginCanonical.stateBlock_tag": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginCanonical.choiceVertices_nodup": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginCanonical.atomBlock_nodup": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginCanonical.supportBlock_nodup": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginCanonical.stateBlock_nodup": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginCanonical.programStateList_nodup": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginCanonical.stateFamily_nodup": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginCanonical.vertices_nodup": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginCanonical.successors_closed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginCanonical.mem_edges_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CanonicalConstruction.supportBlockTimed_value": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CanonicalConstruction.supportBlockTimed_length": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CanonicalConstruction.supportBlockTimed_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CanonicalConstruction.stateBlockTimed_value": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CanonicalConstruction.stateBlockTimed_length": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CanonicalConstruction.stateBlockTimed_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CanonicalConstruction.familyTimed_length": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CanonicalConstruction.familyTimed_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CanonicalConstruction.familiesTimed_length": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CanonicalConstruction.familiesTimed_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CanonicalConstruction.verticesTimed_value": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CanonicalConstruction.verticesTimed_length": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CanonicalConstruction.verticesTimed_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CanonicalConstruction.compiled_verticesTimed_linear": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CanonicalIndex.decode_injective": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CanonicalIndex.decode_surjective": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CanonicalIndex.decode_bijective": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CanonicalIndex.edge_destination_unique": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CanonicalIndex.numberedVerticesTimed_erase": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CanonicalIndex.numberedVerticesTimed_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CanonicalIndex.compiled_numberedVerticesTimed_linear": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CanonicalIndex.programSlot_lt": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CanonicalIndex.programSlot_injective": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CanonicalIndex.blockSlot_lt": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CanonicalIndex.blockSlot_injective": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.PositionDirectory.read_empty": [
+      "propext"
+    ],
+    "Path2.PositionDirectory.read_write": [
+      "propext"
+    ],
+    "Path2.PositionDirectory.read_writeOption": [
+      "propext"
+    ],
+    "Path2.PositionDirectory.scanTimed_cost": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.PositionDirectory.scanTimed_read_absent": [
+      "propext"
+    ],
+    "Path2.PositionDirectory.scanTimed_read_at": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.PositionDirectory.prepareTimed_cost": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.PositionDirectory.prepareTimed_read_at": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.PositionDirectory.prepareTimed_read_absent": [
+      "propext"
+    ],
+    "Path2.OriginStateDirectory.vertexKey_some": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginStateDirectory.vertexKey_reflects": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginStateDirectory.states_length": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginStateDirectory.state_count_le_volume": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginStateDirectory.compiled_directory_cells_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginStateDirectory.directory_lookup_spec": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginStateDirectory.prepareTimed_vertices": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginStateDirectory.prepareTimed_directory_size": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginStateDirectory.stateOffset_spec": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginStateDirectory.stateIndex_decode": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginStateDirectory.queryTimed_decode": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginStateDirectory.queryTimed_cost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginStateDirectory.prepareTimed_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginStateDirectory.compiled_prepareTimed_linear": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.ParentOffsets.parent_map": [],
+    "Path2.ParentOffsets.enter_map": [],
+    "Path2.ParentOffsets.finish_append": [],
+    "Path2.ParentOffsets.follows_append": [
+      "propext"
+    ],
+    "Path2.ParentOffsets.follows_flatMap": [
+      "propext"
+    ],
+    "Path2.ParentOffsets.scanTimed_erase": [
+      "propext"
+    ],
+    "Path2.ParentOffsets.scanTimed_length": [
+      "propext"
+    ],
+    "Path2.ParentOffsets.scanTimed_cost": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.ParentOffsets.scanTimed_parents": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.ParentOffsets.sound_empty": [
+      "propext"
+    ],
+    "Path2.ParentOffsets.sound_enter": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.ParentOffsets.scanTimed_sound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginParentOffsets.choices_follow": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginParentOffsets.atomBlock_follows": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginParentOffsets.supportBlock_follows": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginParentOffsets.stateBlock_follows": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginParentOffsets.vertices_follow": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginParentOffsets.parentVertex_edge": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginParentOffsets.scan_parent_spec": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginParentOffsets.prepareTimed_vertices": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginParentOffsets.prepareTimed_entries": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginParentOffsets.prepareTimed_erase": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginParentOffsets.prepareTimed_parent_spec": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginParentOffsets.prepareTimed_covers": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginParentOffsets.prepareTimed_auxiliary_complete": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginParentOffsets.prepareTimed_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginParentOffsets.compiled_prepareTimed_linear": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginEdgeMass.supportBlock_mass": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginEdgeMass.stateBlock_mass": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginEdgeMass.vertices_mass": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginEdgeTargets.countTimed_value": [
+      "propext"
+    ],
+    "Path2.OriginEdgeTargets.countTimed_cost": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginEdgeTargets.append_two_at": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginEdgeTargets.lookup_unique": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginEdgeTargets.canonical_terminals": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginEdgeTargets.terminalsTimed_cost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginEdgeTargets.remaining_subset": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginEdgeTargets.edge_split": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginEdgeTargets.remaining_length_le": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginEdgeTargets.successor_length_pos": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginEdgeTargets.query_lookup": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginEdgeTargets.responseTimed_cost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginEdgeTargets.responseTimed_decode": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginEdgeTargets.remainingTimed_decode": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginEdgeTargets.remainingTimed_length": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginEdgeTargets.remainingTimed_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginEdgeTargets.remainingTimed_sound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginEdgeTargets.remainingTimed_complete": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginIndexedEdges.recordTimed_value": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginIndexedEdges.recordTimed_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginIndexedEdges.prepared_good": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginIndexedEdges.entry_valid": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginIndexedEdges.entries_cover": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginIndexedEdges.recordTimed_sound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginIndexedEdges.records_complete": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginIndexedEdges.buildTimed_correspondence": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginIndexedEdges.buildTimed_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginIndexedEdges.prepareTimed_vertices": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginIndexedEdges.prepareTimed_correspondence": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginIndexedEdges.prepareTimed_endpoints": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginIndexedEdges.prepareTimed_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginIndexedEdges.compiled_prepareTimed_linear": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.IndexedAdjacency.read_empty": [
+      "propext"
+    ],
+    "Path2.IndexedAdjacency.read_push": [
+      "propext"
+    ],
+    "Path2.IndexedAdjacency.mem_push": [
+      "propext"
+    ],
+    "Path2.IndexedAdjacency.scanTimed_cost": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.IndexedAdjacency.scanTimed_mem": [
+      "propext"
+    ],
+    "Path2.IndexedAdjacency.prepareTimed_cost": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.IndexedAdjacency.prepareTimed_mem": [
+      "propext"
+    ],
+    "Path2.IndexedAdjacency.prepareTimed_targets_bounded": [
+      "propext"
+    ],
+    "Path2.IndexedAdjacency.queryTimed_value": [],
+    "Path2.IndexedAdjacency.queryTimed_cost": [],
+    "Path2.OriginAdjacency.record_length_le": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginAdjacency.build_edges_length_le": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginAdjacency.edges_length_le": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginAdjacency.compiled_edges_length_le": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginAdjacency.prepared_edges_fit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginAdjacency.prepareTimed_vertices": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginAdjacency.prepareTimed_vertexCount": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginAdjacency.prepareTimed_rows_size": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginAdjacency.prepareTimed_correspondence": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginAdjacency.prepareTimed_targets_bounded": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginAdjacency.prepareTimed_total": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginAdjacency.prepareTimed_query_correspondence": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginAdjacency.prepareTimed_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginAdjacency.compiled_prepareTimed_linear": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.IndexedRank.evalCell_spec": [
+      "propext"
+    ],
+    "Path2.IndexedRank.packTimed_size": [
+      "propext"
+    ],
+    "Path2.IndexedRank.packTimed_spec": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.IndexedRank.packTimed_cost": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.IndexedRank.prepareTimed_cost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.IndexedRank.prepareTimed_compiled_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.IndexedRank.query_spec": [
+      "propext"
+    ],
+    "Path2.IndexedRank.queryTimed_value": [
+      "propext"
+    ],
+    "Path2.IndexedRank.queryTimed_cost": [
+      "propext"
+    ],
+    "Path2.OriginMetadata.record_spec": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginMetadata.prepareTimed_graph": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginMetadata.prepareTimed_metadata_size": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginMetadata.read_spec": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginMetadata.queryTimed_value": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginMetadata.queryTimed_cost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginMetadata.read_owner": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginMetadata.read_weak_priority": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginMetadata.read_priority_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginMetadata.prepareTimed_nondecreasing": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginMetadata.prepareTimed_cost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginMetadata.compiled_prepareTimed_additional": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginMetadata.compiled_prepareTimed_linear": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginMetadata.assembleTimed_cost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.RankCap.scanTimed_cost": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.RankCap.scanTimed_covers": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.RankCap.scanTimed_le": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.RankCap.cell_rank": [
+      "propext"
+    ],
+    "Path2.RankCap.capTimed_covers": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.RankCap.capTimed_le": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.RankCap.capTimed_cost": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.RankCap.compiled_capTimed_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CappedOrigin.prepareTimed_values": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CappedOrigin.prepareTimed_cost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CappedOrigin.compiled_cap_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CappedOrigin.compiled_prepareTimed_linear": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.GameTransport.winningAcc_forward": [
+      "Quot.sound"
+    ],
+    "Path2.GameTransport.winningAcc_iff": [
+      "Quot.sound"
+    ],
+    "Path2.ConstructedWeakGame.decode_lookup": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.ConstructedWeakGame.decode_injective": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.ConstructedWeakGame.decode_surjective": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.ConstructedWeakGame.owner_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.ConstructedWeakGame.edge_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.ConstructedWeakGame.colour_eq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.ConstructedWeakGame.colour_nondecreasing": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.ConstructedWeakGame.play_win_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.ConstructedWeakGame.winningRegion_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.ConstructedWeakGame.initial_decode": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.ConstructedWeakGame.initialTimed_cost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.ConstructedWeakGame.initial_win_iff_accepts": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.ConstructedWeakGame.compiled_initial_win_iff_models": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.ConstructedWeakGame.prepared_initial_win_iff_models": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.IndexedRowMass.prefix_zero": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.IndexedRowMass.prefix_full": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.IndexedRowMass.prefix_succ": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.IndexedRowMass.mass_empty": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.IndexedRowMass.mass_push": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.IndexedRowMass.scanTimed_mass": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.IndexedRowMass.prepareTimed_mass": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.IndexedSolverData.degree_zero": [
+      "propext"
+    ],
+    "Path2.IndexedSolverData.degree_set": [
+      "propext"
+    ],
+    "Path2.IndexedSolverData.rowTimed_count": [
+      "propext"
+    ],
+    "Path2.IndexedSolverData.rowTimed_cost": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.IndexedSolverData.rowTimed_multiplicity": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.IndexedSolverData.rowTimed_bounded": [
+      "propext"
+    ],
+    "Path2.IndexedSolverData.scanTimed_degree": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.IndexedSolverData.scanTimed_multiplicity": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.IndexedSolverData.scanTimed_bounded": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.IndexedSolverData.scanTimed_cost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.IndexedSolverData.prepareTimed_degree": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.IndexedSolverData.prepareTimed_multiplicity": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.IndexedSolverData.prepareTimed_mem": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.IndexedSolverData.prepareTimed_bounded": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.IndexedSolverData.prepareTimed_cost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.IndexedSolverData.degreeTimed_cost": [],
+    "Path2.OriginSolverData.rows_bounded": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginSolverData.prepareTimed_game": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginSolverData.predecessor_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginSolverData.degree_pos": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginSolverData.constructed_mass": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginSolverData.prepareTimed_cost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginSolverData.compiled_prepareTimed_additional": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginSolverData.compiled_prepareTimed_linear": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginSolverData.prepared_initial_win_iff_models": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.WorkQueue.emptyTimed_done": [
+      "propext"
+    ],
+    "Path2.WorkQueue.emptyTimed_cost": [
+      "propext"
+    ],
+    "Path2.WorkQueue.requestTimed_cursor": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.WorkQueue.requestTimed_mem": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.WorkQueue.requestTimed_done": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.WorkQueue.requestTimed_cost": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.WorkQueue.size_le": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.WorkQueue.cursor_le": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.WorkQueue.take_succ_lookup": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.WorkQueue.lookup_not_mem_take": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.WorkQueue.popTimed_none_iff": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.WorkQueue.popTimed_some": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.WorkQueue.popTimed_cost": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.WorkQueue.popTimed_none_queue": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.RemainingCounters.remaining_nil": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.RemainingCounters.remaining_cons": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.RemainingCounters.remaining_zero_iff": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.RemainingCounters.remaining_perm": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.RemainingCounters.decrement_read": [
+      "propext"
+    ],
+    "Path2.RemainingCounters.decrement_positive": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.RemainingCounters.decrement_zero_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CounterPropagation.visitTimed_counts": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CounterPropagation.visitTimed_done": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CounterPropagation.visitTimed_cursor": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CounterPropagation.visitTimed_mem": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CounterPropagation.visitTimed_cost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CounterPropagation.rowTimed_degree": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CounterPropagation.rowTimed_done": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CounterPropagation.rowTimed_cursor": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CounterPropagation.rowTimed_cost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CounterPropagation.stepTimed_tag": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CounterPropagation.stepTimed_progress": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CounterPropagation.stepTimed_invariant": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CounterPropagation.invariant_zero_iff": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CounterPropagation.remainingWork_le": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CounterPropagation.remainingWork_step": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CounterPropagation.stepTimed_cost_some": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CounterPropagation.runTimed_invariant": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CounterPropagation.runTimed_exhausted": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CounterPropagation.runTimed_cost_remaining": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CounterPropagation.runTimed_cost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.PredecessorMass.row_mass": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.PredecessorMass.scan_mass": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.PredecessorMass.prepare_mass": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginPropagation.initTimed_cost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginPropagation.seedTimed_cost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginPropagation.runTimed_exhausted": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginPropagation.runTimed_zero_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginPropagation.runTimed_cost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginPropagation.prepared_pred_mass": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginPropagation.compiled_runTimed_linear": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.PropagationMembership.mem_take_imp_mem": [
+      "propext"
+    ],
+    "Path2.PropagationMembership.done_mem": [
+      "propext"
+    ],
+    "Path2.PropagationMembership.done_eq_items": [
+      "propext"
+    ],
+    "Path2.PropagationMembership.popTimed_items": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.PropagationMembership.popTimed_mem": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.PropagationMembership.transpose_edge": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.PropagationMembership.rowTimed_mem": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.PropagationMembership.stepTimed_none": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.PropagationMembership.stepTimed_mem_some": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.PropagationMembership.stepTimed_degree_some": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.PropagationMembership.stepTimed_mono": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.PropagationMembership.runTimed_mono": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.PropagationMembership.invariant_zero_fin": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.PropagationMembership.invariant_zero_of_fin": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.AttractorClosure.pre_mono": [],
+    "Path2.AttractorClosure.region_seed": [],
+    "Path2.AttractorClosure.region_least": [],
+    "Path2.AttractorClosure.region_closed": [],
+    "Path2.AttractorClosure.region_unfold": [],
+    "Path2.AttractorClosure.stepTimed_settled": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.AttractorClosure.runTimed_settled": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.AttractorClosure.exhausted_closed": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.AttractorClosure.stepTimed_sound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.AttractorClosure.runTimed_sound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.AttractorClosure.runTimed_region_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.SeededPropagation.seedTimed_mem": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.SeededPropagation.seedTimed_done": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.SeededPropagation.seedTimed_cursor": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.SeededPropagation.seedTimed_cost": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.SeededPropagation.initialTimed_mem": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.SeededPropagation.initialTimed_done": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.SeededPropagation.initialTimed_cursor": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.SeededPropagation.initialTimed_counts": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.SeededPropagation.initialTimed_invariant": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.SeededPropagation.initialTimed_settled": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.SeededPropagation.initialTimed_cost": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.SeededPropagation.runTimed_invariant": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.SeededPropagation.runTimed_exhausted": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.SeededPropagation.runTimed_region_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.SeededPropagation.runTimed_cost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.SeededPropagation.markedTimed_iff": [
+      "propext"
+    ],
+    "Path2.SeededPropagation.markedTimed_cost": [],
+    "Path2.OriginAttractor.runTimed_exhausted": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginAttractor.runTimed_region_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginAttractor.runTimed_mark_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginAttractor.owner_accept_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginAttractor.owner_reject_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginAttractor.runTimed_cost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginAttractor.compiled_runTimed_linear": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.AttractorRanks.layer_seed": [],
+    "Path2.AttractorRanks.layer_step": [],
+    "Path2.AttractorRanks.layer_mono": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.AttractorRanks.layer_region": [],
+    "Path2.AttractorRanks.list_layer_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.AttractorRanks.region_iff_layer": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.AttractorRanks.rank_layer": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.AttractorRanks.rank_le": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.AttractorRanks.rank_descent": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.AttractorStrategies.follows_tail": [],
+    "Path2.AttractorStrategies.decreasing_strategy": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.AttractorStrategies.follows_descent": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.AttractorStrategies.reaches_within_rank": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.AttractorStrategies.reachability_strategy": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.AttractorStrategies.outside_seed": [],
+    "Path2.AttractorStrategies.outside_owned": [],
+    "Path2.AttractorStrategies.outside_opponent": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.AttractorStrategies.outside_total": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.AttractorStrategies.avoidance_strategy": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.AttractorStrategies.paired_follows": [
+      "propext"
+    ],
+    "Path2.AttractorStrategies.region_iff_forces": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginAttractorStrategies.follows_accept_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginAttractorStrategies.follows_reject_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginAttractorStrategies.mark_iff_forces": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginAttractorStrategies.mark_accept_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginAttractorStrategies.mark_reject_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginAttractorStrategies.uniform_reachability": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginAttractorStrategies.uniform_avoidance": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginAttractorStrategies.unmarked_subarena": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.RelativeAttractor.pre_mono": [],
+    "Path2.RelativeAttractor.region_active": [],
+    "Path2.RelativeAttractor.region_seed": [],
+    "Path2.RelativeAttractor.region_closed": [],
+    "Path2.RelativeAttractor.region_unfold": [],
+    "Path2.RelativeAttractor.region_induced_iff": [],
+    "Path2.RelativeAttractor.outside_total": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.RelativePropagation.stepTimed_covered": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.RelativePropagation.runTimed_covered": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.RelativePropagation.stepTimed_settled": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.RelativePropagation.runTimed_settled": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.RelativePropagation.exhausted_closed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.RelativePropagation.stepTimed_sound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.RelativePropagation.runTimed_sound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.RelativePropagation.runTimed_region_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.PropagationAmortized.potential_le": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.PropagationAmortized.stepTimed_potential": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.PropagationAmortized.runTimed_potential": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.PersistentAttractor.seedTimed_mem": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.PersistentAttractor.seedTimed_invariant": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.PersistentAttractor.seedTimed_covered": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.PersistentAttractor.seedTimed_settled": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.PersistentAttractor.phaseTimed_invariant": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.PersistentAttractor.phaseTimed_exhausted": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.PersistentAttractor.phaseTimed_mono": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.PersistentAttractor.phaseTimed_relative_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.PersistentAttractor.phaseTimed_boundary": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.PersistentAttractor.seedTimed_potential": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.PersistentAttractor.phaseTimed_potential": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.PersistentAttractor.phasesTimed_boundary": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.PersistentAttractor.phasesTimed_potential": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.PersistentAttractor.phasesTimed_cost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginPersistentAttractor.initial_boundary": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginPersistentAttractor.phaseTimed_relative_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginPersistentAttractor.phaseTimed_mark_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginPersistentAttractor.phaseTimed_potential": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginPersistentAttractor.runScheduleTimed_boundary": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginPersistentAttractor.runScheduleTimed_cost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginPersistentAttractor.compiled_runScheduleTimed_linear": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.PriorityBuckets.fillTimed_cost": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.PriorityBuckets.fillTimed_bounded": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.PriorityBuckets.fillTimed_mass": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.PriorityBuckets.fillTimed_mem": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.PriorityBuckets.fillTimed_full_mem": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.PrioritySchedule.liftTimed_length": [
+      "propext"
+    ],
+    "Path2.PrioritySchedule.liftTimed_mem": [
+      "propext"
+    ],
+    "Path2.PrioritySchedule.liftTimed_cost": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.PrioritySchedule.collectTimed_length": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.PrioritySchedule.collectTimed_seedCount": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.PrioritySchedule.collectTimed_cost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.PrioritySchedule.collectTimed_ordered": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.PrioritySchedule.prepareTimed_length": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.PrioritySchedule.prepareTimed_seedCount": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.PrioritySchedule.prepareTimed_ordered": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.PrioritySchedule.prepareTimed_cost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.ScheduledPropagation.phaseTimed_seed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.ScheduledPropagation.phaseTimed_priorityBound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.ScheduledPropagation.phasesTimed_exhaustive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.ScheduledPropagation.generated_exhaustive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginPrioritySchedule.scheduleTimed_length": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginPrioritySchedule.scheduleTimed_seedCount": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginPrioritySchedule.scheduleTimed_ordered": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginPrioritySchedule.scheduleTimed_cost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginPrioritySchedule.runTimed_boundary": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginPrioritySchedule.runTimed_all_marked": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginPrioritySchedule.runTimed_cost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginPrioritySchedule.compiled_bucketCount_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginPrioritySchedule.compiled_runTimed_linear": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginPrioritySchedule.runTimed_unit_cost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginPrioritySchedule.compiled_runTimed_unit_linear": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.PhaseLabels.read_empty": [
+      "propext"
+    ],
+    "Path2.PhaseLabels.read_set": [
+      "propext"
+    ],
+    "Path2.PhaseLabels.assigned_set": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.PhaseLabels.read_none_iff": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.PhaseLabels.emptyTimed_cost": [
+      "propext"
+    ],
+    "Path2.PhaseLabels.queryTimed_value": [],
+    "Path2.PhaseLabels.queryTimed_cost": [],
+    "Path2.LabelledPropagation.runTimed_core": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.LabelledPropagation.coreRun_cursor_mono": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.LabelledPropagation.runTimed_cost_difference": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.LabelledPropagation.step_assigned": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.LabelledPropagation.runTimed_assigned": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.LabelledPropagation.runTimed_old_read": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.LabelledPropagation.runTimed_new_read": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.LabelledAttractor.phaseTimed_core": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.LabelledAttractor.phaseTimed_exhausted": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.LabelledAttractor.phaseTimed_cursor_mono": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.LabelledAttractor.phaseTimed_assigned": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.LabelledAttractor.phaseTimed_cost_difference": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.LabelledAttractor.phaseTimed_old_read": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.LabelledAttractor.phaseTimed_new_read": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.LabelledAttractor.phaseTimed_relative_label": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.LabelledAttractor.phasesTimed_core": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.LabelledAttractor.phasesTimed_cursor_mono": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.LabelledAttractor.phasesTimed_assigned": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.LabelledAttractor.phasesTimed_cost_difference": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.LabelledAttractor.phasesTimed_old_read": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginLabelledSchedule.initial_assigned": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginLabelledSchedule.runTimed_core": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginLabelledSchedule.runTimed_boundary": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginLabelledSchedule.runTimed_assigned": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginLabelledSchedule.runTimed_all_assigned": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginLabelledSchedule.query_after_run_some": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginLabelledSchedule.runTimed_cost_difference": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginLabelledSchedule.runTimed_additional": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginLabelledSchedule.runTimed_cost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginLabelledSchedule.compiled_runTimed_linear": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginLabelledSchedule.runTimed_unit_cost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginLabelledSchedule.compiled_runTimed_unit_linear": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.PhaseRegionSafety.top_seed_stable": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.PhaseRegionSafety.guard_after": [],
+    "Path2.PhaseRegionSafety.opponent_exit": [
+      "propext"
+    ],
+    "Path2.PhaseRegionSafety.relative_owned_successor": [],
+    "Path2.PhaseRegionSafety.relative_opponent_successor": [],
+    "Path2.PhaseRegionSafety.expanded_closed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.PhaseRegionSafety.follows_stays": [],
+    "Path2.PhaseRegionSafety.staying_strategy": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.PhaseRegionSafety.extension_follows": [],
+    "Path2.PhaseRegionSafety.extension_preserves_objective": [],
+    "Path2.LabelledRegionSafety.region_disjoint": [],
+    "Path2.LabelledRegionSafety.region_inactive": [
+      "propext"
+    ],
+    "Path2.LabelledRegionSafety.inactive_covered": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.LabelledRegionSafety.phase_region_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.LabelledRegionSafety.phase_active_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.LabelledRegionSafety.phase_guard": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.LabelledRegionSafety.phase_closed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.LabelledRegionSafety.phase_safe": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.LabelledRegionSafety.phases_safe": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginRegionSafety.initial_safe": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginRegionSafety.runTimed_safe": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginRegionSafety.runTimed_closed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginRegionSafety.runTimed_owned_successor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginRegionSafety.runTimed_opponent_successor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginRegionSafety.runTimed_unique_region": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginRegionSafety.runTimed_staying_strategy": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.RelativeAttractorRanks.layer_seed": [],
+    "Path2.RelativeAttractorRanks.layer_step": [],
+    "Path2.RelativeAttractorRanks.layer_mono": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.RelativeAttractorRanks.layer_region": [],
+    "Path2.RelativeAttractorRanks.list_layer_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.RelativeAttractorRanks.region_iff_layer": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.RelativeAttractorRanks.rank_layer": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.RelativeAttractorRanks.rank_le": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.RelativeAttractorRanks.rank_descent": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.RelativeProgress.extension_strategy": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.RelativeProgress.follows_descent": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.RelativeProgress.reaches_within_rank": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.RelativeProgress.seeds_forever": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.RelativeProgress.follows_shift": [],
+    "Path2.PhaseWinning.eventuallyFor_true_iff": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.PhaseWinning.eventuallyFor_false_not_even": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.PhaseWinning.eventuallyFor_of_shift": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.PhaseWinning.dominion_congr": [],
+    "Path2.PhaseWinning.dominion_empty": [
+      "Classical.choice"
+    ],
+    "Path2.PhaseWinning.expanded_dominion": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.PhaseWinning.phase_dominions": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.LabelledWinning.phase_winning": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.LabelledWinning.phases_winning": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginWinning.initial_winning": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginWinning.runTimed_winning": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginWinning.label_true_wins": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginWinning.label_false_wins": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginWinning.label_true_iff_wins": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginWinning.label_false_iff_wins": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginWinning.compiled_initial_label_iff_models": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginWinning.prepared_initial_label_iff_models": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginDecision.option_true_iff": [
+      "propext"
+    ],
+    "Path2.OriginDecision.runTimed_value": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginDecision.runTimed_true_iff_wins": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginDecision.compiled_runTimed_iff_models": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginDecision.prepared_runTimed_iff_models": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginDecision.runTimed_cost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginDecision.runTimed_unit_cost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginDecision.compiled_runTimed_unit_linear": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginPipeline.unit_constructionConstant": [],
+    "Path2.OriginPipeline.unit_constructionCoefficient": [],
+    "Path2.OriginPipeline.unit_decisionConstant": [],
+    "Path2.OriginPipeline.unit_decisionCoefficient": [],
+    "Path2.OriginPipeline.unit_constant": [],
+    "Path2.OriginPipeline.unit_coefficient": [],
+    "Path2.OriginPipeline.runTimed_value": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginPipeline.runTimed_cost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginPipeline.compiled_runTimed_true_iff_models": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginPipeline.compiled_runTimed_false_iff_not_models": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginPipeline.compiled_construction_linear": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginPipeline.compiled_decision_linear": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginPipeline.compiled_runTimed_linear": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginPipeline.compiled_runTimed_unit_linear": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginPipeline.compiled_correct_cost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.OriginPipeline.compiled_unit_correct_cost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.InputCompiler.compileTimed_value": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.InputCompiler.compileTimed_cost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.InputCompiler.compileTimed_linear": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.InputDecision.runTimed_value": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.InputDecision.runTimed_cost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.InputDecision.runTimed_true_iff_models": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.InputDecision.runTimed_false_iff_not_models": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.InputDecision.runTimed_cost_separated": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.InputDecision.runTimed_linear": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.InputDecision.runTimed_unit_cost_separated": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.InputDecision.runTimed_unit_linear": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.InputDecision.correct_cost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.InputDecision.unit_correct_cost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.DenseInputTable.key_lt": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.DenseInputTable.fillTimed_toList": [
+      "propext"
+    ],
+    "Path2.DenseInputTable.fillTimed_size": [
+      "propext"
+    ],
+    "Path2.DenseInputTable.fillTimed_cost": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.DenseInputTable.Table.size_eq": [],
+    "Path2.DenseInputTable.prepareTimed_cells": [
+      "propext"
+    ],
+    "Path2.DenseInputTable.prepareTimed_cost": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.DenseInputTable.read_eq": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.DenseInputTable.queryTimed_value": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.DenseInputTable.queryTimed_cost": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.DenseInputTable.prepared_query_value": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.LabelInputDecision.prices_letter": [],
+    "Path2.LabelInputDecision.query_price_paid": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.LabelInputDecision.unit_constant": [],
+    "Path2.LabelInputDecision.unit_coefficient": [],
+    "Path2.LabelInputDecision.prepared_letter": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.LabelInputDecision.runTimed_value": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.LabelInputDecision.runTimed_cost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.LabelInputDecision.runTimed_true_iff_models": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.LabelInputDecision.runTimed_false_iff_not_models": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.LabelInputDecision.runTimed_linear": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.LabelInputDecision.runTimed_unit_linear": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.LabelInputDecision.correct_cost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.LabelInputDecision.unit_correct_cost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.MixedRadix.volumeTimed_value": [
+      "propext"
+    ],
+    "Path2.MixedRadix.volumeTimed_cost": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.MixedRadix.encodeTimed_value": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.MixedRadix.decodeTimed_value": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.MixedRadix.encodeTimed_cost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.MixedRadix.decodeTimed_cost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.MixedRadix.decode_encode": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.MixedRadix.encode_decode": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.MixedRadix.encode_injective": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.MixedRadix.decode_injective": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.MixedRadix.enumerate_length": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.MixedRadix.enumerate_nodup": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.MixedRadix.enumerate_complete": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.JointProfile.unpack_pack": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.JointProfile.pack_unpack": [
+      "propext"
+    ],
+    "Path2.JointProfile.toJoint_ofJoint": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.JointProfile.ofJoint_toJoint": [
+      "propext"
+    ],
+    "Path2.JointProfile.decode_combine": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.JointProfile.volume_eq_jointMoveCount": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.TransitionRow.Table.size_eq": [],
+    "Path2.TransitionRow.prepareTimed_cells": [
+      "propext"
+    ],
+    "Path2.TransitionRow.prepareTimed_cost": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.TransitionRow.queryTimed_value": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.TransitionRow.queryTimed_cost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.TransitionRow.prepareQueryTimed_correct_cost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.TransitionRow.prepareQueryTimed_unit_correct_cost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.TransitionRow.query_eq_tau": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.TransitionRow.query_combine_eq_tau": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.TransitionDirectory.row_ext": [],
+    "Path2.TransitionDirectory.read_cast": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.TransitionDirectory.prepareEntryTimed_snapshot": [
+      "propext"
+    ],
+    "Path2.TransitionDirectory.prepareEntryTimed_cost": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.TransitionDirectory.fillTimed_snapshot": [
+      "propext"
+    ],
+    "Path2.TransitionDirectory.fillTimed_size": [
+      "propext"
+    ],
+    "Path2.TransitionDirectory.fillTimed_cost": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.TransitionDirectory.Raw.rows_eq_map": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.TransitionDirectory.Table.size_eq": [
+      "propext"
+    ],
+    "Path2.TransitionDirectory.prepareTimed_rows": [
+      "propext"
+    ],
+    "Path2.TransitionDirectory.prepareTimed_cost": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.TransitionDirectory.lookup_snapshot": [
+      "propext"
+    ],
+    "Path2.TransitionDirectory.lookupTimed_cost": [
+      "propext"
+    ],
+    "Path2.TransitionDirectory.Entry.queryTimed_value": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.TransitionDirectory.Entry.queryTimed_cost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.TransitionDirectory.queryTimed_value": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.TransitionDirectory.queryTimed_cost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.TransitionDirectory.prepareQueryTimed_correct_cost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.TransitionDirectory.prepareQueryTimed_unit_correct_cost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.TransitionDirectoryCGS.row_volume": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.TransitionDirectoryCGS.mass_eq_dense_sum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.TransitionDirectoryCGS.mass_eq_moveVolume": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.TransitionDirectoryCGS.state_count_le_mass": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.TransitionDirectoryCGS.queryTimed_eq_tau": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.TransitionDirectoryCGS.queryTimed_cost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.TransitionDirectoryCGS.queryTimed_combine": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.TransitionDirectoryCGS.prepareTimed_cost_volume": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.TransitionDirectoryCGS.prepareTimed_unit_linear": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.TransitionDirectoryCGS.prepareQueryTimed_correct_cost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.TransitionDirectoryCGS.prepareQueryTimed_unit_correct_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.MixedRadixEnumeration.loop_length": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.MixedRadixEnumeration.loop_mem": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.MixedRadixEnumeration.loop_nodup": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.MixedRadixEnumeration.loop_cost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.MixedRadixEnumeration.enumerateTimed_length": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.MixedRadixEnumeration.enumerateTimed_nodup": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.MixedRadixEnumeration.enumerateTimed_complete": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.MixedRadixEnumeration.enumerateTimed_cost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CoalitionProfile.digitBool_boolDigit": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CoalitionProfile.boolDigit_digitBool": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CoalitionProfile.maskCode_packMask": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CoalitionProfile.packMask_maskCode": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CoalitionProfile.binary_volume": [
+      "propext"
+    ],
+    "Path2.CoalitionProfile.binaryTimed_value": [
+      "propext"
+    ],
+    "Path2.CoalitionProfile.binaryTimed_cost": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CoalitionProfile.shapeTimed_value": [
+      "propext"
+    ],
+    "Path2.CoalitionProfile.shapeTimed_cost": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CoalitionProfile.volume_pos": [
+      "propext"
+    ],
+    "Path2.CoalitionProfile.shape_volume_le": [
+      "propext"
+    ],
+    "Path2.CoalitionProfile.shape_radices": [
+      "propext"
+    ],
+    "Path2.CoalitionProfile.restrict_extend": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CoalitionProfile.extend_restrict": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CoalitionProfile.cgs_positive": [
+      "propext"
+    ],
+    "Path2.CoalitionEnumeration.masksTimed_value": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CoalitionEnumeration.masksTimed_length": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CoalitionEnumeration.masksTimed_nodup": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CoalitionEnumeration.masksTimed_complete": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CoalitionEnumeration.masksTimed_cost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CoalitionEnumeration.movesTimed_value": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CoalitionEnumeration.movesTimed_length": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CoalitionEnumeration.movesTimed_nodup": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CoalitionEnumeration.movesTimed_complete": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CoalitionEnumeration.movesTimed_cost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CoalitionEnumeration.generateTimed_value": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CoalitionEnumeration.generateTimed_masks": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CoalitionEnumeration.generateTimed_size_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CoalitionEnumeration.generateTimed_unit_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CoalitionEnumeration.allTimed_masks": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CoalitionEnumeration.allTimed_length": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CoalitionEnumeration.allTimed_size_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CoalitionEnumeration.allTimed_mask_nodup": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CoalitionEnumeration.allTimed_mask_complete": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CoalitionEnumeration.allTimed_rows": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CoalitionEnumeration.allTimed_unit_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CoalitionEnumeration.coalitionCodes_nodup": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CoalitionEnumeration.coalitionCodes_complete": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CoalitionEnumeration.cgsMoves_nodup": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CoalitionEnumeration.cgsMoves_complete": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CoalitionEnumeration.cgsMoves_length": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CoalitionEnumeration.cgs_allTimed_unit_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CoalitionIndex.capacityTimed_value": [
+      "propext"
+    ],
+    "Path2.CoalitionIndex.capacityTimed_cost": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CoalitionIndex.maskKeyTimed_value": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CoalitionIndex.maskKeyTimed_cost": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CoalitionIndex.loop_encoded_at": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CoalitionIndex.enumerate_encoded_at": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CoalitionIndex.masks_encoded_at": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CoalitionCache.Table.size_eq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CoalitionCache.prepareTimed_rows": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CoalitionCache.prepareTimed_cost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CoalitionCache.prepareTimed_unit_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CoalitionCache.key_lt": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CoalitionCache.lookup_mask": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CoalitionCache.lookup_spec": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CoalitionCache.lookupTimed_value": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CoalitionCache.lookupTimed_cost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CoalitionCache.queryTimed_value": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CoalitionCache.queryTimed_cost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CoalitionCache.queryTimed_rows": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CoalitionDirectory.prepareEntryTimed_shape": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CoalitionDirectory.fillTimed_shapes": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CoalitionDirectory.fillTimed_cost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CoalitionDirectory.Table.size_eq": [
+      "propext"
+    ],
+    "Path2.CoalitionDirectory.prepareTimed_shapes": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CoalitionDirectory.prepareTimed_cost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CoalitionDirectory.work_unit_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CoalitionDirectory.prepareTimed_unit_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CoalitionDirectory.lookup_shape": [
+      "propext"
+    ],
+    "Path2.CoalitionDirectory.lookupTimed_cost": [
+      "propext"
+    ],
+    "Path2.CoalitionDirectory.queryTimed_value": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CoalitionDirectory.queryTimed_cost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CoalitionDirectory.queryTimed_rows": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CoalitionDirectory.prepareQueryTimed_unit_correct_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CoalitionDirectoryCGS.rows_positive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CoalitionDirectoryCGS.prepareTimed_unit_linear": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CoalitionDirectoryCGS.queryTimed_value": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CoalitionDirectoryCGS.queryTimed_semantic": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CoalitionDirectoryCGS.queryTimed_length": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CoalitionDirectoryCGS.queryTimed_cost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CoalitionDirectoryCGS.prepareQueryTimed_unit_correct_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.ProfileAdapters.getTimed_value": [
+      "propext"
+    ],
+    "Path2.ProfileAdapters.getTimed_cost": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.ProfileAdapters.getTimed_cost_le": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.ProfileAdapters.viewTimed_value": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.ProfileAdapters.viewTimed_cost": [
+      "propext"
+    ],
+    "Path2.ProfileAdapters.packTimed_value": [
+      "propext"
+    ],
+    "Path2.ProfileAdapters.packTimed_cost_le": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.ProfileAdapters.packTimed_roundtrip": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.MaskAdapters.readTimed_value": [
+      "propext"
+    ],
+    "Path2.MaskAdapters.readTimed_cost": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.MaskAdapters.viewTimed_value": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.MaskAdapters.viewTimed_cost": [
+      "propext"
+    ],
+    "Path2.MaskAdapters.packTimed_value": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.MaskAdapters.packTimed_cost_le": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.MaskAdapters.flip_code": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.MaskAdapters.flip_involution": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.MaskAdapters.flipTimed_cost": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.MaskAdapters.equalTimed_correct": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.MaskAdapters.equalTimed_cost": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CoalitionAdapters.selectedTimed_value": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CoalitionAdapters.selectedTimed_cost": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CoalitionAdapters.viewTimed_value": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CoalitionAdapters.viewTimed_cost": [
+      "propext"
+    ],
+    "Path2.CoalitionAdapters.mergeReadTimed_value": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CoalitionAdapters.mergeReadTimed_cost": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CoalitionAdapters.combineTimed_value": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CoalitionAdapters.combineTimed_cost_le": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CoalitionAdapters.mergeValue_eq_merge": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CoalitionAdapters.combineTimed_eq_combine": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CoalitionAdapters.combineTimed_decode": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CoalitionTransition.queryTimed_value": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CoalitionTransition.queryTimed_cost_le": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CoalitionTransition.queryTimed_unit_correct_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CoalitionListViews.coordinate_radices": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CoalitionListViews.radices_coordinate": [
+      "propext"
+    ],
+    "Path2.CoalitionListViews.evalTimed_value": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CoalitionListViews.evalTimed_cost": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CoalitionListViews.viewTimed_value": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CoalitionListViews.viewTimed_cost": [
+      "propext"
+    ],
+    "Path2.CoalitionListViews.listTimed_value": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CoalitionListViews.listTimed_cost": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CoalitionListViews.maskViewTimed_value": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CoalitionListViews.maskViewTimed_cost": [
+      "propext"
+    ],
+    "Path2.CoalitionListViews.maskEvalTimed_cost": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CoalitionListViews.masksTimed_value": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CoalitionListViews.masksTimed_cost": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CoalitionListViews.equiv_radices": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CoalitionViewCache.values_rows": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CoalitionViewCache.rowTimed_value": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CoalitionViewCache.rowTimed_cost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CoalitionViewCache.rowsTimed_value": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CoalitionViewCache.rowsTimed_length": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CoalitionViewCache.rowsTimed_unit_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CoalitionViewCache.Table.size_eq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CoalitionViewCache.Table.coalitions_rows": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CoalitionViewCache.prepareTimed_cost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CoalitionViewCache.prepareTimed_unit_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CoalitionViewCache.key_lt": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CoalitionViewCache.lookup_mask": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CoalitionViewCache.lookup_spec": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CoalitionViewCache.queryTimed_value": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CoalitionViewCache.queryTimed_cost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CoalitionViewCache.queryTimed_rows": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CoalitionViewCache.values_radices": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CoalitionViewCache.values_cast_radices": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CoalitionViewDirectory.fillTimed_shapes": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CoalitionViewDirectory.fillTimed_cost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CoalitionViewDirectory.Table.size_eq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CoalitionViewDirectory.prepareTimed_cost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CoalitionViewDirectory.work_unit_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CoalitionViewDirectory.prepareTimed_unit_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CoalitionViewDirectory.lookup_shape": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CoalitionViewDirectory.queryTimed_value": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CoalitionViewDirectory.queryTimed_cost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CoalitionViewDirectory.coalitionsTimed_value": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CoalitionViewDirectory.coalitionsTimed_cost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CoalitionViewDirectoryCGS.queryTimed_value": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CoalitionViewDirectoryCGS.queryTimed_rows": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CoalitionViewDirectoryCGS.queryTimed_cost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CoalitionViewDirectoryCGS.prepareTimed_unit_linear": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CoalitionViewDirectoryCGS.prepareQueryTimed_unit_correct_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.MaskInput.mapTimed_value": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.MaskInput.mapped_size": [
+      "propext"
+    ],
+    "Path2.MaskInput.mapped_meaning": [
+      "propext"
+    ],
+    "Path2.MaskInput.coalitionCount_le": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.MaskInput.mapTimed_cost": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.MaskInput.mapTimed_linear": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.MaskInput.mapTimed_size": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.MaskInput.mapTimed_meaning": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.MaskInput.runTimed_true_iff_models": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.MaskInput.runTimed_cost_separated": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.MaskInput.runTimed_linear": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.MaskInput.unit_correct_cost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.ConcreteModel.prepareTimed_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.ConcreteModel.movesTimed_value": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.ConcreteModel.movesTimed_cost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.ConcreteModel.movesTimed_rows": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.ConcreteModel.movesTimed_length_le": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.ConcreteModel.transitionTimed_value": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.ConcreteModel.transitionTimed_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.ConcreteModel.referenceListing_aligned": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.ConcreteModel.moves_cast_map": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.ConcreteModel.aligned_complement": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.ConcreteModel.movesTimed_semantic": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.ConcreteModel.movesTimed_complement": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.ConcreteChoices.choiceTimed_erase": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.ConcreteChoices.choiceTimed_refines": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.ConcreteChoices.choiceTimed_length_le": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.ConcreteChoices.choiceTimed_box_cost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.ConcreteChoices.choiceTimed_diamond_cost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.ConcreteChoices.choiceTimed_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.ConcreteChoices.choiceTimed_correct_cost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.ConcreteResponses.query_lookup": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.ConcreteResponses.responseTimed_decode": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.ConcreteResponses.responseTimed_length": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.ConcreteResponses.responseTimed_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.ConcreteResponses.remainingTimed_decode": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.ConcreteResponses.remainingTimed_length": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.ConcreteResponses.remainingTimed_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.ConcreteResponses.remainingTimed_sound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.ConcreteResponses.remainingTimed_complete": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.ConcreteResponses.remainingTimed_correct_cost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.PayloadMap.node_refsBelow": [],
+    "Path2.PayloadMap.built_store": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.PayloadMap.built_root": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.PayloadMap.store_empty": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.PayloadMap.push_map": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.PayloadMap.rebase_map": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.PayloadMap.auxiliary_map": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.PayloadMap.build_map": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.PayloadMap.rowsWellFormed_map": [
+      "propext"
+    ],
+    "Path2.PayloadMap.compileProgram_map": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.PayloadMap.normalize_map": [
+      "propext"
+    ],
+    "Path2.PayloadMap.compileInput_map": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.PayloadMap.program_size": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.PayloadMap.program_root": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.PayloadMap.program_rows": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.PayloadMap.initial_map": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.PayloadMap.resolve_map": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.PayloadMap.lookup_map": [
+      "propext"
+    ],
+    "Path2.PayloadMap.base_map": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.PayloadMap.dual_map": [],
+    "Path2.PayloadMap.programNode_map": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.PayloadMap.accepting_map": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.PayloadMap.emit_map": [
+      "propext"
+    ],
+    "Path2.PayloadMap.programSchema_map": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.PayloadMap.atoms_map": [
+      "propext"
+    ],
+    "Path2.MaskProgram.input_map": [
+      "propext"
+    ],
+    "Path2.MaskProgram.compiled_erasure": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.MaskProgram.prepareTimed_program": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.MaskProgram.prepareTimed_erasure": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.MaskProgram.prepareTimed_root": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.MaskProgram.prepareTimed_rows": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.MaskProgram.prepareTimed_states": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.MaskProgram.prepareTimed_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.MaskProgram.mask_flip_correct": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.MaskProgram.prepareTimed_accepts_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.MaskEmission.emitTimed_value": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.MaskEmission.emitTimed_bound": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.MaskEmission.schemaTimed_value": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.MaskEmission.schemaTimed_bound": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.MaskEmission.schemaTimed_erasure": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.MaskEmission.resolveTimed_value": [
+      "propext"
+    ],
+    "Path2.MaskEmission.resolveTimed_cost": [
+      "propext"
+    ],
+    "Path2.MaskEmission.collectTimed_eq": [
+      "propext"
+    ],
+    "Path2.MaskEmission.collectTimed_value": [
+      "propext"
+    ],
+    "Path2.MaskEmission.collectTimed_emit_bound": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.MaskEmission.atomsTimed_value": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.MaskEmission.atomsTimed_erasure": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.MaskEmission.atomsTimed_length": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.MaskEmission.atomsTimed_bound": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.MaskEmission.atomsTimed_correct_cost": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.MaskAtom.stateEqualTimed_correct": [
+      "propext"
+    ],
+    "Path2.MaskAtom.equalTimed_correct": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.MaskAtom.equalTimed_bound": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.MaskAtom.erase_injective": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.MaskAtom.equalTimed_erasure": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.ListSupports.mem_erase": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.ListSupports.erase_append": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.ListSupports.allWithTimed_value": [
+      "propext"
+    ],
+    "Path2.ListSupports.allWithTimed_bound": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.ListSupports.memberTimed_correct": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.ListSupports.memberTimed_bound": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.ListSupports.subsetTimed_correct": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.ListSupports.subsetTimed_bound": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.ListSupports.subsetTimed_small_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.ListSupports.implicationTimed_correct": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.ListSupports.minimalTestTimed_correct": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.ListSupports.map_filter": [
+      "propext"
+    ],
+    "Path2.ListSupports.pruneTimed_erasure": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.ListSupports.pruneTimed_length": [
+      "propext"
+    ],
+    "Path2.ListSupports.pruneTimed_support_length": [
+      "propext"
+    ],
+    "Path2.ListSupports.pruneTimed_small_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.MaskSupports.crossTimed_value": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.MaskSupports.crossTimed_erasure": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.MaskSupports.candidateTimed_erasure": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.MaskSupports.candidateTimed_emit_shape": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.MaskSupports.candidateTimed_emit_bound": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.MaskSupports.supportsTimed_erasure": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.MaskSupports.supportsTimed_shape": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.MaskSupports.supportsTimed_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.MaskSupports.supportsTimed_correct_cost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CountedUnique.differentTimed_value": [
+      "propext"
+    ],
+    "Path2.CountedUnique.uniqueTimed_mem": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CountedUnique.uniqueTimed_length": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CountedUnique.uniqueTimed_erasure": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CountedUnique.uniqueTimed_erased_nodup": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CountedUnique.uniqueTimed_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CountedUnique.uniqueTimed_bounded_length": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CountedUnique.supportEqualTimed_correct": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CountedUnique.supportEqualTimed_small_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CountedUnique.traverseTimed_uniform_bound": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.CountedUnique.flatMap_length_bound": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.MaskCanonical.atomErase_eq_choice": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.MaskCanonical.supportsTimed_erasure": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.MaskCanonical.supportsTimed_shape": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.MaskCanonical.supportsTimed_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.MaskCanonical.atomsTimed_erasure": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.MaskCanonical.atomsTimed_reference": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.MaskCanonical.atomsTimed_length": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.MaskCanonical.atomsTimed_erased_nodup": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.MaskCanonical.atomsTimed_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.MaskCanonical.rowsTimed_value": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.MaskCanonical.rowsTimed_erasure": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.MaskCanonical.rowsTimed_shape": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.MaskCanonical.rowsTimed_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.MaskCanonical.rowsTimed_correct_cost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.ConcreteCanonical.atomBlockTimed_erasure": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.ConcreteCanonical.atomBlockTimed_length": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.ConcreteCanonical.atomBlockTimed_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.ConcreteCanonical.supportBlockTimed_erasure": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.ConcreteCanonical.supportBlockTimed_length": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.ConcreteCanonical.supportBlockTimed_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.ConcreteCanonical.stateBlockTimed_erasure": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.ConcreteCanonical.stateBlockTimed_length": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.ConcreteCanonical.stateBlockTimed_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.ConcreteCanonical.stateBlockTimed_erased_nodup": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.ConcreteCanonical.stateBlockTimed_correct_cost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.ConcreteVertices.erase_sourceTag": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.ConcreteVertices.programStatesTimed_value": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.ConcreteVertices.programStatesTimed_erasure": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.ConcreteVertices.programStatesTimed_length": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.ConcreteVertices.programStatesTimed_bound": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.ConcreteVertices.volume_eq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.ConcreteVertices.states_le_volume": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.ConcreteVertices.one_le_volume": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.ConcreteVertices.stateBlockTimed_erasure": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.ConcreteVertices.stateBlockTimed_length": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.ConcreteVertices.stateBlockTimed_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.ConcreteVertices.familyTimed_erasure": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.ConcreteVertices.familyTimed_length": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.ConcreteVertices.familyTimed_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.ConcreteVertices.familiesTimed_erasure": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.ConcreteVertices.familiesTimed_length": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.ConcreteVertices.familiesTimed_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.ConcreteVertices.verticesTimed_erasure": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.ConcreteVertices.verticesTimed_erased_nodup": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.ConcreteVertices.nodup_of_map": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.ConcreteVertices.verticesTimed_nodup": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.ConcreteVertices.verticesTimed_complete": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.ConcreteVertices.verticesTimed_length": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.ConcreteVertices.verticesTimed_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.ConcreteVertices.verticesTimed_correct_cost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.ConcreteVertices.numberedTimed_erase": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.ConcreteVertices.numberedTimed_at": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.ConcreteVertices.numberedTimed_length": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.ConcreteVertices.numberedTimed_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.ConcreteVertices.compiled_verticesTimed_length": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.ConcreteVertices.compiled_numberedTimed_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.ConcreteDirectories.position_scan_map": [
+      "propext"
+    ],
+    "Path2.ConcreteDirectories.position_prepare_map": [
+      "propext"
+    ],
+    "Path2.ConcreteDirectories.parent_scan_map": [],
+    "Path2.ConcreteDirectories.slot_erasure": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.ConcreteDirectories.vertexKey_erasure": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.ConcreteDirectories.erase_state_eq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.ConcreteDirectories.directory_erasure": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.ConcreteDirectories.directory_lookup_spec": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.ConcreteDirectories.stateOffset_spec": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.ConcreteDirectories.queryTimed_value": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.ConcreteDirectories.queryTimed_cost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.ConcreteDirectories.kind_erasure": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.ConcreteDirectories.parents_erasure": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.ConcreteDirectories.parents_sound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.ConcreteDirectories.parents_semantic_spec": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.ConcreteDirectories.stateTimed_vertices": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.ConcreteDirectories.stateTimed_directory_size": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.ConcreteDirectories.prepareTimed_vertices": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.ConcreteDirectories.prepareTimed_erase": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.ConcreteDirectories.prepareTimed_entries_erasure": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.ConcreteDirectories.prepareTimed_parent_spec": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.ConcreteDirectories.prepareTimed_covers": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.ConcreteDirectories.prepareTimed_length": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.ConcreteDirectories.prepareTimed_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.ConcreteDirectories.compiled_prepareTimed_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.ConcreteEdgeTargets.query_refines": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.ConcreteEdgeTargets.query_lookup": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.ConcreteEdgeTargets.countTimed_map": [
+      "propext"
+    ],
+    "Path2.ConcreteEdgeTargets.terminalsTimed_refines": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.ConcreteEdgeTargets.terminalsTimed_cost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.ConcreteEdgeTargets.responseTimed_refines": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.ConcreteEdgeTargets.choiceTimed_refines": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.ConcreteEdgeTargets.remainingTimed_decode": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.ConcreteEdgeTargets.remainingTimed_length": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.ConcreteEdgeTargets.remainingTimed_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.ConcreteEdgeTargets.indices_eq_of_decode": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.ConcreteEdgeTargets.remainingTimed_refines": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.ConcreteEdges.bundle_mass": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.ConcreteEdges.entries_mass": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.ConcreteEdges.recordTimed_value": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.ConcreteEdges.recordTimed_refines": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.ConcreteEdges.recordTimed_length": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.ConcreteEdges.recordTimed_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.ConcreteEdges.buildTimed_refines": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.ConcreteEdges.buildTimed_correspondence": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.ConcreteEdges.buildTimed_length": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.ConcreteEdges.buildTimed_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.ConcreteEdges.prepared_good": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.ConcreteEdges.prepareTimed_vertices": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.ConcreteEdges.prepareTimed_correspondence": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.ConcreteEdges.prepareTimed_endpoints": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.ConcreteEdges.prepareTimed_length": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.ConcreteEdges.prepareTimed_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.ConcreteEdges.compiled_prepareTimed_length": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Path2.ConcreteEdges.compiled_prepareTimed_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

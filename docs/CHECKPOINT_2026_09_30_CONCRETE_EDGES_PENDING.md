@@ -1,4 +1,6 @@
-# Concrete indexed edge construction — pending 0.0.42
+# Concrete indexed edge construction — historical pending record
+
+Superseded by [checked checkpoint 0.0.42](CHECKPOINT_2026_09_30_CONCRETE_EDGES.md), source `c32cce4dfc413bb93197c5687997448b81d9781d`, [CI 36688689259](https://github.com/david-arruga/ATL-LEAN-PATH2/actions/runs/36688689259). Earlier pending statements below are historical.
 
 Source candidate only. Last checked checkpoint is 0.0.41, source
 `a70e7d06fb454e80df3aeb1025240fe8e315126e`, CI `36587457628`.
