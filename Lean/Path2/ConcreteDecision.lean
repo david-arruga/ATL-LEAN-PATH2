@@ -170,6 +170,7 @@ theorem compiled_runTimed_bound (f : Input P (Mask a)) :
   have hc := runTimed_cost C (compileInput f) g r l initialPrices
     (ConcreteSolverData.prepareTimed C (compileInput f) h model c keyPrices equal d tagPrice adj m copyCell pred deg labels).1
   rw [ConcreteSolverData.prepared_pred_mass] at hc
+  rw [ConcreteSolverData.prepareTimed_game] at hc
   have hv := Nat.mul_le_mul_left (OriginLabelledSchedule.vertexUnit g r l)
     (ConcreteCapped.compiled_vertexCount_bound C h model c keyPrices equal d tagPrice adj m copyCell labels f)
   have he := Nat.mul_le_mul_left (CounterPropagation.arcUnit r)
@@ -195,8 +196,11 @@ def prepareAndRunTimed : Bool × Nat :=
 theorem prepared_true_iff_models (f : Input P (Mask a))
     (hletter : ∀ s x, (labels s x).1 = true ↔ C.labeling s x) :
     (prepareAndRunTimed C (compileInput f) h model c keyPrices equal d tagPrice adj m copyCell pred deg labels g r l initialPrices).1 = true ↔
-      models C C.s0 (inputMeaning (fun mask => decodeCoal (maskCode mask)) f) :=
-  compiled_runTimed_true_iff_models C g r l initialPrices f _ hletter
+      models C C.s0 (inputMeaning (fun mask => decodeCoal (maskCode mask)) f) := by
+  change (runTimed C (compileInput f) g r l initialPrices
+    (ConcreteSolverData.prepareTimed C (compileInput f) h model c keyPrices equal d tagPrice adj m copyCell pred deg labels).1).1 = true ↔ _
+  exact compiled_runTimed_true_iff_models C g r l initialPrices f
+    (ConcreteSolverData.prepareTimed C (compileInput f) h model c keyPrices equal d tagPrice adj m copyCell pred deg labels).1 hletter
 
 theorem prepared_bound (f : Input P (Mask a)) (k : Nat) (hk : ∀ s x, (labels s x).2 ≤ k) :
     (prepareAndRunTimed C (compileInput f) h model c keyPrices equal d tagPrice adj m copyCell pred deg labels g r l initialPrices).2 ≤
