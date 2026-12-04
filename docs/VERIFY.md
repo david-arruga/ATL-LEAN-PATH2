@@ -51,8 +51,9 @@ use a separate clean checkout and select the checked revision before building:
 git checkout --detach 5ef6a401c92819ed90774bbdc88d3a544fa123cb
 ```
 
-The review branch and the checked revision have the same Lean sources and
-verification configuration; their documentation differs.
+The review branch and the checked revision have the same Lean sources,
+verification helper, selected-report list and dependency pins. The review
+extends the workflow triggers and records additional CI context.
 
 ## Build and inspect the selected results
 
@@ -153,12 +154,39 @@ The [retained audit](evidence/concrete-input-ci/audit.json) and
 artifacts have a retention period; a recorded run link does not promise that its
 downloadable artifact remains available indefinitely.
 
-The existing Lean workflow runs on qualifying pushes to `development/**` and by
-manual dispatch. It ignores documentation-only changes and has no
-`pull_request` trigger. Consequently, opening a pull request does not by itself run Lean. The separate
-documentation workflow now checks relevant pull requests and pushes to the
-reader-guide review branch. Adapting workflow coverage
-for a future integration into `main` is a separate repository task.
+The `Lean verification` workflow runs on qualifying pushes to `main` and
+`development/**`, and on pull requests targeting those branches. A change
+containing only Markdown or `CITATION.cff` is ignored by this workflow; the
+separate documentation workflow covers reader-document changes. JSON evidence
+contracts, pins, scripts and the Lean workflow itself remain eligible for a
+full check. GitHub evaluates pull-request path filters against the PR diff,
+so a later prose-only commit can still rerun Lean when that PR also changes
+code or verification configuration.
+
+This workflow requires a private repository and, for a pull request, a head
+branch in the same repository. It uses `pull_request`, not
+`pull_request_target`. A fork run fails before checkout or credential use.
+The existing `PATH1_READ_TOKEN` must permit read-only access to the exact PATH1
+dependency. A present credential is not proof of working access: checkout,
+revision comparison and manifest comparison must also succeed. Credentials
+withheld by GitHub, including ordinary Dependabot contexts, are reported by
+the existing preflight check rather than bypassing the dependency.
+
+A PR run checks GitHub's synthetic merge candidate. The workflow retains its
+actual commit and tree, the PR head/base, event, run and attempt in
+`ci-diagnostics/context.json`, alongside the source archive, working-tree state
+and verification logs. For push runs the checked commit is the pushed revision.
+Only a completed full check establishes new Lean evidence; a documentation
+check, skipped run or access failure does not. See
+[PR 2](https://github.com/david-arruga/ATL-LEAN-PATH2/pull/2) for the actual results
+of this workflow-coverage review.
+
+Manual dispatch remains declared. The Actions UI requires the workflow on the
+default branch to offer its dispatch button; `main` has not yet been integrated.
+The review is therefore validated through its PR event. No merge or branch
+protection configuration is implied by these workflow changes. Existing runs
+are allowed to finish; queued changes share the existing per-ref concurrency
+group without cancelling an active proof check.
 
 | Observation | Interpretation and next check |
 | --- | --- |

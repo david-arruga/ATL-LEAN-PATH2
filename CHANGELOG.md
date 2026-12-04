@@ -1,9 +1,19 @@
 # Changelog
 
-This log records repository presentation changes. Detailed proof-development
+This log records repository presentation and verification-infrastructure changes. Detailed proof-development
 history remains in the dated records indexed by [docs/README.md](docs/README.md).
 Documentation checkpoints are distinct from the Lake package version and the
 last checked Lean implementation.
+
+## Documentation and CI 0.0.49 — 2026-12-04
+
+- Extend the full Lean workflow to same-repository pull requests and future
+  `main` integration, preserving the build and selected-axiom gates.
+- Keep machine-readable contracts eligible for full checks; ignore only
+  Markdown and citation-only changes at the workflow trigger.
+- Record the checked merge candidate, PR head/base and CI context with evidence.
+- Preserve all Lean sources, verification helper and dependency pins; actual
+  run results are recorded on the review PR.
 
 ## Documentation 0.0.48 — 2026-12-04
 

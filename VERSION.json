@@ -1,8 +1,8 @@
 {
   "project": "ATL to ACG Thesis Project / PATH2",
-  "package_version": "0.0.48",
+  "package_version": "0.0.49",
   "document_revision": "v0.02",
-  "repository_stage": "research-artifact-presentation",
+  "repository_stage": "research-artifact-verification-coverage",
   "date": "2026-12-04",
   "repository": "david-arruga/ATL-LEAN-PATH2",
   "development_branch": "development/m1-verification",
@@ -240,7 +240,7 @@
   "concrete_coded_input_scope": "All 1356 selected reports reparsed; 1338 preceding reports and 118 prior proof modules unchanged. All runtime definitions and 17 other initial theorem signatures preserved; volume_eq_input_mass explicitly retains its necessary representation hypothesis. Actual formula/model/label preparation is composed once with concrete construction and decision. Same-result true/false ATL correctness and C0(a,c)+Cl(c)*L+C1(a,c)*N*T source bound; uniform factor depends only on agents/prices. T is actual supplied transition cell mass, L actual dense label cell count. Typed dense explicit input contract; no parser, backend/COW/bit, Python or manuscript certificate. Artifact digest is GitHub metadata, not independently recomputed.",
   "concrete_coded_input_unit_bound": "851+64*a+14*a*a+5*L+(64539+13973*a+1540*a*a+(51+32*a)*2^a)*N*T",
   "full_execution_flag_scope": "The concrete typed dense explicit fixed-agent source contract is closed at 0.0.45. Documentation checkpoint 0.0.46 separates that result from historical unqualified milestone flags and from parser/backend, Python and manuscript deliverables. No historical milestone is silently redefined.",
-  "documentation_checkpoint": "0.0.48",
+  "documentation_checkpoint": "0.0.49",
   "lean_implementation_checkpoint": "0.0.45",
   "main_result_document": "docs/MAIN_RESULT.md",
   "main_result_claim_map": "docs/MAIN_RESULT_CLAIMS.json",
@@ -272,13 +272,14 @@
     "reading_guide": "docs/READING_GUIDE.md",
     "verification_guide": "docs/VERIFY.md",
     "documentation_index": "docs/README.md",
-    "maintenance_record": "docs/maintenance/RESEARCH_LAYOUT_2026-12-04.md",
-    "base_commit": "c0da9aaee282cbe5797d4998b094ba2001ba3d86",
-    "new_lean_run": false,
+    "maintenance_record": "docs/maintenance/LEAN_CI_COVERAGE_2026-12-04.md",
+    "base_commit": "8efd6d8a4120c70be6cceb5f46e138b33d125a19",
+    "new_lean_run": null,
     "legacy_document_revision_scope": "document_revision and manuscript/Python task flags retain their September checkpoint scope; they do not identify the latest separately maintained manuscripts.",
     "architecture": "docs/ARCHITECTURE.md",
     "module_map": "docs/MODULE_MAP.md",
     "documentation_checker": "scripts/check_research_docs.py",
-    "citation": "CITATION.cff"
+    "citation": "CITATION.cff",
+    "new_lean_run_status": "The current review run outcome is recorded in PR 2 and its Actions logs; this pre-run source metadata makes no success claim."
   }
 }

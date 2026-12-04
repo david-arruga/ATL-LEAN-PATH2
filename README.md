@@ -64,9 +64,11 @@ See [VERIFY.md](docs/VERIFY.md) for exact revisions, expected output, static
 checks, evidence files and troubleshooting.
 
 The recorded [successful Lean run](https://github.com/david-arruga/ATL-LEAN-PATH2/actions/runs/36702728618)
-checks source revision `5ef6a401`. This documentation revision preserves its
-Lean sources, verification helper, workflow and dependency pins. No new Lean
-run is claimed for a documentation-only change.
+checks source revision `5ef6a401`. This review preserves its Lean sources,
+verification helper and dependency pins, and extends the workflow to review
+requests and future integration into `main`. Actual run results for the current
+review are recorded in [PR 2](https://github.com/david-arruga/ATL-LEAN-PATH2/pull/2).
+The documentation workflow and the full Lean workflow report separate checks.
 
 ## Find your way through the sources
 
@@ -88,7 +90,7 @@ the fixed dependency identities.
 The mathematical compilation is reused through a pinned dependency on
 [ATL-LEAN](https://github.com/david-arruga/ATL-LEAN/tree/38522f90a0b2c1115db61d56809e2e57ec133aeb).
 The manuscripts and independent Python implementation have their own versions
-and evidence. This repository's documentation checkpoint **0.0.48** preserves
+and evidence. This repository's documentation checkpoint **0.0.49** preserves
 Lean implementation checkpoint **0.0.45**.
 
 ## Citation and contributions

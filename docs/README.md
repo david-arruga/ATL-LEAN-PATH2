@@ -21,7 +21,7 @@ second list of current mathematical obligations.
 
 The current complete entry is `Path2.ConcreteInputDecision.runTimed`. Its
 typed-input semantic and source-counter contract is closed in the checked Lean
-implementation 0.0.45. Documentation checkpoints 0.0.46, 0.0.47 and 0.0.48 do not add
+implementation 0.0.45. Documentation checkpoints 0.0.46 through 0.0.49 do not add
 Lean theorems. Earlier `OriginPipeline`, `InputDecision` and `LabelInputDecision`
 interfaces remain valid components with their own assumptions and bounds.
 
@@ -66,3 +66,6 @@ identifies this documentation review, its checks and the next repository task.
 
 The [research-layout record](maintenance/RESEARCH_LAYOUT_2026-12-04.md) records
 the presentation references and continuation point for documentation 0.0.48.
+
+The [Lean workflow coverage record](maintenance/LEAN_CI_COVERAGE_2026-12-04.md)
+describes the 0.0.49 review and links its actual CI outcome.
