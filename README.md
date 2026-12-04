@@ -75,6 +75,7 @@ run is claimed for a documentation-only change.
 | How does the mathematical argument reach the final Boolean? | [Reading guide](docs/READING_GUIDE.md) |
 | What exactly is quantified and counted? | [Main result](docs/MAIN_RESULT.md) and [input representation](docs/INPUT_REPRESENTATION.md) |
 | Which declarations support each main claim? | [Claim map](docs/MAIN_RESULT_CLAIMS.json) |
+| How is the development organized? | [Architecture](docs/ARCHITECTURE.md) |
 | What does every module do? | [Complete module map](docs/MODULE_MAP.md) |
 | How do I reproduce the checks? | [Verification guide](docs/VERIFY.md) |
 | Which records describe earlier stages? | [Current and historical documentation](docs/README.md) |
@@ -87,5 +88,12 @@ the fixed dependency identities.
 The mathematical compilation is reused through a pinned dependency on
 [ATL-LEAN](https://github.com/david-arruga/ATL-LEAN/tree/38522f90a0b2c1115db61d56809e2e57ec133aeb).
 The manuscripts and independent Python implementation have their own versions
-and evidence. This repository's documentation checkpoint **0.0.47** preserves
+and evidence. This repository's documentation checkpoint **0.0.48** preserves
 Lean implementation checkpoint **0.0.45**.
+
+## Citation and contributions
+
+Use [CITATION.cff](CITATION.cff) for the software attribution and include the
+exact Git commit used in your work. The manuscripts have separate bibliographic
+identities. See [CONTRIBUTING.md](CONTRIBUTING.md) for review and verification
+instructions, and [CHANGELOG.md](CHANGELOG.md) for repository changes.

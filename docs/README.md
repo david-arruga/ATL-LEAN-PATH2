@@ -14,13 +14,14 @@ second list of current mathematical obligations.
 | [Main result](MAIN_RESULT.md) | Quantified input contract, semantic guarantees, exact bounds and cost-model limits |
 | [Claim map](MAIN_RESULT_CLAIMS.json) | Map the main claims to existing Lean declarations and selected reports |
 | [Verification guide](VERIFY.md) | Obtain the correct branch, reproduce checks and interpret the evidence |
+| [Architecture](ARCHITECTURE.md) | Data flow and the roles of semantic, indexed and concrete layers |
 | [Module map](MODULE_MAP.md) | All 120 proof modules and their direct imports |
 | [Result inventory](RESULTS.md) | Detailed results for successive layers, under each layer's stated assumptions |
 | [Input representation](INPUT_REPRESENTATION.md) | Concrete inputs, earlier supplied interfaces, representation premises and preparation charges |
 
 The current complete entry is `Path2.ConcreteInputDecision.runTimed`. Its
 typed-input semantic and source-counter contract is closed in the checked Lean
-implementation 0.0.45. Documentation checkpoints 0.0.46 and 0.0.47 do not add
+implementation 0.0.45. Documentation checkpoints 0.0.46, 0.0.47 and 0.0.48 do not add
 Lean theorems. Earlier `OriginPipeline`, `InputDecision` and `LabelInputDecision`
 interfaces remain valid components with their own assumptions and bounds.
 
@@ -62,3 +63,6 @@ For the complete current counter, use the main result above.
 
 The [reader-guide maintenance record](maintenance/READER_GUIDES_2026-12-04.md)
 identifies this documentation review, its checks and the next repository task.
+
+The [research-layout record](maintenance/RESEARCH_LAYOUT_2026-12-04.md) records
+the presentation references and continuation point for documentation 0.0.48.

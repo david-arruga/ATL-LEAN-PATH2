@@ -111,6 +111,24 @@ relating a statement to an informal mathematical claim. The selected axiom
 reports concern the named declarations and their dependencies; they are not a
 claim that every possible declaration has been individually reported.
 
+## Documentation checks
+
+```bash
+python3 -B scripts/check_research_docs.py
+```
+
+This standard-library helper checks the current reader documents, local links
+and headings, all module-map source links and direct imports, aggregate module
+coverage, the short theorem route and documentation-version consistency. Its
+success status is `DOCUMENTATION_CHECKED_NOT_LEAN_CHECKED`. It does not check
+external URLs, prove the mathematical descriptions, validate all historical
+records or execute Lean. Citation metadata is separately schema-validated when
+introduced; the helper only requires that its file exists.
+
+The `Research documentation` workflow runs this helper, the existing static
+checks and the evidence-helper tests. It uses no private PATH1 credential or
+Lean installation. Its status must be read separately from the Lean workflow.
+
 ## Static checks and helper tests
 
 These checks do not require a Lean build:
@@ -135,10 +153,11 @@ The [retained audit](evidence/concrete-input-ci/audit.json) and
 artifacts have a retention period; a recorded run link does not promise that its
 downloadable artifact remains available indefinitely.
 
-The current workflow runs on qualifying pushes to `development/**` and by
+The existing Lean workflow runs on qualifying pushes to `development/**` and by
 manual dispatch. It ignores documentation-only changes and has no
-`pull_request` trigger. Consequently, this documentation review does not acquire
-a new Lean check merely by opening a pull request. Adapting workflow coverage
+`pull_request` trigger. Consequently, opening a pull request does not by itself run Lean. The separate
+documentation workflow now checks relevant pull requests and pushes to the
+reader-guide review branch. Adapting workflow coverage
 for a future integration into `main` is a separate repository task.
 
 | Observation | Interpretation and next check |
