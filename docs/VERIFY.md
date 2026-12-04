@@ -1,0 +1,156 @@
+# Reproducing the formal checks
+
+[Home](../README.md) · [Reading guide](READING_GUIDE.md) ·
+[Exact contract](MAIN_RESULT.md) · [Documentation index](README.md)
+
+The main verification helper builds the Lean library, checks the actual
+dependency revisions, and inspects every declaration in the selected report
+list. Static source checks and tests of that helper have narrower meanings.
+
+## Requirements and fixed versions
+
+Install Git, Python 3.10 or later, and Lean using the
+[official installation instructions](https://lean-lang.org/install/).
+The Python helpers use only the standard library. Run all commands below from
+the repository root. If your Python command is `python` rather than `python3`,
+substitute it after confirming the version.
+
+| Component | Fixed version or source |
+| --- | --- |
+| Lean | `leanprover/lean4:v4.33.1`, in `lean-toolchain` |
+| PATH1 | `38522f90a0b2c1115db61d56809e2e57ec133aeb` |
+| Transitive dependencies | Committed `lake-manifest.json` |
+| Upstream manifest used for comparison | `provenance/PATH1-lake-manifest.json` |
+| Recorded checked PATH2 implementation | `5ef6a401c92819ed90774bbdc88d3a544fa123cb` |
+
+Both repositories are private. Your Git credentials must allow reading
+`david-arruga/ATL-LEAN-PATH2` and its `david-arruga/ATL-LEAN` dependency. The
+repository's Actions credential is separate from authentication in your local
+checkout. Keep the toolchain and dependency files unchanged when reproducing
+this result; do not resolve an access problem by switching to another revision.
+
+## Obtain the complete development
+
+The documentation review is on `docs/reader-guides`, based on
+`development/m1-verification`. The current `main` contains only the initial
+README and cannot build the development.
+
+```bash
+git clone --branch docs/reader-guides https://github.com/david-arruga/ATL-LEAN-PATH2.git
+cd ATL-LEAN-PATH2
+git rev-parse HEAD
+git status --short
+lean --version
+```
+
+The Lean version should be 4.33.1. Record the commit and any local changes with
+your verification output. To reproduce the recorded implementation exactly,
+use a separate clean checkout and select the checked revision before building:
+
+```bash
+git checkout --detach 5ef6a401c92819ed90774bbdc88d3a544fa123cb
+```
+
+The review branch and the checked revision have the same Lean sources and
+verification configuration; their documentation differs.
+
+## Build and inspect the selected results
+
+```bash
+lake exe cache get
+python3 -B scripts/verify.py
+```
+
+`lake exe cache get` obtains available dependency caches. A cache download is
+not itself verification of this project's theorems. The helper subsequently
+runs `lake build Path2`, checks the checked-out dependency commits and the
+upstream manifest, and runs:
+
+```bash
+lake env lean Lean/Verification/M1.lean
+```
+
+That inspection file imports `Path2` and prints signatures and axiom dependencies.
+`Path2` imports the 120 proof modules. The helper requires exactly one report
+for each of the **1,356 declarations** in `docs/EXPECTED_AXIOMS.json` and rejects
+dependencies outside `propext`, `Classical.choice` and `Quot.sound`. Missing or
+duplicate selected reports also fail the check.
+
+On success the output includes:
+
+```text
+Selected axiom reports accepted: 1356
+LEAN_CHECKED_SELECTED_LAYER
+```
+
+Results and command logs are written under `evidence/runs/<UTC timestamp>/` by
+default. `RESULT.json` records statuses, executed commands, source hashes and
+the checked dependency revisions. Choose a distinct output directory if needed:
+
+```bash
+python3 -B scripts/verify.py --out evidence/runs/my-verification
+```
+
+Record `git rev-parse HEAD` and `git status --short` alongside that directory;
+the local helper does not record the checkout commit itself. The workflow adds
+those records when it runs on GitHub Actions. A build may reuse valid local
+artifacts, so this procedure is not a claim of a cache-free rebuild.
+
+## Inspect individual statements
+
+For the complete input result, open
+[`ConcreteInputDecision.lean`](../Lean/Path2/ConcreteInputDecision.lean).
+The declarations `correct_cost`, `unit_correct_cost`,
+`runTimed_true_iff_models`, `runTimed_false_iff_not_models` and `runTimed_uniform`
+are included in the existing inspection entry. The
+[claim map](MAIN_RESULT_CLAIMS.json) identifies supporting declarations.
+
+Successful Lean checking establishes the formal statements under their actual
+definitions and hypotheses. Reading those hypotheses is still necessary when
+relating a statement to an informal mathematical claim. The selected axiom
+reports concern the named declarations and their dependencies; they are not a
+claim that every possible declaration has been individually reported.
+
+## Static checks and helper tests
+
+These checks do not require a Lean build:
+
+```bash
+python3 -B scripts/verify.py --static-only
+python3 -B -m unittest discover -s scripts -p 'test_verify.py' -v
+```
+
+The static result is `STATIC_ONLY_NOT_LEAN_CHECKED`. It checks declared pins,
+the lexical source restrictions and exact agreement between the selected
+report list and the inspection file. The 12 unit tests exercise the evidence
+parser and comment/string handling. They do not run the ATL model checker or
+prove mathematical correctness.
+
+## Existing evidence and failure diagnosis
+
+[CI 36702728618](https://github.com/david-arruga/ATL-LEAN-PATH2/actions/runs/36702728618)
+successfully checked implementation `5ef6a401` with the pinned dependencies.
+The [retained audit](evidence/concrete-input-ci/audit.json) and
+[checkpoint](CHECKPOINT_2026_09_30_CONCRETE_INPUT.md) describe that run. GitHub
+artifacts have a retention period; a recorded run link does not promise that its
+downloadable artifact remains available indefinitely.
+
+The current workflow runs on qualifying pushes to `development/**` and by
+manual dispatch. It ignores documentation-only changes and has no
+`pull_request` trigger. Consequently, this documentation review does not acquire
+a new Lean check merely by opening a pull request. Adapting workflow coverage
+for a future integration into `main` is a separate repository task.
+
+| Observation | Interpretation and next check |
+| --- | --- |
+| `main` has no Lake project | Select the complete branch or the recorded implementation commit |
+| Private dependency cannot be fetched | Check Git read access to PATH1; this precedes proof checking |
+| `ENVIRONMENT_BLOCKED` | Read `missing_executables` in `RESULT.json` and install the required tools |
+| Wrong Lean version or dependency revision | Restore the committed pins and inspect the actual checkout; avoid silent upgrades |
+| `FAILED` after a command | Read the command log and `error` in `RESULT.json`; exit zero from another step is insufficient |
+| Missing or forbidden axiom report | Treat verification as failed and inspect the reported declaration |
+| `lean_checked: true` with legacy completion flags false | Consult `current_contract` and `legacy_flag_definitions` in `VERSION.json`; those flags retain a different historical scope |
+
+The full check verifies the scoped typed-input decision and its source-counter
+theorems. It does not certify external parsing, backend costs, manuscript prose
+or the independent Python implementation.
