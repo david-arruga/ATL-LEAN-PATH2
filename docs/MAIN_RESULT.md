@@ -1,5 +1,11 @@
 # PATH2 main result and exact proof contract
 
+This is the consolidated mathematical contract used by the current
+[reading guide](READING_GUIDE.md). Its formal results remain in force.
+References below to manuscript/Python versions and publication tasks record
+their status on the consolidation date; current repository reproduction is
+documented in [VERIFY.md](VERIFY.md).
+
 Consolidated on 30 September 2026, documentation checkpoint **0.0.46**.
 The Lean result remains checkpoint **0.0.45**, source
 `5ef6a401c92819ed90774bbdc88d3a544fa123cb`, verified by
