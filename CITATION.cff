@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "Please cite this software and record the exact Git commit used."
+type: software
+title: "ATL to ACG — PATH2: verified finite model checking"
+authors:
+  - family-names: Arruga
+    given-names: David
+repository-code: "https://github.com/david-arruga/ATL-LEAN-PATH2"
+url: "https://github.com/david-arruga/ATL-LEAN-PATH2"
+abstract: >-
+  Lean formalization of ATL-to-ACG compilation and finite model checking
+  through a constructed weak game, with correctness and source-operation
+  bounds for the complete typed-input decision procedure.
+keywords:
+  - Lean
+  - formal verification
+  - alternating-time temporal logic
+  - automata
+  - model checking

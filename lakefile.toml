@@ -1,0 +1,15 @@
+name = "PATH2"
+version = "0.0.2"
+srcDir = "Lean"
+defaultTargets = ["Path2"]
+
+[leanOptions]
+autoImplicit = false
+
+[[require]]
+name = "ATL_LEAN"
+git = "https://github.com/david-arruga/ATL-LEAN"
+rev = "38522f90a0b2c1115db61d56809e2e57ec133aeb"
+
+[[lean_lib]]
+name = "Path2"

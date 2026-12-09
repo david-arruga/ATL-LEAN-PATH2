@@ -1,0 +1,139 @@
+name: Lean verification
+
+on:
+  push:
+    branches:
+      - main
+      - 'development/**'
+    paths-ignore:
+      - '**/*.md'
+      - CITATION.cff
+  pull_request:
+    branches:
+      - main
+      - 'development/**'
+    paths-ignore:
+      - '**/*.md'
+      - CITATION.cff
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: path2-m1-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Require private repository and same-repository review
+        env:
+          REPOSITORY_PRIVATE: ${{ github.event.repository.private }}
+          EVENT_NAME: ${{ github.event_name }}
+          HEAD_REPOSITORY: ${{ github.event.pull_request.head.repo.full_name }}
+        run: |
+          if [ "$REPOSITORY_PRIVATE" != 'true' ]; then
+            echo '::error::This development workflow requires a private repository.'
+            exit 1
+          fi
+          if [ "$EVENT_NAME" = 'pull_request' ] && [ "$HEAD_REPOSITORY" != "$GITHUB_REPOSITORY" ]; then
+            echo '::error::Private PATH1 verification requires a reviewed branch in this repository; fork checks do not receive its credential.'
+            exit 1
+          fi
+      - name: Check out PATH2
+        id: checkout
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Static source, pin and report checks (not Lean verification)
+        run: python3 -B scripts/verify.py --static-only --out ci-diagnostics/static
+      - name: Test evidence helper (not model-checker tests)
+        shell: bash
+        run: |
+          set -o pipefail
+          python3 -B -m unittest discover -s scripts -p 'test_verify.py' -v 2>&1 | tee ci-diagnostics/helper-tests.log
+      - name: Require read-only access credential for private PATH1
+        env:
+          PATH1_READ_TOKEN: ${{ secrets.PATH1_READ_TOKEN }}
+        run: python3 -B scripts/ci_preflight.py
+      - name: Check out exact private PATH1 dependency
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          repository: david-arruga/ATL-LEAN
+          ref: 38522f90a0b2c1115db61d56809e2e57ec133aeb
+          token: ${{ secrets.PATH1_READ_TOKEN }}
+          path: .lake/packages/ATL_LEAN
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Check PATH1 revision and untouched manifest
+        shell: bash
+        run: |
+          test "$(git -C .lake/packages/ATL_LEAN rev-parse HEAD)" = '38522f90a0b2c1115db61d56809e2e57ec133aeb'
+          cmp provenance/PATH1-lake-manifest.json .lake/packages/ATL_LEAN/lake-manifest.json
+          git -C .lake/packages/ATL_LEAN remote set-url origin https://github.com/david-arruga/ATL-LEAN
+      - name: Set up pinned Lean and public dependency caches
+        uses: leanprover/lean-action@50fcf42d2e460296f1a34b402e990d1b24f8b596
+        with:
+          auto-config: 'false'
+          build: 'false'
+          test: 'false'
+          lint: 'false'
+          use-mathlib-cache: 'true'
+          use-github-cache: 'false'
+      - name: Compile selected layer and inspect the exact selected axiom reports
+        run: python3 -B scripts/verify.py --out ci-diagnostics/lean
+      - name: Preserve exact source revision and state
+        if: always() && steps.checkout.outcome == 'success'
+        env:
+          PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        shell: bash
+        run: |
+          mkdir -p ci-diagnostics
+          git rev-parse HEAD > ci-diagnostics/commit.txt
+          git status --porcelain > ci-diagnostics/working-tree.txt
+          git archive --format=zip --output=ci-diagnostics/source.zip HEAD
+          python3 - <<'PY'
+          import json
+          import os
+          import subprocess
+          from pathlib import Path
+          # A pull_request run checks GitHub's merge candidate, not just its head.
+          context = {
+              'repository': os.environ['GITHUB_REPOSITORY'],
+              'event': os.environ['GITHUB_EVENT_NAME'],
+              'run_id': os.environ['GITHUB_RUN_ID'],
+              'run_attempt': os.environ['GITHUB_RUN_ATTEMPT'],
+              'event_sha': os.environ['GITHUB_SHA'],
+              'event_ref': os.environ['GITHUB_REF'],
+              'pr_head_sha': os.environ.get('PR_HEAD_SHA') or None,
+              'pr_base_sha': os.environ.get('PR_BASE_SHA') or None,
+              'checked_commit': Path('ci-diagnostics/commit.txt').read_text().strip(),
+              'checked_tree': subprocess.check_output(
+                  ['git', 'rev-parse', 'HEAD^{tree}'], text=True).strip(),
+          }
+          Path('ci-diagnostics/context.json').write_text(
+              json.dumps(context, indent=2) + '\n')
+          result = Path('ci-diagnostics/lean/RESULT.json')
+          if not result.exists():
+              result.parent.mkdir(parents=True, exist_ok=True)
+              result.write_text(json.dumps({
+                  'status': 'LEAN_VERIFICATION_NOT_REACHED',
+                  'lean_checked': False,
+                  'm1_complete': False,
+                  'whole_execution_cost_certificate': False,
+                  'note': 'Inspect workflow steps and ci-diagnostics/access/RESULT.json for the actual preceding failure.'
+              }, indent=2) + '\n')
+          PY
+      - name: Upload private verification evidence
+        if: always() && steps.checkout.outcome == 'success'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: path2-m1-l0-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ci-diagnostics/
+          retention-days: 14
+          if-no-files-found: error
