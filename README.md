@@ -8,6 +8,14 @@ game for a supplied finite system, and solves it to decide ATL satisfaction.
 The proofs connect the returned Boolean to the original formula and bound the
 source-operation counter of the same execution.
 
+The development reuses the ATL-to-ACG compiler, its correctness theorems and
+supporting definitions from
+[ATL-LEAN](https://github.com/david-arruga/ATL-LEAN/tree/38522f90a0b2c1115db61d56809e2e57ec133aeb).
+Building on that foundation, it constructs an indexed acceptance game and
+solves it using its proved weak structure. The complete procedure has a verified
+source-operation bound of **O(L + NT)** for a fixed number of agents and fixed
+primitive prices, under the explicit input representation specified below.
+
 [**Reading guide**](docs/READING_GUIDE.md) ·
 [**Exact results and assumptions**](docs/MAIN_RESULT.md) ·
 [**Verification instructions**](docs/VERIFY.md) ·
@@ -17,7 +25,7 @@ source-operation counter of the same execution.
 
 | Result | Scope | Entry point |
 | --- | --- | --- |
-| ATL-to-ACG compilation preserves and reflects satisfaction | The inherited CGS semantics allows infinite state spaces, with finite agents and finite nonempty local move sets | [Compilation with concrete coalition masks](Lean/Path2/MaskProgram.lean), using the pinned PATH1 compiler |
+| ATL-to-ACG compilation preserves and reflects satisfaction | The inherited CGS semantics allows infinite state spaces, with finite agents and finite nonempty local move sets | [Compilation with concrete coalition masks](Lean/Path2/MaskProgram.lean) |
 | Finite model checking returns the correct answer | Typed formulas, explicit joint-transition rows and dense Boolean labels, with their representation certificates | [`ConcreteInputDecision.correct_cost`](Lean/Path2/ConcreteInputDecision.lean) |
 | The complete source counter is bounded by O(L + NT) | Fixed agent count and declared primitive prices; N is formula node count, T transition-cell count and L dense label-cell count | [`ConcreteInputDecision.runTimed_uniform`](Lean/Path2/ConcreteInputDecision.lean) |
 
@@ -36,15 +44,15 @@ steps connect to ACG Büchi acceptance and where each connection is proved.
 These are source-counter bounds under an explicit cost model. Agent dependence,
 including coalition-cache preparation with a factor 2^a, remains visible in the
 [full inequalities](docs/MAIN_RESULT.md#parameters-and-explicit-bound). The
-results do not certify a parser, backend running time, peak memory or the
-separate Python implementation. Winning strategies occur as proof witnesses;
+results do not certify a parser, backend running time, peak memory or
+independent implementations. Winning strategies occur as proof witnesses;
 the decision entry does not return them.
 
 ## Verify this development
 
 The commands below select a fixed source revision whose tree passed the full
 Lean check. They work independently of the current default branch. Both this
-repository and its pinned PATH1 dependency are currently private and require
+repository and its pinned compiler dependency are currently private and require
 authorized Git access.
 
 With Git, Lean's toolchain manager and Python 3.10 or later installed:
@@ -57,7 +65,7 @@ lake exe cache get
 python3 -B scripts/verify.py
 ```
 
-The project pins **Lean 4.33.1**, PATH1 revision `38522f90`, and the transitive
+The project pins **Lean 4.33.1**, compiler revision `38522f90`, and the transitive
 dependencies in `lake-manifest.json`. The helper builds `Path2`, checks the
 actually used dependency revisions and inspects **1,356 selected axiom reports**.
 It accepts only dependencies from `propext`, `Classical.choice` and `Quot.sound`.
@@ -77,7 +85,7 @@ results.
 | Question | Start here |
 | --- | --- |
 | How does the mathematical argument reach the final Boolean? | [Reading guide](docs/READING_GUIDE.md) |
-| What exactly is quantified and counted? | [Main result](docs/MAIN_RESULT.md) and [input representation](docs/INPUT_REPRESENTATION.md) |
+| What exactly is quantified and counted? | [Main result](docs/MAIN_RESULT.md) and [input contract](docs/MAIN_RESULT.md#quantified-input-contract) |
 | Which declarations support each main claim? | [Claim map](docs/MAIN_RESULT_CLAIMS.json) |
 | How is the development organized? | [Architecture](docs/ARCHITECTURE.md) |
 | What does every module do? | [Complete module map](docs/MODULE_MAP.md) |
@@ -89,11 +97,10 @@ results.
 in total. `scripts/` contains verification helpers, and `provenance/` records
 the fixed dependency identities.
 
-The mathematical compilation is reused through a pinned dependency on
-[ATL-LEAN](https://github.com/david-arruga/ATL-LEAN/tree/38522f90a0b2c1115db61d56809e2e57ec133aeb).
-The manuscripts and independent Python implementation have their own versions
-and evidence. This repository's documentation checkpoint **0.0.50** preserves
-Lean implementation checkpoint **0.0.45**.
+The [dependency boundary](docs/ARCHITECTURE.md#dependency-and-verification-boundaries)
+identifies the imported definitions and proofs. This repository's documentation
+checkpoint **0.0.50** preserves Lean implementation checkpoint **0.0.45**; subsequent
+editorial changes are recorded in [CHANGELOG.md](CHANGELOG.md).
 
 ## Citation and contributions
 

@@ -5,6 +5,18 @@ history remains in the dated records indexed by [docs/README.md](docs/README.md)
 Documentation checkpoints are distinct from the Lake package version and the
 last checked Lean implementation.
 
+## Unreleased — repository exposition
+
+- State the inherited compiler boundary once in the overview and focus the
+  mathematical exposition on the indexed game, solver and complete decision.
+- Present the exact result as a scientific contract rather than manuscript
+  editing instructions or a list of publication tasks.
+- Direct readers to the current input contract; retain component development
+  records unchanged as historical technical detail.
+- Update contribution and verification instructions after main integration.
+- Preserve Lean sources, dependency pins, workflows, scripts, selected reports
+  and the mathematical inequalities of the existing result.
+
 ## Documentation 0.0.50 — 2026-12-09
 
 - Make the reproduction commands select a fixed verified source tree without
