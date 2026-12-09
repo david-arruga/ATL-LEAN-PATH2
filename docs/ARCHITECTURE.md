@@ -70,8 +70,8 @@ execution uses the constructor and solver described above. The
 
 `Lean/Path2.lean` is the build entry. `Lean/Verification/M1.lean` is an inspection
 entry, and the helper in `scripts/verify.py` checks the selected reports and
-dependency pins. `scripts/check_research_docs.py` checks navigation and module
-coverage only. Their different success statuses are documented in
+dependency pins. `scripts/check_package.py` checks source integrity, dependencies, navigation
+and module coverage. These static checks do not verify Lean proofs. Their different success statuses are documented in
 [VERIFY.md](VERIFY.md).
 
 The repository contains no certified external parser, Python implementation or

@@ -81,7 +81,7 @@ bound below. These are the existing declarations
 No compiled Program, prepared model, graph, cap, rank table, predecessor graph,
 strategy or winner is supplied to this entry. Formula/model/label preparation
 is performed inside it. The dense reader and concrete move/transition operations
-are installed internally; the old supplied-interface entry remains a separate
+are installed internally; the supplied-interface entry is a separate
 API with its original assumptions.
 
 ## Parameters and explicit bound
