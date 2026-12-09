@@ -3,16 +3,13 @@
   "packagesDir": ".lake/packages",
   "packages": [
     {
-      "url": "https://github.com/david-arruga/ATL-LEAN",
-      "type": "git",
-      "subDir": null,
-      "scope": "",
-      "rev": "38522f90a0b2c1115db61d56809e2e57ec133aeb",
+      "type": "path",
       "name": "ATL_LEAN",
+      "scope": "",
+      "configFile": "lakefile.toml",
       "manifestFile": "lake-manifest.json",
-      "inputRev": "38522f90a0b2c1115db61d56809e2e57ec133aeb",
       "inherited": false,
-      "configFile": "lakefile.toml"
+      "dir": "vendor/ATL_LEAN"
     },
     {
       "url": "https://github.com/leanprover-community/mathlib4",

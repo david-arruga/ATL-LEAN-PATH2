@@ -132,9 +132,8 @@ solver has exact value/counter refinement to that solver. Multiple priority
 phases share the queue and counters, so their aggregate bound does not multiply
 the graph size by the number of priority levels.
 
-The historical `52111` coefficient belongs to an earlier supplied-model entry.
-It is not the coefficient of the complete concrete input entry. All constants
-here are conservative counter bounds, not benchmarks or optimal constants.
+These constants are conservative source-counter bounds; they are not
+benchmarks or claims of optimal constants.
 
 ## Proof chain and traceability
 
@@ -191,10 +190,4 @@ validation and backend-cost refinements are outside this typed-input result.
 Independently implemented programs and empirical benchmarks require their own
 evidence.
 
-The [verification record](verification/2026-12-09.md) identifies a checked source
-revision. The [implementation checkpoint](CHECKPOINT_2026_09_30_CONCRETE_INPUT.md),
-[selected proof audit](evidence/concrete-input-ci/audit.json), and
-[contract consolidation](CHECKPOINT_2026_09_30_MAIN_RESULT.md) preserve earlier
-evidence for the same mathematical development. Historical status flags are
-explained in the [documentation index](README.md#historical-records-and-evidence);
-they do not change the quantified result stated here.
+The [verification guide](VERIFY.md) explains how to check the source package.

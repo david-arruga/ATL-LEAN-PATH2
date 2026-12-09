@@ -17,7 +17,7 @@ The six areas organize reading; the imports describe the actual dependencies.
 | [Explicit model representation](#explicit-model-representation) | 20 |
 | [Concrete construction and final composition](#concrete-construction-and-final-composition) | 23 |
 
-Import names outside `Path2` belong to the pinned PATH1 library, Lean or mathlib.
+Import names outside `Path2` belong to the bundled compiler library, Lean or mathlib.
 
 ## Semantics, ranks and acceptance
 

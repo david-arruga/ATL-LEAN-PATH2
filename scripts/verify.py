@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fail-closed local verification for the PATH2 M1 source candidate.
+"""Build and inspect the finite model-checking development.
 Static checks do not verify Lean. Only successful elaboration + all requested
 axiom reports can produce LEAN_CHECKED. No silent toolchain or pin changes.
 """
@@ -13,10 +13,9 @@ import subprocess
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
+from check_package import check_package
 
 ROOT = Path(__file__).resolve().parents[1]
-PIN = "38522f90a0b2c1115db61d56809e2e57ec133aeb"
-TOOLCHAIN = "leanprover/lean4:v4.33.1"
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 FORBIDDEN = {"sorry", "admit", "axiom", "native_decide", "unsafe"}
 
@@ -85,23 +84,8 @@ def parse_axioms(text: str, expected: list[str]) -> dict[str, list[str]]:
     return result
 
 
-def expected_pins() -> dict[str, tuple[str, str]]:
-    upstream = json.loads((ROOT / "provenance/PATH1-lake-manifest.json").read_text())
-    result = {p["name"]: (p["url"], p["rev"]) for p in upstream["packages"]}
-    result["ATL_LEAN"] = ("https://github.com/david-arruga/ATL-LEAN", PIN)
-    return result
-
-
 def check_lock() -> None:
-    lock = json.loads((ROOT / "lake-manifest.json").read_text())
-    pairs = [(p["name"], (p["url"].removesuffix(".git"), p["rev"]))
-             for p in lock["packages"]]
-    if len({k for k, _ in pairs}) != len(pairs):
-        raise ValueError("Duplicate package name in dependency lock")
-    if dict(pairs) != expected_pins():
-        raise ValueError("Dependency URLs/revisions differ from the pinned contract")
-    if (ROOT / "lean-toolchain").read_text().strip() != TOOLCHAIN:
-        raise ValueError("Toolchain differs from PATH1 pin")
+    check_package(ROOT)
 
 
 def static_checks() -> dict[str, object]:
@@ -134,9 +118,8 @@ def main() -> int:
     out = args.out or ROOT / "evidence/runs" / stamp
     out.mkdir(parents=True, exist_ok=True)
     report: dict[str, object] = {"time_utc": stamp, "status": "STARTED",
-                               "lean_checked": False, "m1_complete": False,
-                               "whole_execution_cost_certificate": False,
-                               "path1_commit": PIN, "commands": []}
+                               "lean_checked": False,
+                               "compiler_source": "vendor/ATL_LEAN", "commands": []}
 
     def save() -> None:
         (out / "RESULT.json").write_text(json.dumps(report, indent=2) + "\n")
@@ -168,26 +151,14 @@ def main() -> int:
         if not re.search(r"\bversion 4\.33\.1\b", version):
             raise ValueError("Actual Lean version is not the pinned 4.33.1")
         run(["lake", "build", "Path2"], "build")
-        # Validate package revisions actually used; declared pins alone are not evidence.
-        check_lock()
-        used = {}
-        for name, (_, rev) in expected_pins().items():
-            package = ROOT / ".lake/packages" / name
-            p = run(["git", "-C", str(package), "rev-parse", "HEAD"], f"revision-{name}")
-            if p.stdout.strip() != rev:
-                raise ValueError(f"Wrong checked-out revision for {name}")
-            used[name] = rev
-        report["checked_dependency_revisions"] = used
-        upstream_path = ROOT / ".lake/packages/ATL_LEAN/lake-manifest.json"
-        if upstream_path.read_bytes() != (ROOT / "provenance/PATH1-lake-manifest.json").read_bytes():
-            raise ValueError("PATH1 dependency manifest has changed")
+        # Check the bundled source and actual public package revisions.
+        report["checked_package"] = check_package(ROOT, check_used_dependencies=True)
         inspected = run(["lake", "env", "lean", "Lean/Verification/M1.lean"], "axioms").stdout
         expected = json.loads((ROOT / "docs/EXPECTED_AXIOMS.json").read_text())
         report["axiom_reports"] = parse_axioms(inspected, expected)
         print(f"Selected axiom reports accepted: {len(report['axiom_reports'])}", flush=True)
         report["status"] = "LEAN_CHECKED_SELECTED_LAYER"
         report["lean_checked"] = True
-        # M1 completion is deliberately not inferred from this smaller source layer.
         save(); print(report["status"]); return 0
     except (OSError, ValueError, RuntimeError) as exc:
         report["status"] = "FAILED"

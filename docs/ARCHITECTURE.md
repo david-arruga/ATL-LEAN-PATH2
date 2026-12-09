@@ -54,13 +54,12 @@ bound. [MAIN_RESULT.md](MAIN_RESULT.md) states that final contract and the
 
 ## Dependency and verification boundaries
 
-The compiler dependency, `ATL_LEAN`, supplies the CGS/ATL/ACG definitions,
-compilation correctness and shared proof infrastructure. Its revision is fixed
-in `lakefile.toml` and `lake-manifest.json`; its source is obtained as a Lake
-dependency. The principal semantic interfaces are
-[`CGS.lean`](https://github.com/david-arruga/ATL-LEAN/blob/38522f90a0b2c1115db61d56809e2e57ec133aeb/Lean/CGS.lean),
-[`ATL.lean`](https://github.com/david-arruga/ATL-LEAN/blob/38522f90a0b2c1115db61d56809e2e57ec133aeb/Lean/ATL.lean) and
-[`ATLCompilation.lean`](https://github.com/david-arruga/ATL-LEAN/blob/38522f90a0b2c1115db61d56809e2e57ec133aeb/Lean/ATLCompilation.lean).
+The bundled compiler dependency, `ATL_LEAN`, supplies the CGS/ATL/ACG definitions,
+compilation correctness and shared proof infrastructure. Its source is included in `vendor/ATL_LEAN`, identified by the source manifest,
+and loaded as a local Lake dependency. No external checkout of that library is required. The principal semantic interfaces are
+[`CGS.lean`](../vendor/ATL_LEAN/Lean/CGS.lean),
+[`ATL.lean`](../vendor/ATL_LEAN/Lean/ATL.lean) and
+[`ATLCompilation.lean`](../vendor/ATL_LEAN/Lean/ATLCompilation.lean).
 
 The constructions in this repository relate that compiled automaton to an
 indexed weak game, prepare the concrete input and graph data, and solve the

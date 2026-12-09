@@ -10,7 +10,7 @@ source-operation counter of the same execution.
 
 The development reuses the ATL-to-ACG compiler, its correctness theorems and
 supporting definitions from
-[ATL-LEAN](https://github.com/david-arruga/ATL-LEAN/tree/38522f90a0b2c1115db61d56809e2e57ec133aeb).
+[the bundled compiler library](vendor/ATL_LEAN/README.md).
 Building on that foundation, it constructs an indexed acceptance game and
 solves it using its proved weak structure. The complete procedure has a verified
 source-operation bound of **O(L + NT)** for a fixed number of agents and fixed
@@ -50,35 +50,22 @@ the decision entry does not return them.
 
 ## Verify this development
 
-The commands below select a fixed source revision whose tree passed the full
-Lean check. They work independently of the current default branch. Both this
-repository and its pinned compiler dependency are currently private and require
-authorized Git access.
-
-With Git, Lean's toolchain manager and Python 3.10 or later installed:
+The source package includes the compiler library it uses. With Git, Lean's
+toolchain manager and Python 3.11 or later installed, run from its root:
 
 ```bash
-git clone --no-checkout https://github.com/david-arruga/ATL-LEAN-PATH2.git
-cd ATL-LEAN-PATH2
-git checkout --detach 4931d726cda264725e1191707b2ed4e692c76053
 lake exe cache get
 python3 -B scripts/verify.py
 ```
 
-The project pins **Lean 4.33.1**, compiler revision `38522f90`, and the transitive
-dependencies in `lake-manifest.json`. The helper builds `Path2`, checks the
-actually used dependency revisions and inspects **1,356 selected axiom reports**.
-It accepts only dependencies from `propext`, `Classical.choice` and `Quot.sound`.
-See [VERIFY.md](docs/VERIFY.md) for exact revisions, expected output, static
-checks, evidence files and troubleshooting.
+These commands work in an extracted source archive without the original Git
+history or private credentials. Lean 4.33.1 and public dependencies are fixed
+by the supplied toolchain and manifests. The compiler source is checked against
+the package's SHA-256 inventory before and after verification.
 
-The [successful Lean run](https://github.com/david-arruga/ATL-LEAN-PATH2/actions/runs/47357310454/attempts/2)
-of 9 December 2026 checked a PR merge candidate with exactly the same tree as
-revision `4931d726`. Its build and all selected axiom reports passed. The
-[verification record](docs/verification/2026-12-09.md) identifies the checked
-revisions, commands and scope. Subsequent documentation changes preserve that
-Lean implementation. Documentation checks and full Lean checks report separate
-results.
+The helper builds `Path2` and checks all **1,356 selected axiom reports** against
+`propext`, `Classical.choice` and `Quot.sound`.
+[VERIFY.md](docs/VERIFY.md) explains the expected output and its scope.
 
 ## Find your way through the sources
 
@@ -90,21 +77,14 @@ results.
 | How is the development organized? | [Architecture](docs/ARCHITECTURE.md) |
 | What does every module do? | [Complete module map](docs/MODULE_MAP.md) |
 | How do I reproduce the checks? | [Verification guide](docs/VERIFY.md) |
-| Which records describe earlier stages? | [Current and historical documentation](docs/README.md) |
 
-`Lean/Path2/` contains **120 proof modules**. `Lean/Path2.lean` imports them;
-`Lean/Verification/M1.lean` is the inspection entry. These make 122 Lean files
-in total. `scripts/` contains verification helpers, and `provenance/` records
-the fixed dependency identities.
-
-The [dependency boundary](docs/ARCHITECTURE.md#dependency-and-verification-boundaries)
-identifies the imported definitions and proofs. This repository's documentation
-checkpoint **0.0.50** preserves Lean implementation checkpoint **0.0.45**; subsequent
-editorial changes are recorded in [CHANGELOG.md](CHANGELOG.md).
+`Lean/Path2/` contains 120 proof modules. The aggregate and inspection entries
+bring the project total to 122 Lean files. The 74 unchanged files of the compiler
+library are included separately in `vendor/ATL_LEAN/Lean/`.
+[Architecture](docs/ARCHITECTURE.md) explains this dependency boundary.
 
 ## Citation and contributions
 
 Use [CITATION.cff](CITATION.cff) for the software attribution and include the
 exact Git commit used in your work. The manuscripts have separate bibliographic
-identities. See [CONTRIBUTING.md](CONTRIBUTING.md) for review and verification
-instructions, and [CHANGELOG.md](CHANGELOG.md) for repository changes.
+identities. See [CONTRIBUTING.md](CONTRIBUTING.md) for review and verification instructions.
