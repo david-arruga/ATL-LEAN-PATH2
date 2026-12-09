@@ -17,11 +17,9 @@ layers. The [module map](MODULE_MAP.md) lists all modules and their direct impor
 
 ## 1. Formula meaning and compilation
 
-The pinned dependency supplies CGSs, ATL syntax and semantics, ACG runs and
-the original compilation correctness theorem. Begin with its
-[`CGS.lean`](https://github.com/david-arruga/ATL-LEAN/blob/38522f90a0b2c1115db61d56809e2e57ec133aeb/Lean/CGS.lean),
-[`ATL.lean`](https://github.com/david-arruga/ATL-LEAN/blob/38522f90a0b2c1115db61d56809e2e57ec133aeb/Lean/ATL.lean),
-and [`ATLCompilation.lean`](https://github.com/david-arruga/ATL-LEAN/blob/38522f90a0b2c1115db61d56809e2e57ec133aeb/Lean/ATLCompilation.lean).
+The imported CGS and ATL definitions, ACG runs and compilation theorems
+are identified at the
+[compiler dependency boundary](ARCHITECTURE.md#dependency-and-verification-boundaries).
 `ATLCompilation.compile_correct` and `compile_accepts_iff` establish the two
 directions between ATL satisfaction and compiled-automaton acceptance.
 

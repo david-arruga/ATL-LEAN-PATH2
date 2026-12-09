@@ -4,9 +4,13 @@ Start with the [architecture](docs/ARCHITECTURE.md),
 [module map](docs/MODULE_MAP.md) and [verification guide](docs/VERIFY.md).
 The repository is currently private; contribution instructions apply to
 collaborators with access. Use a focused branch and a pull request against
-`development/m1-verification` during the current integration stage. The
-[integration record](docs/maintenance/INTEGRATION_PREPARATION_2026-12-09.md)
-identifies that stage and the outstanding integration decision.
+`main`. The verified development is integrated there.
+
+Reader documentation should explain this repository's input contract, game
+construction, solver and formal guarantees. Acknowledge the inherited compiler
+at the dependency boundary; keep the rest of the exposition focused on the
+results developed here. Preserve the exact dependency and verification
+information needed to reproduce those results.
 
 ## Describe the mathematical effect
 

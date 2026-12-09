@@ -17,16 +17,22 @@ second list of current mathematical obligations.
 | [Verification record](verification/2026-12-09.md) | Exact checked revisions and observed results of the successful 9 December Lean run |
 | [Architecture](ARCHITECTURE.md) | Data flow and the roles of semantic, indexed and concrete layers |
 | [Module map](MODULE_MAP.md) | All 120 proof modules and their direct imports |
-| [Result inventory](RESULTS.md) | Detailed results for successive layers, under each layer's stated assumptions |
-| [Input representation](INPUT_REPRESENTATION.md) | Concrete inputs, earlier supplied interfaces, representation premises and preparation charges |
+| [Input contract](MAIN_RESULT.md#quantified-input-contract) | Data consumed by the complete decision procedure and its representation premises |
 
 The current complete entry is `Path2.ConcreteInputDecision.runTimed`. Its
 typed-input semantic and source-counter contract is closed in the checked Lean
-implementation 0.0.45. Documentation checkpoints 0.0.46 through 0.0.50 do not add
-Lean theorems. Earlier `OriginPipeline`, `InputDecision` and `LabelInputDecision`
+implementation 0.0.45. Subsequent documentation changes do not add Lean
+theorems. Earlier `OriginPipeline`, `InputDecision` and `LabelInputDecision`
 interfaces remain valid components with their own assumptions and bounds.
 
 ## Historical records and evidence
+
+The [component result inventory](RESULTS.md) and
+[input-representation development record](INPUT_REPRESENTATION.md) preserve
+successive construction stages, their detailed intermediate bounds and the
+obligations open at each stage. They are historical technical records, not the
+main reading route. The [main result](MAIN_RESULT.md) consolidates the final
+input contract and the bound of the complete procedure.
 
 `CHECKPOINT_*.md` records development at the date in its filename. In particular,
 a filename ending in `_PENDING.md` describes an attempt at that point in time.
@@ -72,4 +78,7 @@ The [Lean workflow coverage record](maintenance/LEAN_CI_COVERAGE_2026-12-04.md)
 describes the 0.0.49 review and links its actual CI outcome.
 
 The [integration-preparation record](maintenance/INTEGRATION_PREPARATION_2026-12-09.md)
-describes documentation 0.0.50 and the remaining integration decision.
+records the preparation of documentation 0.0.50. The completed
+[integration](https://github.com/david-arruga/ATL-LEAN-PATH2/pull/1) and successful
+[main verification](https://github.com/david-arruga/ATL-LEAN-PATH2/actions/runs/48310918367)
+are recorded separately; the earlier preparation note is not a pending decision.

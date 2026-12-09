@@ -54,10 +54,20 @@ bound. [MAIN_RESULT.md](MAIN_RESULT.md) states that final contract and the
 
 ## Dependency and verification boundaries
 
-The library imports the pinned PATH1 development for CGS/ATL/ACG definitions,
-compilation correctness and shared infrastructure. The dependency is identified
-by commit in `lakefile.toml` and `lake-manifest.json`; it is not copied into
-this source tree. No change to PATH1 is needed to read or verify this revision.
+The compiler dependency, `ATL_LEAN`, supplies the CGS/ATL/ACG definitions,
+compilation correctness and shared proof infrastructure. Its revision is fixed
+in `lakefile.toml` and `lake-manifest.json`; its source is obtained as a Lake
+dependency. The principal semantic interfaces are
+[`CGS.lean`](https://github.com/david-arruga/ATL-LEAN/blob/38522f90a0b2c1115db61d56809e2e57ec133aeb/Lean/CGS.lean),
+[`ATL.lean`](https://github.com/david-arruga/ATL-LEAN/blob/38522f90a0b2c1115db61d56809e2e57ec133aeb/Lean/ATL.lean) and
+[`ATLCompilation.lean`](https://github.com/david-arruga/ATL-LEAN/blob/38522f90a0b2c1115db61d56809e2e57ec133aeb/Lean/ATLCompilation.lean).
+
+The constructions in this repository relate that compiled automaton to an
+indexed weak game, prepare the concrete input and graph data, and solve the
+game. Shared proof results support semantic correspondences; the final
+execution uses the constructor and solver described above. The
+[module map](MODULE_MAP.md) lists the exact direct imports.
+[VERIFY.md](VERIFY.md) records dependency access and reproduction requirements.
 
 `Lean/Path2.lean` is the build entry. `Lean/Verification/M1.lean` is an inspection
 entry, and the helper in `scripts/verify.py` checks the selected reports and

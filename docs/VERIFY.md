@@ -18,7 +18,7 @@ substitute it after confirming the version.
 | Component | Fixed version or source |
 | --- | --- |
 | Lean | `leanprover/lean4:v4.33.1`, in `lean-toolchain` |
-| PATH1 | `38522f90a0b2c1115db61d56809e2e57ec133aeb` |
+| Compiler dependency (`ATL_LEAN`) | `38522f90a0b2c1115db61d56809e2e57ec133aeb` |
 | Transitive dependencies | Committed `lake-manifest.json` |
 | Upstream manifest used for comparison | `provenance/PATH1-lake-manifest.json` |
 | Reproduction revision (same tree as checked merge candidate) | `4931d726cda264725e1191707b2ed4e692c76053` |
@@ -184,11 +184,12 @@ check, skipped run or access failure does not. See
 [PR 2](https://github.com/david-arruga/ATL-LEAN-PATH2/pull/2) for the actual results
 of this workflow-coverage review.
 
-Manual dispatch remains declared. The Actions UI requires the workflow on the
-default branch to offer its dispatch button. Recorded PR checks do not imply
-that the workflow has already been integrated there. The
-[integration record](maintenance/INTEGRATION_PREPARATION_2026-12-09.md) describes
-the prepared integration. No branch protection configuration is implied. Existing runs
+The workflow is integrated on `main`, and manual dispatch is declared.
+[PR 1](https://github.com/david-arruga/ATL-LEAN-PATH2/pull/1) records that integration;
+[run 48310918367](https://github.com/david-arruga/ATL-LEAN-PATH2/actions/runs/48310918367)
+checks the integrated revision `52b691841dd04390642cfa394936a39ca709f9ba`.
+The [preparation record](maintenance/INTEGRATION_PREPARATION_2026-12-09.md)
+retains the earlier stage. No branch protection configuration is implied. Existing runs
 are allowed to finish; queued changes share the existing per-ref concurrency
 group without cancelling an active proof check.
 
