@@ -5,6 +5,15 @@ history remains in the dated records indexed by [docs/README.md](docs/README.md)
 Documentation checkpoints are distinct from the Lake package version and the
 last checked Lean implementation.
 
+## Documentation 0.0.50 — 2026-12-09
+
+- Make the reproduction commands select a fixed verified source tree without
+  depending on a temporary review-branch name or the default branch.
+- Retain the successful 9 December Lean run as a versioned verification record.
+- Point software citation metadata to the repository identity, not a review branch.
+- Prepare the integration handoff while leaving naming, licensing and publication
+  decisions for a later stage. Preserve all Lean sources and verification gates.
+
 ## Documentation and CI 0.0.49 — 2026-12-04
 
 - Extend the full Lean workflow to same-repository pull requests and future

@@ -3,8 +3,10 @@
 Start with the [architecture](docs/ARCHITECTURE.md),
 [module map](docs/MODULE_MAP.md) and [verification guide](docs/VERIFY.md).
 The repository is currently private; contribution instructions apply to
-collaborators with access. Use a focused branch and a pull request against the
-development branch identified in the README.
+collaborators with access. Use a focused branch and a pull request against
+`development/m1-verification` during the current integration stage. The
+[integration record](docs/maintenance/INTEGRATION_PREPARATION_2026-12-09.md)
+identifies that stage and the outstanding integration decision.
 
 ## Describe the mathematical effect
 

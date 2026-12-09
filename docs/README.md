@@ -13,7 +13,8 @@ second list of current mathematical obligations.
 | [Reading guide](READING_GUIDE.md) | Follow compilation, game construction, solving and final decision through the source |
 | [Main result](MAIN_RESULT.md) | Quantified input contract, semantic guarantees, exact bounds and cost-model limits |
 | [Claim map](MAIN_RESULT_CLAIMS.json) | Map the main claims to existing Lean declarations and selected reports |
-| [Verification guide](VERIFY.md) | Obtain the correct branch, reproduce checks and interpret the evidence |
+| [Verification guide](VERIFY.md) | Obtain a fixed reproduction revision, run checks and interpret the evidence |
+| [Verification record](verification/2026-12-09.md) | Exact checked revisions and observed results of the successful 9 December Lean run |
 | [Architecture](ARCHITECTURE.md) | Data flow and the roles of semantic, indexed and concrete layers |
 | [Module map](MODULE_MAP.md) | All 120 proof modules and their direct imports |
 | [Result inventory](RESULTS.md) | Detailed results for successive layers, under each layer's stated assumptions |
@@ -21,7 +22,7 @@ second list of current mathematical obligations.
 
 The current complete entry is `Path2.ConcreteInputDecision.runTimed`. Its
 typed-input semantic and source-counter contract is closed in the checked Lean
-implementation 0.0.45. Documentation checkpoints 0.0.46 through 0.0.49 do not add
+implementation 0.0.45. Documentation checkpoints 0.0.46 through 0.0.50 do not add
 Lean theorems. Earlier `OriginPipeline`, `InputDecision` and `LabelInputDecision`
 interfaces remain valid components with their own assumptions and bounds.
 
@@ -69,3 +70,6 @@ the presentation references and continuation point for documentation 0.0.48.
 
 The [Lean workflow coverage record](maintenance/LEAN_CI_COVERAGE_2026-12-04.md)
 describes the 0.0.49 review and links its actual CI outcome.
+
+The [integration-preparation record](maintenance/INTEGRATION_PREPARATION_2026-12-09.md)
+describes documentation 0.0.50 and the remaining integration decision.

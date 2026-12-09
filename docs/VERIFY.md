@@ -21,7 +21,8 @@ substitute it after confirming the version.
 | PATH1 | `38522f90a0b2c1115db61d56809e2e57ec133aeb` |
 | Transitive dependencies | Committed `lake-manifest.json` |
 | Upstream manifest used for comparison | `provenance/PATH1-lake-manifest.json` |
-| Recorded checked PATH2 implementation | `5ef6a401c92819ed90774bbdc88d3a544fa123cb` |
+| Reproduction revision (same tree as checked merge candidate) | `4931d726cda264725e1191707b2ed4e692c76053` |
+| Actual checked PR merge candidate | `dbaad79bbcb995fb3114079ab4a53ef12c7502eb` |
 
 Both repositories are private. Your Git credentials must allow reading
 `david-arruga/ATL-LEAN-PATH2` and its `david-arruga/ATL-LEAN` dependency. The
@@ -31,29 +32,23 @@ this result; do not resolve an access problem by switching to another revision.
 
 ## Obtain the complete development
 
-The documentation review is on `docs/reader-guides`, based on
-`development/m1-verification`. The current `main` contains only the initial
-README and cannot build the development.
+Select the fixed reproduction revision explicitly. This avoids dependence on
+the default branch or on a temporary review-branch name.
 
 ```bash
-git clone --branch docs/reader-guides https://github.com/david-arruga/ATL-LEAN-PATH2.git
+git clone --no-checkout https://github.com/david-arruga/ATL-LEAN-PATH2.git
 cd ATL-LEAN-PATH2
+git checkout --detach 4931d726cda264725e1191707b2ed4e692c76053
 git rev-parse HEAD
 git status --short
 lean --version
 ```
 
 The Lean version should be 4.33.1. Record the commit and any local changes with
-your verification output. To reproduce the recorded implementation exactly,
-use a separate clean checkout and select the checked revision before building:
-
-```bash
-git checkout --detach 5ef6a401c92819ed90774bbdc88d3a544fa123cb
-```
-
-The review branch and the checked revision have the same Lean sources,
-verification helper, selected-report list and dependency pins. The review
-extends the workflow triggers and records additional CI context.
+your verification output. This checkout selects the documented reproduction
+revision, not necessarily the latest prose. For development, create a working
+branch according to [CONTRIBUTING.md](../CONTRIBUTING.md) and record its actual
+revision separately.
 
 ## Build and inspect the selected results
 
@@ -147,6 +142,14 @@ prove mathematical correctness.
 
 ## Existing evidence and failure diagnosis
 
+[CI 47357310454, attempt 2](https://github.com/david-arruga/ATL-LEAN-PATH2/actions/runs/47357310454/attempts/2)
+successfully checked the merge candidate listed above on 9 December 2026.
+Its complete tree equals the reproduction revision's tree. Both Lean commands
+returned zero and all 1,356 selected reports passed. The
+[verification record](verification/2026-12-09.md) preserves the exact identities,
+observed output, duration, artifact metadata and scope. Its three upstream
+doc-string formatting warnings did not prevent successful elaboration.
+
 [CI 36702728618](https://github.com/david-arruga/ATL-LEAN-PATH2/actions/runs/36702728618)
 successfully checked implementation `5ef6a401` with the pinned dependencies.
 The [retained audit](evidence/concrete-input-ci/audit.json) and
@@ -182,15 +185,16 @@ check, skipped run or access failure does not. See
 of this workflow-coverage review.
 
 Manual dispatch remains declared. The Actions UI requires the workflow on the
-default branch to offer its dispatch button; `main` has not yet been integrated.
-The review is therefore validated through its PR event. No merge or branch
-protection configuration is implied by these workflow changes. Existing runs
+default branch to offer its dispatch button. Recorded PR checks do not imply
+that the workflow has already been integrated there. The
+[integration record](maintenance/INTEGRATION_PREPARATION_2026-12-09.md) describes
+the prepared integration. No branch protection configuration is implied. Existing runs
 are allowed to finish; queued changes share the existing per-ref concurrency
 group without cancelling an active proof check.
 
 | Observation | Interpretation and next check |
 | --- | --- |
-| `main` has no Lake project | Select the complete branch or the recorded implementation commit |
+| The default checkout has no Lake project | Select the fixed reproduction revision above |
 | Private dependency cannot be fetched | Check Git read access to PATH1; this precedes proof checking |
 | `ENVIRONMENT_BLOCKED` | Read `missing_executables` in `RESULT.json` and install the required tools |
 | Wrong Lean version or dependency revision | Restore the committed pins and inspect the actual checkout; avoid silent upgrades |

@@ -42,16 +42,17 @@ the decision entry does not return them.
 
 ## Verify this development
 
-The complete sources are on `docs/reader-guides` for this documentation review,
-based on `development/m1-verification`. They have not been integrated into
-`main`. Both this repository and its pinned PATH1 dependency are private and
-require authorized Git access.
+The commands below select a fixed source revision whose tree passed the full
+Lean check. They work independently of the current default branch. Both this
+repository and its pinned PATH1 dependency are currently private and require
+authorized Git access.
 
 With Git, Lean's toolchain manager and Python 3.10 or later installed:
 
 ```bash
-git clone --branch docs/reader-guides https://github.com/david-arruga/ATL-LEAN-PATH2.git
+git clone --no-checkout https://github.com/david-arruga/ATL-LEAN-PATH2.git
 cd ATL-LEAN-PATH2
+git checkout --detach 4931d726cda264725e1191707b2ed4e692c76053
 lake exe cache get
 python3 -B scripts/verify.py
 ```
@@ -63,12 +64,13 @@ It accepts only dependencies from `propext`, `Classical.choice` and `Quot.sound`
 See [VERIFY.md](docs/VERIFY.md) for exact revisions, expected output, static
 checks, evidence files and troubleshooting.
 
-The recorded [successful Lean run](https://github.com/david-arruga/ATL-LEAN-PATH2/actions/runs/36702728618)
-checks source revision `5ef6a401`. This review preserves its Lean sources,
-verification helper and dependency pins, and extends the workflow to review
-requests and future integration into `main`. Actual run results for the current
-review are recorded in [PR 2](https://github.com/david-arruga/ATL-LEAN-PATH2/pull/2).
-The documentation workflow and the full Lean workflow report separate checks.
+The [successful Lean run](https://github.com/david-arruga/ATL-LEAN-PATH2/actions/runs/47357310454/attempts/2)
+of 9 December 2026 checked a PR merge candidate with exactly the same tree as
+revision `4931d726`. Its build and all selected axiom reports passed. The
+[verification record](docs/verification/2026-12-09.md) identifies the checked
+revisions, commands and scope. Subsequent documentation changes preserve that
+Lean implementation. Documentation checks and full Lean checks report separate
+results.
 
 ## Find your way through the sources
 
@@ -90,7 +92,7 @@ the fixed dependency identities.
 The mathematical compilation is reused through a pinned dependency on
 [ATL-LEAN](https://github.com/david-arruga/ATL-LEAN/tree/38522f90a0b2c1115db61d56809e2e57ec133aeb).
 The manuscripts and independent Python implementation have their own versions
-and evidence. This repository's documentation checkpoint **0.0.49** preserves
+and evidence. This repository's documentation checkpoint **0.0.50** preserves
 Lean implementation checkpoint **0.0.45**.
 
 ## Citation and contributions

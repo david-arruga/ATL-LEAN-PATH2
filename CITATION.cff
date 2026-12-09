@@ -6,7 +6,7 @@ authors:
   - family-names: Arruga
     given-names: David
 repository-code: "https://github.com/david-arruga/ATL-LEAN-PATH2"
-url: "https://github.com/david-arruga/ATL-LEAN-PATH2/tree/docs/reader-guides"
+url: "https://github.com/david-arruga/ATL-LEAN-PATH2"
 abstract: >-
   Lean formalization of ATL-to-ACG compilation and finite model checking
   through a constructed weak game, with correctness and source-operation
