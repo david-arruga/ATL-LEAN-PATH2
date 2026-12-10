@@ -14,3 +14,6 @@ This is a Lake path dependency. No private repository, access token or original
 Git history is needed to use it. Public Lean/mathlib dependencies retain their
 exact committed revisions. The enclosing package checks these sources against
 its source manifest before and after the proof check.
+
+The bundled Lean sources and build configuration are licensed under
+[Apache-2.0](LICENSE). See [NOTICE](NOTICE) for attribution.

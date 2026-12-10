@@ -1,4 +1,4 @@
-# ATL to ACG — verified finite model checking
+# ATL Model Checking via Weak Games: A Lean Formalization
 
 **David Arruga**
 
@@ -91,3 +91,10 @@ library are included separately in `vendor/ATL_LEAN/Lean/`.
 Use [CITATION.cff](CITATION.cff) for the software attribution and include the
 exact Git commit used in your work. This citation identifies the Lean development.
 See [CONTRIBUTING.md](CONTRIBUTING.md) for review and verification instructions.
+
+## License
+
+The Lean sources, verification scripts and build/CI configuration are licensed
+under the [Apache License 2.0](LICENSE). Copyright 2026 David Arruga.
+See [NOTICE](NOTICE) for the licensing scope. Third-party dependencies retain
+their own licenses. Accompanying thesis manuscripts are outside this grant.
