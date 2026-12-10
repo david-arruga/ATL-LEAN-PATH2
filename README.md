@@ -21,6 +21,9 @@ primitive prices, under the explicit input representation specified below.
 [**Verification instructions**](docs/VERIFY.md) ·
 [**Documentation index**](docs/README.md)
 
+**Accompanying manuscript:** In preparation. The reading and verification guides
+linked above are available with the Lean sources in this repository.
+
 ## Results
 
 | Result | Scope | Entry point |
@@ -86,5 +89,5 @@ library are included separately in `vendor/ATL_LEAN/Lean/`.
 ## Citation and contributions
 
 Use [CITATION.cff](CITATION.cff) for the software attribution and include the
-exact Git commit used in your work. The manuscripts have separate bibliographic
-identities. See [CONTRIBUTING.md](CONTRIBUTING.md) for review and verification instructions.
+exact Git commit used in your work. This citation identifies the Lean development.
+See [CONTRIBUTING.md](CONTRIBUTING.md) for review and verification instructions.
